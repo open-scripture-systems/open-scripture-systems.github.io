@@ -168,9 +168,15 @@ svg.rings { display: block; width: 100%; max-width: 400px; height: auto; margin:
 .slice:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .ringname { font: 600 11px ui-monospace, Menlo, monospace; fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 3.5px; stroke-linejoin: round; }
 .center-gk { font: 700 22px var(--greek); fill: var(--ink); } .center-n { font: 12px var(--sans); fill: var(--mute); }
+/* Word Study: the English diagram and the Japanese diagram, side by side when the tile is wide, stacked when narrow */
+.ringpair { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-top: 8px; }
+.ringcol { flex: 1 1 250px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.ringcol.draft, .ringcol.off { background: var(--warn-bg); border: 1px dashed var(--warn-line); }
+.ringcol h4 { margin: 0 0 2px; font-size: 14px; color: var(--ink); }
+.ringcol .tag { font-weight: 700; color: var(--warn); font-size: 12px; }
+.ringcol.off .small { color: var(--warn); }
+.ringcol.off .btn { min-height: 44px; }
 .wlg { display: grid; gap: 2px; margin: 6px 0; }
-.wlg.draft { background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 6px; padding: 6px; }
-.wlg .tag { font-weight: 700; color: var(--warn); font-size: 12px; }
 .lgrow { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; background: transparent; padding: 3px 4px; border-radius: 5px; font-size: 13px; }
 button.lgrow:hover, .lgrow.on { background: var(--accent-soft); }
 .lgrow .sw { width: 12px; height: 12px; border-radius: 3px; }

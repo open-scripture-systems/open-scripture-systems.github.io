@@ -1,9 +1,12 @@
 /* Study workspace, the Word Study tile. It docks the two open-word-study tools into one panel:
  *   the rings (Greek Word Study): one ring a translation, one slice a way of rendering the word;
  *   the Word Wheel ledger: every occurrence, with what each translation says there.
- * Rings: TAGNT gloss, UST, ULT, BSB from the inside out. The ULT and UST rings come from their own
- * share-alike files. With the "unverified alignment" flag on, a Kougo-yaku ring is added outside, drawn as a
- * draft, with the words that are shown as unlinked (articles, lone particles) as an empty dashed slice.
+ * Two diagrams, side by side when the tile is wide and stacked when it is narrow:
+ *   English: the rings TAGNT gloss, UST, ULT, BSB from the inside out. The ULT and UST rings come from their own
+ *   share-alike files.
+ *   Japanese: one ring, the Kougo-yaku, inside the draft box. It is drawn only with the "unverified alignment" flag
+ *   on; the words that are shown as unlinked (articles, lone particles) are an empty dashed slice. With the flag off
+ *   the box says the ring is hidden and offers the switch.
  */
 (function () {
   'use strict';
@@ -21,6 +24,7 @@
     byBook: { en: 'By book', ja: '書ごとの出現数' },
     rings: { en: 'How it is translated', ja: '訳し方' },
     ringsHint: { en: 'Each ring is one translation. Pick a slice to see where.', ja: '輪は訳ごと。区分を選ぶと該当箇所を表示します。' },
+    ringEn: { en: 'English', ja: '英語' }, ringJa: { en: 'Japanese', ja: '日本語' },
     scopeNT: { en: 'New Testament', ja: '新約全体' },
     every: { en: 'Every occurrence', ja: 'すべての出現箇所' },
     more: { en: 'Show more', ja: 'さらに表示' },
@@ -106,11 +110,14 @@
     }
     function isSel(kind, l) { return !!sel && sel.kind === kind && sel.label === l; }
 
-    function drawRings(ix, names, cm) {
-      var svg = el.querySelector('svg.rings');
-      var inner = 62, gap = 5, band = Math.min(30, (210 - inner - gap * (names.length - 1)) / names.length), cx = 220, cy = 220, N = ix.length;
+    /* one diagram: kind 'en' (the English rings) or 'ja' (the Kougo-yaku ring, wider because it stands alone) */
+    function drawRings(kind, ix, all, cm) {
+      var svg = el.querySelector('svg.rings[data-ring="' + kind + '"]');
+      if (!svg) return;
+      var names = all.filter(function (v) { return (v === JA) === (kind === 'ja'); });
+      var inner = names.length > 1 ? 62 : 96, gap = 5, band = Math.min(names.length > 1 ? 30 : 64, (210 - inner - gap * (names.length - 1)) / names.length), cx = 220, cy = 220, N = ix.length;
       names.forEach(function (v, ri) {
-        var kind = v === JA ? 'ja' : 'en', c = cm[kind], counts = {}, held = 0, none = 0;
+        var c = cm[kind], counts = {}, held = 0, none = 0;
         ix.forEach(function (i) { var l = labelOf(v, i); if (l === '\0') held++; else if (!l) none++; else counts[l] = (counts[l] || 0) + 1; });
         var slices = c.order.filter(function (l) { return counts[l] && c.m[l] !== 'var(--s0)'; }).map(function (l) { return { l: l, n: counts[l], fill: c.m[l] }; });
         var rest = c.order.filter(function (l) { return counts[l] && c.m[l] === 'var(--s0)'; }).reduce(function (a, l) { return a + counts[l]; }, 0);
@@ -132,8 +139,8 @@
         svgEl('text', { x: cx, y: cy - r1 + band / 2 + 4, 'text-anchor': 'middle', 'class': 'ringname', 'pointer-events': 'none' }, svg).textContent = v;
       });
       svgEl('text', { x: cx, y: cy + 2, 'text-anchor': 'middle', 'class': 'center-gk', lang: 'grc' }, svg).textContent = WS.lex[data.s].l;
-      svgEl('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'class': 'center-n' }, svg).textContent = N + '×';
-      svg.classList.toggle('dim', !!sel);
+      svgEl('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'class': 'center-n' }, svg).textContent = t(kind === 'ja' ? 'ringJa' : 'ringEn') + ' · ' + N + '×';
+      svg.classList.toggle('dim', !!sel && sel.kind === kind);
     }
     function legendHTML(kind, c, ix, names) {
       var vs = names.filter(function (v) { return (v === JA) === (kind === 'ja'); }).reverse();
@@ -144,8 +151,26 @@
           '<span class="sw" style="background:' + c.m[l] + '"></span><span' + (kind === 'ja' ? ' lang="ja" class="t-ja"' : '') + '>' + esc(l) + '</span><span class="num">' + esc(per) + '</span></button>';
       }).join('');
       var extra = c.order.length > 9 ? '<div class="lgrow more"><span class="sw" style="background:var(--s0)"></span><span>' + (c.order.length - 9) + ' ' + esc(t('other')) + '</span></div>' : '';
-      return '<div class="wlg' + (kind === 'ja' ? ' draft' : '') + '" role="group" aria-label="' + (kind === 'ja' ? JA : 'English') + '">' +
-        (kind === 'ja' ? '<span class="tag">' + JA + ' · ' + esc(t('draftTag')) + '</span>' : '') + rows + extra + '</div>';
+      return '<div class="wlg" role="group" aria-label="' + esc(t(kind === 'ja' ? 'ringJa' : 'ringEn')) + '">' + rows + extra + '</div>';
+    }
+    /* A named diagram with its legend under it. The Japanese one sits in the draft box and says so in words; with
+       the flag off it says the ring is hidden and offers the switch; a build without the draft has no Japanese one. */
+    function diagramHTML(kind, cm, ix, names) {
+      var ja = kind === 'ja', name = esc(t(ja ? 'ringJa' : 'ringEn'));
+      if (ja && !(WS.manifest.alignment.present && WS.manifest.rings.draft)) return '';
+      var head = '<h4>' + name + '</h4>';
+      if (ja && names.indexOf(JA) < 0) {
+        return '<div class="ringcol off" data-ring="ja" role="group" aria-label="' + name + '">' + head +
+          '<p class="small">' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button></div>';
+      }
+      if (ja && !data.ja) {
+        return '<div class="ringcol draft" data-ring="ja" role="group" aria-label="' + name + '">' + head +
+          '<span class="tag">' + JA + ' · ' + esc(t('draftTag')) + '</span><p class="small">' + esc(t('noRend')) + '</p></div>';
+      }
+      return '<div class="ringcol' + (ja ? ' draft' : '') + '" data-ring="' + kind + '" role="group" aria-label="' + name + '">' + head +
+        (ja ? '<span class="tag">' + JA + ' · ' + esc(t('draftTag')) + '</span>' : '') +
+        '<svg class="rings" data-ring="' + kind + '" viewBox="0 0 440 440" role="group" aria-label="' + name + ': ' + esc(t('rings')) + '"></svg>' +
+        legendHTML(kind, cm[kind], ix, names) + '</div>';
     }
     function ledgerHTML(ix, names, cm) {
       var vs = names.slice().reverse(), order = WS.manifest.texts.grc.books || WS.manifest.order;
@@ -210,8 +235,7 @@
       html += '<section class="ringbox"><h3>' + esc(t('rings')) + '</h3><p class="small">' + esc(t('ringsHint')) + '</p>' +
         '<div class="chips books" role="group" aria-label="' + esc(t('byBook')) + '"><button data-scope="NT" aria-pressed="' + (scope === 'NT') + '">' + esc(t('scopeNT')) + ' <b>' + e.n + '</b></button>' +
         books.map(function (b) { return '<button data-scope="' + b + '" aria-pressed="' + (b === scope) + '">' + esc(WS.bookName(b, true)) + ' <b>' + e.bk[b] + '</b></button>'; }).join('') + '</div>' +
-        '<svg class="rings" viewBox="0 0 440 440" role="group" aria-label="' + esc(t('rings')) + '"></svg>' +
-        legendHTML('en', cm.en, ix, names) + legendHTML('ja', cm.ja, ix, names) +
+        '<div class="ringpair">' + diagramHTML('en', cm, ix, names) + diagramHTML('ja', cm, ix, names) + '</div>' +
         (sel ? '<button class="btn" data-clear="1">' + esc(t('clear')) + '</button>' : '') + '</section>';
       html += '<aside class="wfall" role="note"><h3>' + esc(t('fallacyH')) + '</h3><ul><li>' + esc(t('fallacy1')) + '</li><li>' + esc(t('fallacy2')) + '</li><li>' + esc(t('fallacy3')) + '</li></ul></aside>';
       html += '<section>' + ledgerHTML(ix, names, cm) + '</section>';
@@ -234,7 +258,8 @@
       }
       html += '</section><section><h3>' + esc(t('forms')) + ' (' + e.f.length + ')</h3><div class="chips">' + e.f.map(function (code) { return '<span class="chip" title="' + esc(formText(code)) + '">' + esc(code) + '</span>'; }).join('') + '</div></section>';
       el.innerHTML = html;
-      drawRings(ix, names, cm);
+      drawRings('en', ix, names, cm);
+      drawRings('ja', ix, names, cm);
     }
 
     return {

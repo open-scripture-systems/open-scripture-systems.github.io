@@ -105,6 +105,17 @@ td.gk { font-size: 17px; }
 .same button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border: 0; background: none; padding: 5px 6px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--ink); }
 .same button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+/* The Japanese ring (Greek page, website build): a machine draft, so it sits in the draft box and says so in words. */
+.jabox { background: var(--draft-bg, var(--sheet)); border: 2px dashed var(--draft-line, var(--rule)); }
+.jabox .ringname { stroke: var(--draft-bg, var(--sheet)); }
+.jatag { display: inline-block; margin: 0 0 4px; font: 600 13px var(--body); color: var(--draft-ink, var(--ink)); }
+.janote { margin: 0 0 6px; font-size: 14px; color: var(--draft-ink, var(--ink)); }
+.jabox .slice { stroke-dasharray: 2 2; }
+.jabox svg { max-width: 360px; margin: 0 auto; }
+.jabox .legend .jw, .jabox .refs b { font-size: 16px; }
+.jabox .legend > div[role="button"] { min-height: 44px; }
+.jabox .legend > div { grid-template-columns: 12px minmax(0, 1fr) auto; } .jabox .legend .num { grid-column: auto; }
+.jabox .more a { display: inline-block; padding: 10px 0; min-height: 44px; color: var(--bar); }
 @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
 </style>
 
@@ -308,11 +319,20 @@ addEventListener('error', function (e) {
   <div class="head" id="head"></div>
   <div class="grid">
     <div class="stack">
-      <section class="box" aria-labelledby="h-eng"><h2 id="h-eng">How it is translated</h2><div class="label">each ring is one translation; tap a slice</div>
+      <section class="box" aria-labelledby="h-eng"><h2 id="h-eng">How it is translated in English</h2><div class="label">each ring is one translation; tap a slice</div>
         <svg id="rings" viewBox="0 0 440 440" role="group" aria-label="Rendering rings"></svg>
         <p class="key" id="key"></p>
         <div class="legend" id="legend" role="group" aria-label="Renderings"></div>
         <div class="refs" id="refs" aria-live="polite" tabindex="0" role="region" aria-label="Verses for the selected rendering"></div>
+      </section>
+      <section class="box jabox" id="ja" aria-labelledby="h-ja" hidden><h2 id="h-ja">How it is translated in Japanese</h2>
+        <span class="jatag"><span lang="ja">口語訳</span> · DRAFT, unverified</span>
+        <p class="janote">The Japanese renderings come from a machine alignment that no person has checked.</p>
+        <div class="label">one ring, the Kougo-yaku of 1955; tap a slice</div>
+        <svg id="ja-rings" viewBox="0 0 440 440" role="group" aria-label="Japanese rendering ring"></svg>
+        <div class="legend" id="ja-legend" role="group" aria-label="Japanese renderings"></div>
+        <div class="refs" id="ja-refs" aria-live="polite" tabindex="0" role="region" aria-label="Verses for the selected Japanese rendering"></div>
+        <p class="key more"><a href="../workspace/">See every occurrence with its Japanese in the Study Workspace</a></p>
       </section>
     </div>
     <div class="stack">
@@ -438,6 +458,7 @@ async function show(k) {
   $('same').innerHTML = same.length ? same.filter(([o]) => IDX[o]).map(([o, n]) => `<li><button data-k="${o}"><span><span class="gk" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}</span><span class="num">${n} of ${IDX[o][2]}</span></button></li>`).join('') : '<li class="num">none found</li>';
   $('same').querySelectorAll('button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
   drawRings();
+  showJa(k);
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
 }
 
@@ -480,6 +501,74 @@ function drawRings() {
     return `<b>${v}</b> ${rs.length}${rs.length ? ': ' + rs.slice(0, 60).map(refLink).join(', ') + (rs.length > 60 ? ' …' : '') : ''}`; }).join('<br>');
 }
 function pick(l) { sel = sel === l ? null : l; drawRings(); }
+
+// JAPANESE-RING-START
+// The Japanese ring (Greek page on the website only). It reads the draft alignment the Study Workspace already
+// publishes, for the word in view: ../workspace/data/ws-align/<bucket>.json (which rendering each occurrence has) and
+// ../workspace/data/ws/<bucket>.json (where each occurrence is). The single-file build, the Hebrew page and a site
+// built without the workspace or without the draft have no such files: the section then stays hidden.
+const JA_NAME = '口語訳', JA_BASE = '../workspace/data/';
+const JA_FILES = {};
+let jaWord = null, jaSel = null;
+function jaFile(dir, b) {
+  const u = `${JA_BASE}${dir}/${b}.json`;
+  return JA_FILES[u] || (JA_FILES[u] = fetch(u).then(r => r.ok ? r.json() : null).catch(() => null));
+}
+// A common word has a file of its own (G2532.json); every other word is in the file of its first three characters.
+async function jaLoad(k) {
+  for (const b of [k.slice(0, 3), k]) {
+    const a = await jaFile('ws-align', b), x = a && a.words && a.words[k];
+    if (!x) continue;
+    const w = await jaFile('ws', b), o = w && w[k] && w[k].o;
+    return o && o.length === x.x.length ? { k, t: x.t, x: x.x, refs: o.map(r => r[0] * 1e6 + r[1] * 1e3 + r[2]) } : null;
+  }
+  return null;
+}
+async function showJa(k) {
+  const box = $('ja'); box.hidden = true; jaWord = null; jaSel = null;
+  if (HE || DATA.lemmas || !k.startsWith('G')) return;
+  const d = await jaLoad(k);
+  if (k !== cur || !d) return;
+  jaWord = d; box.hidden = false; drawJa();
+}
+// One ring: the nine commonest renderings in color, the rest as "other renderings", and dashed empty slices for
+// the words shown unlinked (-2: articles, lone particles) and the words with no link (-1).
+function drawJa() {
+  const { t, x, refs } = jaWord, N = x.length, svg = $('ja-rings'), n = new Array(t.length).fill(0); svg.innerHTML = '';
+  let held = 0, none = 0; x.forEach(i => { if (i === -2) held++; else if (i < 0) none++; else n[i]++; });
+  const order = t.map((_, i) => i).filter(i => n[i]).sort((a, b) => n[b] - n[a] || (t[a] < t[b] ? -1 : 1));
+  const color = i => { const at = order.indexOf(i); return at < 9 ? `var(--s${at + 1})` : 'var(--s0)'; };
+  const slices = order.slice(0, 9).map(i => ({ i, n: n[i], name: t[i], fill: color(i) }));
+  const rest = order.slice(9).reduce((a, i) => a + n[i], 0);
+  if (rest) slices.push({ n: rest, name: 'other renderings', fill: 'var(--s0)' });
+  if (held) slices.push({ n: held, name: 'shown unlinked', na: true });
+  if (none) slices.push({ n: none, name: 'not aligned', na: true });
+  const cx = 220, cy = 220, r0 = 110, r1 = 200; let a = 0;
+  slices.forEach(s => {
+    const a1 = a + s.n / N * Math.PI * 2, pad = Math.min(0.01, (a1 - a) / 4), real = s.i !== undefined;
+    const p = el('path', { d: arc(cx, cy, r0, r1, a + pad, a1 - pad), class: 'slice' + (real && s.i === jaSel ? ' on' : ''), fill: s.na ? 'none' : s.fill,
+      stroke: s.na ? 'var(--rule)' : 'var(--draft-line, var(--rule))', tabindex: real ? 0 : -1, role: real ? 'button' : 'presentation',
+      'aria-label': `${JA_NAME}: ${s.name}, ${s.n} of ${N}` }, svg);
+    if (real) p.setAttribute('aria-pressed', String(s.i === jaSel));
+    el('title', {}, p).textContent = `${JA_NAME}: ${s.name} (${s.n})`;
+    if (real) { p.onclick = () => jaPick(s.i); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jaPick(s.i); } }; }
+    a = a1;
+  });
+  el('text', { x: cx, y: cy - r1 + (r1 - r0) / 2 + 4, 'text-anchor': 'middle', class: 'ringname', 'pointer-events': 'none', lang: 'ja' }, svg).textContent = JA_NAME;
+  el('text', { x: cx, y: cy + 2, 'text-anchor': 'middle', style: 'font: 700 22px var(--greek); fill: var(--ink)' }, svg).textContent = L[cur][0];
+  el('text', { x: cx, y: cy + 24, 'text-anchor': 'middle', style: 'font: 12px var(--mono); fill: var(--ink-2)' }, svg).textContent = N + '×';
+  svg.classList.toggle('dim', jaSel !== null);
+  $('ja-legend').innerHTML = slices.filter(s => s.i !== undefined).map(s =>
+    `<div tabindex="0" role="button" aria-pressed="${s.i === jaSel}" data-i="${s.i}" class="${s.i === jaSel ? 'on' : ''}"><span class="sw" style="background:${s.fill}"></span><span class="jw" lang="ja">${esc(s.name)}</span><span class="num">${s.n}</span></div>`).join('') +
+    (order.length > 9 ? `<div style="cursor:default"><span class="sw" style="background:var(--s0)"></span><span>other renderings</span><span class="num">${rest}</span></div>` : '');
+  $('ja-legend').querySelectorAll('[data-i]').forEach(li => { li.onclick = () => jaPick(+li.dataset.i); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jaPick(+li.dataset.i); } }; });
+  if (!order.length) { $('ja-refs').textContent = 'No Japanese rendering is shown for this word.'; return; }
+  if (jaSel === null) { $('ja-refs').textContent = 'Tap a slice to list the verses where the draft links this word to it.'; return; }
+  const rs = refs.filter((_, i) => x[i] === jaSel);
+  $('ja-refs').innerHTML = `<b lang="ja">${esc(t[jaSel])}</b> ${rs.length}: ` + rs.slice(0, 60).map(refLink).join(', ') + (rs.length > 60 ? ' …' : '');
+}
+function jaPick(i) { jaSel = jaSel === i ? null : i; drawJa(); }
+// JAPANESE-RING-END
 
 // search
 let hits = [], hi = 0;
