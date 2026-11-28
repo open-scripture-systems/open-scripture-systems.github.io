@@ -238,6 +238,14 @@ a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
 a.ows-card span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
 
+/* a card with a label or a second link is not itself a link: the name in its heading is */
+.ows-card h3 { font: 700 var(--fs-md)/1.3 var(--display); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ows-card h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.ows-card h3 ~ p { margin: var(--sp-1) 0 0; font-size: 15px; color: var(--ink-2); }
+.ows-card p.ows-card-src { font-size: var(--fs-sm); }
+.ows-card p.ows-card-src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display), var(--ja-sans); }
+
 /* ---- Verse block: Bible text with its reference and source ---- */
 .ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
   border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
@@ -284,6 +292,14 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
+.ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand); max-width: var(--measure); }
+.ows-statement p { margin: var(--sp-3) 0 0; color: var(--ink-2); }
+.ows-statement .ows-statement-main { margin: 0; font: 700 var(--fs-lg)/1.35 var(--display); color: var(--ink); }
+@media (min-width: 600px) { .ows-statement .ows-statement-main { font-size: var(--fs-xl); } }
+html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows-statement-main { font-family: var(--display), var(--ja-sans); line-height: 1.5; }
 
 /* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
 .ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
@@ -392,6 +408,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <li><a class="ows-card" href="#cards"><b>Word Study</b><span>A card that is a link: the name on the left, what it helps you do on the right.</span></a></li>
     <li class="ows-card"><b>A plain card</b><p class="ows-muted">For a group of facts that belong together.</p></li>
   </ul>
+  <p>A card that needs a label or a second link is not itself a link. The name in its heading is.</p>
+  <ul class="ows-cards">
+    <li class="ows-card"><h3><a href="#cards">A project that is a draft</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>One or two sentences on what it is.</p>
+      <p class="ows-card-src"><a href="#cards">Source: where the text comes from</a></p></li>
+  </ul>
 
   <h2 id="verse">Verse block</h2>
   <blockquote class="ows-verse">
@@ -440,6 +462,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h2 id="draft">Draft banner</h2>
   <div class="ows-draft" role="note"><p>Draft. This is machine work that a person has not checked yet.</p></div>
   <p>Anything machine-made or not yet checked carries this banner at its top.</p>
+
+  <h2 id="statement">Statement box</h2>
+  <div class="ows-statement">
+    <p class="ows-statement-main">The one sentence a page is for.</p>
+    <p>One or two plain sentences that say why. At most one statement box on a page.</p>
+  </div>
 
   <h2 id="feature">Feature panel</h2>
   <div class="ows-feature">
@@ -733,7 +761,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-11-25#41", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-11-28#42", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

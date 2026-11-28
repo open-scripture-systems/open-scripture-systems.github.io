@@ -17,12 +17,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Open Scripture Systems", "alternateName": ["Word of God Workshop", "みことば工房"], "url": "https://open-scripture-systems.github.io/", "description": "Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア", "d": "自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。", "u": "https://open-scripture-systems.github.io/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Open Scripture Systems", "alternateName": ["Word of God Workshop", "みことば工房"], "url": "https://open-scripture-systems.github.io/", "description": "We build free software tools that bring people closer to Jesus, starting with Japan. Open licences, built by volunteers: Bible study tools in Japanese and English.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。オープンライセンスで、ボランティアが作る、日本語と英語の聖書の学びの道具です。"}</script>
+<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "Open Scripture Systems | 人々がイエスに近づくための無料のソフトウェア、まずは日本から", "d": "人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。オープンライセンスで、ボランティアが作る、日本語と英語の聖書の学びの道具です。", "u": "https://open-scripture-systems.github.io/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
-<meta name="description" content="Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.">
-<meta property="og:title" content="Open Scripture Systems | Volunteers for open Bible translations and study tools">
-<meta property="og:description" content="Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.">
+<meta name="description" content="We build free software tools that bring people closer to Jesus, starting with Japan. Open licences, built by volunteers: Bible study tools in Japanese and English.">
+<meta property="og:title" content="Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan">
+<meta property="og:description" content="We build free software tools that bring people closer to Jesus, starting with Japan. Open licences, built by volunteers: Bible study tools in Japanese and English.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://open-scripture-systems.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,37 +35,21 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Open Scripture Systems | Volunteers for open Bible translations and study tools</title>
+<title>Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan</title>
 <style>
-/* Layout: the group's front door. Who we are in two sentences, the way in for volunteers, then one card per project. */
-:root { --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif; }
+/* Layout: the group's front door. Mission and vision first (not recruiting), the tools, then one card per project
+   (finished and draft together), one line for other teams, and how decisions are made. Parts come from design/. */
 * { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
-.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 56px;
+body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
+.wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-6) var(--sp-8);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.homelogo { margin: 0 0 12px; } .homelogo img { display: block; }
+.homelogo { margin: 0 0 var(--sp-3); } .homelogo img { display: block; }
 h1 { margin: 0; }
-h2 { font-size: 22px; margin: 40px 0 0; }
-p { max-width: 62ch; margin: 12px 0 0; }
-p.lede { font-size: 18px; margin-top: 16px; }
+h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--sp-4); }
+p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
 a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.go { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
-.go a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; font-weight: 650;
-  text-decoration: none; border: 2px solid var(--accent); color: var(--accent); background: var(--sheet); }
-.go a.main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.go a:hover { filter: brightness(1.08); }
-ul.plain, ul.proj { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-ul.plain li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
-ul.plain b { display: block; }
-ul.plain span { color: var(--ink-2); font-size: 15px; }
-a.tool { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 16px; text-decoration: none; color: var(--ink);
-  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
-a.tool:hover { border-color: var(--accent); }
-a.tool b { font: 700 18px var(--greek); color: var(--accent); }
-a.tool span { color: var(--ink-2); font-size: 15px; }
-@media (max-width: 600px) { a.tool { grid-template-columns: minmax(0, 1fr); } }
-.note { margin-top: 32px; font-size: 14px; color: var(--ink-2); }
+a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.note { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-2); }
 </style>
 
 <!-- ows-tokens: design/tokens.css -->
@@ -245,6 +229,14 @@ a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
 a.ows-card span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
 
+/* a card with a label or a second link is not itself a link: the name in its heading is */
+.ows-card h3 { font: 700 var(--fs-md)/1.3 var(--display); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ows-card h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.ows-card h3 ~ p { margin: var(--sp-1) 0 0; font-size: 15px; color: var(--ink-2); }
+.ows-card p.ows-card-src { font-size: var(--fs-sm); }
+.ows-card p.ows-card-src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display), var(--ja-sans); }
+
 /* ---- Verse block: Bible text with its reference and source ---- */
 .ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
   border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
@@ -291,6 +283,14 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
+.ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand); max-width: var(--measure); }
+.ows-statement p { margin: var(--sp-3) 0 0; color: var(--ink-2); }
+.ows-statement .ows-statement-main { margin: 0; font: 700 var(--fs-lg)/1.35 var(--display); color: var(--ink); }
+@media (min-width: 600px) { .ows-statement .ows-statement-main { font-size: var(--fs-xl); } }
+html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows-statement-main { font-family: var(--display), var(--ja-sans); line-height: 1.5; }
 
 /* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
 .ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
@@ -344,29 +344,38 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <div class="wrap" role="main">
   <p class="homelogo"><picture><source srcset="./brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <h1>Open Scripture Systems</h1>
-  <p class="lede">We are Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.</p>
-  <p>Open means anyone may read, copy and share them at no cost. We want them to be as trustworthy as they are free.</p>
-  <p class="go"><a class="main" href="./join/">Join us</a><a href="./workshop/">Open the study tools</a></p>
+  <div class="ows-statement">
+    <p class="ows-statement-main">We build free software tools that bring people closer to Jesus, starting with Japan.</p>
+    <p>Bible study software in English is far ahead of what exists in Japanese. We are working to close that gap.</p>
+  </div>
+  <p>Our vision: to bring to Japan, through software, the depth of Bible study that exists in English: the original languages, the culture and the history. We want to connect those who build Bible software in the U.S. with churches in Japan and Japanese churches in the U.S., so that these churches can reach the people of Japan.</p>
+  <p>Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.</p>
+  <p class="ows-row"><a class="ows-btn ows-btn-main" href="./workshop/">Open the study tools</a><a class="ows-btn" href="#projects">See our projects</a></p>
 
-  <h2>What we do</h2>
-  <ul class="plain">
-    <li><b>We build free study tools.</b><span>Tools for reading the Bible beside the Greek and Hebrew, in Japanese and English, made only from open data.</span></li>
-    <li><b>We check open translations and data.</b><span>Volunteers read them beside the Greek and write down what could be better.</span></li>
-    <li><b>We send what we find to the editors.</b><span>Volunteers suggest. The editors of each translation decide what changes.</span></li>
+  <h2 id="projects">Our projects</h2>
+  <ul class="ows-cards">
+    <li class="ows-card"><h3><a href="./workshop/">Word of God Workshop</a></h3>
+      <p>In one phrase: “Logos for Japan”. A free study workspace and single tools for reading the Bible beside the Greek and Hebrew, in Japanese and English. A prototype, with a demo video of about 5 minutes.</p></li>
+    <li class="ows-card"><h3><a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a></h3>
+      <p>A review of the Japanese Freedom Bible (eBible.org id jpnm), a public domain translation that is still a draft, against the Byzantine Greek text. AI drafted each row, and a person checks each row before it goes to the publisher, eBible.org.</p>
+      <p class="ows-card-src"><a href="https://ebible.org/find/details.php?id=jpnm">Source: the Japanese Freedom Bible on eBible.org</a></p></li>
+    <li class="ows-card"><h3><a href="./workspace/?word=G746#kougo-draft">Japanese Strong's concordance</a> <span class="ows-label ows-label-draft">Being built</span></h3>
+      <p>We are building a Japanese Strong's concordance: each word of the Kougo-yaku New Testament linked to the Greek word behind it. A computer made the first draft, and it stays marked “draft, unverified” until people have checked it. The link opens the draft for one word, ἀρχή (G746), in Word Study.</p></li>
+    <li class="ows-card"><h3><a href="./lab/translation-benchmark/">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>A public, checkable way to rate Bible translations, and film and television adaptations of the Bible, so that the trade-offs each one makes can be seen.</p></li>
+    <li class="ows-card"><h3><a href="./lab/translation-system/">Translation System</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>A method for translating the Bible for a reader's language and culture that keeps the history and leaves every decision to people.</p></li>
   </ul>
+  <p class="note">“Logos for Japan” is only a comparison, to say what kind of tool this is. Logos is a trademark of its owner. We are not affiliated with Logos Bible Software and use none of its content.</p>
 
-  <h2>Our projects</h2>
-  <ul class="proj">
-    <li><a class="tool" href="./workshop/"><b>Word of God Workshop</b><span>Free tools for studying the words of the Bible in Greek and Hebrew: a reader, word studies, and a study workspace in Japanese and English.</span></a></li>
-    <li><a class="tool" href="https://open-scripture-systems.github.io/jpnm-review/"><b>Freedom Bible Review</b><span>The Japanese Freedom Bible is a public domain translation that is still a draft. We read it beside the Greek and send suggestions to its publisher, eBible.org.</span></a></li>
-    <li><a class="tool" href="./workspace/"><b>Japanese Strong's links</b><span>Each word of the Kougo-yaku New Testament linked to the Greek word behind it. A computer made the first draft, and it is marked as a draft until people have checked it.</span></a></li>
-  </ul>
-  <p>Watch the Word of God Workshop in a <a href="./workshop/">demo video of about 5 minutes</a>, in English and in Japanese.</p>
-  <p>Projects that are still being designed are in the <a href="./lab/">Lab</a>, marked under construction.</p>
+  <h2>Working with other teams</h2>
+  <p>We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.</p>
+  <p class="ows-row"><a class="ows-btn" href="./join/#form">Collaborate with us</a></p>
 
   <h2>Who decides</h2>
   <p>Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation. A small review committee is being formed to look at suggestions before they are sent.</p>
   <p>Everyone who helps agrees to a short statement of faith. You can read it on the <a href="./join/">Join us page</a>.</p>
+  <p class="ows-row"><a class="ows-btn" href="./join/">Join us</a></p>
 
   <p class="note">Open Scripture Systems is a volunteer group, not a company, and it is not affiliated with any Bible publisher or Bible software company. Every source and its licence is on the <a href="./sources/">sources page</a>.</p>
 </div>
@@ -650,7 +659,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="./">
 (function () {
-  var LATEST = "2026-11-25#41", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-11-28#42", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

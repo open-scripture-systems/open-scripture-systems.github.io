@@ -17,12 +17,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lab", "alternateName": "ラボ", "url": "https://open-scripture-systems.github.io/lab/", "description": "Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "Open Scripture Systems の、まだ設計中の取り組みです。それぞれ提案と方法だけで、「準備中」と表示しています。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "ラボ（ベータ） | Open Scripture Systems", "d": "Open Scripture Systems の、まだ設計中の取り組みです。それぞれ提案と方法だけで、「準備中」と表示しています。", "u": "https://open-scripture-systems.github.io/lab/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lab", "alternateName": "ラボ", "url": "https://open-scripture-systems.github.io/lab/", "description": "The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "Open Scripture Systems の下書き段階の取り組みは、ホームのほかの取り組みと一緒に、「下書き」と表示して載せています。"}</script>
+<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "ラボ（ベータ） | Open Scripture Systems", "d": "Open Scripture Systems の下書き段階の取り組みは、ホームのほかの取り組みと一緒に、「下書き」と表示して載せています。", "u": "https://open-scripture-systems.github.io/lab/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
-<meta name="description" content="Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.">
+<meta name="description" content="The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.">
 <meta property="og:title" content="Lab (beta) | Open Scripture Systems">
-<meta property="og:description" content="Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.">
+<meta property="og:description" content="The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://open-scripture-systems.github.io/lab/">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,31 +36,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lab (beta) | Open Scripture Systems</title>
+<script>
+/* The Lab has no page of its own since 2026-11-28: its projects are listed with the others on the home page, marked as
+   drafts. This address is permanent (links.json), so it sends the reader there, keeping the language they asked for. */
+location.replace('../' + location.search + '#projects');
+</script>
 <style>
-/* Layout: the Lab, where projects that are still being designed live. A clear "under construction" mark first,
-   then one card per project, then how these projects are held. Same column and cards as the group home. */
-:root { --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif; }
+/* Layout: what a reader without JavaScript sees at the old Lab address: where the projects went, and the two links. */
 * { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
-.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
+body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
+.wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1 { margin: 0; }
-h2 { font-size: 22px; margin: 40px 0 0; }
-p { max-width: 62ch; margin: 12px 0 0; }
-p.lede { font-size: 18px; margin-top: 16px; }
+h1 { margin: var(--sp-3) 0 0; }
+p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
 a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.beta { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; border: 2px dashed currentColor;
-  font-weight: 650; font-size: 15px; color: var(--ink); background: var(--sheet); }
-ul.proj { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-a.tool { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 16px; text-decoration: none; color: var(--ink);
-  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
-a.tool:hover { border-color: var(--accent); }
-a.tool b { font: 700 18px var(--greek); color: var(--accent); }
-a.tool span { color: var(--ink-2); font-size: 15px; }
-@media (max-width: 600px) { a.tool { grid-template-columns: minmax(0, 1fr); } }
-ul.held { margin: 12px 0 0; padding-left: 1.3em; max-width: 62ch; display: grid; gap: 6px; }
-.note { margin-top: 32px; font-size: 14px; color: var(--ink-2); }
+a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 </style>
 
 <!-- ows-tokens: design/tokens.css -->
@@ -240,6 +230,14 @@ a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
 a.ows-card span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
 
+/* a card with a label or a second link is not itself a link: the name in its heading is */
+.ows-card h3 { font: 700 var(--fs-md)/1.3 var(--display); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ows-card h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.ows-card h3 ~ p { margin: var(--sp-1) 0 0; font-size: 15px; color: var(--ink-2); }
+.ows-card p.ows-card-src { font-size: var(--fs-sm); }
+.ows-card p.ows-card-src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display), var(--ja-sans); }
+
 /* ---- Verse block: Bible text with its reference and source ---- */
 .ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
   border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
@@ -286,6 +284,14 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
+.ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand); max-width: var(--measure); }
+.ows-statement p { margin: var(--sp-3) 0 0; color: var(--ink-2); }
+.ows-statement .ows-statement-main { margin: 0; font: 700 var(--fs-lg)/1.35 var(--display); color: var(--ink); }
+@media (min-width: 600px) { .ows-statement .ows-statement-main { font-size: var(--fs-xl); } }
+html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows-statement-main { font-family: var(--display), var(--ja-sans); line-height: 1.5; }
 
 /* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
 .ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
@@ -337,27 +343,16 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <div class="wrap" role="main">
-  <p class="beta">Under construction, beta</p>
+  <p><span class="ows-label ows-label-beta">Under construction, beta</span></p>
   <h1>Lab</h1>
-  <p class="lede">The Lab holds projects that are still being designed. What you find here is a proposal and a method, not a finished tool.</p>
-  <p>Each page says what exists today and what is still an open question. Nothing here is ready to rely on yet.</p>
-
-  <h2>Projects in the Lab</h2>
-  <ul class="proj">
-    <li><a class="tool" href="./translation-benchmark/"><b>Translation Benchmark</b><span>A public way to rate Bible translations, and film and television adaptations of the Bible, on readability, faithfulness, context and doctrine, so that the trade-offs each one makes can be seen and checked.</span></a></li>
-    <li><a class="tool" href="./translation-system/"><b>Translation System</b><span>A method for translating the Bible for a reader's language and culture that keeps the history, makes the original context visible, and leaves every decision to people.</span></a></li>
+  <p class="ows-lede">The projects that were in the Lab are now listed with our other projects on the home page, marked as drafts.</p>
+  <ul class="ows-cards">
+    <li class="ows-card"><h3><a href="./translation-benchmark/">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>A public, checkable way to rate Bible translations, and film and television adaptations of the Bible, so that the trade-offs each one makes can be seen.</p></li>
+    <li class="ows-card"><h3><a href="./translation-system/">Translation System</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>A method for translating the Bible for a reader's language and culture that keeps the history and leaves every decision to people.</p></li>
   </ul>
-
-  <h2>How these projects are held</h2>
-  <ul class="held">
-    <li>Scripture in its original languages is the final authority. These projects serve it and do not stand over it.</li>
-    <li>They remove barriers of language and culture. They do not remove the offense of the cross.</li>
-    <li>Nothing a computer makes is presented as Scripture. It is labelled as a draft.</li>
-    <li>People check and suggest. The editors of each translation, and the churches, decide.</li>
-  </ul>
-  <p>Everyone who helps agrees to the statement of faith on the <a href="../join/#faith">Join us page</a>.</p>
-
-  <p class="note">The Lab is part of Open Scripture Systems, a volunteer group. To help think these projects through, see <a href="../join/">Join us</a>.</p>
+  <p class="ows-row"><a class="ows-btn" href="../#projects">See all our projects</a></p>
 </div>
 <footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark.svg" width="40" height="40" alt="" style="display:block"></picture><span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>
@@ -639,7 +634,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-11-25#41", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-11-28#42", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

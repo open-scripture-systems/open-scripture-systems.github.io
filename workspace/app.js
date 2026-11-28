@@ -809,6 +809,25 @@ window.WS = (function () {
     on(function (kind, o, from) { if ((kind === 'chapter' && (from || 'A') === 'A') || kind === 'lang') use('A', function () { load([]).then(legend).catch(fail); }); });
     on(function (kind, o, from) { if ((kind === 'verse' || kind === 'word') && (from || 'A') === active) syncChrome(); });
     if (state.align) load([]).then(legend).catch(fail);
+    openFromAddress();
+  }
+  /* A link from another page can open one word: workspace/?word=G746 opens Word Study on it, and #kougo-draft then
+   * brings the Kougo-yaku renderings (a draft, labelled) into view once they are drawn. Nothing is saved. */
+  function openFromAddress() {
+    var m = /[?&]word=([Gg]\d{1,4}[A-Za-z]?)(?:&|$)/.exec(location.search);
+    if (!m) return;
+    command(m[1]);
+    var p = dock.getPanel('word');
+    if (p) p.api.setActive();
+    if (location.hash !== '#kougo-draft') return;
+    var tries = 0, timer = setInterval(function () {
+      var box = document.getElementById('kougo-draft');
+      if (box && !box.hidden && box.querySelector('.draft, [data-flag-on]')) {
+        clearInterval(timer);
+        box.scrollIntoView({ block: 'start' });
+        try { box.focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
+      } else if (++tries > 60) clearInterval(timer);
+    }, 200);
   }
   function start() {
     $('alignFlag').checked = false;

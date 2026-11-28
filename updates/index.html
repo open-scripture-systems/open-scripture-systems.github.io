@@ -227,6 +227,14 @@ a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
 a.ows-card span { color: var(--ink-2); font-size: 15px; }
 @media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
 
+/* a card with a label or a second link is not itself a link: the name in its heading is */
+.ows-card h3 { font: 700 var(--fs-md)/1.3 var(--display); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ows-card h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.ows-card h3 ~ p { margin: var(--sp-1) 0 0; font-size: 15px; color: var(--ink-2); }
+.ows-card p.ows-card-src { font-size: var(--fs-sm); }
+.ows-card p.ows-card-src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display), var(--ja-sans); }
+
 /* ---- Verse block: Bible text with its reference and source ---- */
 .ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
   border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
@@ -273,6 +281,14 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
+.ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand); max-width: var(--measure); }
+.ows-statement p { margin: var(--sp-3) 0 0; color: var(--ink-2); }
+.ows-statement .ows-statement-main { margin: 0; font: 700 var(--fs-lg)/1.35 var(--display); color: var(--ink); }
+@media (min-width: 600px) { .ows-statement .ows-statement-main { font-size: var(--fs-xl); } }
+html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows-statement-main { font-family: var(--display), var(--ja-sans); line-height: 1.5; }
 
 /* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
 .ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
@@ -327,6 +343,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h1>Updates</h1>
   <p>What has been added or changed on this site, newest first.</p>
   <ul class="log">
+    <li><time datetime="2026-11-28">2026-11-28</time><p>The home page is shorter and starts with what we are for: free software tools that bring people closer to Jesus, starting with Japan. The projects that were in the Lab are now in the one list of projects, marked as drafts, and each of their pages lists the work made so far. The Japanese Strong's concordance card opens its draft for one word in Word Study.</p></li>
     <li><time datetime="2026-11-25">2026-11-25</time><p>The demo videos, about 5 minutes, in English and in Japanese, are back on the Word of God Workshop page (the one in your language shows, the other is a link under it). The home page links to them. Nothing plays until you press play.</p></li>
     <li><time datetime="2026-11-25">2026-11-25</time><p>The Study Workspace now opens with the Freedom Bible (フリーダム・バイブル) as its Japanese text: a public domain translation from eBible.org that is still a draft, in all 66 books. Its words have no links to the Greek or Hebrew. The Kougo-yaku is one tab behind it, and a layout you already arranged stays as it was.</p></li>
     <li><time datetime="2026-11-25">2026-11-25</time><p>A Lab for projects that are still being designed, with two pages marked under construction: a Translation Benchmark for rating Bible translations in the open, and a Translation System for translating with the context made visible. Each page says what exists today.</p></li>
@@ -651,7 +668,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-11-25#41", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-11-28#42", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
