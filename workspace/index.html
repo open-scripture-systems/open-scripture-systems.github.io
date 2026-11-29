@@ -65,6 +65,20 @@
   --draft-ink: #8a4b00;
   --draft-line: #e0a84f;
 
+  /* ---- Study marks: what the reader picked or is looking at, and the note highlights (the Study Workspace and any
+         reading tool). A mark is always a tint behind full-ink text, never the only sign: the current verse also has
+         its number, a difference is also a <mark>, a review state is also an underline style and a word. ---- */
+  --accent-soft: #dce9f8;    /* hover and pressed tint of the accent */
+  --on-accent: #ffffff;      /* text on an accent-filled control */
+  --ok: #047857;             /* checked by a person */
+  --field-line: #78716c;     /* the border of an input, select or button (3 to 1 on paper and sheet) */
+  --mark-verse: #eaf1f6;     /* the verse in view */
+  --mark-same: #fff1b8;      /* other places of the word in view */
+  --mark-hit: #ffd24a;       /* the word picked, a search hit */
+  --mark-diff: #ffe1ea; --mark-diff-line: #d9778f; /* where two versions differ */
+  --hl-yellow: rgba(255, 214, 64, 0.32); --hl-green: rgba(80, 200, 120, 0.26); --hl-blue: rgba(80, 150, 240, 0.24);
+  --hl-pink: rgba(240, 110, 170, 0.24); --hl-orange: rgba(255, 150, 60, 0.28);
+
   /* ---- Data colors the tools already use (kept by name) ---- */
   --person: #0069a8; --place: #047857; --other: #a35f00;
   --s1: #0069a8; --s2: #009966; --s3: #d48c00; --s4: #1d1816; --s5: #7a4f9e; --s6: #c2410c; --s7: #0e7490; --s8: #65a30d; --s9: #9f1239; --s0: #a89e93;
@@ -120,6 +134,8 @@
   --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
   --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
   --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
   --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
   --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
   --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
@@ -134,6 +150,8 @@
   --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
   --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
   --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
   --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
   --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
   --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
@@ -144,6 +162,142 @@
   --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
   color-scheme: dark;
 }
+</style>
+<!-- ows-components: design/components.css -->
+<style>
+/* Open Scripture Systems components. Shared classes for hand-written pages (group home, Join us, Lab, sources, updates,
+   guides, the gallery). Every class starts with ows- so it never collides with a tool's own styles.
+   Uses only the tokens in design/tokens.css. Examples: design/gallery.html (published at /design/). */
+
+/* ---- Reading page ---- */
+.ows-page { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
+.ows-page .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8); padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.ows-page h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--sp-4); }
+.ows-page h3 { font-size: 17px; margin: var(--sp-5) 0 0; }
+.ows-page p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
+.ows-page .wrap a { color: var(--accent); }
+.ows-page .wrap a:focus-visible, .ows-page .wrap button:focus-visible, .ows-page .wrap summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.ows-lede { font-size: var(--fs-md); }
+.ows-muted { color: var(--ink-2); }
+html:lang(ja) .ows-page, html.owsja .ows-page { font-family: var(--body), var(--ja-sans); line-break: strict; }
+
+/* ---- Both languages written in the page (for a page written first in Japanese, or text the strings file cannot hold):
+        the build's language switch sets html.owsja; the other language's block is hidden ---- */
+html.owsja .ows-en, html:not(.owsja) .ows-ja { display: none !important; }
+
+/* ---- Buttons and button-like links ---- */
+.ows-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--tap); padding: 10px 22px;
+  border-radius: var(--r-pill); border: 2px solid var(--accent); background: var(--sheet); color: var(--accent);
+  font: 650 var(--fs-base)/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.ows-page .wrap a.ows-btn { color: var(--accent); }
+.ows-btn-main, .ows-page .wrap a.ows-btn-main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.ows-btn:hover { filter: brightness(1.08); }
+.ows-btn[disabled], .ows-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; filter: none; }
+.ows-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
+
+/* ---- Cards ---- */
+.ows-cards { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: 10px; }
+.ows-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md); padding: var(--sp-4); }
+.ows-card > :first-child { margin-top: 0; }
+a.ows-card { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); text-decoration: none; color: var(--ink); }
+a.ows-card:hover { border-color: var(--accent); }
+a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
+a.ows-card span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
+
+/* a card with a label or a second link is not itself a link: the name in its heading is */
+.ows-card h3 { font: 700 var(--fs-md)/1.3 var(--display); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ows-card h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.ows-card h3 ~ p { margin: var(--sp-1) 0 0; font-size: 15px; color: var(--ink-2); }
+.ows-card p.ows-card-src { font-size: var(--fs-sm); }
+.ows-card p.ows-card-src a { display: inline-flex; align-items: center; min-height: var(--tap); }
+html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display), var(--ja-sans); }
+
+/* ---- Verse block: Bible text with its reference and source ---- */
+.ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
+  border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
+.ows-verse p { margin: 0; font-size: var(--fs-md); line-height: 1.7; }
+.ows-verse p:lang(ja) { font-family: var(--ja-serif); }
+.ows-verse p:lang(grc), .ows-verse p:lang(el) { font-family: var(--greek); }
+.ows-verse p:lang(he), .ows-verse p:lang(hbo) { font-family: var(--hebrew); direction: rtl; text-align: right; font-size: 1.25em; }
+.ows-verse cite { display: block; margin-top: var(--sp-2); font: 500 var(--fs-sm) var(--font-ui); font-style: normal; color: var(--ink-2); }
+.ows-verse .ows-added { color: var(--added); font-style: italic; }
+
+/* ---- Original-language word chip: the word, its gloss, its number ---- */
+.ows-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
+.ows-chip { display: inline-flex; align-items: baseline; gap: 6px; min-height: var(--tap); padding: 6px 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); text-decoration: none; }
+a.ows-chip:hover { border-color: var(--accent); }
+.ows-chip .w { font: 600 var(--fs-md) var(--greek); }
+.ows-chip .w:lang(he), .ows-chip .w:lang(hbo) { font-family: var(--hebrew); font-size: 1.2em; }
+.ows-chip .g { font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-chip .n { font: 500 var(--fs-sm) var(--mono); color: var(--ink-2); }
+
+/* ---- Labels: what a piece of text is ---- */
+.ows-label { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px 10px; border-radius: var(--r-pill); border: 1.5px solid currentColor;
+  font: 650 var(--fs-sm)/1.5 var(--font-ui); background: var(--sheet); vertical-align: middle; }
+.ows-label-scripture { color: var(--scripture); }
+.ows-label-added { color: var(--added); border-style: dashed; }
+.ows-label-conflict { color: var(--conflict); }
+.ows-label-draft { color: var(--draft-ink); background: var(--draft-bg); border-color: var(--draft-line); }
+.ows-label-beta { color: var(--ink); border-style: dashed; border-width: 2px; }
+
+/* ---- Tables: scroll sideways inside their box, never the page ---- */
+.ows-table-wrap { overflow-x: auto; margin: var(--sp-4) 0 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
+.ows-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.ows-table caption { text-align: left; padding: var(--sp-3) var(--sp-4) 0; font-weight: 650; }
+.ows-table th, .ows-table td { padding: 10px var(--sp-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.ows-table th { font: 650 var(--fs-sm) var(--font-ui); color: var(--ink-2); }
+.ows-table tr:last-child td { border-bottom: 0; }
+
+/* ---- Notes ---- */
+.ows-note { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border: 1px solid var(--rule); background: var(--sheet); max-width: var(--measure); }
+.ows-note > :first-child { margin-top: 0; }
+.ows-note-small { font-size: var(--fs-sm); color: var(--ink-2); background: none; border: 0; padding: 0; }
+
+/* ---- Draft banner: on top of anything machine-made or not yet checked ---- */
+.ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
+  background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
+.ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Select: one choice from a list that is too long to show (a Bible version, a book, a layout). The native control,
+        with optgroup for groups (versions by language). The current choice is what the closed control shows. ---- */
+.ows-select { min-height: var(--tap); max-width: 100%; padding: 0 var(--sp-2); border: 1px solid var(--field-line); border-radius: var(--r-sm);
+  background: var(--sheet); color: var(--ink); font: 600 var(--fs-base)/1.2 var(--font-ui), var(--ja-sans); cursor: pointer; }
+.ows-select:hover { border-color: var(--accent); }
+.ows-select:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---- Menu that opens in place (native details and summary): a named group of choices, closed until asked for.
+        The summary says what is inside, and how many when that helps (.ows-count). One level only. ---- */
+.ows-more > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-sm);
+  cursor: pointer; list-style: none; color: var(--ink); font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); }
+.ows-more > summary::-webkit-details-marker { display: none; }
+.ows-more:not([open]) > :not(summary) { display: none; }  /* closed means gone, in every browser */
+.ows-more > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease; }
+.ows-more[open] > summary::before { transform: rotate(45deg); }
+.ows-more > summary:hover { background: var(--accent-soft); }
+.ows-more > summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: -3px; }
+.ows-more .ows-count { margin-left: auto; font-weight: 500; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .ows-more > summary::before { transition: none; } }
+
+/* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
+.ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
+  border-left: 6px solid var(--brand); max-width: var(--measure); }
+.ows-statement p { margin: var(--sp-3) 0 0; color: var(--ink-2); }
+.ows-statement .ows-statement-main { margin: 0; font: 700 var(--fs-lg)/1.35 var(--display); color: var(--ink); }
+@media (min-width: 600px) { .ows-statement .ows-statement-main { font-size: var(--fs-xl); } }
+html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows-statement-main { font-family: var(--display), var(--ja-sans); line-height: 1.5; }
+
+/* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
+.ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
+.ows-feature h2, .ows-feature h3 { color: var(--feature-ink); margin-top: 0; }
+.ows-feature p { color: var(--feature-muted); }
+.ows-feature .ows-btn, .ows-page .wrap .ows-feature a.ows-btn { background: var(--feature-cta); border-color: var(--feature-cta); color: var(--feature-cta-ink); }
+.ows-feature .ows-btn:focus-visible { outline-color: var(--feature-ink); }
+
+/* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
+html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }
 </style>
 <link rel="stylesheet" href="app.css">
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
@@ -161,9 +315,8 @@
     <button id="nextCh" class="icon" aria-label="次の章">›</button>
   </div>
   <label class="lay"><span id="layLabel"></span>
-    <select id="layoutPick" aria-label="レイアウト"></select>
+    <select id="layoutPick" class="ows-select" aria-label="レイアウト"></select>
   </label>
-  <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
   <div class="wsctl" data-ows-controls>
     <div class="seg" role="group" aria-label="表示言語" id="langSeg">
       <button data-lang="ja" data-ows-control="lang">日本語</button><button data-lang="en" data-ows-control="lang">EN</button><button data-lang="both" data-ows-control="lang">日英</button>

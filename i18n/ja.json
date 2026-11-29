@@ -1066,5 +1066,19 @@
    "STEPBible gloss",
    "STEPBible の語釈"
   ]
- ]
+ ],
+ "Study marks, used by the Study Workspace: the verse in view, the word picked, where versions differ, and the note highlights. A mark is a tint behind full-ink text and is never the only sign.": "学びの印（スタディ・ワークスペースで使用）：いま見ている節、選んだ語、訳どうしの違い、メモの色。印は本文の後ろに敷く薄い色で、色だけで意味を伝えることはありません。",
+ "Select and menu": "選択とメニュー",
+ "When there are many choices, show the current one and keep the rest one step away. A select picks one from a list (a Bible version, a book, a layout). A menu opens a named group in place.": "選べるものが多いときは、いま選んでいるものを見せ、残りは一歩先に置きます。選択（セレクト）は一覧から一つを選びます（聖書の訳、書、レイアウト）。メニューは、名前の付いたまとまりをその場で開きます。",
+ "Bible version": "聖書の訳",
+ "Japanese": "日本語",
+ "Kougo-yaku (1954)": "口語訳（1954）",
+ "Bungo-yaku (1917)": "文語訳（大正改訳 1917）",
+ "English": "英語",
+ "More tools": "その他の道具",
+ "Grammar terms": "文法用語",
+ "Reading plan": "通読計画",
+ "Sources and licences": "出典とライセンス",
+ "Both are the browser's own controls (select with optgroup, details with summary), so the keyboard, screen readers and phones already know them.": "どちらもブラウザに元からある部品（select と optgroup、details と summary）なので、キーボード、読み上げ、スマートフォンでそのまま使えます。",
+ "Group a long list (versions by language). Put the few things most readers use in the open, and the rest behind one menu with a plain name. One level only.": "長い一覧はまとめます（訳は言語ごと）。多くの人が使う少数のものは見える所に置き、残りは分かりやすい名前のメニュー一つにまとめます。階層は一段だけです。"
 }

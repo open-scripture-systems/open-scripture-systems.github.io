@@ -45,6 +45,15 @@ window.WS = (function () {
     book: { en: 'Book', ja: '書' }, chapters: { en: 'Chapter', ja: '章' },
     guidesSoon: { en: 'Not built yet.', ja: '未実装です。' },
     siteTools: { en: 'Single tools', ja: '単体ツール' }, siteHome: { en: 'Home', ja: 'ホーム' },
+    L_start: { en: 'Start here', ja: 'はじめに' },
+    goTo: { en: 'Go to', ja: '読む箇所' }, openHead: { en: 'Open', ja: '開く' },
+    M_study: { en: 'Study tools', ja: '学びの道具' }, M_texts: { en: 'Bible texts', ja: '聖書本文' },
+    M_original: { en: 'Greek and Hebrew', ja: 'ギリシア語・ヘブライ語' }, M_more: { en: 'More tools', ja: 'その他の道具' },
+    lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' },
+    version: { en: 'Bible version', ja: '聖書の訳' },
+    alreadyOpen: { en: '{p} is already open: it is now in front.', ja: '{p}はすでに開いています。前に出しました。' },
+    options: { en: 'Options', ja: '表示の設定' }, linkSet: { en: 'Link set', ja: 'リンクセット' },
+    setHelp: { en: 'Tiles with the same letter move together. Choose B or C to keep a second passage open.', ja: '同じ文字のタイルは一緒に動きます。BかCを選ぶと、別の箇所を開いたままにできます。' },
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語句研究' },
     L_nichiei: { en: 'Japanese and English', ja: '日英対照' }, L_guided: { en: 'Guided study', ja: '学びの手引き' }, reset: { en: 'Reset this layout', ja: 'このレイアウトを初期化' },
     notFound: { en: 'Nothing found for', ja: '見つかりません：' },
@@ -400,6 +409,18 @@ window.WS = (function () {
       el.tabIndex = 0;  /* a scrolling region must be reachable by keyboard */
       var self = {}, off = null, api = null, pid = null;
       function mine() { return setOf(pid); }
+      /* One small menu under the head of a tile: the panel's own display switches (api.options) and, for a tile that
+       * can follow another link set, the set. Closed until asked for; it stays open across a redraw. */
+      function decorate() {
+        var d = ITEM[pid], extra = api.options ? api.options() : '';
+        if (!d || (!extra && !d.sets)) return;
+        var s = mine(), html = '<details class="ows-more popt" data-popt' + (poptOpen[pid] ? ' open' : '') + '><summary>' + esc(t('options')) + '</summary><div class="mbody">' + extra +
+          (d.sets ? '<label class="setpick"><span>' + esc(t('linkSet')) + '</span> <select class="ows-select" data-setpick>' + ['A', 'B', 'C'].map(function (k) {
+            return '<option' + (k === s ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label><p class="small">' + esc(t('setHelp')) + '</p>' : '') + '</div></details>';
+        var head = el.querySelector('.phead'), anchor = el.querySelector('h2');
+        if (head) head.insertAdjacentHTML('beforeend', html);   /* beside the version picker */
+        else if (anchor) anchor.insertAdjacentHTML('afterend', html); else el.insertAdjacentHTML('afterbegin', html);
+      }
       function refresh(origin, quiet) {
         var s = mine();
         use(s, function () {
@@ -410,10 +431,15 @@ window.WS = (function () {
           Promise.all(jobs).then(function () {
             use(s, function () {
               if (want !== here() + '|' + state.align || s !== mine()) return;
+              var keep = el.contains(document.activeElement) && document.activeElement.matches('[data-setpick], [data-popt] > summary, [data-popt] button') ? focusKey(document.activeElement) : '';
               api.render();
+              decorate();
               paint(el);
               if (api.paint) api.paint();
               if (!quiet && origin !== self) reveal(el);
+              var back = wantFocus === pid ? el.querySelector('[data-version]') : keep ? el.querySelector(keep) : null;
+              if (wantFocus === pid) wantFocus = null;
+              if (back) back.focus();
             });
           }).catch(fail);
         });
@@ -421,9 +447,15 @@ window.WS = (function () {
       return {
         element: el,
         init: function (p) {
-          pid = p.api.id;
+          pid = p.api.id; self.id = pid;
           api = build(el, p.params || {}, self);
           wireClicks(el, self);
+          el.addEventListener('toggle', function (ev) { if (ev.target.matches && ev.target.matches('[data-popt]')) poptOpen[pid] = ev.target.open; }, true);
+          el.addEventListener('change', function (ev) {
+            var n = ev.target;
+            if (n.matches('[data-setpick]')) setPanelSet(pid, n.value);
+            else if (n.matches('[data-version]')) { if (!swapText(pid, n.value)) n.value = pid; }
+          });
           refresh(null, true);
           off = on(function (kind, origin, from) {
             var s = mine();
@@ -440,6 +472,51 @@ window.WS = (function () {
       };
     };
   }
+  var poptOpen = {}, wantFocus = null;
+  /* Where focus was, as a selector that still fits after the markup is drawn again. */
+  function focusKey(n) {
+    if (n.id) return '#' + n.id;
+    var keys = ['open', 'menu', 'ruby', 'reset', 'setpick', 'version', 'parts', 'kana'];
+    for (var k = 0; k < keys.length; k++) {
+      var a = 'data-' + keys[k];
+      if (n.hasAttribute(a)) return '[' + a + (n.getAttribute(a) ? '="' + n.getAttribute(a) + '"' : '') + ']';
+    }
+    return n.tagName === 'SUMMARY' && n.parentNode.dataset.menu ? 'details[data-menu="' + n.parentNode.dataset.menu + '"] > summary' : n.tagName === 'SUMMARY' ? '[data-popt] > summary' : '';
+  }
+  /* The version picker of a text tile: every Bible text of this build in one native select, grouped by language, the
+   * one in the tile selected. A tile holds one text; choosing another puts that text in the tile's place. */
+  function versionPicker(id) {
+    var langs = [], by = {};
+    ITEMS.forEach(function (i) {
+      if (i.component !== 'bible' || !i.text || !manifest.texts[i.text]) return;
+      var l = manifest.texts[i.text].lang;
+      if (!by[l]) { by[l] = []; langs.push(l); }
+      by[l].push(i.id);
+    });
+    var order = ['ja', 'en', 'grc', 'hbo'];
+    langs.sort(function (a, b) { return (order.indexOf(a) + 9) % 9 - (order.indexOf(b) + 9) % 9; });
+    return '<select class="ows-select" data-version aria-label="' + esc(t('version')) + '">' + langs.map(function (l) {
+      return '<optgroup label="' + esc(T['lang_' + l] ? t('lang_' + l) : l) + '">' + by[l].map(function (x) {
+        return '<option value="' + x + '"' + (x === id ? ' selected' : '') + '>' + esc(itemName(x)) + '</option>'; }).join('') + '</optgroup>';
+    }).join('') + '</select>';
+  }
+  /* Put another text where this tile's text is: same tile, same place among its tabs, same link set. A text that is
+   * already open elsewhere is brought to the front instead (a text has one tile), and the picker goes back. */
+  function swapText(fromId, toId) {
+    var from = dock && dock.getPanel(fromId), there = dock && dock.getPanel(toId);
+    if (!from || !ITEM[toId] || fromId === toId) return false;
+    if (there) { there.api.setActive(); say(t('alreadyOpen').replace('{p}', itemName(toId))); return false; }
+    var g = from.group, at = g.panels.indexOf(from), s = setOf(fromId), m = store.get('ws.psets', {});
+    delete m[fromId]; if (s !== 'A') m[toId] = s; else delete m[toId];
+    store.set('ws.psets', m);
+    wantFocus = toId;
+    var p = add(toId, { referencePanel: fromId, direction: 'within' });
+    if (at >= 0 && p.api.moveTo) p.api.moveTo({ group: g, index: at });
+    from.api.close();
+    p.api.setActive();
+    return true;
+  }
+
   /* Register a library item. def: { id, component, params, title (a T key or {en, ja}), build, group } */
   function panel(def) {
     if (def.build) COMPONENTS[def.component] = makePanel(def.build);
@@ -455,7 +532,7 @@ window.WS = (function () {
   function title(id) {
     var d = ITEM[id], one = narrow() && state.lang === 'both';  /* a phone tab has room for one language */
     var name = !one ? itemName(id) : d.text ? textInfo(d.text).ja : typeof d.title === 'string' ? T[d.title].ja : d.title.ja;
-    return d.sets ? name : name + ' · A';  /* a panel that can change set shows its letter on a button in the tab */
+    return name;  /* a tile that follows link set B or C shows the letter on its tab (.tabset) */
   }
 
   /* The tab: a title and a mouse-only x. Dockview's own tab nests a focusable button inside role=tab, which
@@ -505,7 +582,8 @@ window.WS = (function () {
 
   /* ---------- layouts ---------- */
   var LAYOUT_VERSION = 3;  /* raise when panel ids or components change, so an old saved layout is not loaded */
-  var dock = null, applying = false, currentLayout = store.get('ws.layoutName', 'nichiei');
+  var LAYOUTS = ['start', 'nichiei', 'passage', 'word', 'guided'];  /* 'start' is what a new reader sees: few things */
+  var dock = null, applying = false, currentLayout = store.get('ws.layoutName', 'start');
   function add(id, position) {
     var it = ITEM[id];
     return dock.addPanel({ id: id, component: it.component, params: it.params || {}, title: title(id), position: position });
@@ -537,6 +615,13 @@ window.WS = (function () {
     if (was && was !== want && dock.getPanel(was.id) && dock.activePanel !== was) was.api.setActive();
   }
   var DEFAULTS = {
+    /* Start here: one Japanese text, the Greek, one study panel. Everything else is one choice away (the version
+     * picker in a text tile, the menus in the rail, the other layouts). */
+    start: function () {
+      add(JD()); add('greek', { referencePanel: JD(), direction: 'right' });
+      add('word', { referencePanel: 'greek', direction: 'right' });
+      dock.getPanel(JD()).api.setActive();
+    },
     nichiei: function () {
       addJa(); add('greek', { referencePanel: JD(), direction: 'right' });
       add('bsb', { referencePanel: 'greek', direction: 'right' }); add('word', { referencePanel: 'bsb', direction: 'below' });
@@ -568,6 +653,7 @@ window.WS = (function () {
   /* Phone: the same panels as tabs in two stacked tiles (texts above, study below), as Logos and AndBible do.
    * A phone layout is saved under its own key so it never overwrites the desktop arrangement. */
   var PHONE_ = {
+    start: [['@jd', 'greek'], ['word']],
     nichiei: [['@ja', 'greek', 'bsb'], ['word', 'notes']],
     passage: [['bsb', '@ja', 'parallel'], ['commentary', 'word', 'notes']],
     word: [['greek', '@ja'], ['word', 'lexicon', 'notes']],
@@ -577,7 +663,7 @@ window.WS = (function () {
   function phoneRows(name) {
     return PHONE_[name].map(function (ids) {
       var row = [];
-      ids.forEach(function (id) { if (id !== '@ja') row.push(id); else { row.push(JD()); if (JD() !== J()) row.push(J()); } });
+      ids.forEach(function (id) { if (id === '@jd') row.push(JD()); else if (id !== '@ja') row.push(id); else { row.push(JD()); if (JD() !== J()) row.push(J()); } });
       return row;
     });
   }
@@ -592,6 +678,7 @@ window.WS = (function () {
     });
   }
   function applyLayout(name, fresh) {
+    if (!DEFAULTS[name]) name = 'start';   /* a name this build does not know (an older or newer save) */
     applying = true;
     currentLayout = name; store.set('ws.layoutName', name);
     var saved = fresh ? null : store.get(layoutKey(name), null);
@@ -607,8 +694,14 @@ window.WS = (function () {
   function retitle() { dock.panels.forEach(function (p) { if (ITEM[p.id]) p.api.setTitle(title(p.id)); }); }
 
   /* ---------- chrome ---------- */
-  var GROUPS = [['texts', { en: 'Bibles', ja: '聖書' }], ['original', { en: 'Original language', ja: '原語' }],
-    ['study', { en: 'Study', ja: '研究' }], ['about', { en: 'About', ja: 'このページ' }]];
+  /* The rail's four menus. A reader meets the study tools first (open), then the texts, the original languages and
+   * the rest; a panel that is not placed here by name goes under "More tools", so a new panel is never lost. */
+  var MENUS = ['study', 'texts', 'original', 'more'];
+  var MENU_OF = { word: 'study', lexicon: 'study', xrefs: 'study', parallel: 'study', search: 'study', notes: 'study', guide: 'study',
+    greek: 'original', hebrew: 'original', sblgnt: 'original', hover: 'original', wordtable: 'original' };
+  var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'guide', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
+  function menuOf(d) { return MENU_OF[d.id] || (d.component === 'bible' && d.text ? 'texts' : 'more'); }
+  var railOpen = store.get('ws.rail', { study: true });
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
     var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Word of God Workshop' : 'みことば工房';
@@ -620,39 +713,50 @@ window.WS = (function () {
     document.documentElement.classList.toggle('noruby', !store.get('ws.ruby', true));
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v + (active !== 'A' ? ' · ' + active : '');
     $('layLabel').textContent = t('layout');
-    $('flagLabel').textContent = t('flag');
     var big = document.documentElement.classList.contains('owsbig');
     $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
-    $('bigText').setAttribute('aria-label', t(big ? 'bigOff' : 'big')); $('bigText').setAttribute('aria-pressed', String(big));
+    $('bigText').setAttribute('aria-pressed', String(big));   /* its name is its own text; the Aa glyph is hidden from screen readers */
     $('draftBanner').hidden = !state.align || !covers('grc');  /* the draft alignment is New Testament only: no banner on an Old Testament chapter */ $('draftBanner').textContent = t(window.WS_SITE ? 'bannerSite' : 'banner');
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
     var pick = $('layoutPick');
-    pick.innerHTML = ['nichiei', 'passage', 'word', 'guided'].map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
+    pick.innerHTML = LAYOUTS.map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
     pick.value = currentLayout;
-    var b = manifest.books[state.book], grid = '';
-    for (var c = 1; c <= b.chapters; c++) grid += '<button data-ch="' + c + '"' + (c === state.ch ? ' aria-current="true"' : '') + ' aria-label="' + esc(b.en + ' ' + c) + '">' + c + '</button>';
-    var lib = GROUPS.map(function (g) {
-      var items = ITEMS.filter(function (i) { return i.group === g[0] && (!i.text || manifest.texts[i.text]); });  // a text left out of this build has no entry
+    var b = manifest.books[state.book], chs = '';
+    for (var c = 1; c <= b.chapters; c++) chs += '<option value="' + c + '"' + (c === state.ch ? ' selected' : '') + '>' + c + '</option>';
+    var item = function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; };
+    var shown = ITEMS.filter(function (i) { return !i.text || manifest.texts[i.text]; });  // a text left out of this build has no entry
+    var lib = MENUS.map(function (m, n) {
+      var items = shown.filter(function (i) { return menuOf(i) === m; });
       if (!items.length) return '';
-      return '<div class="small">' + esc(state.lang === 'en' ? g[1].en : state.lang === 'ja' ? g[1].ja : g[1].ja + ' · ' + g[1].en) + '</div>' +
-        items.map(function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; }).join('');
+      items.sort(function (x, y) { return (MENU_ORDER.indexOf(x.id) + 99) % 99 - (MENU_ORDER.indexOf(y.id) + 99) % 99; });
+      var body = '';
+      if (m === 'texts') {
+        var seen = [];
+        items.forEach(function (i) { var l = manifest.texts[i.text].lang; if (seen.indexOf(l) < 0) seen.push(l); });
+        body = seen.map(function (l) {
+          return '<div class="lgroup">' + esc(T['lang_' + l] ? t('lang_' + l) : l) + '</div>' + items.filter(function (i) { return manifest.texts[i.text].lang === l; }).map(item).join('');
+        }).join('');
+      } else body = items.map(item).join('');
+      return '<details class="ows-more' + (n === MENUS.length - 1 ? ' last' : '') + '" data-menu="' + m + '"' + (railOpen[m] ? ' open' : '') + '><summary>' + esc(t('M_' + m)) +
+        '<span class="ows-count">' + items.length + '</span></summary><div class="mbody">' + body + '</div></details>';
     }).join('');
     /* On the website the rail also lists the single tools, so the workspace and the tools share one navigation. */
     var site = window.WS_SITE, q = state.lang === 'en' ? '?lang=en' : '?lang=ja';
     var homeBtn = !site ? '' : '<a class="item homebtn" href="' + site.home + q + '">' + (site.house || '') + '<span>' + esc(t('siteHome')) + '</span></a>';
-    var tools = !site ? '' : '<h2>' + esc(t('siteTools')) + '</h2>' + site.tools.map(function (x) {
+    var tools = !site ? '' : '<details class="ows-more last" data-menu="tools"' + (railOpen.tools ? ' open' : '') + '><summary>' + esc(t('siteTools')) + '<span class="ows-count">' + site.tools.length + '</span></summary><div class="mbody">' + site.tools.map(function (x) {
         return '<a class="item" href="' + site.home + x[0] + '/' + q + '">' + esc(state.lang === 'en' ? x[1] : state.lang === 'ja' ? x[2] : x[2] + ' · ' + x[1]) + '</a>';
-      }).join('');
-    $('rail').innerHTML = homeBtn + '<h2>' + esc(t('library')) + '</h2>' + lib +
-      '<h2>' + esc(t('book')) + '</h2><select id="bookPick" aria-label="' + esc(t('book')) + '">' + manifest.order.map(function (code) {
+      }).join('') + '</div></details>';
+    var rail = $('rail'), keep = rail.contains(document.activeElement) ? focusKey(document.activeElement) : '';
+    rail.innerHTML = homeBtn + '<h2>' + esc(t('goTo')) + '</h2><div class="goto"><label><span>' + esc(t('book')) + '</span><select id="bookPick" class="ows-select">' + manifest.order.map(function (code) {
         return '<option value="' + code + '"' + (code === state.book ? ' selected' : '') + '>' + esc(bookName(code)) + '</option>';
-      }).join('') + '</select><div class="chgrid" role="group" aria-label="' + esc(t('chapters')) + '">' + grid + '</div>' +
+      }).join('') + '</select></label><label><span>' + esc(t('chapters')) + '</span><select id="chPick" class="ows-select">' + chs + '</select></label></div>' +
+      '<h2>' + esc(t('openHead')) + '</h2>' + lib +
       '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!store.get('ws.ruby', true) + '">' +
         esc(t('ruby') + '：' + t(store.get('ws.ruby', true) ? 'rubyOn' : 'rubyOff')) + '</button>' +
-      '<h2>' + esc(t('guides')) + '</h2><div class="small">' + esc(t('guidesSoon')) + '</div>' +
-      '<h2>' + esc(t('notes')) + '</h2><button class="item" data-open="notes">' + esc(t('notes')) + '</button>' +
-      '<h2>' + esc(t('layouts')) + '</h2>' + ['nichiei', 'passage', 'word', 'guided'].map(function (n) { return '<button class="item" data-layout="' + n + '">' + esc(t('L_' + n)) + '</button>'; }).join('') +
-      '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>' + tools;
+      (manifest.alignment.present ? '<label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"' + (state.align ? ' checked' : '') + '> <span id="flagLabel">' + esc(t('flag')) + '</span></label>' : '') +
+      '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>' + (tools ? '<h2>' + esc(t('siteTools')) + '</h2>' + tools : '');
+    var back = keep && rail.querySelector(keep);
+    if (back) back.focus();
   }
   /* The review states of the chapter in view, counted, so the reader sees how much of it a person has checked. */
   function legend() {
@@ -666,7 +770,6 @@ window.WS = (function () {
   }
   function setAlign(onNow) {
     state.align = onNow;
-    $('alignFlag').checked = onNow;
     syncChrome(); emit('align');
     load([]).then(legend).catch(fail);
   }
@@ -727,6 +830,7 @@ window.WS = (function () {
       store.set('ws.v', LAYOUT_VERSION);
     }
     currentLayout = store.get('ws.layoutName', currentLayout);   /* a shared study link may have chosen one */
+    if (!DEFAULTS[currentLayout]) currentLayout = 'start';        /* a name this build does not know */
     var at = store.get('ws.at', null);
     if (at && manifest.books[at[0]] && at[1] <= manifest.books[at[0]].chapters) { state.book = at[0]; state.ch = at[1]; state.v = at[2] || 1; }
     ['B', 'C'].forEach(function (k) {
@@ -748,10 +852,9 @@ window.WS = (function () {
         if (pane && pane.dataset.set !== active) { active = pane.dataset.set; syncChrome(); }
       }, true);
     });
-    $('flagWrap').hidden = !manifest.alignment.present;   /* a build without the draft has no switch for it */
     /* A build may ask for the draft to be showing from the start (a private preview for its reviewers). The banner,
      * the legend and the review state of every link still show; the choice is never saved. */
-    if (manifest.alignment.present && manifest.alignment.default === 'on') { state.align = true; $('alignFlag').checked = true; }
+    if (manifest.alignment.present && manifest.alignment.default === 'on') state.align = true;   /* a build without the draft has no switch for it (the rail) */
     var theme = document.documentElement.getAttribute('data-theme');   /* a host may set the theme itself */
     var dark = theme ? theme === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     dock = DV.createDockview($('dock'), {
@@ -786,7 +889,6 @@ window.WS = (function () {
       syncChrome(); retitle(); emit('lang');
     });
     $('layoutPick').addEventListener('change', function (ev) { applyLayout(ev.target.value); });
-    $('alignFlag').addEventListener('change', function (ev) { setAlign(ev.target.checked); });
     // the same key and class as the Larger text button on the other site pages, so the choice carries over
     $('bigText').addEventListener('click', function () {
       var on = document.documentElement.classList.toggle('owsbig');
@@ -796,15 +898,22 @@ window.WS = (function () {
     $('railToggle').addEventListener('click', function () {
       var r = $('rail'); r.hidden = !r.hidden; $('railToggle').setAttribute('aria-expanded', String(!r.hidden));
     });
-    $('rail').addEventListener('change', function (ev) { if (ev.target.id === 'bookPick') go(ev.target.value, 1, 1); });
+    $('rail').addEventListener('change', function (ev) {
+      if (ev.target.id === 'bookPick') go(ev.target.value, 1, 1);
+      else if (ev.target.id === 'chPick') go(state.book, +ev.target.value, 1);
+      else if (ev.target.id === 'alignFlag') setAlign(ev.target.checked);
+    });
+    /* a menu of the rail stays as the reader left it (open or closed), on this device */
+    $('rail').addEventListener('toggle', function (ev) {
+      var m = ev.target.dataset && ev.target.dataset.menu;
+      if (m) { railOpen[m] = ev.target.open; store.set('ws.rail', railOpen); }
+    }, true);
     $('rail').addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.open) { var p = ensurePanel(b.dataset.open); if (p) p.api.setActive(); }
-      else if (b.dataset.ch) go(state.book, +b.dataset.ch, 1);
-      else if (b.dataset.layout) { applyLayout(b.dataset.layout); syncChrome(); }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
       else if (b.dataset.ruby) { store.set('ws.ruby', !store.get('ws.ruby', true)); syncChrome(); return; }
-      if (narrow() && !b.dataset.ch) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
+      if (narrow()) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
     on(function (kind, o, from) { if ((kind === 'chapter' && (from || 'A') === 'A') || kind === 'lang') use('A', function () { load([]).then(legend).catch(fail); }); });
     on(function (kind, o, from) { if ((kind === 'verse' || kind === 'word') && (from || 'A') === active) syncChrome(); });
@@ -830,7 +939,6 @@ window.WS = (function () {
     }, 200);
   }
   function start() {
-    $('alignFlag').checked = false;
     Promise.all([getJSON('manifest.json'), getJSON('lex.json'), getJSON('morph.json')]).then(function (r) {
       manifest = r[0]; lex = r[1]; morph = r[2];
       api.manifest = manifest; api.lex = lex; api.morph = morph;
@@ -846,7 +954,7 @@ window.WS = (function () {
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
     go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
-    panel: panel, ensurePanel: ensurePanel, itemName: itemName, say: say, start: start, gram: gram
+    panel: panel, ensurePanel: ensurePanel, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
   };
   window.workspace = api;  /* for tests and the console */
   return api;

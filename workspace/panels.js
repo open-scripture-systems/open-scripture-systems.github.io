@@ -9,7 +9,7 @@
   Object.assign(T, {
     greek: { en: 'Greek interlinear', ja: 'ギリシア語 逐語' },
     parallel: { en: 'Parallel versions', ja: '対照聖書' },
-    parCols: { en: 'Versions shown', ja: '表示する訳' }, parDiff: { en: 'Mark differences', ja: '違いに印を付ける' },
+    parCols: { en: 'Versions shown', ja: '表示する訳' }, parPick: { en: 'Choose versions', ja: '訳を選ぶ' }, parDiff: { en: 'Mark differences', ja: '違いに印を付ける' },
     parBase: { en: 'Marked against:', ja: '基準：' },
     sources: { en: 'Sources and licences', ja: '出典とライセンス' },
     srcName: { en: 'Source', ja: '出典' }, srcUsed: { en: 'Used for', ja: '用途' }, srcLicence: { en: 'Licence', ja: 'ライセンス' },
@@ -34,9 +34,11 @@
 
   function verseNumbers() { var out = []; for (var v = 1; v <= WS.lastVerse(); v++) out.push(v); return out; }
   function heading(extra) { return '<h2>' + esc((extra ? extra + ' · ' : '') + WS.bookName() + ' ' + state.ch) + '</h2>'; }
+  /* The head of a text tile: the version picker (which text this tile shows) and the place. */
+  function textHead(self) { return '<div class="phead">' + WS.versionPicker(self.id) + '<h2>' + esc(WS.bookName() + ' ' + state.ch) + '</h2></div>'; }
 
   /* ---------- Bible panel: any one text ---------- */
-  function bible(el, params) {
+  function bible(el, params, self) {
     var id = params.text;
     return {
       texts: function () { return [id]; },
@@ -45,13 +47,13 @@
         if (!WS.covers(id)) {  // a text without this book: say so rather than show nothing, and offer one that has it
           var ot = WS.manifest.books[state.book].ot, msg = id === 'denmo' ? 'notInText' : id === 'kougo' && ot ? 'kougoOT' : id === 'grc' ? 'ntOnly' : 'notInBook';
           var alt = ot ? (id === 'grc' ? 'hebrew' : 'bungo') : '';
-          el.innerHTML = heading(WS.textName(id)) + '<p class="small">' + esc(t(msg)) + '</p>' +
+          el.innerHTML = textHead(self) + '<p class="small">' + esc(t(msg)) + '</p>' +
             (alt && WS.covers(alt === 'hebrew' ? 'hbo' : 'bungo') ? '<p><button class="btn" data-open-alt="' + alt + '">' + esc(t(alt === 'hebrew' ? 'openHebrew' : 'openBungo')) + '</button></p>' : '');
           return;
         }
         /* a text can carry a one-line note shown above its verses (the Freedom Bible: a draft, with no word alignment) */
         var note = info.note ? '<p class="small tnote">' + esc(state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en) + '</p>' : '';
-        el.innerHTML = heading(WS.textName(id)) + note + verseNumbers().map(function (v) {
+        el.innerHTML = textHead(self) + note + verseNumbers().map(function (v) {
           var html = WS.verseHTML(id, v);
           if (!html) return '';
           var vn = WS.vnote && WS.vnote(state.book, state.ch, v);
@@ -82,6 +84,13 @@
     });
     return {
       texts: function () { return ['grc']; },
+      /* the display switches of this tile, shown in its options menu (the core draws the menu) */
+      options: function () {
+        if (!WS.covers('grc')) return '';
+        var on = WS.store.get('ws.parts', false), kn = kanaOn();
+        return '<button class="btn" data-parts="1" aria-pressed="' + on + '">' + esc(PL(PT.on)) + '</button>' +
+          (state.lang !== 'en' && WS.kana ? '<button class="btn" data-kana="1" aria-pressed="' + kn + '">' + esc(PL(KN.on)) + '</button>' : '');
+      },
       ready: function () {
         parts = null;
         if (!WS.store.get('ws.parts', false) || !WS.covers('grc')) return Promise.resolve();
@@ -95,9 +104,7 @@
         }
         var on = WS.store.get('ws.parts', false);
         var kn = kanaOn();
-        el.innerHTML = heading('SBLGNT') + '<p class="small"><button class="btn" data-parts="1" aria-pressed="' + on + '">' + esc(PL(on ? PT.off : PT.on)) + '</button>' +
-          (state.lang !== 'en' && WS.kana ? ' <button class="btn" data-kana="1" aria-pressed="' + kn + '">' + esc(PL(kn ? KN.off : KN.on)) + '</button>' : '') +
-          (on ? ' ' + esc(PL(PT.note)) : '') + '</p>' + (kn ? '<details class="small kn-note"><summary>読みについて（読み上げの助け）</summary><p>' + esc(KN.note.ja) + '</p></details>' : '') + verseNumbers().map(function (v) {
+        el.innerHTML = heading('SBLGNT') + (on ? '<p class="small">' + esc(PL(PT.note)) + '</p>' : '') + (kn ? '<details class="small kn-note"><summary>読みについて（読み上げの助け）</summary><p>' + esc(KN.note.ja) + '</p></details>' : '') + verseNumbers().map(function (v) {
           var gv = WS.verse('grc', v);
           if (!gv) {
             var p = WS.pointer('grc', v);
@@ -188,6 +195,8 @@
       return c.length ? c : [WS.ja()];
     }
     function diffOn() { return WS.store.get('ws.par.diff', true); }
+    var pickOpen = false;
+    el.addEventListener('toggle', function (ev) { if (ev.target.matches && ev.target.matches('[data-parpick]')) pickOpen = ev.target.open; }, true);
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-col]');
       if (!b) return;
@@ -205,9 +214,15 @@
         var c = cols(), mark = diffOn(), base = {};
         c.forEach(function (id) { var lang = WS.textInfo(id).lang; if (lang !== 'grc' && !base[lang]) base[lang] = id; });
         var marked = c.filter(function (id) { var lang = WS.textInfo(id).lang; return mark && base[lang] && base[lang] !== id; });
-        var html = '<div class="parbar"><span class="chips" role="group" aria-label="' + esc(t('parCols')) + '">' + ORDER.filter(WS.textInfo).map(function (id) {
-          return '<button data-col="' + id + '" aria-pressed="' + (c.indexOf(id) >= 0) + '" title="' + esc(WS.textName(id)) + '">' + esc(WS.textInfo(id).short) + '</button>';
-        }).join('') + '</span><label class="pardiff"><input type="checkbox" name="pardiff"' + (mark ? ' checked' : '') + '> ' + esc(t('parDiff')) + '</label>' +
+        var have = ORDER.filter(WS.textInfo), langs = [];
+        have.forEach(function (id) { var l = WS.textInfo(id).lang; if (langs.indexOf(l) < 0) langs.push(l); });
+        var focusCol = el.contains(document.activeElement) && document.activeElement.dataset.col;
+        var html = '<div class="parbar"><details class="ows-more" data-parpick' + (pickOpen ? ' open' : '') + '><summary>' + esc(t('parPick')) + '<span class="ows-count">' + esc(t('parCols')) + '：' + c.length + '</span></summary>' +
+          '<div class="mbody">' + langs.map(function (l) {
+            return '<div class="pgroup chips" role="group" aria-label="' + esc(WS.T['lang_' + l] ? t('lang_' + l) : l) + '"><b>' + esc(WS.T['lang_' + l] ? t('lang_' + l) : l) + '</b>' + have.filter(function (id) { return WS.textInfo(id).lang === l; }).map(function (id) {
+              return '<button data-col="' + id + '" aria-pressed="' + (c.indexOf(id) >= 0) + '">' + esc(WS.textName(id)) + '</button>';
+            }).join('') + '</div>';
+          }).join('') + '</div></details><label class="pardiff"><input type="checkbox" name="pardiff"' + (mark ? ' checked' : '') + '> ' + esc(t('parDiff')) + '</label>' +
           (marked.length ? '<span class="small">' + esc(t('parBase')) + ' ' + Object.keys(base).filter(function (l) { return marked.some(function (id) { return WS.textInfo(id).lang === l; }); })
             .map(function (l) { return esc(WS.textInfo(base[l]).short); }).join(', ') + '</span>' : '') + '</div>';
         html += '<div class="par" style="--cols:' + c.length + '">' + c.map(function (id) { return '<div class="hd">' + esc(WS.textName(id)) + '</div>'; }).join('');
@@ -221,6 +236,8 @@
           }
         }
         el.innerHTML = heading() + html + '</div>';
+        var again = focusCol && el.querySelector('[data-col="' + focusCol + '"]');
+        if (again) again.focus();
       }
     };
   }

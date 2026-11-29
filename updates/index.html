@@ -83,6 +83,20 @@ a { color: var(--accent); }
   --draft-ink: #8a4b00;
   --draft-line: #e0a84f;
 
+  /* ---- Study marks: what the reader picked or is looking at, and the note highlights (the Study Workspace and any
+         reading tool). A mark is always a tint behind full-ink text, never the only sign: the current verse also has
+         its number, a difference is also a <mark>, a review state is also an underline style and a word. ---- */
+  --accent-soft: #dce9f8;    /* hover and pressed tint of the accent */
+  --on-accent: #ffffff;      /* text on an accent-filled control */
+  --ok: #047857;             /* checked by a person */
+  --field-line: #78716c;     /* the border of an input, select or button (3 to 1 on paper and sheet) */
+  --mark-verse: #eaf1f6;     /* the verse in view */
+  --mark-same: #fff1b8;      /* other places of the word in view */
+  --mark-hit: #ffd24a;       /* the word picked, a search hit */
+  --mark-diff: #ffe1ea; --mark-diff-line: #d9778f; /* where two versions differ */
+  --hl-yellow: rgba(255, 214, 64, 0.32); --hl-green: rgba(80, 200, 120, 0.26); --hl-blue: rgba(80, 150, 240, 0.24);
+  --hl-pink: rgba(240, 110, 170, 0.24); --hl-orange: rgba(255, 150, 60, 0.28);
+
   /* ---- Data colors the tools already use (kept by name) ---- */
   --person: #0069a8; --place: #047857; --other: #a35f00;
   --s1: #0069a8; --s2: #009966; --s3: #d48c00; --s4: #1d1816; --s5: #7a4f9e; --s6: #c2410c; --s7: #0e7490; --s8: #65a30d; --s9: #9f1239; --s0: #a89e93;
@@ -138,6 +152,8 @@ a { color: var(--accent); }
   --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
   --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
   --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
   --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
   --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
   --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
@@ -152,6 +168,8 @@ a { color: var(--accent); }
   --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
   --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
   --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
   --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
   --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
   --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
@@ -281,6 +299,27 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Select: one choice from a list that is too long to show (a Bible version, a book, a layout). The native control,
+        with optgroup for groups (versions by language). The current choice is what the closed control shows. ---- */
+.ows-select { min-height: var(--tap); max-width: 100%; padding: 0 var(--sp-2); border: 1px solid var(--field-line); border-radius: var(--r-sm);
+  background: var(--sheet); color: var(--ink); font: 600 var(--fs-base)/1.2 var(--font-ui), var(--ja-sans); cursor: pointer; }
+.ows-select:hover { border-color: var(--accent); }
+.ows-select:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---- Menu that opens in place (native details and summary): a named group of choices, closed until asked for.
+        The summary says what is inside, and how many when that helps (.ows-count). One level only. ---- */
+.ows-more > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-sm);
+  cursor: pointer; list-style: none; color: var(--ink); font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); }
+.ows-more > summary::-webkit-details-marker { display: none; }
+.ows-more:not([open]) > :not(summary) { display: none; }  /* closed means gone, in every browser */
+.ows-more > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease; }
+.ows-more[open] > summary::before { transform: rotate(45deg); }
+.ows-more > summary:hover { background: var(--accent-soft); }
+.ows-more > summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: -3px; }
+.ows-more .ows-count { margin-left: auto; font-weight: 500; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .ows-more > summary::before { transition: none; } }
 
 /* ---- Statement box: the one sentence a page or a group is for, first on the page ---- */
 .ows-statement { margin: var(--sp-5) 0 0; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--sheet); border: 1px solid var(--rule);
