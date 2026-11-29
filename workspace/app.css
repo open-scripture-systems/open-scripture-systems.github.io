@@ -211,6 +211,14 @@ a { color: var(--accent); }
   .tabx { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; padding: 0; border-radius: 0; }
 }
 .tabx:hover { background: var(--accent-soft); color: var(--ink); }
+/* Phone: the tabs of a tile share its strip, each at least 6.5em and never wider than its own title, and a long title
+   ends in an ellipsis, so a first-time visitor sees that a second tab is there and what it is (Japanese larger text at
+   375 hid the second tab behind the fade). More tabs than fit still scroll and show the count button. */
+@media (max-width: 600px) {
+  .dv-tabs-container .dv-tab { flex: 1 1 0; min-width: 6.5em; max-width: max-content; }
+  .tab { min-width: 0; }
+  .tab > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
 /* Phone: the rail is a drawer over the workspace, the top bar is two rows:
    menu, layout, language and text size; then the chapter arrows and the search box. */
 @media (max-width: 900px) {
