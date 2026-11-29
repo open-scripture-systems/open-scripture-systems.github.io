@@ -52,6 +52,8 @@ window.WS = (function () {
     lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' },
     version: { en: 'Bible version', ja: '聖書の訳' },
     alreadyOpen: { en: '{p} is already open: it is now in front.', ja: '{p}はすでに開いています。前に出しました。' },
+    close: { en: 'Close', ja: '閉じる' }, draftChip: { en: 'Draft', ja: '下書き' }, draftChipHint: { en: 'Show the draft notice again', ja: '下書きのお知らせをもう一度表示' },
+    noteChip: { en: 'About this text', ja: 'この訳について' }, maxOn: { en: 'Fill the screen with this tile', ja: 'このタイルを画面いっぱいに' }, maxOff: { en: 'Show all tiles again', ja: 'すべてのタイルを表示' },
     options: { en: 'Options', ja: '表示の設定' }, linkSet: { en: 'Link set', ja: 'リンクセット' },
     setHelp: { en: 'Tiles with the same letter move together. Choose B or C to keep a second passage open.', ja: '同じ文字のタイルは一緒に動きます。BかCを選ぶと、別の箇所を開いたままにできます。' },
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語句研究' },
@@ -450,7 +452,7 @@ window.WS = (function () {
           pid = p.api.id; self.id = pid;
           api = build(el, p.params || {}, self);
           wireClicks(el, self);
-          el.addEventListener('toggle', function (ev) { if (ev.target.matches && ev.target.matches('[data-popt]')) poptOpen[pid] = ev.target.open; }, true);
+          el.addEventListener('toggle', function (ev) { if (ev.target.matches && ev.target.matches('[data-popt]')) { poptOpen[pid] = ev.target.open; store.set('ws.popt', poptOpen); } }, true);
           el.addEventListener('change', function (ev) {
             var n = ev.target;
             if (n.matches('[data-setpick]')) setPanelSet(pid, n.value);
@@ -472,7 +474,7 @@ window.WS = (function () {
       };
     };
   }
-  var poptOpen = {}, wantFocus = null;
+  var poptOpen = store.get('ws.popt', {}), wantFocus = null;  /* each tile's options menu stays as the reader left it */
   /* Where focus was, as a selector that still fits after the markup is drawn again. */
   function focusKey(n) {
     if (n.id) return '#' + n.id;
@@ -570,6 +572,29 @@ window.WS = (function () {
     };
   }
 
+  /* The right end of each tile's tab strip: one button that fills the screen with this tile (the others fold away)
+   * and brings them all back. On a phone this is how the texts or the study tile is collapsed; the choice is kept with
+   * the layout on this device. */
+  function makeMax(group) {
+    var el = document.createElement('div'), b = document.createElement('button'), offs = [];
+    el.className = 'tmax'; b.type = 'button'; b.className = 'tmaxbtn ows-hit'; el.appendChild(b);
+    function draw() {
+      var m = group.api.isMaximized();
+      b.textContent = m ? '\u2921' : '\u2922'; b.dataset.max = m ? '1' : '';
+      b.setAttribute('aria-pressed', String(m)); b.setAttribute('aria-label', t(m ? 'maxOff' : 'maxOn')); b.title = t(m ? 'maxOff' : 'maxOn');
+      el.hidden = dock && dock.groups.length < 2 && !m;
+    }
+    b.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+    b.addEventListener('click', function () {
+      if (group.api.isMaximized()) { group.api.exitMaximized(); store.drop(layoutKey(currentLayout) + '.max'); }
+      else { group.api.maximize(); var p = group.activePanel; if (p) store.set(layoutKey(currentLayout) + '.max', p.id); }
+      redrawMax();
+    });
+    MAXES.push(draw);
+    return { element: el, init: function () { draw(); }, dispose: function () { var i = MAXES.indexOf(draw); if (i >= 0) MAXES.splice(i, 1); } };
+  }
+  var MAXES = [];
+  function redrawMax() { MAXES.forEach(function (f) { f(); }); }
   function setPanelSet(id, s) {
     if (!ITEM[id] || !ITEM[id].sets || !SETS.hasOwnProperty(s)) return;
     if (s !== 'A' && !SETS[s]) SETS[s] = view === 'A' ? snap() : SETS.A;  /* a new set starts where A is */
@@ -690,7 +715,10 @@ window.WS = (function () {
     if (saved) { try { dock.fromJSON(saved); ok = dock.panels.length > 0 && dock.panels.every(function (p) { return ITEM[p.id] && (!ITEM[p.id].text || manifest.texts[ITEM[p.id].text]); }); } catch (e) { ok = false; } }
     if (!ok) { dock.clear(); (narrow() ? phoneLayout : DEFAULTS[name])(name); }
     originalFront();
+    var mx = store.get(layoutKey(name) + '.max', null), mp = mx && dock.getPanel(mx);
+    if (mp && dock.groups.length > 1) mp.group.api.maximize();
     applying = false;
+    redrawMax();
     retitle();
     if (!ok) store.set(layoutKey(name), dock.toJSON());
   }
@@ -719,7 +747,7 @@ window.WS = (function () {
     var big = document.documentElement.classList.contains('owsbig');
     $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
     $('bigText').setAttribute('aria-pressed', String(big));   /* its name is its own text; the Aa glyph is hidden from screen readers */
-    $('draftBanner').hidden = !state.align || !covers('grc');  /* the draft alignment is New Testament only: no banner on an Old Testament chapter */ $('draftBanner').textContent = t(window.WS_SITE ? 'bannerSite' : 'banner');
+    syncNotices();
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
     var pick = $('layoutPick');
     pick.innerHTML = LAYOUTS.map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
@@ -761,15 +789,61 @@ window.WS = (function () {
     var back = keep && rail.querySelector(keep);
     if (back) back.focus();
   }
+  /* ---------- notices a reader can close ----------
+   * Closed is kept per notice on this device as a fingerprint of its text, so a notice whose text changes shows again.
+   * A closed draft notice leaves a small Draft chip in its place; the chip opens it again, so the warning is never gone. */
+  function fp(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+  function isShut(key, text) { return store.get('ws.notice.' + key, '') === fp(text); }
+  function shut(key, text, yes) { if (yes) store.set('ws.notice.' + key, fp(text)); else store.drop('ws.notice.' + key); }
+  var NOTE = {};
+  /* a note inside a tile (the one-line note of a text): the note with a close button, or the chip that brings it back */
+  function noteHTML(key, text, chip) {
+    NOTE[key] = { text: text, chip: chip };
+    return isShut(key, text)
+      ? '<p class="nchip"><button type="button" class="ows-label ows-label-draft ows-hit" data-note-open="' + esc(key) + '" aria-expanded="false">' + esc(chip) + '</button></p>'
+      : '<div class="ows-notice tnote" data-note="' + esc(key) + '"><p>' + esc(text) + '</p><button type="button" class="ows-notice-x" data-note-x="' + esc(key) + '" aria-label="' + esc(t('close')) + '">×</button></div>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-note-x], [data-note-open]'); if (!b) return;
+    var key = b.dataset.noteX || b.dataset.noteOpen, n = NOTE[key], box = b.closest('[data-note], .nchip');
+    if (!n || !box) return;
+    shut(key, n.text, !!b.dataset.noteX);
+    box.insertAdjacentHTML('afterend', noteHTML(key, n.text, n.chip));
+    var next = box.nextElementSibling; box.remove();
+    var f = next && next.querySelector('button'); if (f) f.focus();
+  });
+  function syncNotices() {
+    var on = state.align && covers('grc'), text = t(window.WS_SITE ? 'bannerSite' : 'banner'), closed = on && isShut('draft', text);
+    $('draftText').textContent = text;
+    $('draftBanner').hidden = !on || closed;  /* the draft alignment is New Testament only: no banner on an Old Testament chapter */
+    $('draftClose').setAttribute('aria-label', t('close'));
+    var chip = $('draftChip');
+    chip.hidden = !closed; chip.textContent = t('draftChip'); chip.title = t('draftChipHint');
+    var open = store.get('ws.legend', true), tg = $('legendToggle');
+    tg.textContent = t('legend'); tg.setAttribute('aria-expanded', String(open));
+    $('alignLegend').hidden = !open || !legendShown;
+    tg.hidden = !legendShown;
+    $('nrow').hidden = chip.hidden && !legendShown;
+  }
+  var legendShown = false;
+  /* Sideways strips (the tabs of a tile, the chapter's counts): a class on each edge that has more beyond it. */
+  var CUE = '.dv-tabs-container, #alignLegend';
+  function cue(el) {
+    var max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('more-l', max > 1 && el.scrollLeft > 1);
+    el.classList.toggle('more-r', max > 1 && el.scrollLeft < max - 1);
+  }
+  function cueAll() { requestAnimationFrame(function () { document.querySelectorAll(CUE).forEach(cue); }); }
   /* The review states of the chapter in view, counted, so the reader sees how much of it a person has checked. */
   function legend() {
     var box = $('alignLegend'), a = state.align && cache['align/' + here() + '.json'];
-    box.hidden = !a;
+    legendShown = !!a; syncNotices();
     if (!a) return;
     var c = a.count || {}, held = (c.a || 0) + (c.p || 0) + (c.w || 0);
     var part = function (cls, key, n) { return '<span class="lg ' + cls + '"><span class="jl st-' + cls + '">' + esc(t(key)) + '</span> ' + n + '</span>'; };
-    box.innerHTML = '<b>' + esc(t('legend')) + '</b> ' + part('m', 'lg_m', c.m || 0) + part('q', 'lg_q', c.q || 0) +
+    box.innerHTML = part('m', 'lg_m', c.m || 0) + part('q', 'lg_q', c.q || 0) +
       part('ok', 'lg_ok', c.ok || 0) + (c.un ? part('un', 'lg_un', c.un) : '') + '<span class="lg">' + esc(t('lg_u')) + ' ' + held + '</span>';
+    cue(box);
   }
   function setAlign(onNow) {
     state.align = onNow;
@@ -864,7 +938,9 @@ window.WS = (function () {
       theme: dark ? DV.themeDark : DV.themeLight,
       createComponent: function (o) { return COMPONENTS[o.name](); },
       defaultTabComponent: 'tab',
-      createTabComponent: function () { return makeTab(); }
+      createTabComponent: function () { return makeTab(); },
+      createRightHeaderActionComponent: function (g) { return makeMax(g); },
+      scrollbars: 'native'   /* the tab strip is the browser's own scroller, so a finger can swipe it sideways */
     });
     api.dock = dock;
     /* Delete on a focused tab closes it (the x in the tab is for the mouse; the rail reopens anything). */
@@ -877,10 +953,21 @@ window.WS = (function () {
     var setRail = function () { $('rail').hidden = narrow(); $('railToggle').setAttribute('aria-expanded', String(!narrow())); };
     setRail();
     narrowQ.addEventListener('change', function () { setRail(); applyLayout(currentLayout); syncChrome(); });
-    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); });
+    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); cueAll(); redrawMax(); });
+    /* a strip that scrolls sideways fades at the edge where more is hidden (.more-l, .more-r) */
+    document.addEventListener('scroll', function (ev) { if (ev.target.matches && ev.target.matches(CUE)) cue(ev.target); }, true);
+    window.addEventListener('resize', cueAll);
+    dock.onDidActivePanelChange(function (p) {
+      var tab = p && document.querySelector('.dv-tab [data-panel="' + p.id + '"]');
+      if (tab && tab.scrollIntoView) tab.closest('.dv-tab').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      cueAll();
+    });
     syncChrome();
     applyLayout(currentLayout);
 
+    $('draftClose').addEventListener('click', function () { shut('draft', $('draftText').textContent, true); syncNotices(); $('draftChip').focus(); });
+    $('draftChip').addEventListener('click', function () { shut('draft', $('draftText').textContent, false); syncNotices(); $('draftClose').focus(); });
+    $('legendToggle').addEventListener('click', function () { store.set('ws.legend', !store.get('ws.legend', true)); syncNotices(); cueAll(); });
     $('cmd').addEventListener('submit', function (ev) { ev.preventDefault(); command($('cmdBox').value); });
     $('prevCh').addEventListener('click', function () { step(-1); });
     $('nextCh').addEventListener('click', function () { step(1); });
@@ -889,7 +976,7 @@ window.WS = (function () {
       state.lang = b.dataset.lang; store.set('ws.lang', state.lang);
       // the other site pages read this key, so the language carries over between them and the workspace
       try { if (state.lang !== 'both') localStorage.setItem('ows-lang', state.lang); } catch (e) {}
-      syncChrome(); retitle(); emit('lang');
+      syncChrome(); retitle(); redrawMax(); emit('lang');
     });
     $('layoutPick').addEventListener('change', function (ev) { applyLayout(ev.target.value); });
     // the same key and class as the Larger text button on the other site pages, so the choice carries over
@@ -957,7 +1044,7 @@ window.WS = (function () {
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
     go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
-    panel: panel, ensurePanel: ensurePanel, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
+    panel: panel, ensurePanel: ensurePanel, noteHTML: noteHTML, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
   };
   window.workspace = api;  /* for tests and the console */
   return api;

@@ -40,6 +40,24 @@ button { cursor: pointer; }
 .flag { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); border: 2px dashed var(--warn-line); color: var(--warn); background: var(--warn-bg); border-radius: var(--r-sm); padding: 4px var(--sp-2); margin: 2px 0 6px; font-weight: 600; }
 .flag input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }
 .banner { background: var(--warn-bg); color: var(--warn); border-bottom: 2px dashed var(--warn-line); padding: 6px var(--sp-3); font-size: var(--fs-sm); font-weight: 600; }
+.banner[hidden], .nrow[hidden] { display: none; }
+/* One thin row under the banner: the Draft chip (when the banner is closed), the "This chapter" switch and its counts. */
+.nrow { display: flex; align-items: center; gap: var(--sp-1) var(--sp-3); padding: 2px var(--sp-3); border-bottom: 1px solid var(--line); background: var(--panel); min-height: 32px; }
+.nrow .legend { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; }
+.ltoggle { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 2px 4px; border-radius: var(--r-sm); font-weight: 700; color: var(--ink); }
+.ltoggle::before { content: ""; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; }
+.ltoggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.ltoggle:hover { background: var(--accent-soft); }
+.ltoggle[hidden] { display: none; }
+.tnote { font-size: var(--fs-sm); color: var(--mute); margin: 0 0 var(--sp-2); }
+.nchip { margin: 0 0 var(--sp-2); }
+/* the button at the right end of a tile's tab strip: fill the screen with this tile, or show all tiles again */
+.tmax { height: 100%; display: flex; align-items: center; }
+.tmax[hidden] { display: none; }
+.tmaxbtn { min-width: 36px; height: 100%; border: 0; background: transparent; color: var(--mute); font-size: var(--fs-md); padding: 0 var(--sp-2); }
+.tmaxbtn:hover { background: var(--accent-soft); color: var(--ink); }
+.tmaxbtn[aria-pressed="true"] { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ltoggle::before { transition: none; } }
 .status { min-height: 0; padding: 0 12px; font-size: var(--fs-sm); color: var(--mute); }
 .status:not(:empty) { padding: 4px 12px; border-bottom: 1px solid var(--line); }
 .body { flex: 1; display: flex; min-height: 0; }
@@ -175,6 +193,15 @@ a { color: var(--accent); }
   --dv-tabs-and-actions-container-height: var(--tap); --dv-tabs-and-actions-container-font-size: var(--fs-sm);
 }
 .dv-tab.dv-active-tab .tab { box-shadow: inset 0 -3px 0 var(--accent); }
+/* Tab strips scroll sideways by touch, wheel or keyboard (dockview's native scrollbars option); the scrollbar itself is
+   hidden and a fade at an edge (.more-l, .more-r, set by app.js) shows that more tabs are there. The count button at
+   the right end (dockview's overflow list) still lists the tabs that are out of view. The chapter's counts row uses
+   the same cue on a phone. A mask only reads opacity, so the colour in the gradients is any opaque token. */
+.dv-tabs-container { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.dv-tabs-container::-webkit-scrollbar { display: none; }
+.dv-tabs-container.more-r, .legend.more-r { -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to right, var(--ink) calc(100% - 32px), transparent); }
+.dv-tabs-container.more-l, .legend.more-l { -webkit-mask-image: linear-gradient(to left, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to left, var(--ink) calc(100% - 32px), transparent); }
+.dv-tabs-container.more-l.more-r, .legend.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 32px, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, var(--ink) 32px, var(--ink) calc(100% - 32px), transparent); }
 .tabx { padding: 2px 6px; border-radius: 4px; color: var(--mute); cursor: pointer; font-size: var(--fs-base); }
 /* On a touch screen the tab strip is one touch target high and the x of a tab is a full-height target. (The theme
    above names the same height, but dockview's own theme rule comes later at the same weight, hence the longer name.) */
@@ -209,7 +236,8 @@ a { color: var(--accent); }
   .par { gap: 0 8px; }
   .banner { padding: 4px 8px; line-height: 1.45; }
   /* the chapter's review counts: one line that scrolls sideways, not two */
-  .legend { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; padding: 2px 8px; gap: 4px 10px; }
+  .legend { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; gap: 4px 10px; }
+  .nrow { padding: 0 8px; gap: var(--sp-2); }
   .legend > * { flex: none; }
   /* the head of a text tile: the version picker and the tile's options on one line */
   .phead { flex-wrap: nowrap; gap: var(--gap-ctl); margin: 0 0 var(--sp-1); }
@@ -288,7 +316,7 @@ mark.enhit { background: var(--hit); color: inherit; border-radius: 3px; }
 .bigbtn:hover { background: var(--bg); }
 .bigbtn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 html.owsbig { --mute: var(--ink); }
-html.owsbig .pane > *, html.owsbig .rail > *, html.owsbig .banner, html.owsbig .legend, html.owsbig .status { zoom: 1.25; }
+html.owsbig .pane > *, html.owsbig .rail > *, html.owsbig .banner, html.owsbig .nrow, html.owsbig .status { zoom: 1.25; }
 html.owsbig .pane :is(p, li, dd) { line-height: 1.8; }
 html.owsbig .rail { width: 320px; }
 html.owsbig .dv-tab .tab { font-size: 15px; }

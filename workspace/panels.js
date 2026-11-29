@@ -52,7 +52,7 @@
           return;
         }
         /* a text can carry a one-line note shown above its verses (the Freedom Bible: a draft, with no word alignment) */
-        var note = info.note ? '<p class="small tnote">' + esc(state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en) + '</p>' : '';
+        var note = info.note ? WS.noteHTML('text.' + id, state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en, t('noteChip')) : '';
         el.innerHTML = textHead(self) + note + verseNumbers().map(function (v) {
           var html = WS.verseHTML(id, v);
           if (!html) return '';

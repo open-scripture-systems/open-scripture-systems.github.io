@@ -329,6 +329,18 @@ a.ows-chip:hover { border-color: var(--accent); }
   background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
 .ows-draft p { margin: 0; color: inherit; }
 
+/* ---- Notice a reader can close: the text, then a close button at its end. Closed is remembered on the device; a
+        closed draft notice leaves its .ows-label-draft chip (a button) that opens it again. ---- */
+.ows-notice { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.ows-notice > p { flex: 1 1 auto; min-width: 0; margin: 0; }
+.ows-notice-x { flex: none; position: relative; min-width: var(--ctl); min-height: var(--ctl); margin: calc((28px - var(--ctl)) / 2) 0; padding: 0; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: inherit; font: 700 var(--fs-md)/1 var(--font-ui); cursor: pointer; }
+.ows-notice-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.ows-notice-x:hover { background: var(--accent-soft); }
+.ows-notice-x:focus-visible, button.ows-label:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+button.ows-label { cursor: pointer; font-size: var(--fs-sm); flex: none; white-space: nowrap; }
+.ows-label[hidden], .ows-notice[hidden] { display: none; }
+
 /* ---- Select: one choice from a list that is too long to show (a Bible version, a book, a layout). The native control,
         with optgroup for groups (versions by language). The current choice is what the closed control shows. ---- */
 .ows-select { min-height: var(--tap); max-width: 100%; padding: 0 var(--sp-2); border: 1px solid var(--field-line); border-radius: var(--r-sm);
