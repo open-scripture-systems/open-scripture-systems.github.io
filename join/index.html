@@ -441,7 +441,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <li><h3>Connect us</h3>
       <p>Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.</p></li>
   </ul>
-  <p>For any of these, choose Something else on the form, and tell us which one and about how much time you can give.</p>
+  <p>For any of these, choose Something else when the form asks how you would like to help. The next questions ask which project and about how much time you can give. If no project fits, choose Not sure yet and tell us more in the last question.</p>
 
   <h2 id="decides">Who decides</h2>
   <p>Volunteers check and suggest. They do not change any translation.</p>
@@ -467,7 +467,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <li>your name and email</li>
       <li>the church you attend</li>
       <li>what you would like to help with</li>
+      <li>which project, and about how much time you can give</li>
       <li>the languages you read, or your design work</li>
+      <li>links to your work, such as LinkedIn, GitHub or a portfolio</li>
       <li>whether you agree with the statement of faith above</li>
     </ul>
     <a class="formgo form-en" href="https://docs.google.com/forms/d/e/1FAIpQLSf52r7citdtoPoRtBs5vKU_OrZ7XtJNQDcZ__LCuvwaN5WnxQ/viewform">Open the form</a><a class="formgo form-ja" lang="ja" href="https://docs.google.com/forms/d/e/1FAIpQLSe2xhFhxT2UH-jmv3sgpMRBjdDpCCQ-AxhNBhPPzuQfW03WDA/viewform">フォームを開く</a>
@@ -758,7 +760,10 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
-  if (seen && seen >= LATEST) return;
+  /* A first visit has nothing to be new against: remember the latest entry quietly, so the notice shows only once a
+   * newer entry is added after this visit. */
+  if (!seen) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
+  if (seen >= LATEST) return;
   function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
   function put() {
     var bar = document.createElement('div'), j = ja();

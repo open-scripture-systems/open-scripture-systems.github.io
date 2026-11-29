@@ -17,6 +17,9 @@
   Object.assign(T, {
     word: { en: 'Word Study', ja: '語句研究' },
     pickWord: { en: 'Click a Greek word to study it.', ja: 'ギリシア語の語をクリックしてください。' },
+    /* On a phone the Greek interlinear is a tab of the top tile, often behind a Japanese text, so the hint names it and opens it. */
+    pickWordPhone: { en: 'Tap a Greek word in the Greek interlinear tab to study it.', ja: 'ギリシア語 逐語のタブで、ギリシア語の語をタップしてください。' },
+    openGreek: { en: 'Open the Greek interlinear', ja: 'ギリシア語 逐語を開く' },
     pickHebrew: { en: 'In the Old Testament, tap a word in the Hebrew panel: it opens in Hebrew Word Study.', ja: '旧約では、ヘブライ語のパネルで語をタップしてください。ヘブライ語の語句研究で開きます。' },
     inNT: { en: 'in the New Testament', ja: '新約全体' },
     naCount: { en: 'NA28 as tagged by TAGNT', ja: 'TAGNT による NA28 の数' },
@@ -215,7 +218,12 @@
 
     function draw() {
       var s = state.strong, e = s && WS.lex[s];
-      if (!e || !data || data.s !== s) { el.innerHTML = '<p>' + esc(t(WS.covers('grc') ? 'pickWord' : 'pickHebrew')) + '</p>'; return; }
+      if (!e || !data || data.s !== s) {
+        var phone = WS.narrow() && WS.covers('grc');
+        el.innerHTML = '<p>' + esc(t(!WS.covers('grc') ? 'pickHebrew' : phone ? 'pickWordPhone' : 'pickWord')) + '</p>' +
+          (phone ? '<p><button class="btn" data-open-alt="greek">' + esc(t('openGreek')) + '</button></p>' : '');
+        return;
+      }
       if (scope !== 'NT' && !e.bk[scope]) scope = 'NT';
       if (sel && sel.kind === 'ja' && !state.align) sel = null;
       var names = ringNames(), ix = inScope(), cm = colours(ix, names);

@@ -835,7 +835,10 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
-  if (seen && seen >= LATEST) return;
+  /* A first visit has nothing to be new against: remember the latest entry quietly, so the notice shows only once a
+   * newer entry is added after this visit. */
+  if (!seen) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
+  if (seen >= LATEST) return;
   function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
   function put() {
     var bar = document.createElement('div'), j = ja();
