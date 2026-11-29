@@ -16,7 +16,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 6px var(--sp-3); border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
 .brand { white-space: nowrap; font: 700 var(--fs-base)/1.2 var(--display), var(--ja-sans); margin: 0; } .brand span { font-weight: 400; color: var(--mute); }
-.icon { border: 1px solid var(--field-line); background: var(--panel); border-radius: var(--r-sm); min-width: var(--tap); height: var(--tap); font-size: var(--fs-md); }
+/* Buttons in the top bar are drawn --ctl high (36 on phones) and keep a --tap touch area through an invisible edge
+   (.ows-hit in design/components.css; the same rule is repeated here for the bar's own classes). */
+.icon { border: 1px solid var(--field-line); background: var(--panel); border-radius: var(--r-sm); min-width: var(--ctl); height: var(--ctl); padding: 0; font-size: var(--fs-md); line-height: 1; }
+.icon, .seg button, .bigbtn { position: relative; }
+.icon::after, .seg button::after, .bigbtn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .icon:hover { background: var(--accent-soft); }
 #cmd { flex: 1 1 160px; min-width: 140px; }
 .lay .ows-select { max-width: 13em; }
@@ -24,9 +28,9 @@ button { cursor: pointer; }
 #cmdBox { width: 100%; height: var(--tap); padding: 0 var(--sp-3); border: 1px solid var(--field-line); border-radius: var(--r-sm); background: var(--panel); font-size: var(--fs-base); }
 .chap { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 600; }
 /* The language and text-size controls sit at the right end of the top bar, as on every page of the site (design/). */
-.wsctl { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.wsctl { margin-left: auto; display: flex; align-items: center; gap: var(--gap-ctl); }
 .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: var(--r-pill); overflow: hidden; background: var(--panel); }
-.seg button { border: 0; background: transparent; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--sp-3); font-weight: 600; }
+.seg button { border: 0; background: transparent; min-height: calc(var(--ctl) - 4px); min-width: var(--tap); padding: 0 var(--ctl-pad); font-weight: 600; }
 .seg button + button { border-left: 1px solid var(--ink); }
 .seg button:hover { background: var(--bg); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
@@ -172,23 +176,55 @@ a { color: var(--accent); }
 }
 .dv-tab.dv-active-tab .tab { box-shadow: inset 0 -3px 0 var(--accent); }
 .tabx { padding: 2px 6px; border-radius: 4px; color: var(--mute); cursor: pointer; font-size: var(--fs-base); }
+/* On a touch screen the tab strip is one touch target high and the x of a tab is a full-height target. (The theme
+   above names the same height, but dockview's own theme rule comes later at the same weight, hence the longer name.) */
+@media (pointer: coarse) {
+  .dv-shell.dockview-theme-light, .dv-shell.dockview-theme-dark { --dv-tabs-and-actions-container-height: var(--tap); }
+  .tab { padding: 0 0 0 var(--sp-2); gap: 0; }
+  .tabx { align-self: stretch; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; padding: 0; border-radius: 0; }
+}
 .tabx:hover { background: var(--accent-soft); color: var(--ink); }
-/* Phone: the rail is a drawer over the workspace, the top bar is two short rows. */
+/* Phone: the rail is a drawer over the workspace, the top bar is two rows:
+   menu, layout, language and text size; then the chapter arrows and the search box. */
 @media (max-width: 900px) {
-  .top { gap: 4px 6px; padding: 6px 8px; }
+  /* two flex rows; the zero-height ::after is the line break between them (half a gap on each side of it) */
+  .top { flex-wrap: wrap; align-items: center; gap: calc(var(--gap-ctl) / 2) var(--gap-ctl); padding: var(--gap-ctl) 8px; }
+  .top::after { content: ""; order: 3; flex: 0 0 100%; height: 0; }
   .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #cmd { order: 1; flex: 1 1 calc(100% - 100px); min-width: 0; }
-  #railToggle { order: 0; }
-  .chap { order: 2; flex: 1 1 auto; }
-  .chap #chLabel { overflow: hidden; text-overflow: ellipsis; max-width: 46vw; font-size: var(--fs-sm); }
-  .wsctl { order: 0; gap: 6px; } #cmd { flex-basis: 100%; } .lay { order: 4; }
-  .top .bigbtn { padding: 0 10px; } .top .bigbtn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .seg button { padding: 0 8px; }
-  .lay .ows-select { max-width: 40vw; }
+  #railToggle { order: 0; flex: none; }
+  .lay { order: 1; flex: 1 1 0; min-width: 0; }
+  .lay .ows-select { max-width: 100%; width: 100%; min-width: 0; }
+  .wsctl { order: 2; flex: none; margin-left: 0; }
+  .seg button { white-space: nowrap; }
+  .chap { order: 4; flex: none; gap: var(--gap-ctl); }
+  .chap .icon { font-size: var(--fs-lg); }
+  .chap #chLabel { overflow: hidden; text-overflow: ellipsis; max-width: 34vw; font-size: var(--fs-sm); }
+  #cmd { order: 5; flex: 1 1 0; min-width: 0; }
+  #cmdBox { padding: 0 var(--sp-2); }
+  .top .bigbtn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .body { position: relative; }
   .rail { position: absolute; z-index: 20; top: 0; bottom: 0; left: 0; width: min(300px, 88vw); box-shadow: 4px 0 18px var(--ows-shadow); }
-  .pane { padding: 8px 10px 32px; }
+  /* the bottom padding keeps the last line of a tile clear of the floating Feedback button */
+  .pane { padding: 6px 8px 72px; }
   .par { gap: 0 8px; }
+  .banner { padding: 4px 8px; line-height: 1.45; }
+  /* the chapter's review counts: one line that scrolls sideways, not two */
+  .legend { flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; padding: 2px 8px; gap: 4px 10px; }
+  .legend > * { flex: none; }
+  /* the head of a text tile: the version picker and the tile's options on one line */
+  .phead { flex-wrap: nowrap; gap: var(--gap-ctl); margin: 0 0 var(--sp-1); }
+  .phead .ows-select { flex: 1 1 auto; min-width: 0; }
+  .phead .popt { flex: none; }
+  .phead .popt[open] { flex: none; }
+  .phead .popt[open] > .mbody { position: absolute; left: 8px; right: 8px; z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: var(--sp-2); box-shadow: 0 6px 18px var(--ows-shadow); }
+  .phead { position: relative; }
+  .popt > summary { padding: 0 var(--sp-2); }
+}
+/* A very narrow phone: the layout picker gets a row of its own rather than a clipped name. */
+@media (max-width: 359px) {
+  .lay { order: 6; flex: 1 1 100%; }
+  .wsctl { margin-left: auto; }
 }
 /* Word Study: the rings (one a translation) and the ledger of every occurrence */
 .ws .small { font-size: var(--fs-sm); color: var(--mute); margin: 0 0 6px; }
@@ -248,7 +284,7 @@ mark.enhit { background: var(--hit); color: inherit; border-radius: 3px; }
 .bigbtn .glyph { font-weight: 700; }
 .bigbtn[aria-pressed="true"] .glyph::after { content: "\2212"; margin-left: 2px; }
 .bigbtn[aria-pressed="false"] .glyph::after { content: "+"; margin-left: 2px; }
-.bigbtn { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); background: var(--panel); border-radius: var(--r-pill); min-height: var(--tap); min-width: var(--tap); justify-content: center; padding: 0 14px; white-space: nowrap; font-weight: 600; }
+.bigbtn { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); background: var(--panel); border-radius: var(--r-pill); min-height: var(--ctl); min-width: var(--tap); justify-content: center; padding: 0 var(--ctl-pad); white-space: nowrap; font-weight: 600; }
 .bigbtn:hover { background: var(--bg); }
 .bigbtn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 html.owsbig { --mute: var(--ink); }

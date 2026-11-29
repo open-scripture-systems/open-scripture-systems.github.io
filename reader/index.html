@@ -183,8 +183,18 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   --tap: 44px;               /* smallest touch target */
+  --ctl: 44px;               /* the drawn height of a button in a bar; its touch area is never under --tap (.ows-hit) */
+  --ctl-pad: 14px;           /* side padding inside a button */
+  --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --focus-width: 3px; --focus-offset: 2px;
+}
+
+/* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
+   around it; .ows-hit (components.css) gives back the missing pixels as an invisible edge, so every target stays 44 by
+   44. Fields and selects keep --tap, because a native control cannot take that edge. */
+@media (max-width: 600px) {
+  :root { --ctl: 36px; --ctl-pad: 8px; --gap-ctl: 4px; }
 }
 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -230,6 +240,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
   padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
 .a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
+@media (max-width: 600px) { .a2bar { margin-top: 0; padding-block: var(--gap-ctl); gap: var(--gap-ctl) 12px; } }  /* phones: the bar takes less of the first screen */
 .a2home .a2ico { width: 18px; height: 18px; }
 .a2bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .a2bar a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -246,10 +257,12 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 /* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
 .a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .a2bar-home { grid-template-columns: minmax(0, 1fr); }
-.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--sp-2); align-items: center; }
+.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
 .owsseg { display: inline-flex; }
-.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink);
-  min-height: var(--tap); min-width: var(--tap); padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+/* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
+.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
 .owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
 .owsbig-btn { border-radius: var(--r-pill); }
@@ -262,7 +275,6 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .owsbig-btn[aria-pressed="false"] .owsbig-glyph::after { content: "+"; margin-left: 2px; }
 @media (max-width: 599px) {
   .owsbig-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .owslang-btn, .owsbig-btn { padding: 0 10px; }
   html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
   html.owsbig .owsctl { grid-column: 1; }
 }

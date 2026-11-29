@@ -676,6 +676,9 @@ window.WS = (function () {
       });
       dock.getPanel(ids[0]).api.setActive();
     });
+    /* the texts get the larger share of a phone screen: the study tile below starts at two fifths of the height */
+    var below = dock.getPanel(PHONE[name][1] && PHONE[name][1][0]);
+    if (below && dock.height > 0) below.group.api.setSize({ height: Math.round(dock.height * 0.4) });
   }
   function applyLayout(name, fresh) {
     if (!DEFAULTS[name]) name = 'start';   /* a name this build does not know (an older or newer save) */
