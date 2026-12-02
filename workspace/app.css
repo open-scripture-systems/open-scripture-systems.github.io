@@ -520,3 +520,20 @@ html.noruby .t-ja { line-height: 1.9; }
 .kn-note { margin-top: 0; }
 .kn-note p { margin: 4px 0 0; }
 .kn-note:not([open]) > p { display: none; }  /* closed: no box at all (Chrome keeps one for closed details content) */
+
+/* verse card: one verse piece by piece for a learner (vcard.js) */
+.vc .vc-cols, .vc .vc-rows > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-3); }
+.vc .vc-cols { margin: var(--sp-4) 0 0; font-weight: 650; }
+.vc .vc-rows { list-style: none; margin: var(--sp-1) 0 0; padding: 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
+.vc .vc-rows > li { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--rule); align-items: start; }
+.vc .vc-rows > li:last-child { border-bottom: 0; }
+.vc .vc-j, .vc .vc-m { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.vc .vc-ja { font-size: var(--fs-lg); line-height: 1.4; overflow-wrap: anywhere; }
+.vc .vc-yomi { font-family: var(--sans); font-size: var(--fs-sm); color: var(--ink-2); overflow-wrap: anywhere; }
+.vc .vc-en { font-size: var(--fs-base); }
+.vc .vc-os { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.vc button.vc-o { font: inherit; cursor: pointer; max-width: 100%; }
+.vc button.vc-o:hover { border-color: var(--accent); }
+.vc .vc-words { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
+.vc .vc-words .vc-w { font: 600 var(--fs-lg) var(--serif); margin-right: var(--sp-2); }
+.vc .vc-list { display: flex; flex-wrap: wrap; gap: var(--gap-ctl); }

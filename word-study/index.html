@@ -347,6 +347,7 @@ addEventListener('error', function (e) {
   <p class="wstatus" id="wlink" hidden></p>
 
   <div class="head" id="head"></div>
+  <p class="wstatus" id="wrel" hidden></p>
   <div class="grid">
     <div class="stack">
       <section class="box" aria-labelledby="h-eng"><h2 id="h-eng">How it is translated in English</h2><div class="label">each ring is one translation; tap a slice</div>
@@ -368,6 +369,7 @@ addEventListener('error', function (e) {
     <div class="stack">
       <section class="box" aria-labelledby="h-books"><h2 id="h-books">Where it appears</h2><svg id="bars" class="bars" role="img"></svg></section>
       <section class="box" aria-labelledby="h-forms"><h2 id="h-forms">Forms</h2><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Forms table, scrolls sideways"><table id="forms"></table></div></section>
+      <section class="box" id="kinbox" aria-labelledby="h-kin" hidden><h2 id="h-kin">Other entries for this word</h2><div class="label">its other meanings and spellings, and its Hebrew or Aramaic twin, as STEPBible lists them</div><ul class="same" id="kin"></ul></section>
       <section class="box" aria-labelledby="h-same"><h2 id="h-same">Translated the same way</h2><div class="label" id="same-sub"></div><ul class="same" id="same"></ul></section>
     </div>
   </div>
@@ -442,6 +444,21 @@ function parseCode(c) {
   return [PARSE.pos[head] || head.toLowerCase(), n ? `${C[n[1]]} ${Nu[n[2]]}${n[3] ? ' ' + G[n[3]] : ''}` : ''].filter(Boolean).join(', ');
 }
 
+// The Hebrew page: STEPBible's word class code ("H:N-F", "A:V", "N:N-M-P") in words. H is Hebrew, A Aramaic, N a name.
+const WLANG = { H: 'Hebrew', A: 'Aramaic' };
+const WCLASS = { N: 'noun', V: 'verb', A: 'adjective', Adv: 'adverb', Conj: 'conjunction', Prep: 'preposition', Intj: 'interjection', Part: 'particle', Neg: 'negative particle', Intg: 'interrogative',
+  Cond: 'conditional particle', DemP: 'demonstrative pronoun', PerP: 'personal pronoun', RelP: 'relative pronoun' };
+const WGENDER = { M: 'masculine', F: 'feminine', C: 'common', 'M/F': 'masculine or feminine' };
+const WNAME = { P: 'name of a person', L: 'name of a place', PG: 'name of a people', LG: 'name of a people', T: 'title', TG: 'title' };
+function wordClass(code) {
+  const m = (code || '').split(/ \/ |\+/)[0].match(/^([HAN]):([A-Za-z]+)(?:-([A-Z\/]*))?(?:-([A-Z]+))?/);
+  if (!m) return '';
+  if (m[1] === 'N') return WNAME[m[4]] || 'name';
+  const g = WGENDER[(m[3] || '').replace(/[SP]$/, '')];
+  return `${WLANG[m[1]]} · ${WCLASS[m[2]] || 'word'}${g ? ', ' + g : ''}`;
+}
+const WREL = { meaning: 'One meaning of the word', aramaic: 'The Aramaic for the Hebrew word', hebrew: 'The same word as', spelling: 'Another spelling of', form: 'A form of' };
+
 function arc(cx, cy, r0, r1, a0, a1) {
   const p = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   if (a1 - a0 >= Math.PI * 2 - 1e-6) a1 = a0 + Math.PI * 2 - 1e-4;
@@ -466,8 +483,18 @@ async function show(k) {
   $('wlink').hidden = !wheel;
   if (wheel) $('wlink').innerHTML = `<a href="../wheel/#${k}/${wheel}">See every occurrence of this word side by side in the Word Wheel</a>`;
   try { localStorage.setItem(STORE, k); } catch (e) {}
-  const [lem, gloss, occ, by, forms, rings, same] = L[k];
-  $('head').innerHTML = `<span class="big">${esc(lem)}</span><span class="gl">${esc(gloss)}</span><span class="num">${k} · ${occ.length}× in ${HE ? 'the Old Testament' : 'the NT'}</span>`;
+  const [lem, gloss, occ, by, forms, rings, same, cls, relation, kin] = L[k];
+  $('head').innerHTML = `<span class="big">${esc(lem)}</span><span class="gl">${esc(gloss)}</span><span class="num">${k} · ${occ.length}× in ${HE ? 'the Old Testament' : 'the NT'}</span>` +
+    (cls && wordClass(cls) ? `<span class="num parse">${esc(wordClass(cls))}</span>` : '');
+  // Hebrew page: what STEPBible ties this entry to, and the other entries of the same word
+  const jump = (o, extra) => `<button type="button" data-k="${o}"><span class="gk" lang="he">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}${extra || ''}</button>`;
+  const rel = relation && IDX[relation[1]] && WREL[relation[0]];
+  $('wrel').hidden = !rel;
+  $('wrel').innerHTML = rel ? `<span>${rel}</span> ${jump(relation[1], ` (${relation[1]})`)}` : '';
+  const kins = (kin || []).filter(([o]) => IDX[o]);
+  $('kinbox').hidden = !kins.length;
+  $('kin').innerHTML = kins.map(([o, lang]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}${lang === 'A' ? ' <span class="num parse">Aramaic</span>' : ''}</span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
+  document.querySelectorAll('#wrel button, #kin button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
   // book bars
   const used = B.map((b, i) => [b, by[i]]).filter(x => x[1]);
   const max = Math.max(...used.map(x => x[1])), rowH = 18, W = 420, lw = 46, svg = $('bars');

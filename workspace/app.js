@@ -434,6 +434,8 @@ window.WS = (function () {
             use(s, function () {
               if (want !== here() + '|' + state.align || s !== mine()) return;
               var keep = el.contains(document.activeElement) && document.activeElement.matches('[data-setpick], [data-popt] > summary, [data-popt] button') ? focusKey(document.activeElement) : '';
+              var was = el.querySelector('[data-popt]');   /* the same for a tile's options menu: its toggle event may not have arrived yet */
+              if (was) poptOpen[pid] = was.open;
               api.render();
               decorate();
               paint(el);
@@ -728,9 +730,9 @@ window.WS = (function () {
   /* The rail's four menus. A reader meets the study tools first (open), then the texts, the original languages and
    * the rest; a panel that is not placed here by name goes under "More tools", so a new panel is never lost. */
   var MENUS = ['study', 'texts', 'original', 'more'];
-  var MENU_OF = { word: 'study', lexicon: 'study', xrefs: 'study', parallel: 'study', search: 'study', notes: 'study', guide: 'study',
+  var MENU_OF = { word: 'study', lexicon: 'study', xrefs: 'study', parallel: 'study', search: 'study', notes: 'study', guide: 'study', vcard: 'study',
     greek: 'original', hebrew: 'original', sblgnt: 'original', hover: 'original', wordtable: 'original' };
-  var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'guide', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
+  var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'guide', 'vcard', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
   function menuOf(d) { return MENU_OF[d.id] || (d.component === 'bible' && d.text ? 'texts' : 'more'); }
   var railOpen = store.get('ws.rail', { study: true });
   function syncChrome() { return use(active, syncChromeIn); }
@@ -754,6 +756,9 @@ window.WS = (function () {
     pick.value = currentLayout;
     var b = manifest.books[state.book], chs = '';
     for (var c = 1; c <= b.chapters; c++) chs += '<option value="' + c + '"' + (c === state.ch ? ' selected' : '') + '>' + c + '</option>';
+    /* A menu's toggle event can arrive after a redraw has already begun (it is queued), so the menus on screen are
+     * read here: what the reader sees open stays open. */
+    document.querySelectorAll('#rail details[data-menu]').forEach(function (d) { railOpen[d.dataset.menu] = d.open; });
     var item = function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; };
     var shown = ITEMS.filter(function (i) { return !i.text || manifest.texts[i.text]; });  // a text left out of this build has no entry
     var lib = MENUS.map(function (m, n) {

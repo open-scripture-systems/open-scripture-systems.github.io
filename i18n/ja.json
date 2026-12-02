@@ -151,7 +151,7 @@
   "other renderings": "そのほかの訳語",
   "try again": "もう一度試してください",
   "A free study aid from open data and a work in progress. Greek words, lemmas, glosses and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge), NA28 words. Renderings: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0), STEPBible glosses. Renderings are grouped by their main English word. \"Translated the same way\" lists other Greek words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。ギリシャ語の語、見出し語、語釈、形態情報：STEPBible TAGNT（CC BY 4.0、Tyndale House Cambridge）、NA28 の語。訳語：Berean Standard Bible（パブリックドメイン）、unfoldingWord Literal Text と Simplified Text（CC BY-SA 4.0）、STEPBible の語釈。訳語は中心になる英単語ごとにまとめています。「同じ訳語になる語」は、BSB が同じ中心語で訳しているほかのギリシャ語の一覧です。比べるための出発点であり、意味が同じだと言っているわけではありません。どの聖書ソフト会社とも関係ありません。",
-  "A free study aid from open data and a work in progress. Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown with their STEPBible gloss. Renderings are grouped by their main English word. \"Translated the same way\" lists other Hebrew words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。ヘブライ語の語、見出し語、語釈：STEPBible TAHOT（CC BY 4.0、Tyndale House Cambridge）、レニングラード写本に基づく本文。訳語：Berean Standard Bible（パブリックドメイン）、STEPBible の語釈。語形には STEPBible の語釈を添えています。訳語は中心になる英単語ごとにまとめています。「同じ訳語になる語」は、BSB が同じ中心語で訳しているほかのヘブライ語の一覧です。比べるための出発点であり、意味が同じだと言っているわけではありません。どの聖書ソフト会社とも関係ありません。",
+  "A free study aid from open data and a work in progress. Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown without cantillation marks, with their STEPBible gloss in English word order. Word class and the other entries for a word: STEPBible TBESH (CC BY 4.0). Renderings are grouped by their main English word. \"Translated the same way\" lists other Hebrew words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。ヘブライ語の語、見出し語、語釈：STEPBible TAHOT（CC BY 4.0、Tyndale House Cambridge）、レニングラード写本に基づく本文。訳語：Berean Standard Bible（パブリックドメイン）、STEPBible の語釈。語形は朗唱記号（アクセント）を除いて示し、STEPBible の語釈を英語の語順で添えています。品詞と、同じ語のほかの項目：STEPBible TBESH（CC BY 4.0）。訳語は中心になる英単語ごとにまとめています。「同じ訳語になる語」は、BSB が同じ中心語で訳しているほかのヘブライ語の一覧です。比べるための出発点であり、意味が同じだと言っているわけではありません。どの聖書ソフト会社とも関係ありません。",
   "Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed: tap a word to see what stands behind it.": "英語の聖書本文を、単語ごとにギリシャ語またはヘブライ語を添えて読めます。原語の知識はいりません。単語をタップすると、もとの語が分かります。",
   "Book": "書",
   "Chapter": "章",
@@ -170,7 +170,7 @@
   "compare translations": "翻訳を比べる",
   "color the grammar": "文法に色を付ける",
   "every word in a table": "すべての語を表で見る",
-  "A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。英語、ギリシャ語、ヘブライ語と語の対応：Berean Standard Bible と Berean 行間対訳表（パブリックドメイン）。ギリシャ語は表の Nestle 底本、ヘブライ語は表が使っている Westminster Leningrad Codex の本文です。語順は英語に合わせているため、ギリシャ語やヘブライ語はもとの順番ではありません。対応する英語がない語は省かれています。読むための助けであり、原語の学習や本格的な聖書ソフトの代わりではありません。どの聖書ソフト会社とも関係ありません。",
+  "A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. Turn on Original word order to read every word in the order of the Greek or Hebrew instead, Hebrew from right to left, with the English under each word. Hebrew pronunciation letters follow the SBL academic style and are made from the pointed text by the open-source hebrew-transliteration library (Charles Loder, MIT). This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。英語、ギリシャ語、ヘブライ語と語の対応：Berean Standard Bible と Berean 行間対訳表（パブリックドメイン）。ギリシャ語は表の Nestle 底本、ヘブライ語は表が使っている Westminster Leningrad Codex の本文です。語順は英語に合わせているため、ギリシャ語やヘブライ語はもとの順番ではありません。対応する英語がない語は省かれています。「原語の語順」をオンにすると、すべての語をギリシャ語・ヘブライ語の順番で読めます（ヘブライ語は右から左へ、各語の下に英語）。ヘブライ語の読み（ローマ字）は SBL の学術方式で、母音記号付きの本文からオープンソースの hebrew-transliteration ライブラリ（Charles Loder、MIT）で作っています。読むための助けであり、原語の学習や本格的な聖書ソフトの代わりではありません。どの聖書ソフト会社とも関係ありません。",
   "How a Greek or Hebrew word is carried into English. Each ring is one open translation; each slice groups the places it uses the same English word. Pick a slice to see where.": "ギリシャ語やヘブライ語の1語が、英語でどう訳されているかを見ます。輪1つが翻訳1つで、輪の一部分は、同じ英単語で訳されている箇所をまとめたものです。一部分を選ぶと、その箇所が分かります。",
   "Word": "語",
   "Scope": "範囲",
@@ -593,6 +593,18 @@
   "Connect us": "人や団体を紹介する",
   "Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.": "聖書ソフトウェアを作っている人たちを紹介してくださる方、また本文や道具のライセンスを理解する手助けをしてくださる方。使うものを正しく使うためです。",
   "For any of these, choose Something else when the form asks how you would like to help. The next questions ask which project and about how much time you can give. If no project fits, choose Not sure yet and tell us more in the last question.": "どれかに当てはまる方は、フォームの「どのように手伝いたいですか？」で「そのほか」を選んでください。続く質問で、どの取り組みかと、使えるおおよその時間を選べます。どの取り組みにも当てはまらない場合は「まだ分からない」を選び、最後の欄にくわしくお書きください。",
+  "Original word order": "原語の語順",
+  "No English word of its own": "対応する英語の語はありません",
+  "Other entries for this word": "この語のほかの項目",
+  "its other meanings and spellings, and its Hebrew or Aramaic twin, as STEPBible lists them": "ほかの意味、別のつづり、対応するヘブライ語・アラム語（STEPBible の分類による）",
+  "One meaning of the word": "次の語の意味の一つ：",
+  "The Aramaic for the Hebrew word": "次のヘブライ語に当たるアラム語：",
+  "The same word as": "次の語と同じ語：",
+  "Another spelling of": "次の語の別のつづり：",
+  "A form of": "次の語の一つの形：",
+  "name of a person": "人名",
+  "name of a place": "地名",
+  "name of a people": "民族名",
   "Study Workspace": "スタディ・ワークスペース",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament. A prototype. The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.": "本文を並べて読める作業画面です。タイルはドラッグで動かせます。口語訳と文語訳（ふりがな付き）、現代語の電網聖書（13書の草稿）、eBible.org のフリーダム・バイブル（パブリックドメインの草案）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。"
  },
@@ -1015,7 +1027,15 @@
   "other": "その他",
   "owsmdep": "中動態（異態）",
   "owspdep": "受動態（異態）",
-  "owsmpdep": "中動態または受動態（異態）"
+  "owsmpdep": "中動態または受動態（異態）",
+  "name": "名前",
+  "title": "称号",
+  "word": "語",
+  "negative": "否定",
+  "interrogative": "疑問詞",
+  "conditional": "条件",
+  "demonstrative": "指示",
+  "personal": "人称"
  },
  "grammarIn": [
   ".parse",
@@ -1041,6 +1061,10 @@
   [
    "\\bpassive deponent\\b",
    "owspdep"
+  ],
+  [
+   "\\bmasculine or feminine\\b",
+   "男性または女性"
   ]
  ],
  "grammarGreek": {
