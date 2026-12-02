@@ -80,6 +80,10 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
 .ord .w .e { order: 2; font-size: 14px; color: var(--ink-2); }
 .ord .w { padding: 2px 6px; }
 .ord.hide-o .w .o { display: block; }
+/* Original word order also shows the English sentence under the verse; pointing at or tapping a word lights it in both lines. */
+.eline { flex-basis: 100%; margin: 6px 0 0; padding: 6px 4px 0; border-top: 1px dashed var(--rule); font-size: 16px; line-height: 1.8; text-align: left; }
+.ew { border-radius: 4px; padding: 1px 2px; cursor: pointer; }
+.w.hl, .ew.hl { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .detail { background: var(--sheet); border: 1px solid var(--rule); border-radius: 24px; padding: 16px 18px; position: sticky; top: 12px; }
 @media (max-width: 900px) { .detail { position: fixed; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); top: auto; z-index: 10; max-height: 46vh; overflow: auto; box-shadow: 0 8px 30px rgba(0,0,0,.25); } }
 .detail .eng { font: 600 15px var(--a2-ui); margin: 0; padding-right: 60px; }
@@ -328,7 +332,7 @@ addEventListener('error', function (e) {
     <section class="page" id="text" aria-label="Chapter text"></section>
     <aside class="detail" id="detail" aria-live="polite" aria-label="Selected word"><p class="hint">Tap any word to see the word behind it.</p></aside>
   </div>
-  <p class="note">A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. Turn on Original word order to read every word in the order of the Greek or Hebrew instead, Hebrew from right to left, with the English under each word. Hebrew pronunciation letters follow the SBL academic style and are made from the pointed text by the open-source hebrew-transliteration library (Charles Loder, MIT). This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.</p>
+  <p class="note">A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. Turn on Original word order to read every word in the order of the Greek or Hebrew instead, Hebrew from right to left, with the English under each word and the English sentence under the verse; pointing at or tapping a word lights it in both lines. Hebrew pronunciation letters follow the SBL academic style and are made from the pointed text by the open-source hebrew-transliteration library (Charles Loder, MIT). This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.</p>
 </div>
 
 <script>
@@ -353,6 +357,7 @@ function controls() {
 
 function closeDetail() {
   document.querySelectorAll('.w[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  document.querySelectorAll('.hl').forEach(x => x.classList.remove('hl'));
   const d = $('detail');
   d.innerHTML = HINT;
   if (matchMedia('(max-width: 900px)').matches) d.hidden = true;
@@ -385,17 +390,31 @@ function render(b, stay) {
     const head = data.h[v] ? `<h2>${esc(data.h[v])}</h2>` : '';
     // original order: every word of the Greek or Hebrew verse in its own order; a word with no English of its own shows a dot
     const list = shown[v] = ord && order ? order.map(o => typeof o === 'number' ? rows[o] : [''].concat(o)) : rows;
-    const words = list.map((w, i) => `<button class="w" type="button" aria-pressed="false" data-v="${v}" data-i="${i}"><span class="e" dir="ltr">${w[0] ? esc(w[0]) : '·'}</span> <span class="o" lang="${lang}"${dir}>${esc(w[1])}</span> <span class="t" dir="ltr">${esc(w[2])}</span></button>`).join('');
-    return `${head}<div class="verse${v === cur.v ? ' target' : ''}" id="v${v}"${ord ? dir : ''}><a class="vn" href="#${cur.b}.${cur.c}.${v}" aria-label="Verse ${v}">${v}</a>${words}</div>`;
+    // which English-order row each shown word is (the same in both lines), so the two can be lit together
+    const rowOf = i => ord && order ? (typeof order[i] === 'number' ? order[i] : -1) : i;
+    const eline = ord && order ? `<p class="eline" dir="ltr" lang="en">${rows.map((w, r) => w[0] ? `<span class="ew" data-v="${v}" data-r="${r}">${esc(w[0])}</span>` : '').filter(Boolean).join(' ')}</p>` : '';
+    const words = list.map((w, i) => `<button class="w" type="button" aria-pressed="false" data-v="${v}" data-i="${i}" data-r="${rowOf(i)}"><span class="e" dir="ltr">${w[0] ? esc(w[0]) : '·'}</span> <span class="o" lang="${lang}"${dir}>${esc(w[1])}</span> <span class="t" dir="ltr">${esc(w[2])}</span></button>`).join('');
+    return `${head}<div class="verse${v === cur.v ? ' target' : ''}" id="v${v}"${ord ? dir : ''}><a class="vn" href="#${cur.b}.${cur.c}.${v}" aria-label="Verse ${v}">${v}</a>${words}${eline}</div>`;
   }).join('');
   closeDetail();
   if (stay) return;
   if (cur.v && $('v' + cur.v)) $('v' + cur.v).scrollIntoView({ block: 'center' }); else if (matchMedia('(max-width: 900px)').matches) scrollTo(0, 0);
 }
 
+// light a word in the original line and its English in the sentence line (or turn the light off)
+function light(v, r, on) {
+  if (v == null || r == null || +r < 0) return;
+  document.querySelectorAll(`#v${v} [data-r="${r}"]`).forEach(x => x.classList.toggle('hl', on));
+}
+function lightPressed() {
+  document.querySelectorAll('.hl').forEach(x => x.classList.remove('hl'));
+  const p = document.querySelector('.w[aria-pressed="true"]');
+  if (p) light(p.dataset.v, p.dataset.r, true);
+}
+
 function showWord(btn) {
   document.querySelectorAll('.w[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
-  btn.setAttribute('aria-pressed', 'true'); last = btn;
+  btn.setAttribute('aria-pressed', 'true'); last = btn; lightPressed();
   const w = shown[+btn.dataset.v][+btn.dataset.i], b = book(cur.b), he = b.lang === 'he';
   const page = he ? 'hebrew' : 'word-study', d = $('detail');
   d.hidden = false;
@@ -420,7 +439,15 @@ function prefs() {
   try { localStorage.setItem('reader-opts', JSON.stringify([$('showO').checked, $('showT').checked, $('showOrd').checked])); } catch (e) {}
 }
 
-$('text').addEventListener('click', e => { const b = e.target.closest('.w'); if (b) showWord(b); });
+$('text').addEventListener('click', e => {
+  const b = e.target.closest('.w');
+  if (b) return showWord(b);
+  const ew = e.target.closest('.ew');  // a word in the English sentence opens the original word it renders
+  const m = ew && document.querySelector(`#v${ew.dataset.v} .w[data-r="${ew.dataset.r}"]`);
+  if (m) showWord(m);
+});
+['mouseover', 'focusin'].forEach(t => $('text').addEventListener(t, e => { const x = e.target.closest('.w, .ew'); if (x) light(x.dataset.v, x.dataset.r, true); }));
+['mouseout', 'focusout'].forEach(t => $('text').addEventListener(t, e => { const x = e.target.closest('.w, .ew'); if (x) { light(x.dataset.v, x.dataset.r, false); lightPressed(); } }));
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('detail').querySelector('#close')) closeDetail(); });
 $('book').onchange = () => load({ b: $('book').value, c: 1, v: 0 });
 $('chap').onchange = () => load({ b: cur.b, c: +$('chap').value, v: 0 });
@@ -732,7 +759,7 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-11-30#43", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-02#45", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

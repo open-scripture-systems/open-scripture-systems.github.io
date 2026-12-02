@@ -103,6 +103,7 @@ th { font: 500 11px var(--body); text-transform: uppercase; letter-spacing: .08e
 td.gk { font-size: 17px; }
 .same { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .same button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border: 0; background: none; padding: 5px 6px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--ink); }
+.rootline { margin: 6px 0 8px; display: flex; align-items: baseline; gap: 8px; }
 .same button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 /* The Japanese ring (Greek page, website build): a machine draft, so it sits in the draft box and says so in words. */
@@ -370,10 +371,11 @@ addEventListener('error', function (e) {
       <section class="box" aria-labelledby="h-books"><h2 id="h-books">Where it appears</h2><svg id="bars" class="bars" role="img"></svg></section>
       <section class="box" aria-labelledby="h-forms"><h2 id="h-forms">Forms</h2><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Forms table, scrolls sideways"><table id="forms"></table></div></section>
       <section class="box" id="kinbox" aria-labelledby="h-kin" hidden><h2 id="h-kin">Other entries for this word</h2><div class="label">its other meanings and spellings, and its Hebrew or Aramaic twin, as STEPBible lists them</div><ul class="same" id="kin"></ul></section>
+      <section class="box" id="rootbox" aria-labelledby="h-root" hidden><h2 id="h-root">Words from the same root</h2><div class="label">other words the Open Scriptures Hebrew lexicon files under the same root, with their part of speech</div><p class="rootline" id="rootline"></p><ul class="same" id="roots"></ul></section>
       <section class="box" aria-labelledby="h-same"><h2 id="h-same">Translated the same way</h2><div class="label" id="same-sub"></div><ul class="same" id="same"></ul></section>
     </div>
   </div>
-  <p class="note">A free study aid from open data and a work in progress. Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown without cantillation marks, with their STEPBible gloss in English word order. Word class and the other entries for a word: STEPBible TBESH (CC BY 4.0). Renderings are grouped by their main English word. "Translated the same way" lists other Hebrew words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.</p>
+  <p class="note">A free study aid from open data and a work in progress. Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown without cantillation marks, with their STEPBible gloss in English word order. Word class and the other entries for a word: STEPBible TBESH (CC BY 4.0). Words from the same root: Open Scriptures Hebrew Bible lexical index (CC BY 4.0), which follows the roots of Brown-Driver-Briggs. Renderings are grouped by their main English word. "Translated the same way" lists other Hebrew words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.</p>
 </div>
 
 <script>
@@ -483,7 +485,7 @@ async function show(k) {
   $('wlink').hidden = !wheel;
   if (wheel) $('wlink').innerHTML = `<a href="../wheel/#${k}/${wheel}">See every occurrence of this word side by side in the Word Wheel</a>`;
   try { localStorage.setItem(STORE, k); } catch (e) {}
-  const [lem, gloss, occ, by, forms, rings, same, cls, relation, kin] = L[k];
+  const [lem, gloss, occ, by, forms, rings, same, cls, relation, kin, root] = L[k];
   $('head').innerHTML = `<span class="big">${esc(lem)}</span><span class="gl">${esc(gloss)}</span><span class="num">${k} · ${occ.length}× in ${HE ? 'the Old Testament' : 'the NT'}</span>` +
     (cls && wordClass(cls) ? `<span class="num parse">${esc(wordClass(cls))}</span>` : '');
   // Hebrew page: what STEPBible ties this entry to, and the other entries of the same word
@@ -494,7 +496,12 @@ async function show(k) {
   const kins = (kin || []).filter(([o]) => IDX[o]);
   $('kinbox').hidden = !kins.length;
   $('kin').innerHTML = kins.map(([o, lang]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}${lang === 'A' ? ' <span class="num parse">Aramaic</span>' : ''}</span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
-  document.querySelectorAll('#wrel button, #kin button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
+  // Hebrew page: the other words filed under the same root (a noun and its verb, for example), each with its part of speech
+  const roots = (root && root[1] || []).filter(([o]) => IDX[o]);
+  $('rootbox').hidden = !roots.length;
+  $('rootline').innerHTML = roots.length ? `<span class="label">Root</span> <span class="gk" lang="he" style="font-size:20px">${esc(root[0])}</span>` : '';
+  $('roots').innerHTML = roots.map(([o, pos]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])} <span class="num parse">${esc(pos)}</span></span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
+  document.querySelectorAll('#wrel button, #kin button, #roots button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
   // book bars
   const used = B.map((b, i) => [b, by[i]]).filter(x => x[1]);
   const max = Math.max(...used.map(x => x[1])), rowH = 18, W = 420, lw = 46, svg = $('bars');
@@ -948,7 +955,7 @@ show(cur);
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-11-30#43", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-02#45", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

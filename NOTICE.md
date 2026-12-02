@@ -14,6 +14,9 @@ Word of God Workshop (みことば工房), by Open Scripture Systems, formerly O
 | SBL Greek New Testament (SBLGNT), Society of Biblical Literature and Logos Bible Software, https://github.com/LogosBible/SBLGNT | Greek words quoted in MTS stage (b) context notes, as carried in the MACULA trees | CC BY 4.0 |
 | Creeds.json, https://github.com/NonlinearFruit/Creeds.json | Exact Nicene and Apostles' Creed lines quoted in mts/checkpoints.json | Texts marked Public Domain; repo under the Unlicense |
 | STEPBible TAHOT, Tyndale House Cambridge, https://github.com/STEPBible/STEPBible-Data | Hebrew OT words, lemmas, glosses, morphology | CC BY 4.0 |
+| STEPBible TBESH, Tyndale House Cambridge, https://github.com/STEPBible/STEPBible-Data | Hebrew word class, relations and the gloss that names the word a sense belongs to | CC BY 4.0 |
+| Open Scriptures Hebrew Bible lexical index, https://github.com/openscriptures/HebrewLexicon | Hebrew words from the same root, with part of speech | CC BY 4.0 |
+| hebrew-transliteration, Charles Loder, https://www.npmjs.com/package/hebrew-transliteration | Hebrew pronunciation letters in the Interlinear Reader | MIT |
 | Berean Standard Bible and Berean interlinear tables, https://berean.bible | English renderings aligned to Greek | Public domain |
 | unfoldingWord Literal Text (ULT), https://git.door43.org/unfoldingWord/en_ult | English renderings aligned to Greek | CC BY-SA 4.0 |
 | unfoldingWord Simplified Text (UST), https://git.door43.org/unfoldingWord/en_ust | English renderings aligned to Greek | CC BY-SA 4.0 |
