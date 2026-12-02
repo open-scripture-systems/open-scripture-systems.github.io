@@ -37,6 +37,16 @@ check the Bible references in the few OSS-written notes (mts/oss_notes.json).
 Anything derived from the ULT or UST is shared under CC BY-SA 4.0. Copyrighted translations (ESV, NIV
 and others) are not used. From Logos Bible Software only the SBLGNT text (CC BY 4.0) is used, as above; no other data, text or interface.
 
+## Gospel Japanese (gospel-japanese/)
+
+The Bible verses on this page are the Kougo-yaku verse cards of the Study Workspace (frontends/workspace/cards.json,
+checked by a person), shown unaltered; see the Kougo-yaku row in SOURCES.md for its status. The lesson phrases and
+notes are written by Open Scripture Systems (MIT, like the code) and are a draft until a phrase has a name in
+checked_by. Romaji for the verse cards is made in the browser by WanaKana 5.3.1 (https://github.com/WaniKani/WanaKana,
+MIT, copyright 2013 WaniKani Community Github), copied unchanged to frontends/vendor/wanakana with its licence. The
+review gaps follow the interval ladder of Verse Mastery (MIT). Speech is the reader's own device voice (Web Speech API);
+no audio is shipped.
+
 ## Code licence
 
 The code in this repository is under the MIT licence (see LICENSE). The data above keeps its own terms;
