@@ -36,6 +36,19 @@ button { cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
 .seg button:focus-visible { outline-offset: -3px; }
 .lay { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 600; }
+/* The selection bar under the top bar: what is shown, as selects in the same style as the layout picker. Closed, its
+   summary still lists every choice, so the reader always sees which texts are on screen. */
+.selbar { border-bottom: 1px solid var(--line); background: var(--panel); padding: 0 var(--sp-3); }
+.selbar > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); min-height: var(--tap); cursor: pointer; font-size: var(--fs-sm); }
+.selbar[open] > summary .sb-sum { display: none; }
+.selbar .sb-sum { color: var(--mute); }
+.selbar > summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: -3px; }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 0 0 var(--sp-2); }
+.sb-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-weight: 600; min-width: 0; }
+.sb-item .ows-select { max-width: 14em; }
+.sb-lic { font-weight: 400; color: var(--mute); font-size: var(--fs-sm); }
+.sb-src { font-size: var(--fs-sm); color: var(--accent); min-height: var(--tap); display: inline-flex; align-items: center; }
+@media (max-width: 600px) { .sb-item { flex: 1 1 100%; } .sb-item .ows-select { flex: 1 1 auto; max-width: 100%; } }
 /* The switch for the unverified alignment: a draft thing, so it wears the draft colors and says so in words. */
 .flag { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); border: 2px dashed var(--warn-line); color: var(--warn); background: var(--warn-bg); border-radius: var(--r-sm); padding: 4px var(--sp-2); margin: 2px 0 6px; font-weight: 600; }
 .flag input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }

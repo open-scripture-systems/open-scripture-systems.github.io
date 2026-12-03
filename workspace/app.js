@@ -28,7 +28,7 @@ window.WS = (function () {
     a_rail: { en: 'Menu', ja: 'メニュー' }, a_cmd: { en: 'Go to a reference, a Strong\'s number, or search a word', ja: '聖書箇所へ移動、ストロング番号、または語を検索' },
     a_prev: { en: 'Previous chapter', ja: '前の章' }, a_next: { en: 'Next chapter', ja: '次の章' }, a_lang: { en: 'Language', ja: '表示言語' },
     a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
-    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
+    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Draft word links', ja: '語の対応（下書き）' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
     flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
@@ -768,6 +768,64 @@ window.WS = (function () {
   var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'guide', 'vcard', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
   function menuOf(d) { return MENU_OF[d.id] || (d.component === 'bible' && d.text ? 'texts' : 'more'); }
   var railOpen = store.get('ws.rail', { study: true });
+  /* ---------- the selection bar: every choice that decides what the reader sees, in one row ----------
+   * The Japanese and English text of the tiles that are open, and the display switches (furigana, romaji, the draft
+   * word links). Each is a select showing its current value and can be changed right there; each text names its
+   * licence, from the manifest, with a link to the sources page. Only texts this build carries are offered. */
+  function openTexts(lang) {
+    return dock ? dock.panels.map(function (p) { return p.id; }).filter(function (id) { var it = ITEM[id]; return it && it.component === 'bible' && it.text && manifest.texts[it.text] && manifest.texts[it.text].lang === lang; }) : [];
+  }
+  function shortLicence(src) {
+    var m = (manifest.sources || []).filter(function (x) { return x.id === src; })[0];
+    if (!m || !m.license) return '';
+    var en = m.license.split(/[:(;]|\. /)[0].trim();
+    if (state.lang !== 'ja') return en;
+    var d = en.match(/^Public domain since (\S+)$/);
+    return d ? d[1] + ' からパブリックドメイン' : en === 'Public domain in Japan' ? '日本ではパブリックドメイン' : en === 'Public domain' ? 'パブリックドメイン' : en;
+  }
+  function selBar() {
+    var el = $('selbar');
+    if (!el || !manifest || !manifest.texts) return;
+    var keep = el.contains(document.activeElement) && document.activeElement.id ? document.activeElement.id : '';
+    var wasOpen = el.dataset.ready ? el.open : !narrow();
+    function sel(id, label, opts, cur, extra) {
+      return '<span class="sb-item"><label for="' + id + '">' + esc(label) + '</label> <select id="' + id + '" class="ows-select">' +
+        opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + (extra || '') + '</span>';
+    }
+    var onoff = [['1', t('sel_on')], ['0', t('sel_off')]], parts = [], summary = [];
+    ['ja', 'en'].forEach(function (l) {
+      var all = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && manifest.texts[i.text].lang === l; });
+      if (!all.length) return;
+      var open = openTexts(l), cur = open[0] || '';
+      var lic = cur ? shortLicence(manifest.texts[ITEM[cur].text].source) : '';
+      var extra = (lic ? ' <span class="sb-lic">' + esc(lic) + '</span>' : '') + (open.length > 1 ? ' <span class="sb-lic">' + esc(t('sel_also')) + ': ' + open.slice(1).map(itemName).map(esc).join(', ') + '</span>' : '');
+      parts.push(sel('sb-' + l, t('lang_' + l), [['', t('sel_none')]].concat(all.map(function (i) { return [i.id, itemName(i.id)]; })), cur, extra));
+      summary.push(cur ? manifest.texts[ITEM[cur].text].short : t('lang_' + l) + ' ' + t('sel_none'));
+    });
+    var ruby = !!store.get('ws.ruby', true), rm = !!store.get('ws.romaji', false);
+    parts.push(sel('sb-ruby', t('ruby'), onoff, ruby ? '1' : '0'));
+    parts.push(sel('sb-romaji', t('romaji'), onoff, rm ? '1' : '0'));
+    if (ruby) summary.push(t('ruby'));
+    if (rm) summary.push(t('romaji'));
+    if (manifest.alignment && manifest.alignment.present) { parts.push(sel('sb-align', t('sel_draft'), onoff, state.align ? '1' : '0')); if (state.align) summary.push(t('sel_draft')); }
+    parts.push('<a class="sb-src" href="../sources/">' + esc(t('sel_src')) + '</a>');
+    $('selwrap').setAttribute('aria-label', t('a_selbar'));
+    el.innerHTML = '<summary><b>' + esc(t('sel_head')) + '</b> <span class="sb-sum">' + esc(summary.join(' · ')) + '</span></summary><div class="sb-row">' + parts.join('') + '</div>';
+    el.open = wasOpen; el.dataset.ready = '1';
+    if (keep && $(keep)) $(keep).focus();
+  }
+  function selChange(ev) {
+    var n = ev.target, v = n.value;
+    if (n.id === 'sb-ja' || n.id === 'sb-en') {
+      var open = openTexts(n.id.slice(3));
+      if (!v) open.forEach(function (id) { var p = dock.getPanel(id); if (p) p.api.close(); });
+      else if (open.length) { if (open.indexOf(v) < 0) swapText(open[0], v); }
+      else { var p = ensurePanel(v); if (p) p.api.setActive(); }
+      selBar();
+    } else if (n.id === 'sb-ruby') { store.set('ws.ruby', v === '1'); syncChrome(); }
+    else if (n.id === 'sb-romaji') { store.set('ws.romaji', v === '1'); syncChrome(); }
+    else if (n.id === 'sb-align') setAlign(v === '1');
+  }
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
     var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Word of God Workshop' : 'みことば工房';
@@ -778,6 +836,7 @@ window.WS = (function () {
       ['notices', 'a_notices'], ['rail', 'a_nav']].forEach(function (x) { $(x[0]).setAttribute('aria-label', t(x[1])); });
     document.documentElement.classList.toggle('noruby', !store.get('ws.ruby', true));
     document.documentElement.classList.toggle('romaji', !!store.get('ws.romaji', false));
+    selBar();
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v + (active !== 'A' ? ' · ' + active : '');
     $('layLabel').textContent = t('layout');
     var big = document.documentElement.classList.contains('owsbig');
@@ -994,7 +1053,8 @@ window.WS = (function () {
     var setRail = function () { $('rail').hidden = narrow(); $('railToggle').setAttribute('aria-expanded', String(!narrow())); };
     setRail();
     narrowQ.addEventListener('change', function () { setRail(); applyLayout(currentLayout); syncChrome(); });
-    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); cueAll(); redrawMax(); });
+    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); cueAll(); redrawMax(); selBar(); });
+    $('selbar').addEventListener('change', selChange);
     /* a strip that scrolls sideways fades at the edge where more is hidden (.more-l, .more-r) */
     document.addEventListener('scroll', function (ev) { if (ev.target.matches && ev.target.matches(CUE)) cue(ev.target); }, true);
     window.addEventListener('resize', cueAll);
