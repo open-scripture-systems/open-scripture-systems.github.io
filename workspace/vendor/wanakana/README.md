@@ -1,0 +1,1 @@
+WanaKana 5.3.1 (https://github.com/WaniKani/WanaKana), MIT, wanakana.min.js copied unchanged from the npm package wanakana@5.3.1 on 2026-12-01. Used by gospel-japanese/ and by the Study Workspace's romaji switch to turn the hand-checked readings of the verse cards into romaji.

@@ -334,6 +334,14 @@ html.owsbig .dv-tab .tab { font-size: 15px; }
 html.noruby rt { display: none; }
 html.noruby .t-ja { line-height: 1.9; }
 .rail button.item[data-ruby] { border: 1px solid var(--field-line); }
+.rail button.item[data-romaji] { border: 1px solid var(--field-line); }
+.rail button.item[data-romaji][aria-pressed="true"]::before { content: "\2713\00a0"; }
+/* Romaji over the reading (rail, Display; off by default): each piece stacks its romaji on top, like a second reading. */
+.rm { display: none; }
+html.romaji .rmw { display: inline-block; vertical-align: baseline; text-align: center; max-width: 100%; text-indent: 0; }
+html.romaji .rm { display: block; font: 10px/1.25 var(--sans); color: var(--mute); overflow-wrap: anywhere; padding: 0 1px; }
+html.romaji .t-ja { line-height: 1.7; }
+html.owsbig.romaji .rm { font-size: 12px; }
 .rail button.item[data-ruby][aria-pressed="true"]::before { content: "\2713\00a0"; }
 /* Text search */
 .srch form { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }

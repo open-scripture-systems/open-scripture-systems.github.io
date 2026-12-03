@@ -28,7 +28,7 @@ window.WS = (function () {
     a_rail: { en: 'Menu', ja: 'メニュー' }, a_cmd: { en: 'Go to a reference, a Strong\'s number, or search a word', ja: '聖書箇所へ移動、ストロング番号、または語を検索' },
     a_prev: { en: 'Previous chapter', ja: '前の章' }, a_next: { en: 'Next chapter', ja: '次の章' }, a_lang: { en: 'Language', ja: '表示言語' },
     a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
-    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
+    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
     flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
@@ -284,7 +284,39 @@ window.WS = (function () {
   }
 
   /* ---------- verse rendering shared by panels ---------- */
-  function rubyHTML(segs) { return segs.map(function (s) { return s[1] ? '<ruby>' + esc(s[0]) + '<rt>' + esc(s[1]) + '</rt></ruby>' : esc(s[0]); }).join(''); }
+  /* Romaji over the reading (rail, Display; off by default). WanaKana (vendor/wanakana, MIT) turns the reading the text
+     already carries into romaji, so kanji are read as the source reads them. Particles: a segment that is only は is
+     "wa", and を is "o". Hidden from screen readers; the Japanese is read as it is. */
+  var RM_K = /[぀-ヿー]/, RM_P = /[　-〿！-／\s]/;
+  function rmText(k) {
+    var wk = window.wanakana, core = k.replace(/[　-〿！-／\s]+/g, '');
+    if (!wk || !core || !RM_K.test(core)) return '';
+    if (core === 'は') return 'wa';
+    if (core === 'へ') return 'e';
+    var r = wk.toRomaji(core.replace(/を/g, ' を ')).replace(/\bwo\b/g, 'o').replace(/\s+/g, ' ').trim();
+    if (/.は$/.test(core)) r = r.replace(/ha$/, ' wa');  /* は closing a run (before punctuation or kanji) is the particle */
+    return r.replace(/\s+/g, ' ').trim();
+  }
+  /* Where a segment with no reading may be cut so each kana run gets its own romaji: at a change between kana and
+     anything else, and after punctuation. Kanji the source gives no reading for get none. */
+  function rmCuts(str) {
+    var cut = {};
+    for (var c = 1; c < str.length; c++) {
+      var k0 = RM_K.test(str[c - 1]) || RM_P.test(str[c - 1]), k1 = RM_K.test(str[c]) || RM_P.test(str[c]);
+      if (k0 !== k1 || (RM_P.test(str[c - 1]) && !RM_P.test(str[c]))) cut[c] = true;
+    }
+    return cut;
+  }
+  function rmBox(r, html) { return r ? '<span class="rmw"><span class="rm" aria-hidden="true">' + esc(r) + '</span>' + html + '</span><!--rmw-->' : html; }
+  /* closing punctuation stays in the box before it, so a 。 never starts a line on its own */
+  function rmGlue(h) { return h.replace(/<\/span><!--rmw-->([、。，．！？」』）]+)/g, '$1</span>').replace(/<!--rmw-->/g, ''); }
+  function rmWrap(seg, html) { return rmBox(rmText(seg[1]), html); }
+  function rmPlain(str) {
+    var cut = rmCuts(str), out = '', start = 0;
+    for (var c = 1; c <= str.length; c++) if (c === str.length || cut[c]) { var t = str.slice(start, c); out += rmBox(rmText(t), esc(t)); start = c; }
+    return out;
+  }
+  function rubyHTML(segs) { return rmGlue(segs.map(function (s) { return s[1] ? rmWrap(s, '<ruby>' + esc(s[0]) + '<rt>' + esc(s[1]) + '</rt></ruby>') : rmPlain(s[0]); }).join('')); }
   function jaHTML(v, segs) {
     var ls = links(v);
     if (!ls.length) return rubyHTML(segs);
@@ -292,23 +324,24 @@ window.WS = (function () {
     ls.forEach(function (l, n) { l.sp.forEach(function (p) { for (var c = p[0]; c < p[1]; c++) owner[c] = n; }); });
     var at = 0, out = '';
     segs.forEach(function (seg) {
-      var str = seg[0], inner = '', start = 0;
+      var str = seg[0], inner = '', start = 0, cut = seg[1] ? {} : rmCuts(str);
       for (var c = 1; c <= str.length; c++) {
-        if (c === str.length || owner[at + c] !== owner[at + start]) {
-          var n = owner[at + start], piece = esc(str.slice(start, c));
-          if (n === undefined) inner += piece;
+        if (c === str.length || owner[at + c] !== owner[at + start] || cut[c]) {
+          var n = owner[at + start], raw = str.slice(start, c), piece = esc(raw), h;
+          if (n === undefined) h = piece;
           else {
             var l = ls[n];
-            inner += '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[0] + '" data-s="' + esc(l.s[0]) + '" data-g="' +
+            h = '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[0] + '" data-s="' + esc(l.s[0]) + '" data-g="' +
               l.g.map(function (i) { return v + ':' + i; }).join(' ') + '">' + piece + '</span>';
           }
+          inner += seg[1] ? h : rmBox(rmText(raw), h);
           start = c;
         }
       }
-      out += seg[1] ? '<ruby>' + inner + '<rt>' + esc(seg[1]) + '</rt></ruby>' : inner;
+      out += seg[1] ? rmWrap(seg, '<ruby>' + inner + '<rt>' + esc(seg[1]) + '</rt></ruby>') : inner;
       at += str.length;
     });
-    return out;
+    return rmGlue(out);
   }
   /* A verse the SBLGNT does not print is shown from TAGNT, marked, with the editions that carry it. */
   function notSbl(gv) {
@@ -744,6 +777,7 @@ window.WS = (function () {
     [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['langSeg', 'a_lang'], ['layoutPick', 'layout'],
       ['notices', 'a_notices'], ['rail', 'a_nav']].forEach(function (x) { $(x[0]).setAttribute('aria-label', t(x[1])); });
     document.documentElement.classList.toggle('noruby', !store.get('ws.ruby', true));
+    document.documentElement.classList.toggle('romaji', !!store.get('ws.romaji', false));
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v + (active !== 'A' ? ' · ' + active : '');
     $('layLabel').textContent = t('layout');
     var big = document.documentElement.classList.contains('owsbig');
@@ -789,6 +823,8 @@ window.WS = (function () {
       '<h2>' + esc(t('openHead')) + '</h2>' + lib +
       '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!store.get('ws.ruby', true) + '">' +
         esc(t('ruby') + '：' + t(store.get('ws.ruby', true) ? 'rubyOn' : 'rubyOff')) + '</button>' +
+      '<button class="item" data-romaji="1" aria-pressed="' + !!store.get('ws.romaji', false) + '">' +
+        esc(t('romaji') + '：' + t(store.get('ws.romaji', false) ? 'rubyOn' : 'rubyOff')) + '</button>' +
       (manifest.alignment.present ? '<label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"' + (state.align ? ' checked' : '') + '> <span id="flagLabel">' + esc(t('flag')) + '</span></label>' : '') +
       '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>' + (tools ? '<h2>' + esc(t('siteTools')) + '</h2>' + tools : '');
     var back = keep && rail.querySelector(keep);
@@ -1008,6 +1044,7 @@ window.WS = (function () {
       if (b.dataset.open) { var p = ensurePanel(b.dataset.open); if (p) p.api.setActive(); }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
       else if (b.dataset.ruby) { store.set('ws.ruby', !store.get('ws.ruby', true)); syncChrome(); return; }
+      else if (b.dataset.romaji) { store.set('ws.romaji', !store.get('ws.romaji', false)); syncChrome(); return; }
       if (narrow()) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
     on(function (kind, o, from) { if ((kind === 'chapter' && (from || 'A') === 'A') || kind === 'lang') use('A', function () { load([]).then(legend).catch(fail); }); });
