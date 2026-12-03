@@ -43,6 +43,7 @@
 .crumb { font-size: var(--fs-sm); }
 h1 { margin: var(--sp-3) 0 0; }
 ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measure); display: grid; gap: var(--sp-2); }
+p.made { margin-top: var(--sp-6); max-width: var(--measure); }
 </style>
 
 <body class="ows-page">
@@ -207,6 +208,10 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
 .a2name { display: inline-flex; align-items: center; gap: 8px; }
 .a2by { display: flex; align-items: center; gap: 10px; }
+.ows-page footer { max-width: var(--col-max); margin: var(--sp-7) auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ows-page footer::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: var(--sp-4); }  /* reading pages: the footer sits in the same column as the text */
+.ows-page .a2foot { max-width: none; margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
+.ows-page .a2foot.a2by { margin: var(--sp-4) 0 var(--sp-6); }
 .owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
 .owsload a { color: inherit; }
 </style>
@@ -467,8 +472,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p>Others were here first. <a href="https://gengodekensaku.com/"><span lang="ja">原語で聖書検索</span></a> and <a href="https://ebible.jp/plus/srch.html">eBible+</a> already let people search the Bible by original-language number in Japanese. We are trying to add links from the Japanese words themselves to the Greek.</p>
   <p class="ows-row"><a class="ows-btn ows-btn-main" href="../workshop/">Open the study tools</a><a class="ows-btn" href="../join/">Join us</a></p>
 
-  <h2>How this page was made</h2>
-  <p>This page was researched and written with AI. On December 2, 2026, AI opened every linked source and compared it with the sentence it supports. No historian has reviewed it. If you find a mistake, please tell us with the feedback button.</p>
+  <p class="ows-note-small made">Researched and written with AI. On December 2, 2026, AI checked every linked source against the sentence it supports. No historian has reviewed it. Found a mistake? Please use the feedback button.</p>
 </div>
 <footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark.svg" width="40" height="40" alt="" style="display:block"></picture><span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>

@@ -216,6 +216,10 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
 .a2name { display: inline-flex; align-items: center; gap: 8px; }
 .a2by { display: flex; align-items: center; gap: 10px; }
+.ows-page footer { max-width: var(--col-max); margin: var(--sp-7) auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ows-page footer::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: var(--sp-4); }  /* reading pages: the footer sits in the same column as the text */
+.ows-page .a2foot { max-width: none; margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
+.ows-page .a2foot.a2by { margin: var(--sp-4) 0 var(--sp-6); }
 .owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
 .owsload a { color: inherit; }
 </style>
