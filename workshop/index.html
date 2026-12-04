@@ -330,7 +330,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <ol class="how">
     <li><b>From a verse.</b> Open the <a href="../reader/#Jhn.3.16">Reader at John 3:16</a> and tap any word. From there you can see its cross references, compare translations, or color the grammar of the chapter.</li>
     <li><b>From a word.</b> In <a href="../word-study/">Word Study</a>, type an English word like "love" or a spelling like "agape", and see everywhere it appears and how it is translated. For Old Testament words such as "hesed", use <a href="../hebrew/">Hebrew Word Study</a>.</li>
-    <li><b>From a person or place.</b> In the <a href="../factbook/">People and Places</a>, find Peter or Jerusalem and open any verse that names them.</li>
+    <li><b>From a person or place.</b> In <a href="../factbook/">People and Places</a>, find Peter or Jerusalem and open any verse that names them.</li>
   </ol>
   <h2>Single tools</h2>
   <p class="sub">Simple pages for one thing at a time: one word, one chapter, one comparison.</p>
@@ -527,7 +527,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);

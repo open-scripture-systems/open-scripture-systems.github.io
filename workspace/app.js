@@ -28,7 +28,7 @@ window.WS = (function () {
     a_rail: { en: 'Menu', ja: 'メニュー' }, a_cmd: { en: 'Go to a reference, a Strong\'s number, or search a word', ja: '聖書箇所へ移動、ストロング番号、または語を検索' },
     a_prev: { en: 'Previous chapter', ja: '前の章' }, a_next: { en: 'Next chapter', ja: '次の章' }, a_lang: { en: 'Language', ja: '表示言語' },
     a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
-    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Draft word links', ja: '語の対応（下書き）' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
+    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Draft word links', ja: '語の対応（下書き）' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_read: { en: 'Furigana and romaji only in', ja: 'ふりがなとローマ字があるのは' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
     flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
@@ -803,10 +803,14 @@ window.WS = (function () {
       summary.push(cur ? manifest.texts[ITEM[cur].text].short : t('lang_' + l) + ' ' + t('sel_none'));
     });
     var ruby = !!store.get('ws.ruby', true), rm = !!store.get('ws.romaji', false);
+    /* only some Japanese texts carry readings: with none of them open the two switches change nothing, so say which do */
+    var hasRead = function (id) { return manifest.texts[ITEM[id].text].kind === 'ruby'; }, read = openTexts('ja').some(hasRead);
+    var withRead = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && hasRead(i.id); });
     parts.push(sel('sb-ruby', t('ruby'), onoff, ruby ? '1' : '0'));
-    parts.push(sel('sb-romaji', t('romaji'), onoff, rm ? '1' : '0'));
-    if (ruby) summary.push(t('ruby'));
-    if (rm) summary.push(t('romaji'));
+    parts.push(sel('sb-romaji', t('romaji'), onoff, rm ? '1' : '0',
+      !read && withRead.length ? ' <span class="sb-lic">' + esc(t('sel_read') + (state.lang === 'ja' ? '：' : ': ') + withRead.map(function (i) { return itemName(i.id); }).join(state.lang === 'ja' ? '、' : ', ')) + '</span>' : ''));
+    if (ruby && read) summary.push(t('ruby'));
+    if (rm && read) summary.push(t('romaji'));
     if (manifest.alignment && manifest.alignment.present) { parts.push(sel('sb-align', t('sel_draft'), onoff, state.align ? '1' : '0')); if (state.align) summary.push(t('sel_draft')); }
     parts.push('<a class="sb-src" href="../sources/">' + esc(t('sel_src')) + '</a>');
     $('selwrap').setAttribute('aria-label', t('a_selbar'));
