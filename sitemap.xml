@@ -25,6 +25,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/languages/"/>
   </url>
   <url>
+    <loc>https://open-scripture-systems.github.io/languages/nagoya/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/languages/nagoya/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/languages/nagoya/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/languages/nagoya/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/languages/nagoya/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/languages/nagoya/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/languages/nagoya/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/languages/nagoya/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/languages/mikawa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/languages/mikawa/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/languages/mikawa/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/languages/mikawa/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/languages/mikawa/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/languages/mikawa/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/languages/mikawa/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/languages/mikawa/"/>
+  </url>
+  <url>
     <loc>https://open-scripture-systems.github.io/workshop/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/workshop/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/workshop/?lang=ja"/>
