@@ -337,6 +337,9 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 <header class="top">
   <button id="railToggle" class="icon" aria-label="メニュー" aria-expanded="true">☰</button>
   <h1 class="brand"><a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px"><picture class="osslogo osslogo-ws" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark.svg" width="26" height="26" alt="" style="display:block"></picture><span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span></h1>
+  <label class="lay"><span id="layLabel"></span>
+    <select id="layoutPick" class="ows-select" aria-label="レイアウト"></select>
+  </label>
   <form id="cmd" role="search">
     <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="聖書箇所へ移動、ストロング番号、または語を検索">
   </form>
@@ -345,9 +348,6 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
     <span id="chLabel" aria-live="polite"></span>
     <button id="nextCh" class="icon" aria-label="次の章">›</button>
   </div>
-  <label class="lay"><span id="layLabel"></span>
-    <select id="layoutPick" class="ows-select" aria-label="レイアウト"></select>
-  </label>
   <div class="wsctl" data-ows-controls>
     <div class="seg" role="group" aria-label="表示言語" id="langSeg">
       <button data-lang="ja" data-ows-control="lang">日本語</button><button data-lang="en" data-ows-control="lang">EN</button><button data-lang="both" data-ows-control="lang">日英</button>
