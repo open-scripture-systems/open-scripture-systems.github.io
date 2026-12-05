@@ -49,7 +49,7 @@ window.WS = (function () {
     goTo: { en: 'Go to', ja: '読む箇所' }, openHead: { en: 'Open', ja: '開く' },
     M_study: { en: 'Study tools', ja: '学びの道具' }, M_texts: { en: 'Bible texts', ja: '聖書本文' },
     M_original: { en: 'Greek and Hebrew', ja: 'ギリシア語・ヘブライ語' }, M_more: { en: 'More tools', ja: 'その他の道具' },
-    lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' },
+    lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' }, lang_ur: { en: 'Urdu', ja: 'ウルドゥー語' },
     version: { en: 'Bible version', ja: '聖書の訳' },
     alreadyOpen: { en: '{p} is already open: it is now in front.', ja: '{p}はすでに開いています。前に出しました。' },
     close: { en: 'Close', ja: '閉じる' }, draftChip: { en: 'Draft', ja: '下書き' }, draftChipHint: { en: 'Show the draft notice again', ja: '下書きのお知らせをもう一度表示' },
@@ -368,7 +368,7 @@ window.WS = (function () {
     var i = textInfo(id);
     return state.lang === 'en' ? i.en : state.lang === 'ja' ? i.ja : (i.ja === i.en ? i.ja : i.ja + ' · ' + i.en);
   }
-  function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : 't-en'; }
+  function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : i.lang === 'ur' ? 't-ur' : 't-en'; }
 
   /* The BSB words that render the Greek word in view, from the Berean translation tables (the Word Study data).
    * Marked in the BSB verse only when the phrase stands there exactly once and inside one run of text; otherwise
@@ -530,7 +530,7 @@ window.WS = (function () {
       if (!by[l]) { by[l] = []; langs.push(l); }
       by[l].push(i.id);
     });
-    var order = ['ja', 'en', 'grc', 'hbo'];
+    var order = ['ja', 'en', 'grc', 'hbo', 'ur'];
     langs.sort(function (a, b) { return (order.indexOf(a) + 9) % 9 - (order.indexOf(b) + 9) % 9; });
     return '<select class="ows-select" data-version aria-label="' + esc(t('version')) + '">' + langs.map(function (l) {
       return '<optgroup label="' + esc(T['lang_' + l] ? t('lang_' + l) : l) + '">' + by[l].map(function (x) {

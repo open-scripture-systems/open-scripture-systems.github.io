@@ -20,6 +20,7 @@ Word of God Workshop (みことば工房), by Open Scripture Systems, formerly O
 | Berean Standard Bible and Berean interlinear tables, https://berean.bible | English renderings aligned to Greek | Public domain |
 | unfoldingWord Literal Text (ULT), https://git.door43.org/unfoldingWord/en_ult | English renderings aligned to Greek | CC BY-SA 4.0 |
 | unfoldingWord Simplified Text (UST), https://git.door43.org/unfoldingWord/en_ust | English renderings aligned to Greek | CC BY-SA 4.0 |
+| Biblica® Open Urdu Contemporary Version™ (eBible.org urdoucv), https://ebible.org/details.php?id=urdoucv | Urdu text in the Study Workspace (all 66 books), kept in its own folder | CC BY-SA 4.0 (https://ebible.org/urdoucv/copyright.htm, read 2026-12-04). Biblica® Open Urdu Contemporary Version™ Copyright © 1999, 2005, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The data we publish from it is shared under CC BY-SA 4.0. |
 | Freedom Bible (フリーダム・バイブル, eBible.org jpnm), https://ebible.org/details.php?id=jpnm | Japanese text in the Study Workspace (all 66 books, a draft translation, no word alignment) and in Freedom Bible Review | Public domain (https://ebible.org/jpnm/copyright.htm, read 2026-11-25) |
 
 The MTS pilot (mts/) uses STEPBible TAGNT for its stage (a)+(b) files (mts/pilot/stage_b/) and for the test

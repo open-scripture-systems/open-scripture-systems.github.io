@@ -128,6 +128,7 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -781,7 +782,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../../">
 (function () {
-  var LATEST = "2026-12-04#49", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-05#50", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

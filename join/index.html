@@ -145,6 +145,7 @@ a.jump { display: inline-flex; align-items: center; min-height: 44px; margin-top
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -481,7 +482,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h2 id="propose">Propose a project or ask for help</h2>
   <p>Do you have an idea for a project, or a church or ministry that needs something built? It can be a language or dialect, a study tool, lessons, art or media, a website, or something else.</p>
   <div class="ows-note"><p><strong>If being known for this could put you or anyone else in danger, please do not use the form or the feedback button.</strong> <span>This includes family or friends in another country. We do not have a safe way to receive such a message yet. Please do not send names, places or churches by email either.</span></p></div>
-  <p>On the form below, choose Something else. In the last question, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.</p>
+  <p>On the form below, choose Propose a project or ask for help. In the last question, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.</p>
   <p>We are volunteers and do this on the side. The answer may be no, or not now.</p>
   <p>For a language or a dialect, first read <a href="../languages/">how a text is made and checked</a>.</p>
 
@@ -798,7 +799,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-04#49", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-05#50", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

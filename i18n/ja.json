@@ -98,6 +98,7 @@
   "The Translation Benchmark, the companion draft, measures what the system produces.": "対になる下書きの<1>翻訳ベンチマーク</1>で、このシステムが作るものを測ります。"
  },
  "text": {
+  "The Study Workspace has its first text in another language: the Urdu Bible of Biblica (Open Urdu Contemporary Version), which anyone may freely copy, right to left. The wording is unchanged; footnotes and headings are not shown. No one who reads Urdu has checked how it is shown here yet. The Join us page now names the new choice in the form for proposing a project.": "スタディ・ワークスペースに、日本語と英語以外で初めての本文を加えました。Biblica のウルドゥー語聖書（Open Urdu Contemporary Version）で、だれでも自由に写せるものです。右から左に表示します。本文はそのままで、脚注と見出しは表示していません。ここでの表示は、ウルドゥー語を読める人がまだ確かめていません。「参加する」のページには、フォームの新しい選択肢「企画を提案する・手伝いを頼む」を書きました。",
   "You can now read first drafts of one passage, John 3:14-21, in the Nagoya and West Mikawa dialects of Japanese. A computer made them, nobody has checked them, and they are not Scripture. People who grew up with these dialects can tell us what is wrong.": "名古屋弁と西三河弁で、ヨハネによる福音書3章14節から21節の最初の下書きを読めるようにしました。コンピュータが作ったもので、だれも確かめておらず、聖書ではありません。この方言で育った方は、おかしいところを教えてください。",
   "A new page, Gospel lessons in your language, says how to write short gospel lessons for English speakers, where Bible verses may come from, and who checks them. The Local languages page now lists Urdu, where a whole Bible that people may freely copy already exists.": "新しいページ「あなたのことばで福音のレッスンを」を加えました。英語を話す人のための短いレッスンの書き方、聖句の選び方、確かめる人をまとめています。「地域のことば」のページには、自由に写せる聖書がもう全巻あるウルドゥー語を加えました。",
   "Opening up Scripture, for any language.": "どの言語の人にも、聖書を開く。",
@@ -110,7 +111,7 @@
   "Open Scripture Systems is a small volunteer group that helps open up Scripture for any language, with free and open things. We began with Japanese.": "Open Scripture Systems は、どの言語の人にも聖書を開くために、無料でオープンなものを作る、小さなボランティアのグループです。日本語から始めました。",
   "Why Japanese first": "なぜ日本語から",
   "Do you have an idea for a project, or a church or ministry that needs something built? It can be a language or dialect, a study tool, lessons, art or media, a website, or something else.": "作ってみたいものがありますか。何かを必要としている教会や働きがありますか。言語や方言、学びの道具、レッスン、アートや映像、ウェブサイト、そのほか何でもかまいません。",
-  "On the form below, choose Something else. In the last question, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.": "下のフォームで「そのほか」を選んでください。最後の欄に、どんな企画か、どの言語や地域のためか、何がいちばん助けになるかを書いてください。ほかの人の名前は書かないでください。",
+  "On the form below, choose Propose a project or ask for help. In the last question, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.": "下のフォームで「企画を提案する・手伝いを頼む」を選んでください。最後の欄に、どんな企画か、どの言語や地域のためか、何がいちばん助けになるかを書いてください。ほかの人の名前は書かないでください。",
   "We are volunteers and do this on the side. The answer may be no, or not now.": "ボランティアとして、仕事の合間にしている働きです。お断りしたり、「いまはできません」とお答えしたりすることもあります。",
   "If being known for this could put you or anyone else in danger, please do not use the form or the feedback button.": "このことで名前が知られると、あなたやほかの人に危険があるかもしれない場合は、フォームも「ご意見」のボタンも使わないでください。",
   "This includes family or friends in another country. We do not have a safe way to receive such a message yet. Please do not send names, places or churches by email either.": "外国にいる家族や友人に危険がある場合も同じです。安全に受け取る方法が、まだ私たちにはありません。メールでも、名前、場所、教会名は送らないでください。",

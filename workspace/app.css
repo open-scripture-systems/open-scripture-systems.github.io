@@ -116,6 +116,9 @@ button { cursor: pointer; }
 .t-ja { font-family: var(--serif); font-size: 17px; line-height: 2.1; }
 .t-en { font-family: var(--body); font-size: 16px; line-height: 1.7; }
 .t-gr { font-family: var(--greek); font-size: 18px; line-height: 1.8; }
+/* Urdu (Nastaliq): right to left, and tall letters need room between lines */
+.t-ur { font-family: var(--urdu); font-size: 18px; line-height: 2.5; direction: rtl; text-align: right; unicode-bidi: isolate; }
+.t-ur .vn, .t-ur .tl, .t-ur .vl { font-family: var(--sans); }
 rt { font-size: 9px; color: var(--mute); }
 /* A link's review state is in its underline: dotted = machine draft, dashed = queued for a hand check,
    solid green = a named person checked it, double = the reviewer was unsure. */

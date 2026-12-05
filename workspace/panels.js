@@ -131,7 +131,7 @@
    * Differences are marked inside one language only, against the first version of that language in view:
    * English word by word (case and punctuation ignored), Japanese character by character (punctuation ignored;
    * an old character form counts as a different character). Greek is never marked. */
-  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv'];
+  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv', 'urd'];
   var PUNCT = /[\s、。，．・「」『』（）()\[\]―…！？!?,.;:'"“”‘’\-]/;
   /* which items of b are not part of the longest common subsequence with a */
   function differs(a, b) {
@@ -369,6 +369,7 @@
   WS.panel({ id: 'bsb', component: 'bible', params: { text: 'bsb' }, text: 'bsb', group: 'texts' });
   WS.panel({ id: 'web', component: 'bible', params: { text: 'web' }, text: 'web', group: 'texts' });
   WS.panel({ id: 'kjv', component: 'bible', params: { text: 'kjv' }, text: 'kjv', group: 'texts' });
+  WS.panel({ id: 'urd', component: 'bible', params: { text: 'urd' }, text: 'urd', group: 'texts' });  // CC BY-SA 4.0, right to left
   WS.panel({ id: 'sblgnt', component: 'bible', params: { text: 'grc' }, text: 'grc', group: 'original' });
   WS.panel({ id: 'greek', component: 'greek', title: 'greek', group: 'original', build: greek });
   WS.panel({ id: 'parallel', component: 'parallel', title: 'parallel', group: 'study', build: parallel });
