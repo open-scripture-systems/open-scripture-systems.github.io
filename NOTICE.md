@@ -44,8 +44,9 @@ and others) are not used. From Logos Bible Software only the SBLGNT text (CC BY 
 
 The Bible verses on this page are the Kougo-yaku verse cards of the Study Workspace (frontends/workspace/cards.json,
 checked by a person), shown unaltered; see the Kougo-yaku row in SOURCES.md for its status. The lesson phrases and
-notes are written by Open Scripture Systems (MIT, like the code) and are a draft until a phrase has a name in
-checked_by. Romaji for the verse cards is made in the browser by WanaKana 5.3.1 (https://github.com/WaniKani/WanaKana,
+notes are written by Open Scripture Systems (MIT, like the code) and are a draft until a phrase has a mark in
+checked_by. Romaji for the pieces of a verse is written by hand
+in lessons.json (a draft); romaji for its single words is made in the browser by WanaKana 5.3.1 (https://github.com/WaniKani/WanaKana,
 MIT, copyright 2013 WaniKani Community Github), copied unchanged to frontends/workspace/vendor/wanakana with its licence. The Study Workspace uses the same file for its optional romaji over the reading (rail, Display, off by default). The
 review gaps follow the interval ladder of Verse Mastery (MIT). Speech is the reader's own device voice (Web Speech API);
 no audio is shipped.

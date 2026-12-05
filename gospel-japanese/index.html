@@ -38,7 +38,11 @@
 <title>Gospel Japanese (beta) | Open Scripture Systems</title>
 <style>
 /* Layout: one column for a phone. The lesson list, then one lesson at a time: learn each phrase, then a short quiz.
-   Colors, type and sizes come only from design/tokens.css; buttons and cards from design/components.css. */
+   Colors, type and sizes come only from design/tokens.css; buttons and cards from design/components.css.
+   This file is the player for any lesson pack (lessons/README.md): the language, its direction, voice, fonts and words come
+   from the pack, put in by scripts/lesson_pack.py. Nothing here belongs to one language. Class names kept from the first
+   pack: -ja is the text in the language being learned, -kana its reading, -romaji (and -r) its pronunciation line. */
+:root { --gj-font: var(--ja-sans); --gj-font-verse: var(--ja-serif); }
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
 .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8);
@@ -63,8 +67,8 @@ ol.gj-lessons h3 { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items
 .gj-done { font: 600 var(--fs-sm)/1.3 var(--font-ui); color: var(--ok); }
 /* one phrase */
 .gj-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-4); margin: var(--sp-4) 0 0; }
-.gj-ja { font: 600 var(--fs-xl)/1.45 var(--ja-sans); margin: 0; overflow-wrap: anywhere; }
-.gj-kana { font: var(--fs-md)/1.5 var(--ja-sans); color: var(--ink-2); margin: var(--sp-1) 0 0; overflow-wrap: anywhere; }
+.gj-ja { font: 600 var(--fs-xl)/1.45 var(--gj-font); margin: 0; overflow-wrap: anywhere; }
+.gj-kana { font: var(--fs-md)/1.5 var(--gj-font); color: var(--ink-2); margin: var(--sp-1) 0 0; overflow-wrap: anywhere; }
 .gj-romaji { font: 600 var(--fs-md)/1.5 var(--font-ui); margin: var(--sp-2) 0 0; overflow-wrap: anywhere; }
 .gj-en { font-size: var(--fs-md); margin: var(--sp-3) 0 0; }
 html.gj-noromaji .gj-romaji, html.gj-noromaji .gj-tile-r { display: none; }
@@ -73,10 +77,10 @@ html.gj-noromaji .gj-romaji, html.gj-noromaji .gj-tile-r { display: none; }
 .gj-progress span { display: block; height: 100%; background: var(--brand); border-radius: var(--r-pill); }
 /* a verse card (frontends/workspace/cards.json) */
 .gj-verse { border-left: 4px solid var(--scripture); }
-.gj-verse .gj-ja { font-family: var(--ja-serif); font-weight: 500; font-size: var(--fs-lg); }
+.gj-verse .gj-ja { font-family: var(--gj-font-verse); font-weight: 500; font-size: var(--fs-lg); }
 ul.gj-pieces { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
 ul.gj-pieces li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }
-ul.gj-pieces .p-ja { font: var(--fs-md)/1.4 var(--ja-serif); overflow-wrap: anywhere; }
+ul.gj-pieces .p-ja { font: var(--fs-md)/1.4 var(--gj-font-verse); overflow-wrap: anywhere; }
 ul.gj-pieces .p-r { font: var(--fs-sm)/1.4 var(--font-ui); color: var(--ink-2); overflow-wrap: anywhere; }
 ul.gj-pieces .p-en { grid-column: 2; grid-row: 1 / span 2; overflow-wrap: anywhere; }
 html.gj-noromaji ul.gj-pieces .p-r { display: none; }
@@ -85,21 +89,21 @@ html.gj-noromaji ul.gj-pieces .p-r { display: none; }
 /* quiz */
 .gj-q { font: 600 var(--fs-md)/1.4 var(--font-ui); margin: var(--sp-4) 0 0; }
 .gj-opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; }
-.gj-opt { text-align: left; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); background: var(--sheet); color: var(--ink);
+.gj-opt { text-align: start; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); background: var(--sheet); color: var(--ink);
   border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; line-height: 1.4; }
 .gj-opt:hover { border-color: var(--ink); }
 .gj-opt[aria-pressed="true"] { border-color: var(--brand); background: var(--accent-soft); }
 .gj-opt.is-right { border-color: var(--ok); }
 .gj-opt.is-wrong { border-color: var(--conflict); }
-.gj-opt .o-ja { display: block; font: 600 var(--fs-md)/1.4 var(--ja-sans); }
+.gj-opt .o-ja { display: block; font: 600 var(--fs-md)/1.4 var(--gj-font); }
 .gj-opt .o-r { display: block; font: var(--fs-sm)/1.4 var(--font-ui); color: var(--ink-2); }
 html.gj-noromaji .gj-opt .o-r { display: none; }
 .gj-answer, .gj-pool { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; min-height: calc(var(--tap) + 16px);
   padding: var(--sp-2); border-radius: var(--r-md); }
 .gj-answer { border: 2px dashed var(--field-line); }
 .gj-tile { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: var(--tap); padding: var(--sp-2) var(--sp-3);
-  background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; text-align: left; }
-.gj-tile .gj-tile-j { font: 600 var(--fs-md)/1.35 var(--ja-sans); }
+  background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; text-align: start; }
+.gj-tile .gj-tile-j { font: 600 var(--fs-md)/1.35 var(--gj-font); }
 .gj-tile .gj-tile-r { font: var(--fs-sm)/1.35 var(--font-ui); color: var(--ink-2); }
 .gj-feedback { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border: 2px solid var(--rule); background: var(--sheet); max-width: var(--measure); }
 .gj-feedback.ok { border-color: var(--ok); }
@@ -493,60 +497,53 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。進み具合はこの端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。聖書本文：口語訳。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なフレーズは、フィードバックボタンからお知らせください。</p>
 </div>
 
-<script id="gj-lessons" type="application/json">{"lessons":[{"id":"hello","title":{"en":"Hello and who you are","ja":"あいさつと自己紹介"},"goal":{"en":"Greet someone, say your name and where you are from, and ask their name.","ja":"あいさつをして、名前と出身を言い、相手の名前をたずねる。"},"note":{"en":"Japanese adds さん (san) after other people's names, never after your own. Using someone's name with san is warmer than あなた (anata, \"you\"), which can sound distant or even rude to a new friend.","ja":"日本語では相手の名前に「さん」を付け、自分の名前には付けません。初対面の人に「あなた」と言うと距離を感じさせることがあるので、名前に「さん」を付けて呼ぶほうが温かく聞こえます。"},"phrases":[{"id":"konnichiwa","ja":"こんにちは。","kana":"こんにちは。","romaji":"Konnichiwa.","en":"Hello.","parts":[["こんにちは。","Konnichiwa."]],"checked_by":""},{"id":"hajimemashite","ja":"はじめまして。","kana":"はじめまして。","romaji":"Hajimemashite.","en":"Nice to meet you. (said the first time you meet)","parts":[["はじめまして。","Hajimemashite."]],"checked_by":""},{"id":"watashi-wa","ja":"わたしはサムです。","kana":"わたしはサムです。","romaji":"Watashi wa Samu desu.","en":"I am Sam. (put your own name in place of Sam)","parts":[["わたしは","Watashi wa"],["サム","Samu"],["です。","desu."]],"checked_by":""},{"id":"amerika-kara","ja":"アメリカから来ました。","kana":"アメリカからきました。","romaji":"Amerika kara kimashita.","en":"I came from America.","parts":[["アメリカから","Amerika kara"],["来ました。","kimashita."]],"checked_by":""},{"id":"onamae","ja":"お名前は何ですか。","kana":"おなまえはなんですか。","romaji":"Onamae wa nan desu ka.","en":"What is your name?","parts":[["お名前は","Onamae wa"],["何ですか。","nan desu ka."]],"checked_by":""},{"id":"yoroshiku","ja":"よろしくお願いします。","kana":"よろしくおねがいします。","romaji":"Yoroshiku onegai shimasu.","en":"I am glad to know you. (said after introducing yourself)","parts":[["よろしく","Yoroshiku"],["お願いします。","onegai shimasu."]],"checked_by":""}],"verses":[]},{"id":"open","title":{"en":"Starting a conversation about faith","ja":"信仰の話を始める"},"goal":{"en":"Say that you are a Christian, and ask gentle questions about church, the Bible and God.","ja":"自分がクリスチャンだと伝え、教会・聖書・神さまについてやさしくたずねる。"},"note":{"en":"Fewer than one in a hundred people in Japan go to church, and many have never met a Christian. Asking a question and listening first is usually better than a long explanation. 神 (kami) can mean any god or spirit, so Christians often say 神さま (kami-sama) and explain who they mean.","ja":"日本で教会に通う人は百人に一人もいません。クリスチャンに会ったことがない人も多くいます。長く説明するより、まず質問して聞くほうがよいことが多いです。「神」はどの神や霊のことも指せるので、クリスチャンはよく「神さま」と言い、どの神のことか説明します。"},"phrases":[{"id":"kurisuchan","ja":"わたしはクリスチャンです。","kana":"わたしはクリスチャンです。","romaji":"Watashi wa kurisuchan desu.","en":"I am a Christian.","parts":[["わたしは","Watashi wa"],["クリスチャン","kurisuchan"],["です。","desu."]],"checked_by":""},{"id":"maishuu","ja":"毎週、教会に行っています。","kana":"まいしゅう、きょうかいにいっています。","romaji":"Maishuu, kyoukai ni itte imasu.","en":"I go to church every week.","parts":[["毎週、","Maishuu,"],["教会に","kyoukai ni"],["行っています。","itte imasu."]],"checked_by":""},{"id":"kyoukai-koto","ja":"教会に行ったことがありますか。","kana":"きょうかいにいったことがありますか。","romaji":"Kyoukai ni itta koto ga arimasu ka.","en":"Have you ever been to a church?","parts":[["教会に","Kyoukai ni"],["行ったことが","itta koto ga"],["ありますか。","arimasu ka."]],"checked_by":""},{"id":"seisho-koto","ja":"聖書を読んだことがありますか。","kana":"せいしょをよんだことがありますか。","romaji":"Seisho o yonda koto ga arimasu ka.","en":"Have you ever read the Bible?","parts":[["聖書を","Seisho o"],["読んだことが","yonda koto ga"],["ありますか。","arimasu ka."]],"checked_by":""},{"id":"dou-omoimasu","ja":"神さまについて、どう思いますか。","kana":"かみさまについて、どうおもいますか。","romaji":"Kamisama ni tsuite, dou omoimasu ka.","en":"What do you think about God?","parts":[["神さまについて、","Kamisama ni tsuite,"],["どう","dou"],["思いますか。","omoimasu ka."]],"checked_by":""},{"id":"hanashi","ja":"わたしの話を少ししてもいいですか。","kana":"わたしのはなしをすこししてもいいですか。","romaji":"Watashi no hanashi o sukoshi shite mo ii desu ka.","en":"May I tell you a little of my story?","parts":[["わたしの話を","Watashi no hanashi o"],["少し","sukoshi"],["してもいいですか。","shite mo ii desu ka."]],"checked_by":""}],"verses":[]},{"id":"questions","title":{"en":"Questions people ask","ja":"よく聞かれる質問"},"goal":{"en":"Answer simply who God is and who Jesus is, and say it is fine not to know everything.","ja":"神さまはだれか、イエスさまはだれかを簡単に答え、全部知らなくてもいいと伝える。"},"note":{"en":"\"I am still learning too\" and \"Let's look in the Bible together\" are honest answers to a hard question. They keep the conversation open, and they point to the Bible rather than to you.","ja":"「わたしもまだ学んでいます」「一緒に聖書で調べてみませんか」は、難しい質問への正直な答えです。会話を続けることができ、自分ではなく聖書を指し示します。"},"phrases":[{"id":"kamisama-dare","ja":"神さまはだれですか。","kana":"かみさまはだれですか。","romaji":"Kamisama wa dare desu ka.","en":"Who is God?","parts":[["神さまは","Kamisama wa"],["だれですか。","dare desu ka."]],"checked_by":""},{"id":"tsukutta-kata","ja":"神さまは、すべてを造った方です。","kana":"かみさまは、すべてをつくったかたです。","romaji":"Kamisama wa, subete o tsukutta kata desu.","en":"God is the one who made everything.","parts":[["神さまは、","Kamisama wa,"],["すべてを","subete o"],["造った方です。","tsukutta kata desu."]],"checked_by":""},{"id":"iesu-dare","ja":"イエスさまはだれですか。","kana":"イエスさまはだれですか。","romaji":"Iesusama wa dare desu ka.","en":"Who is Jesus?","parts":[["イエスさまは","Iesusama wa"],["だれですか。","dare desu ka."]],"checked_by":""},{"id":"kami-no-ko","ja":"イエスさまは神の子です。","kana":"イエスさまはかみのこです。","romaji":"Iesusama wa kami no ko desu.","en":"Jesus is the Son of God.","parts":[["イエスさまは","Iesusama wa"],["神の子","kami no ko"],["です。","desu."]],"checked_by":""},{"id":"mada-manande","ja":"わたしもまだ学んでいます。","kana":"わたしもまだまなんでいます。","romaji":"Watashi mo mada manande imasu.","en":"I am still learning too.","parts":[["わたしも","Watashi mo"],["まだ","mada"],["学んでいます。","manande imasu."]],"checked_by":""},{"id":"issho-ni","ja":"一緒に聖書で調べてみませんか。","kana":"いっしょにせいしょでしらべてみませんか。","romaji":"Issho ni seisho de shirabete mimasen ka.","en":"Shall we look it up in the Bible together?","parts":[["一緒に","Issho ni"],["聖書で","seisho de"],["調べてみませんか。","shirabete mimasen ka."]],"checked_by":""}],"verses":["Gen.1.1"]},{"id":"good-news","title":{"en":"The good news","ja":"福音（よい知らせ）"},"goal":{"en":"Say in short sentences that God loves us, that Jesus died for our sins and rose again, and that whoever believes has eternal life.","ja":"神さまがわたしたちを愛していること、イエスさまが罪のために死んでよみがえったこと、信じる人は永遠のいのちを得ることを短い文で言う。"},"note":{"en":"Read the notes under each verse. 罪 (tsumi, sin) sounds like \"crime\" to many Japanese listeners, so say what you mean by it: turning away from the God who made us.","ja":"各聖句の下の説明を読んでください。「罪」は多くの日本人に「犯罪」と聞こえるので、「造り主である神から離れること」と意味を説明しましょう。"},"phrases":[{"id":"aishite-imasu","ja":"神さまはあなたを愛しています。","kana":"かみさまはあなたをあいしています。","romaji":"Kamisama wa anata o aishite imasu.","en":"God loves you.","parts":[["神さまは","Kamisama wa"],["あなたを","anata o"],["愛しています。","aishite imasu."]],"checked_by":""},{"id":"juujika","ja":"イエスさまは、わたしたちの罪のために十字架で死にました。","kana":"イエスさまは、わたしたちのつみのためにじゅうじかでしにました。","romaji":"Iesusama wa, watashitachi no tsumi no tame ni juujika de shinimashita.","en":"Jesus died on the cross for our sins.","parts":[["イエスさまは、","Iesusama wa,"],["わたしたちの罪のために","watashitachi no tsumi no tame ni"],["十字架で","juujika de"],["死にました。","shinimashita."]],"checked_by":""},{"id":"yomigaeri","ja":"そして、三日目によみがえりました。","kana":"そして、みっかめによみがえりました。","romaji":"Soshite, mikkame ni yomigaerimashita.","en":"And on the third day he rose again.","parts":[["そして、","Soshite,"],["三日目に","mikkame ni"],["よみがえりました。","yomigaerimashita."]],"checked_by":""},{"id":"eien","ja":"信じる人は、永遠のいのちを得ます。","kana":"しんじるひとは、えいえんのいのちをえます。","romaji":"Shinjiru hito wa, eien no inochi o emasu.","en":"Whoever believes receives eternal life.","parts":[["信じる人は、","Shinjiru hito wa,"],["永遠のいのちを","eien no inochi o"],["得ます。","emasu."]],"checked_by":""}],"verses":["Jhn.3.16","Rom.6.23"]},{"id":"pray","title":{"en":"Praying together, and next time","ja":"一緒に祈る、また会う"},"goal":{"en":"Offer to pray, ask what to pray for, pray a short prayer, and ask to meet again.","ja":"祈ってもいいかたずね、何を祈ってほしいか聞き、短く祈り、また会う約束をする。"},"note":{"en":"Many people in Japan are glad to be prayed for, even if they do not believe. Always ask first, keep it short, and pray for what they told you.","ja":"信仰を持っていなくても、祈ってもらうことを喜ぶ日本人は多くいます。必ず先にたずね、短く、相手が話してくれたことのために祈りましょう。"},"phrases":[{"id":"inotte-mo","ja":"あなたのために祈ってもいいですか。","kana":"あなたのためにいのってもいいですか。","romaji":"Anata no tame ni inotte mo ii desu ka.","en":"May I pray for you?","parts":[["あなたのために","Anata no tame ni"],["祈っても","inotte mo"],["いいですか。","ii desu ka."]],"checked_by":""},{"id":"hoshii-koto","ja":"何か祈ってほしいことはありますか。","kana":"なにかいのってほしいことはありますか。","romaji":"Nanika inotte hoshii koto wa arimasu ka.","en":"Is there anything you would like me to pray for?","parts":[["何か","Nanika"],["祈ってほしいことは","inotte hoshii koto wa"],["ありますか。","arimasu ka."]],"checked_by":""},{"id":"ten-no","ja":"天のお父さま、","kana":"てんのおとうさま、","romaji":"Ten no otousama,","en":"Father in heaven, (how a prayer often begins)","parts":[["天の","Ten no"],["お父さま、","otousama,"]],"checked_by":""},{"id":"amen","ja":"イエスさまのお名前で祈ります。アーメン。","kana":"イエスさまのおなまえでいのります。アーメン。","romaji":"Iesusama no onamae de inorimasu. Aamen.","en":"I pray in the name of Jesus. Amen.","parts":[["イエスさまの","Iesusama no"],["お名前で","onamae de"],["祈ります。","inorimasu."],["アーメン。","Aamen."]],"checked_by":""},{"id":"mata","ja":"また会えますか。","kana":"またあえますか。","romaji":"Mata aemasu ka.","en":"Can we meet again?","parts":[["また","Mata"],["会えますか。","aemasu ka."]],"checked_by":""},{"id":"arigatou","ja":"今日はありがとうございました。","kana":"きょうはありがとうございました。","romaji":"Kyou wa arigatou gozaimashita.","en":"Thank you for today.","parts":[["今日は","Kyou wa"],["ありがとうございました。","arigatou gozaimashita."]],"checked_by":""}],"verses":["Mat.6.9"]}]}</script>
-<script id="gj-cards" type="application/json">{"cards":[{"ref":"Gen.1.1","checked_by":"Kentaro Vadney","pieces":[{"ja":"はじめに","yomi":"はじめに","en":"In the beginning","o":[1]},{"ja":"神は","yomi":"かみは","en":"God","o":[3]},{"ja":"天と","yomi":"てんと","en":"heaven and","o":[5]},{"ja":"地とを","yomi":"ちとを","en":"earth","o":[7]},{"ja":"創造された。","yomi":"そうぞうされた","en":"created.","o":[2]}],"words":[{"ja":"神","yomi":"かみ","en":"God"},{"ja":"天","yomi":"てん","en":"heaven, the heavens"},{"ja":"地","yomi":"ち","en":"earth, the ground"},{"ja":"創造","yomi":"そうぞう","en":"creation, to create"},{"ja":"聖書","yomi":"せいしょ","en":"the Bible"}],"hear":{"en":"In everyday Japanese, 神 (かみ) can be any god or spirit. The Bible uses the same word for the one God who made everything. Genesis 1:1 tells the reader which God is meant.","ja":"ふだんの日本語では、神（かみ）はどんな神や霊にも使われます。聖書は同じ言葉を、すべてを造られたただひとりの神に使います。創世記1章1節は、どの神のことかを読む人に伝えます。"}},{"ref":"Rom.6.23","checked_by":"Kentaro Vadney","pieces":[{"ja":"罪の","yomi":"つみの","en":"sin's","o":[5]},{"ja":"支払う","yomi":"しはらう","en":"that it pays","o":[]},{"ja":"報酬は","yomi":"ほうしゅうは","en":"wages","o":[3]},{"ja":"死である。","yomi":"しである","en":"is death.","o":[6]},{"ja":"しかし","yomi":"しかし","en":"But","o":[8]},{"ja":"神の","yomi":"かみの","en":"God's","o":[11]},{"ja":"賜物は、","yomi":"たまものは","en":"gift is","o":[9]},{"ja":"わたしたちの","yomi":"わたしたちの","en":"our","o":[19]},{"ja":"主","yomi":"しゅ","en":"Lord","o":[18]},{"ja":"キリスト・イエスにおける","yomi":"キリスト・イエスにおける","en":"in Christ Jesus","o":[14,15,16]},{"ja":"永遠の","yomi":"えいえんの","en":"eternal","o":[13]},{"ja":"いのちである。","yomi":"いのちである","en":"life.","o":[12]}],"words":[{"ja":"罪","yomi":"つみ","en":"sin"},{"ja":"死","yomi":"し","en":"death"},{"ja":"賜物","yomi":"たまもの","en":"a gift, freely given"},{"ja":"主","yomi":"しゅ","en":"the Lord"},{"ja":"永遠","yomi":"えいえん","en":"eternal, forever"}],"hear":{"en":"In everyday Japanese, 罪 (つみ) is the word for a crime. \"You are a sinner\" can sound like \"you are a criminal\". The Bible means more: turning away from the God who made us.","ja":"ふだんの日本語では、罪（つみ）は犯罪を指す言葉です。「あなたは罪人です」は「あなたは犯罪者です」と聞こえることがあります。聖書の言う罪はもっと広く、造り主である神から離れることです。"}},{"ref":"Jhn.3.16","checked_by":"Kentaro Vadney","yomi_differs":[{"piece":1,"source":"そのひとりこを","why":"The source file gives 子 the reading こ on its own; the word ひとり子 is read ひとりご."}],"pieces":[{"ja":"神は","yomi":"かみは","en":"God","o":[5]},{"ja":"そのひとり子を","yomi":"そのひとりごを","en":"His only Son","o":[13,10]},{"ja":"賜わったほどに、","yomi":"たまわったほどに","en":"gave, so much","o":[14,1]},{"ja":"この世を","yomi":"このよを","en":"this world","o":[7]},{"ja":"愛して下さった。","yomi":"あいしてくださった","en":"He loved.","o":[3]},{"ja":"それは","yomi":"それは","en":"This is so that","o":[15]},{"ja":"御子を","yomi":"みこを","en":"in the Son","o":[20]},{"ja":"信じる者が","yomi":"しんじるものが","en":"those who believe","o":[18]},{"ja":"ひとりも","yomi":"ひとりも","en":"not even one","o":[16]},{"ja":"滅びないで、","yomi":"ほろびないで","en":"would perish, but","o":[21,22]},{"ja":"永遠の命を","yomi":"えいえんのいのちを","en":"eternal life","o":[26,25]},{"ja":"得るためである。","yomi":"えるためである","en":"would receive.","o":[24]}],"words":[{"ja":"愛","yomi":"あい","en":"love"},{"ja":"世","yomi":"よ","en":"the world"},{"ja":"御子","yomi":"みこ","en":"the Son"},{"ja":"信じる","yomi":"しんじる","en":"to believe"},{"ja":"命","yomi":"いのち","en":"life"}],"hear":{"en":"御 (み) is a mark of honor in front of a word. In the Bible it often marks what belongs to God: 御子 (みこ) His Son, 御名 (みな) His name, みことば His word.","ja":"御（み）は、言葉の前に付ける敬いのしるしです。聖書では、神のものを表すことがよくあります。御子（みこ）、御名（みな）、みことば。"}},{"ref":"Mat.6.9","checked_by":"Kentaro Vadney","pieces":[{"ja":"だから、あなたがたはこう祈りなさい、","yomi":"だから、あなたがたはこういのりなさい","en":"So then, pray like this:","o":[2,4,1,3]},{"ja":"天に","yomi":"てんに","en":"in heaven","o":[8,10]},{"ja":"います","yomi":"います","en":"who are","o":[]},{"ja":"われらの","yomi":"われらの","en":"our","o":[6]},{"ja":"父よ、","yomi":"ちちよ","en":"Father,","o":[5]},{"ja":"御名が","yomi":"みなが","en":"Your name","o":[13,14]},{"ja":"あがめられますように。","yomi":"あがめられますように","en":"may it be honored.","o":[11]}],"words":[{"ja":"祈る","yomi":"いのる","en":"to pray"},{"ja":"父","yomi":"ちち","en":"Father"},{"ja":"御名","yomi":"みな","en":"His name"},{"ja":"教会","yomi":"きょうかい","en":"church"},{"ja":"感謝","yomi":"かんしゃ","en":"thanks"}]}]}</script>
+<script id="gj-lessons" type="application/json">{"id":"gospel-japanese","language":{"code":"ja","name":{"en":"Japanese","ja":"日本語"},"listener":{"en":"a Japanese listener","ja":"日本人"},"direction":"ltr","speech":"ja-JP"},"bible":{"version":"口語訳"},"verses":[{"words":[{"text":"神","reading":"かみ","meaning":"God"},{"text":"天","reading":"てん","meaning":"heaven, the heavens"},{"text":"地","reading":"ち","meaning":"earth, the ground"},{"text":"創造","reading":"そうぞう","meaning":"creation, to create"},{"text":"聖書","reading":"せいしょ","meaning":"the Bible"}],"ref":"Gen.1.1","reference":{"en":"Genesis 1:1","ja":"創世記 1:1"},"text":"はじめに神は天と地とを創造された。","pieces":[{"text":"はじめに","reading":"はじめに","meaning":"In the beginning","pronunciation":"hajime ni"},{"text":"神は","reading":"かみは","meaning":"God","pronunciation":"kami wa"},{"text":"天と","reading":"てんと","meaning":"heaven and","pronunciation":"ten to"},{"text":"地とを","reading":"ちとを","meaning":"earth","pronunciation":"chi to o"},{"text":"創造された。","reading":"そうぞうされた","meaning":"created.","pronunciation":"souzou sareta"}],"hear":{"en":"In everyday Japanese, 神 (かみ) can be any god or spirit. The Bible uses the same word for the one God who made everything. Genesis 1:1 tells the reader which God is meant.","ja":"ふだんの日本語では、神（かみ）はどんな神や霊にも使われます。聖書は同じ言葉を、すべてを造られたただひとりの神に使います。創世記1章1節は、どの神のことかを読む人に伝えます。"}},{"words":[{"text":"愛","reading":"あい","meaning":"love"},{"text":"世","reading":"よ","meaning":"the world"},{"text":"御子","reading":"みこ","meaning":"the Son"},{"text":"信じる","reading":"しんじる","meaning":"to believe"},{"text":"命","reading":"いのち","meaning":"life"}],"ref":"Jhn.3.16","reference":{"en":"John 3:16","ja":"ヨハネによる福音書 3:16"},"text":"神はそのひとり子を賜わったほどに、この世を愛して下さった。それは御子を信じる者がひとりも滅びないで、永遠の命を得るためである。","pieces":[{"text":"神は","reading":"かみは","meaning":"God","pronunciation":"kami wa"},{"text":"そのひとり子を","reading":"そのひとりごを","meaning":"His only Son","pronunciation":"sono hitorigo o"},{"text":"賜わったほどに、","reading":"たまわったほどに","meaning":"gave, so much","pronunciation":"tamawatta hodo ni"},{"text":"この世を","reading":"このよを","meaning":"this world","pronunciation":"kono yo o"},{"text":"愛して下さった。","reading":"あいしてくださった","meaning":"He loved.","pronunciation":"aishite kudasatta"},{"text":"それは","reading":"それは","meaning":"This is so that","pronunciation":"sore wa"},{"text":"御子を","reading":"みこを","meaning":"in the Son","pronunciation":"miko o"},{"text":"信じる者が","reading":"しんじるものが","meaning":"those who believe","pronunciation":"shinjiru mono ga"},{"text":"ひとりも","reading":"ひとりも","meaning":"not even one","pronunciation":"hitori mo"},{"text":"滅びないで、","reading":"ほろびないで","meaning":"would perish, but","pronunciation":"horobinaide"},{"text":"永遠の命を","reading":"えいえんのいのちを","meaning":"eternal life","pronunciation":"eien no inochi o"},{"text":"得るためである。","reading":"えるためである","meaning":"would receive.","pronunciation":"eru tame de aru"}],"hear":{"en":"御 (み) is a mark of honor in front of a word. In the Bible it often marks what belongs to God: 御子 (みこ) His Son, 御名 (みな) His name, みことば His word.","ja":"御（み）は、言葉の前に付ける敬いのしるしです。聖書では、神のものを表すことがよくあります。御子（みこ）、御名（みな）、みことば。"}},{"words":[{"text":"罪","reading":"つみ","meaning":"sin"},{"text":"死","reading":"し","meaning":"death"},{"text":"賜物","reading":"たまもの","meaning":"a gift, freely given"},{"text":"主","reading":"しゅ","meaning":"the Lord"},{"text":"永遠","reading":"えいえん","meaning":"eternal, forever"}],"ref":"Rom.6.23","reference":{"en":"Romans 6:23","ja":"ローマ人への手紙 6:23"},"text":"罪の支払う報酬は死である。しかし神の賜物は、わたしたちの主キリスト・イエスにおける永遠のいのちである。","pieces":[{"text":"罪の","reading":"つみの","meaning":"sin's","pronunciation":"tsumi no"},{"text":"支払う","reading":"しはらう","meaning":"that it pays","pronunciation":"shiharau"},{"text":"報酬は","reading":"ほうしゅうは","meaning":"wages","pronunciation":"houshuu wa"},{"text":"死である。","reading":"しである","meaning":"is death.","pronunciation":"shi de aru"},{"text":"しかし","reading":"しかし","meaning":"But","pronunciation":"shikashi"},{"text":"神の","reading":"かみの","meaning":"God's","pronunciation":"kami no"},{"text":"賜物は、","reading":"たまものは","meaning":"gift is","pronunciation":"tamamono wa"},{"text":"わたしたちの","reading":"わたしたちの","meaning":"our","pronunciation":"watashitachi no"},{"text":"主","reading":"しゅ","meaning":"Lord","pronunciation":"shu"},{"text":"キリスト・イエスにおける","reading":"キリスト・イエスにおける","meaning":"in Christ Jesus","pronunciation":"kirisuto iesu ni okeru"},{"text":"永遠の","reading":"えいえんの","meaning":"eternal","pronunciation":"eien no"},{"text":"いのちである。","reading":"いのちである","meaning":"life.","pronunciation":"inochi de aru"}],"hear":{"en":"In everyday Japanese, 罪 (つみ) is the word for a crime. \"You are a sinner\" can sound like \"you are a criminal\". The Bible means more: turning away from the God who made us.","ja":"ふだんの日本語では、罪（つみ）は犯罪を指す言葉です。「あなたは罪人です」は「あなたは犯罪者です」と聞こえることがあります。聖書の言う罪はもっと広く、造り主である神から離れることです。"}},{"words":[{"text":"祈る","reading":"いのる","meaning":"to pray"},{"text":"父","reading":"ちち","meaning":"Father"},{"text":"御名","reading":"みな","meaning":"His name"},{"text":"教会","reading":"きょうかい","meaning":"church"},{"text":"感謝","reading":"かんしゃ","meaning":"thanks"}],"ref":"Mat.6.9","reference":{"en":"Matthew 6:9","ja":"マタイによる福音書 6:9"},"text":"だから、あなたがたはこう祈りなさい、天にいますわれらの父よ、御名があがめられますように。","pieces":[{"text":"だから、あなたがたはこう祈りなさい、","reading":"だから、あなたがたはこういのりなさい","meaning":"So then, pray like this:","pronunciation":"dakara, anatagata wa kou inorinasai"},{"text":"天に","reading":"てんに","meaning":"in heaven","pronunciation":"ten ni"},{"text":"います","reading":"います","meaning":"who are","pronunciation":"imasu"},{"text":"われらの","reading":"われらの","meaning":"our","pronunciation":"warera no"},{"text":"父よ、","reading":"ちちよ","meaning":"Father,","pronunciation":"chichi yo"},{"text":"御名が","reading":"みなが","meaning":"Your name","pronunciation":"mina ga"},{"text":"あがめられますように。","reading":"あがめられますように","meaning":"may it be honored.","pronunciation":"agameraremasu you ni"}]}],"lessons":[{"id":"hello","title":{"en":"Hello and who you are","ja":"あいさつと自己紹介"},"goal":{"en":"Greet someone, say your name and where you are from, and ask their name.","ja":"あいさつをして、名前と出身を言い、相手の名前をたずねる。"},"note":{"en":"Japanese adds さん (san) after other people's names, never after your own. Using someone's name with san is warmer than あなた (anata, \"you\"), which can sound distant or even rude to a new friend.","ja":"日本語では相手の名前に「さん」を付け、自分の名前には付けません。初対面の人に「あなた」と言うと距離を感じさせることがあるので、名前に「さん」を付けて呼ぶほうが温かく聞こえます。"},"phrases":[{"id":"konnichiwa","text":"こんにちは。","reading":"こんにちは。","pronunciation":"Konnichiwa.","meaning":"Hello.","parts":[["こんにちは。","Konnichiwa."]]},{"id":"hajimemashite","text":"はじめまして。","reading":"はじめまして。","pronunciation":"Hajimemashite.","meaning":"Nice to meet you. (said the first time you meet)","parts":[["はじめまして。","Hajimemashite."]]},{"id":"watashi-wa","text":"わたしはサムです。","reading":"わたしはサムです。","pronunciation":"Watashi wa Samu desu.","meaning":"I am Sam. (put your own name in place of Sam)","parts":[["わたしは","Watashi wa"],["サム","Samu"],["です。","desu."]]},{"id":"amerika-kara","text":"アメリカから来ました。","reading":"アメリカからきました。","pronunciation":"Amerika kara kimashita.","meaning":"I came from America.","parts":[["アメリカから","Amerika kara"],["来ました。","kimashita."]]},{"id":"onamae","text":"お名前は何ですか。","reading":"おなまえはなんですか。","pronunciation":"Onamae wa nan desu ka.","meaning":"What is your name?","parts":[["お名前は","Onamae wa"],["何ですか。","nan desu ka."]]},{"id":"yoroshiku","text":"よろしくお願いします。","reading":"よろしくおねがいします。","pronunciation":"Yoroshiku onegai shimasu.","meaning":"I am glad to know you. (said after introducing yourself)","parts":[["よろしく","Yoroshiku"],["お願いします。","onegai shimasu."]]}],"verses":[]},{"id":"open","title":{"en":"Starting a conversation about faith","ja":"信仰の話を始める"},"goal":{"en":"Say that you are a Christian, and ask gentle questions about church, the Bible and God.","ja":"自分がクリスチャンだと伝え、教会・聖書・神さまについてやさしくたずねる。"},"note":{"en":"Fewer than one in a hundred people in Japan go to church, and many have never met a Christian. Asking a question and listening first is usually better than a long explanation. 神 (kami) can mean any god or spirit, so Christians often say 神さま (kami-sama) and explain who they mean.","ja":"日本で教会に通う人は百人に一人もいません。クリスチャンに会ったことがない人も多くいます。長く説明するより、まず質問して聞くほうがよいことが多いです。「神」はどの神や霊のことも指せるので、クリスチャンはよく「神さま」と言い、どの神のことか説明します。"},"phrases":[{"id":"kurisuchan","text":"わたしはクリスチャンです。","reading":"わたしはクリスチャンです。","pronunciation":"Watashi wa kurisuchan desu.","meaning":"I am a Christian.","parts":[["わたしは","Watashi wa"],["クリスチャン","kurisuchan"],["です。","desu."]]},{"id":"maishuu","text":"毎週、教会に行っています。","reading":"まいしゅう、きょうかいにいっています。","pronunciation":"Maishuu, kyoukai ni itte imasu.","meaning":"I go to church every week.","parts":[["毎週、","Maishuu,"],["教会に","kyoukai ni"],["行っています。","itte imasu."]]},{"id":"kyoukai-koto","text":"教会に行ったことがありますか。","reading":"きょうかいにいったことがありますか。","pronunciation":"Kyoukai ni itta koto ga arimasu ka.","meaning":"Have you ever been to a church?","parts":[["教会に","Kyoukai ni"],["行ったことが","itta koto ga"],["ありますか。","arimasu ka."]]},{"id":"seisho-koto","text":"聖書を読んだことがありますか。","reading":"せいしょをよんだことがありますか。","pronunciation":"Seisho o yonda koto ga arimasu ka.","meaning":"Have you ever read the Bible?","parts":[["聖書を","Seisho o"],["読んだことが","yonda koto ga"],["ありますか。","arimasu ka."]]},{"id":"dou-omoimasu","text":"神さまについて、どう思いますか。","reading":"かみさまについて、どうおもいますか。","pronunciation":"Kamisama ni tsuite, dou omoimasu ka.","meaning":"What do you think about God?","parts":[["神さまについて、","Kamisama ni tsuite,"],["どう","dou"],["思いますか。","omoimasu ka."]]},{"id":"hanashi","text":"わたしの話を少ししてもいいですか。","reading":"わたしのはなしをすこししてもいいですか。","pronunciation":"Watashi no hanashi o sukoshi shite mo ii desu ka.","meaning":"May I tell you a little of my story?","parts":[["わたしの話を","Watashi no hanashi o"],["少し","sukoshi"],["してもいいですか。","shite mo ii desu ka."]]}],"verses":[]},{"id":"questions","title":{"en":"Questions people ask","ja":"よく聞かれる質問"},"goal":{"en":"Answer simply who God is and who Jesus is, and say it is fine not to know everything.","ja":"神さまはだれか、イエスさまはだれかを簡単に答え、全部知らなくてもいいと伝える。"},"note":{"en":"\"I am still learning too\" and \"Let's look in the Bible together\" are honest answers to a hard question. They keep the conversation open, and they point to the Bible rather than to you.","ja":"「わたしもまだ学んでいます」「一緒に聖書で調べてみませんか」は、難しい質問への正直な答えです。会話を続けることができ、自分ではなく聖書を指し示します。"},"phrases":[{"id":"kamisama-dare","text":"神さまはだれですか。","reading":"かみさまはだれですか。","pronunciation":"Kamisama wa dare desu ka.","meaning":"Who is God?","parts":[["神さまは","Kamisama wa"],["だれですか。","dare desu ka."]]},{"id":"tsukutta-kata","text":"神さまは、すべてを造った方です。","reading":"かみさまは、すべてをつくったかたです。","pronunciation":"Kamisama wa, subete o tsukutta kata desu.","meaning":"God is the one who made everything.","parts":[["神さまは、","Kamisama wa,"],["すべてを","subete o"],["造った方です。","tsukutta kata desu."]]},{"id":"iesu-dare","text":"イエスさまはだれですか。","reading":"イエスさまはだれですか。","pronunciation":"Iesusama wa dare desu ka.","meaning":"Who is Jesus?","parts":[["イエスさまは","Iesusama wa"],["だれですか。","dare desu ka."]]},{"id":"kami-no-ko","text":"イエスさまは神の子です。","reading":"イエスさまはかみのこです。","pronunciation":"Iesusama wa kami no ko desu.","meaning":"Jesus is the Son of God.","parts":[["イエスさまは","Iesusama wa"],["神の子","kami no ko"],["です。","desu."]]},{"id":"mada-manande","text":"わたしもまだ学んでいます。","reading":"わたしもまだまなんでいます。","pronunciation":"Watashi mo mada manande imasu.","meaning":"I am still learning too.","parts":[["わたしも","Watashi mo"],["まだ","mada"],["学んでいます。","manande imasu."]]},{"id":"issho-ni","text":"一緒に聖書で調べてみませんか。","reading":"いっしょにせいしょでしらべてみませんか。","pronunciation":"Issho ni seisho de shirabete mimasen ka.","meaning":"Shall we look it up in the Bible together?","parts":[["一緒に","Issho ni"],["聖書で","seisho de"],["調べてみませんか。","shirabete mimasen ka."]]}],"verses":["Gen.1.1"]},{"id":"good-news","title":{"en":"The good news","ja":"福音（よい知らせ）"},"goal":{"en":"Say in short sentences that God loves us, that Jesus died for our sins and rose again, and that whoever believes has eternal life.","ja":"神さまがわたしたちを愛していること、イエスさまが罪のために死んでよみがえったこと、信じる人は永遠のいのちを得ることを短い文で言う。"},"note":{"en":"Read the notes under each verse. 罪 (tsumi, sin) sounds like \"crime\" to many Japanese listeners, so say what you mean by it: turning away from the God who made us.","ja":"各聖句の下の説明を読んでください。「罪」は多くの日本人に「犯罪」と聞こえるので、「造り主である神から離れること」と意味を説明しましょう。"},"phrases":[{"id":"aishite-imasu","text":"神さまはあなたを愛しています。","reading":"かみさまはあなたをあいしています。","pronunciation":"Kamisama wa anata o aishite imasu.","meaning":"God loves you.","parts":[["神さまは","Kamisama wa"],["あなたを","anata o"],["愛しています。","aishite imasu."]]},{"id":"juujika","text":"イエスさまは、わたしたちの罪のために十字架で死にました。","reading":"イエスさまは、わたしたちのつみのためにじゅうじかでしにました。","pronunciation":"Iesusama wa, watashitachi no tsumi no tame ni juujika de shinimashita.","meaning":"Jesus died on the cross for our sins.","parts":[["イエスさまは、","Iesusama wa,"],["わたしたちの罪のために","watashitachi no tsumi no tame ni"],["十字架で","juujika de"],["死にました。","shinimashita."]]},{"id":"yomigaeri","text":"そして、三日目によみがえりました。","reading":"そして、みっかめによみがえりました。","pronunciation":"Soshite, mikkame ni yomigaerimashita.","meaning":"And on the third day he rose again.","parts":[["そして、","Soshite,"],["三日目に","mikkame ni"],["よみがえりました。","yomigaerimashita."]]},{"id":"eien","text":"信じる人は、永遠のいのちを得ます。","reading":"しんじるひとは、えいえんのいのちをえます。","pronunciation":"Shinjiru hito wa, eien no inochi o emasu.","meaning":"Whoever believes receives eternal life.","parts":[["信じる人は、","Shinjiru hito wa,"],["永遠のいのちを","eien no inochi o"],["得ます。","emasu."]]}],"verses":["Jhn.3.16","Rom.6.23"]},{"id":"pray","title":{"en":"Praying together, and next time","ja":"一緒に祈る、また会う"},"goal":{"en":"Offer to pray, ask what to pray for, pray a short prayer, and ask to meet again.","ja":"祈ってもいいかたずね、何を祈ってほしいか聞き、短く祈り、また会う約束をする。"},"note":{"en":"Many people in Japan are glad to be prayed for, even if they do not believe. Always ask first, keep it short, and pray for what they told you.","ja":"信仰を持っていなくても、祈ってもらうことを喜ぶ日本人は多くいます。必ず先にたずね、短く、相手が話してくれたことのために祈りましょう。"},"phrases":[{"id":"inotte-mo","text":"あなたのために祈ってもいいですか。","reading":"あなたのためにいのってもいいですか。","pronunciation":"Anata no tame ni inotte mo ii desu ka.","meaning":"May I pray for you?","parts":[["あなたのために","Anata no tame ni"],["祈っても","inotte mo"],["いいですか。","ii desu ka."]]},{"id":"hoshii-koto","text":"何か祈ってほしいことはありますか。","reading":"なにかいのってほしいことはありますか。","pronunciation":"Nanika inotte hoshii koto wa arimasu ka.","meaning":"Is there anything you would like me to pray for?","parts":[["何か","Nanika"],["祈ってほしいことは","inotte hoshii koto wa"],["ありますか。","arimasu ka."]]},{"id":"ten-no","text":"天のお父さま、","reading":"てんのおとうさま、","pronunciation":"Ten no otousama,","meaning":"Father in heaven, (how a prayer often begins)","parts":[["天の","Ten no"],["お父さま、","otousama,"]]},{"id":"amen","text":"イエスさまのお名前で祈ります。アーメン。","reading":"イエスさまのおなまえでいのります。アーメン。","pronunciation":"Iesusama no onamae de inorimasu. Aamen.","meaning":"I pray in the name of Jesus. Amen.","parts":[["イエスさまの","Iesusama no"],["お名前で","onamae de"],["祈ります。","inorimasu."],["アーメン。","Aamen."]]},{"id":"mata","text":"また会えますか。","reading":"またあえますか。","pronunciation":"Mata aemasu ka.","meaning":"Can we meet again?","parts":[["また","Mata"],["会えますか。","aemasu ka."]]},{"id":"arigatou","text":"今日はありがとうございました。","reading":"きょうはありがとうございました。","pronunciation":"Kyou wa arigatou gozaimashita.","meaning":"Thank you for today.","parts":[["今日は","Kyou wa"],["ありがとうございました。","arigatou gozaimashita."]]}],"verses":["Mat.6.9"]}]}</script>
 <script src="./wanakana.min.js"></script>
+<script>
+/* Romaji for the single words of a verse card. Only for one word at a time: a reading has no word breaks, so WanaKana cannot
+   put in spaces or tell the particle は (wa) from the syllable は (ha). The pieces of a verse have theirs in lessons.json. */
+window.gjPronounce = function (yomi) { return window.wanakana ? window.wanakana.toRomaji(yomi) : ''; };
+</script>
 <script>
 (function () {
   'use strict';
   var root = document.documentElement, JA = root.classList.contains('owsja');
   var DATA = JSON.parse(document.getElementById('gj-lessons').textContent);
-  var CARDS = {};
-  JSON.parse(document.getElementById('gj-cards').textContent).cards.forEach(function (c) { CARDS[c.ref] = c; });
-  var REF = { 'Gen.1.1': ['Genesis 1:1', '創世記 1:1'], 'Jhn.3.16': ['John 3:16', 'ヨハネによる福音書 3:16'],
-              'Rom.6.23': ['Romans 6:23', 'ローマ人への手紙 6:23'], 'Mat.6.9': ['Matthew 6:9', 'マタイによる福音書 6:9'] };
+  var LNG = DATA.language, N = LNG.name, VERSES = {};
+  DATA.verses.forEach(function (v) { VERSES[v.ref] = v; });
+  var TL = ' lang="' + LNG.code + '"' + (LNG.direction === 'rtl' ? ' dir="rtl"' : ''), DIR = LNG.direction === 'rtl' ? ' dir="rtl"' : '';
   var S = {
     lesson: ['Lesson', '第'], lessonSuf: ['', '課'], start: ['Start', '始める'], again: ['Practice again', 'もう一度練習する'],
     done: ['Done', '完了'], phrases: ['phrases', 'フレーズ'], verse: ['verse', '聖句'], verses: ['verses', '聖句'],
     learn: ['Learn', '覚える'], quiz: ['Practice', '練習'], next: ['Next', '次へ'], check: ['Check', '確かめる'],
     cont: ['Continue', '続ける'], back: ['All lessons', 'レッスン一覧'], listen: ['Listen', '聞く'], slow: ['Slowly', 'ゆっくり'],
-    meaning: ['What does this mean?', 'これはどういう意味ですか？'], say: ['How do you say this in Japanese?', '日本語でどう言いますか？'],
+    meaning: ['What does this mean?', 'これはどういう意味ですか？'], say: ['How do you say this in ' + N.en + '?', N.ja + 'でどう言いますか？'],
     hearQ: ['Listen. What does it mean?', '聞いて、意味を選んでください。'], order: ['Put the parts in order.', '正しい順に並べてください。'],
     right: ['Right.', '正解です。'], wrong: ['Not quite. The answer:', '惜しい。正解は：'],
     finished: ['Lesson finished', 'レッスン完了'], review: ['Review', '復習'],
     reviewDue: ['Review what is due today', '今日の復習をする'], noneDue: ['Nothing is due for review today. Come back tomorrow, or do a lesson again.', '今日復習するものはありません。明日また来るか、レッスンをもう一度どうぞ。'],
     dueN: [' to review today', ' 個が今日の復習です'], goal: ['Goal: ', '目標：'], note: ['Good to know', '知っておきたいこと'],
-    hearTitle: ['What a Japanese listener hears', '日本人にはどう聞こえるか'], words: ['Words in this verse', 'この聖句のことば'],
+    hearTitle: ['What ' + LNG.listener.en + ' hears', LNG.listener.ja + 'にはどう聞こえるか'], words: ['Words in this verse', 'この聖句のことば'],
     first: ['Start with lesson 1. Each lesson takes about five minutes: first learn the phrases, then practise them.', '第1課から始めてください。1課は約5分です。まずフレーズを覚え、それから練習します。'],
-    noVoice: ['No Japanese voice was found on this device, so the Listen buttons are off. Most phones and computers can add one in their speech settings.', 'この端末には日本語の読み上げ音声が見つからないので、「聞く」ボタンは使えません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
+    noVoice: ['No ' + N.en + ' voice was found on this device, so the Listen buttons are off. Most phones and computers can add one in their speech settings.', 'この端末には' + N.ja + 'の読み上げ音声が見つからないので、「聞く」ボタンは使えません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
     clear: ['Clear', 'やり直す'], score: ['correct the first time', '問を一度で正解']
   };
   function T(k) { return S[k][JA ? 1 : 0]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  /* romaji for a verse piece: WanaKana on the checked reading; a particle at the end of a piece is written as it sounds */
-  var PARTICLE = { 'は': 'wa', 'を': 'o', 'へ': 'e', 'が': 'ga', 'の': 'no', 'に': 'ni', 'も': 'mo', 'で': 'de' };
-  function romaji(yomi, ja) {
-    var wk = window.wanakana, y = yomi.replace(/・/g, ' ');
-    if (!wk) return '';
-    /* a particle written in kana right after kanji or katakana (神は, 者が) is its own word: kami wa, mono ga */
-    var t = (ja || '').replace(/[、。，．,.\s]+$/, ''), last = t.slice(-1), before = t.slice(-2, -1);
-    if (PARTICLE[last] && y.slice(-1) === last && (wk.isKanji(before) || wk.isKatakana(before))) return wk.toRomaji(y.slice(0, -1)) + ' ' + PARTICLE[last];
-    var r = wk.toRomaji(y);
-    if (/は$/.test(y)) r = r.replace(/ha$/, 'wa'); else if (/を$/.test(y)) r = r.replace(/wo$/, 'o'); else if (/へ$/.test(y)) r = r.replace(/he$/, 'e');
-    return r;
-  }
+  /* the pronunciation of a verse piece or word: written in the pack, or made by the pack's own helper (pronounce) */
+  function pron(x) { return x.pronunciation || (window.gjPronounce ? window.gjPronounce(x.reading) : ''); }
 
   /* ---------- items: every phrase, and the five words of each verse card ---------- */
   var ITEMS = {}, LESSON_ITEMS = {};
   DATA.lessons.forEach(function (L) {
     var ids = [];
-    L.phrases.forEach(function (p) { ITEMS[p.id] = { id: p.id, ja: p.ja, kana: p.kana, romaji: p.romaji, en: p.en, parts: p.parts, lesson: L.id }; ids.push(p.id); });
+    L.phrases.forEach(function (p) { ITEMS[p.id] = { id: p.id, text: p.text, reading: p.reading, pron: p.pronunciation, en: p.meaning, parts: p.parts, lesson: L.id }; ids.push(p.id); });
     L.verses.forEach(function (ref) {
-      (CARDS[ref] ? CARDS[ref].words : []).forEach(function (w) {
-        var id = ref + ':' + w.ja;
-        ITEMS[id] = { id: id, ja: w.ja, kana: w.yomi, romaji: romaji(w.yomi), en: w.en, parts: null, lesson: L.id, ref: ref };
+      (VERSES[ref] ? VERSES[ref].words : []).forEach(function (w) {
+        var id = ref + ':' + w.text;
+        ITEMS[id] = { id: id, text: w.text, reading: w.reading, pron: pron(w), en: w.meaning, parts: null, lesson: L.id, ref: ref };
         ids.push(id);
       });
     });
@@ -554,7 +551,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   });
 
   /* ---------- progress, on this device only. Review gaps follow the ladder of Verse Mastery (src/srs.js, MIT) ---------- */
-  var KEY = 'ows-gospel-japanese', DAY = 86400000, LADDER = [1, 2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 180, 365];
+  var KEY = 'ows-' + DATA.id, DAY = 86400000, LADDER = [1, 2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 180, 365];
   var P = { done: {}, items: {} };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.items) P = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
@@ -566,32 +563,34 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   }
   function due() { var now = Date.now(); return Object.keys(P.items).filter(function (id) { return ITEMS[id] && P.items[id].due <= now; }); }
 
-  /* ---------- romaji switch (kept on this device) ---------- */
-  var box = document.getElementById('gj-romaji');
+  /* ---------- pronunciation switch (kept on this device) ---------- */
+  var box = document.getElementById('gj-romaji') || document.createElement('input');  /* no switch when the pack has no pronunciation line */
   try { if (localStorage.getItem(KEY + '-romaji') === 'off') box.checked = false; } catch (e) {}
   function romajiView() { root.classList.toggle('gj-noromaji', !box.checked); }
   box.addEventListener('change', function () { romajiView(); try { localStorage.setItem(KEY + '-romaji', box.checked ? 'on' : 'off'); } catch (e) {} });
   romajiView();
 
-  /* ---------- the device's own Japanese voice (Web Speech API); the page works without one ---------- */
-  var voice = null, synth = window.speechSynthesis;
+  /* ---------- the device's own voice for this language (Web Speech API); the page works without one, and a pack can have none (speech: "") ---------- */
+  var voice = null, synth = window.speechSynthesis, VOICE = new RegExp('^' + LNG.speech.split('-')[0] + '(-|_|$)', 'i');
   function pickVoice() {
     if (!synth) return;
-    var vs = synth.getVoices().filter(function (v) { return /^ja(-|_|$)/i.test(v.lang); });
+    var vs = synth.getVoices().filter(function (v) { return VOICE.test(v.lang); });
     voice = vs.filter(function (v) { return v.localService; })[0] || vs[0] || null;
     document.getElementById('gj-voice-note').textContent = voice || !synth.getVoices().length ? '' : T('noVoice');
     root.classList.toggle('gj-novoice', !voice);
     [].forEach.call(document.querySelectorAll('[data-say]'), function (b) { b.disabled = !voice; });
   }
-  if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); setTimeout(function () { if (!voice) { pickVoice(); if (!voice) document.getElementById('gj-voice-note').textContent = T('noVoice'); } }, 1500); }
+  if (!LNG.speech) synth = null;
+  else if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); setTimeout(function () { if (!voice) { pickVoice(); if (!voice) document.getElementById('gj-voice-note').textContent = T('noVoice'); } }, 1500); }
   else document.getElementById('gj-voice-note').textContent = T('noVoice');
   function speak(text, slow) {
     if (!synth || !voice) return;
     synth.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.voice = voice; u.rate = slow ? 0.6 : 0.9;
+    var u = new SpeechSynthesisUtterance(text); u.lang = LNG.speech; u.voice = voice; u.rate = slow ? 0.6 : 0.9;
     synth.speak(u);
   }
   function sayButtons(text) {
+    if (!LNG.speech) return '';
     var d = esc(text);
     return '<div class="gj-say"><button type="button" class="ows-btn" data-say="' + d + '"' + (voice ? '' : ' disabled') + '>' + T('listen') + '</button>' +
            '<button type="button" class="ows-btn" data-say="' + d + '" data-slow="1"' + (voice ? '' : ' disabled') + '>' + T('slow') + '</button></div>';
@@ -628,26 +627,30 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   }
 
   /* ---------- learn: one phrase or verse at a time ---------- */
+  function target(it) {  /* the phrase, its reading in another script if it has one, its pronunciation if it has one */
+    return '<p class="gj-ja"' + TL + '>' + esc(it.text) + '</p>' +
+           (it.reading && it.reading !== it.text ? '<p class="gj-kana"' + TL + '>' + esc(it.reading) + '</p>' : '') +
+           (it.pron ? '<p class="gj-romaji">' + esc(it.pron) + '</p>' : '');
+  }
   function phraseCard(it) {
-    return '<div class="gj-card"><p class="gj-ja" lang="ja">' + esc(it.ja) + '</p>' +
-           (it.kana !== it.ja ? '<p class="gj-kana" lang="ja">' + esc(it.kana) + '</p>' : '') +
-           '<p class="gj-romaji">' + esc(it.romaji) + '</p><p class="gj-en" lang="en">' + esc(it.en) + '</p>' + sayButtons(it.ja) + '</div>';
+    return '<div class="gj-card">' + target(it) + '<p class="gj-en" lang="en">' + esc(it.en) + '</p>' + sayButtons(it.text) + '</div>';
   }
   function verseCard(ref) {
-    var c = CARDS[ref], text = c.pieces.map(function (p) { return p.ja; }).join('');
-    var h = '<div class="gj-card gj-verse"><p><span class="ows-label ows-label-scripture">' + esc(REF[ref][JA ? 1 : 0]) + '</span> <span class="gj-muted">口語訳</span></p>' +
-            '<p class="gj-ja" lang="ja">' + esc(text) + '</p>' + sayButtons(text) + '<ul class="gj-pieces">';
+    var c = VERSES[ref], text = c.text;
+    var h = '<div class="gj-card gj-verse"><p><span class="ows-label ows-label-scripture">' + esc(c.reference[JA ? 'ja' : 'en']) + '</span> <span class="gj-muted">' + esc(DATA.bible.version) + '</span></p>' +
+            '<p class="gj-ja"' + TL + '>' + esc(text) + '</p>' + sayButtons(text) + '<ul class="gj-pieces">';
     c.pieces.forEach(function (p) {
-      h += '<li><span class="p-ja" lang="ja">' + esc(p.ja) + '</span><span class="p-en" lang="en">' + esc(p.en) + '</span><span class="p-r">' + esc(romaji(p.yomi, p.ja)) + '</span></li>';
+      h += '<li><span class="p-ja"' + TL + '>' + esc(p.text) + '</span><span class="p-en" lang="en">' + esc(p.meaning) + '</span><span class="p-r">' + esc(pron(p)) + '</span></li>';
     });
-    h += '</ul><div class="gj-hear"><p><b>' + T('hearTitle') + '</b></p><p' + (JA ? ' lang="ja"' : '') + '>' + esc(c.hear[JA ? 'ja' : 'en']) + '</p></div>';
+    h += '</ul>';
+    if (c.hear) h += '<div class="gj-hear"><p><b>' + T('hearTitle') + '</b></p><p' + (JA ? ' lang="ja"' : '') + '>' + esc(c.hear[JA ? 'ja' : 'en']) + '</p></div>';
     h += '<h3 style="margin-top:var(--sp-4)">' + T('words') + '</h3><ul class="gj-pieces">';
-    c.words.forEach(function (w) { h += '<li><span class="p-ja" lang="ja">' + esc(w.ja) + '（' + esc(w.yomi) + '）</span><span class="p-en" lang="en">' + esc(w.en) + '</span><span class="p-r">' + esc(romaji(w.yomi)) + '</span></li>'; });
+    c.words.forEach(function (w) { h += '<li><span class="p-ja"' + TL + '>' + esc(w.text) + (w.reading ? '（' + esc(w.reading) + '）' : '') + '</span><span class="p-en" lang="en">' + esc(w.meaning) + '</span><span class="p-r">' + esc(pron(w)) + '</span></li>'; });
     return h + '</ul></div>';
   }
   function learn(lid) {
     var L = DATA.lessons.filter(function (x) { return x.id === lid; })[0], i = DATA.lessons.indexOf(L);
-    var steps = L.phrases.map(function (p) { return { p: p }; }).concat(L.verses.filter(function (r) { return CARDS[r]; }).map(function (r) { return { v: r }; }));
+    var steps = L.phrases.map(function (p) { return { p: p }; }).concat(L.verses.filter(function (r) { return VERSES[r]; }).map(function (r) { return { v: r }; }));
     var k = -1;
     function show() {
       k++;
@@ -668,7 +671,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   /* ---------- practice: four kinds of question; a miss comes back at the end ---------- */
   function others(it, n) {
-    var pool = Object.keys(ITEMS).map(function (id) { return ITEMS[id]; }).filter(function (x) { return x.id !== it.id && x.en !== it.en && x.ja !== it.ja; });
+    var pool = Object.keys(ITEMS).map(function (id) { return ITEMS[id]; }).filter(function (x) { return x.id !== it.id && x.en !== it.en && x.text !== it.text; });
     var near = shuffle(pool.filter(function (x) { return x.lesson === it.lesson; })), far = shuffle(pool.filter(function (x) { return x.lesson !== it.lesson; }));
     return near.concat(far).slice(0, n);
   }
@@ -692,8 +695,8 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
         var parts = it.parts.map(function (p, i) { return { j: p[0], r: p[1], i: i }; }), order = shuffle(parts);
         if (order.every(function (p, i) { return p.i === i; })) order.reverse();
         h += '<p class="gj-q">' + T('order') + '</p><p class="gj-en" lang="en">' + esc(it.en) + '</p>' +
-             '<div class="gj-answer" id="gj-ans" aria-label="' + (JA ? 'あなたの答え' : 'Your answer') + '"></div><div class="gj-pool" id="gj-pool">' +
-             order.map(function (p) { return '<button type="button" class="gj-tile" data-i="' + p.i + '"><span class="gj-tile-j" lang="ja">' + esc(p.j) + '</span><span class="gj-tile-r">' + esc(p.r) + '</span></button>'; }).join('') +
+             '<div class="gj-answer" id="gj-ans"' + DIR + ' aria-label="' + (JA ? 'あなたの答え' : 'Your answer') + '"></div><div class="gj-pool" id="gj-pool"' + DIR + '>' +
+             order.map(function (p) { return '<button type="button" class="gj-tile" data-i="' + p.i + '"><span class="gj-tile-j"' + TL + '>' + esc(p.j) + '</span>' + (p.r ? '<span class="gj-tile-r">' + esc(p.r) + '</span>' : '') + '</button>'; }).join('') +
              '</div><div class="ows-row"><button type="button" class="ows-btn ows-btn-main" id="gj-check" disabled>' + T('check') + '</button></div>';
         check = function () {
           var got = [].map.call(document.querySelectorAll('#gj-ans .gj-tile'), function (b) { return +b.getAttribute('data-i'); });
@@ -702,12 +705,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       } else {
         var opts = shuffle([it].concat(others(it, 3)));
         h += '<p class="gj-q">' + T(kind === 'meaning' ? 'meaning' : kind === 'say' ? 'say' : 'hearQ') + '</p>';
-        if (kind === 'meaning') h += '<div class="gj-card"><p class="gj-ja" lang="ja">' + esc(it.ja) + '</p>' + (it.kana !== it.ja ? '<p class="gj-kana" lang="ja">' + esc(it.kana) + '</p>' : '') + '<p class="gj-romaji">' + esc(it.romaji) + '</p>' + sayButtons(it.ja) + '</div>';
+        if (kind === 'meaning') h += '<div class="gj-card">' + target(it) + sayButtons(it.text) + '</div>';
         if (kind === 'say') h += '<div class="gj-card"><p class="gj-en" lang="en" style="margin:0">' + esc(it.en) + '</p></div>';
-        if (kind === 'listen') h += '<div class="gj-card">' + sayButtons(it.ja) + '</div>';
+        if (kind === 'listen') h += '<div class="gj-card">' + sayButtons(it.text) + '</div>';
         h += '<div class="gj-opts" role="group">' + opts.map(function (o) {
           return '<button type="button" class="gj-opt" aria-pressed="false" data-id="' + esc(o.id) + '">' +
-            (kind === 'say' ? '<span class="o-ja" lang="ja">' + esc(o.ja) + '</span><span class="o-r">' + esc(o.romaji) + '</span>' : '<span lang="en">' + esc(o.en) + '</span>') + '</button>';
+            (kind === 'say' ? '<span class="o-ja"' + TL + '>' + esc(o.text) + '</span>' + (o.pron ? '<span class="o-r">' + esc(o.pron) + '</span>' : '') : '<span lang="en">' + esc(o.en) + '</span>') + '</button>';
         }).join('') + '</div><div class="ows-row"><button type="button" class="ows-btn ows-btn-main" id="gj-check" disabled>' + T('check') + '</button></div>';
         check = function () { var p = app.querySelector('.gj-opt[aria-pressed="true"]'); return p && p.getAttribute('data-id') === it.id; };
       }
@@ -732,7 +735,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
             btn.disabled = false;
           });
         });
-        if (kind === 'listen') setTimeout(function () { speak(it.ja); }, 250);
+        if (kind === 'listen') setTimeout(function () { speak(it.text); }, 250);
       }
       btn.addEventListener('click', function () {
         if (btn.hasAttribute('data-done')) return next();
@@ -744,10 +747,10 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
         [].forEach.call(app.querySelectorAll('.gj-opt'), function (o) { if (o.getAttribute('data-id') === it.id) o.classList.add('is-right'); else if (o.getAttribute('aria-pressed') === 'true') o.classList.add('is-wrong'); });
         var fb = document.createElement('div');
         fb.className = 'gj-feedback ' + (ok ? 'ok' : 'no'); fb.setAttribute('role', 'status');
-        fb.innerHTML = '<p>' + T(ok ? 'right' : 'wrong') + '</p><p class="gj-ja" lang="ja" style="font-size:var(--fs-md)">' + esc(it.ja) + '</p><p class="gj-romaji">' + esc(it.romaji) + '</p><p lang="en">' + esc(it.en) + '</p>';
+        fb.innerHTML = '<p>' + T(ok ? 'right' : 'wrong') + '</p><p class="gj-ja"' + TL + ' style="font-size:var(--fs-md)">' + esc(it.text) + '</p>' + (it.pron ? '<p class="gj-romaji">' + esc(it.pron) + '</p>' : '') + '<p lang="en">' + esc(it.en) + '</p>';
         btn.parentNode.parentNode.insertBefore(fb, btn.parentNode);
         btn.textContent = T('cont'); btn.disabled = false; btn.focus();
-        if (voice) speak(it.ja);
+        if (voice) speak(it.text);
       });
       focusTop();
     }
@@ -1044,7 +1047,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-04#46", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-04#48", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

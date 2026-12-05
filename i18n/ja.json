@@ -8,7 +8,7 @@
  "blocks": {
   "Checking Bible translations, and Scripture in local languages and dialects.": "聖書の翻訳を確かめること。<1>地域のことばや方言</1>で聖書を聞けるようにすること。",
   "Free Bible study software for languages that have little of it, like our study tools in Japanese and English.": "学びの道具が少ない言語のための、無料の聖書ソフトウェア。日本語と英語の<1>学びの道具</1>は、もう使えます。",
-  "Short daily gospel lessons, like Gospel Japanese.": "福音を伝えるための、毎日の短いレッスン。<1>福音を伝える日本語</1>がその一つです。",
+  "Short daily gospel lessons, like Gospel Japanese. Here is how to write them in your language.": "福音を伝えるための、毎日の短いレッスン。<1>福音を伝える日本語</1>がその一つです。<2>あなたのことばで書く方法</2>もまとめました。",
   "Vision People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.": "<1>ビジョン</1> どの言語の人も、みことばを通してイエスに出会い、教会がその人たちを導けるようになること。日本から始めました。いまも日本のリバイバルを祈っています。",
   "Mission Together with groups like FaithTech, we help everyday Christians open up Scripture for a language, a culture, a church or one person's ministry: checking translations, dialects, study software, gospel lessons, art, and websites. What we make is free and open, and it stands beside the translations that churches trust.": "<1>ミッション</1> <2>FaithTech</2> などの団体と一緒に、普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。翻訳を確かめること、方言、学びのソフトウェア、福音のレッスン、アート、ウェブサイトなどです。作るものは無料でオープンにし、教会が信頼してきた翻訳の隣に置きます。",
   "For a language or a dialect, first read how a text is made and checked.": "言語や方言の場合は、先に<1>本文の作り方と確かめ方</1>をお読みください。",
@@ -97,6 +97,7 @@
   "The Translation Benchmark, the companion draft, measures what the system produces.": "対になる下書きの<1>翻訳ベンチマーク</1>で、このシステムが作るものを測ります。"
  },
  "text": {
+  "A new page, Gospel lessons in your language, says how to write short gospel lessons for English speakers, where Bible verses may come from, and who checks them. The Local languages page now lists Urdu, where a whole Bible that people may freely copy already exists.": "新しいページ「あなたのことばで福音のレッスンを」を加えました。英語を話す人のための短いレッスンの書き方、聖句の選び方、確かめる人をまとめています。「地域のことば」のページには、自由に写せる聖書がもう全巻あるウルドゥー語を加えました。",
   "Opening up Scripture, for any language.": "どの言語の人にも、聖書を開く。",
   "What we could make together": "一緒に作れるもの",
   "It can be any of these, in any language. We began with Japanese, so that is what you can try today.": "どの言語でも、次のどれでもかまいません。日本語から始めたので、いま試せるものは日本語が中心です。",
@@ -112,6 +113,7 @@
   "If being known for this could put you or anyone else in danger, please do not use the form or the feedback button.": "このことで名前が知られると、あなたやほかの人に危険があるかもしれない場合は、フォームも「ご意見」のボタンも使わないでください。",
   "This includes family or friends in another country. We do not have a safe way to receive such a message yet. Please do not send names, places or churches by email either.": "外国にいる家族や友人に危険がある場合も同じです。安全に受け取る方法が、まだ私たちにはありません。メールでも、名前、場所、教会名は送らないでください。",
   "We pray for a revival in Japan, and we want to help people read the Bible closely together. Japanese sites already let you search by original-language number. We are adding links from the Japanese words themselves to the Greek.": "私たちは日本のリバイバルを祈り、人々が一緒に聖書をじっくり読む助けをしたいと願っています。原語の番号で検索できる日本語のサイトは、すでにあります。私たちは、日本語の単語そのものをギリシア語に結ぶことに取り組んでいます。",
+  "In Gospel Japanese, the last verse of lesson 5 (Matthew 6:9) now opens. Until now it did not show, and the lesson went on to practice without it. The romaji under the Bible verses now has spaces between the words.": "「福音を伝える日本語」の第5課で、最後の聖句（マタイによる福音書 6:9）が開くようになりました。これまでは表示されず、そのまま練習に進んでいました。聖句のローマ字は、ことばとことばの間を空けました。",
   "The home page has a new vision and mission: opening up Scripture for any language, culture, church or ministry, with Japanese as where we began. The Join us page says how to propose a project or ask for help, and a new page, Local languages, says how a text in a dialect or another language would be made and checked.": "ホームのビジョンとミッションを新しくしました。どの言語、文化、教会、働きのためにも聖書を開くこと、日本語はその始まりであることを書いています。「参加する」のページには、企画を提案したり手伝いを頼んだりする方法を加えました。新しいページ「地域のことば」には、方言やほかの言語の本文の作り方と確かめ方を書いています。",
   "Local languages": "地域のことば",
   "What is new": "最近のお知らせ",
