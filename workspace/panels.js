@@ -7,7 +7,7 @@
   function t(k) { return WS.t(k); }
 
   Object.assign(T, {
-    greek: { en: 'Greek interlinear', ja: 'ギリシア語 逐語' },
+    greek: { en: 'Greek interlinear', ja: 'ギリシア語逐語訳' },
     parallel: { en: 'Parallel versions', ja: '対照聖書' },
     parCols: { en: 'Versions shown', ja: '表示する訳' }, parPick: { en: 'Choose versions', ja: '訳を選ぶ' }, parDiff: { en: 'Mark differences', ja: '違いに印を付ける' },
     parBase: { en: 'Marked against:', ja: '基準：' },
@@ -23,12 +23,12 @@
     rend: { en: 'How the Kougo-yaku renders it', ja: '口語訳での訳語' },
     rendOff: {
       en: 'Hidden. The Japanese renderings come from a machine alignment that no person has checked. Switch on "Unverified alignment" to see the draft.',
-      ja: '非表示です。訳語は人が確認していない機械アラインメントによるものです。「未検証アラインメント」をオンにすると下書きを表示します。'
+      ja: '非表示です。訳語は人が確認していない機械による対応づけです。「未検証の対応づけ」をオンにすると下書きを表示します。'
     },
     draftTag: { en: 'DRAFT, unverified', ja: '下書き・未検証' },
-    linkedN: { en: 'links shown', ja: '表示リンク' }, heldN: { en: 'shown unlinked', ja: '未リンク表示' },
+    linkedN: { en: 'links shown', ja: '表示中のリンク' }, heldN: { en: 'shown unlinked', ja: 'リンクなしで表示' },
     noRend: { en: 'No rendering is shown for this word.', ja: 'この語の訳語は表示しません。' },
-    export: { en: 'Export notes', ja: 'ノートを書き出す' },
+    export: { en: 'Export notes', ja: 'メモを書き出す' },
     notesHint: { en: 'Saved in this browser only. No account.', ja: 'このブラウザにのみ保存されます。アカウント不要。' }
   });
 

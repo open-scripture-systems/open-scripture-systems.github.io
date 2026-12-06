@@ -30,20 +30,20 @@ window.WS = (function () {
     a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
     display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Draft word links', ja: '語の対応（下書き）' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_read: { en: 'Furigana and romaji only in', ja: 'ふりがなとローマ字があるのは' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
-    flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
+    flag: { en: 'Unverified alignment', ja: '未検証の対応づけ' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
     banner: {
       en: 'Draft: an unverified machine alignment of the Kougo-yaku to the Greek is showing. No person has checked it. Do not quote or share it.',
-      ja: '下書き：口語訳とギリシア語の機械アラインメント（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
+      ja: '下書き：口語訳とギリシア語の機械による対応づけ（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
     },
     bannerSite: {
       en: 'Draft: the links from Japanese words to Greek words are machine work. A person has checked only a small sample. Do not rely on them or quote them; check the Greek text yourself.',
       ja: '下書き：日本語の語とギリシア語の語の対応は、機械による作業です。人が確認したのは一部の抜き取りだけです。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。'
     },
     library: { en: 'Library', ja: 'ライブラリ' }, guides: { en: 'Guides', ja: 'ガイド' },
-    notes: { en: 'Notes', ja: 'ノート' }, layouts: { en: 'Layouts', ja: 'レイアウト' },
+    notes: { en: 'Notes', ja: 'メモ' }, layouts: { en: 'Layouts', ja: 'レイアウト' },
     book: { en: 'Book', ja: '書' }, chapters: { en: 'Chapter', ja: '章' },
-    guidesSoon: { en: 'Not built yet.', ja: '未実装です。' },
+    guidesSoon: { en: 'Not built yet.', ja: 'まだありません。' },
     siteTools: { en: 'Single tools', ja: '単体ツール' }, siteHome: { en: 'Home', ja: 'ホーム' },
     L_start: { en: 'Start here', ja: 'はじめに' },
     goTo: { en: 'Go to', ja: '読む箇所' }, openHead: { en: 'Open', ja: '開く' },
@@ -59,7 +59,7 @@ window.WS = (function () {
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語句研究' },
     L_nichiei: { en: 'Japanese and English', ja: '日英対照' }, L_guided: { en: 'Guided study', ja: '学びの手引き' }, reset: { en: 'Reset this layout', ja: 'このレイアウトを初期化' },
     notFound: { en: 'Nothing found for', ja: '見つかりません：' },
-    notBuilt: { en: 'This build does not hold', ja: 'このビルドに含まれていない書です：' },
+    notBuilt: { en: 'This build does not hold', ja: 'このサイトにはまだない書です：' },
     found: { en: 'matches; showing', ja: '件。表示中：' },
     noVerse: { en: 'not in this text', ja: 'この本文にはありません' },
     seeVerse: { en: 'in', ja: '→' },
@@ -79,7 +79,7 @@ window.WS = (function () {
     u_w: { en: 'unlinked: a reviewer marked the draft link wrong', ja: '未リンク：確認者が下書きを誤りと判定' },
     unlinked: { en: 'unlinked', ja: '未リンク' },
     setHint: { en: 'Link set: panels with the same letter move together. Click for the next set (A, B, C).', ja: 'リンクセット：同じ文字のパネルは一緒に動きます。押すと次のセット（A、B、C）に替わります。' },
-    setNow: { en: '{p} now follows link set {s}.', ja: '{p}はリンクセット{s}に従います。' },
+    setNow: { en: '{p} now follows link set {s}.', ja: '{p}をリンクセット{s}に連動させました。' },
     setNone: { en: 'Pick a Bible text or the Greek panel first, then type: set B', ja: 'まず聖書本文かギリシア語のパネルを選んでから、「set B」と入力してください。' },
     inVerse: { en: 'the Japanese is in verse', ja: '訳語のある節：' },
     legend: { en: 'This chapter', ja: 'この章' },

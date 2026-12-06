@@ -18,8 +18,8 @@
     word: { en: 'Word Study', ja: '語句研究' },
     pickWord: { en: 'Click a Greek word to study it.', ja: 'ギリシア語の語をクリックしてください。' },
     /* On a phone the Greek interlinear is a tab of the top tile, often behind a Japanese text, so the hint names it and opens it. */
-    pickWordPhone: { en: 'Tap a Greek word in the Greek interlinear tab to study it.', ja: 'ギリシア語 逐語のタブで、ギリシア語の語をタップしてください。' },
-    openGreek: { en: 'Open the Greek interlinear', ja: 'ギリシア語 逐語を開く' },
+    pickWordPhone: { en: 'Tap a Greek word in the Greek interlinear tab to study it.', ja: 'ギリシア語逐語訳のタブで、ギリシア語の語をタップしてください。' },
+    openGreek: { en: 'Open the Greek interlinear', ja: 'ギリシア語逐語訳を開く' },
     pickHebrew: { en: 'In the Old Testament, tap a word in the Hebrew panel: it opens in Hebrew Word Study.', ja: '旧約では、ヘブライ語のパネルで語をタップしてください。ヘブライ語の語句研究で開きます。' },
     inNT: { en: 'in the New Testament', ja: '新約全体' },
     naCount: { en: 'NA28 as tagged by TAGNT', ja: 'TAGNT による NA28 の数' },
@@ -33,15 +33,15 @@
     more: { en: 'Show more', ja: 'さらに表示' },
     ref: { en: 'Reference', ja: '箇所' }, greekCol: { en: 'Greek', ja: 'ギリシア語' },
     other: { en: 'other renderings', ja: 'その他の訳し方' }, notAligned: { en: 'not aligned', ja: '対応なし' },
-    heldSlice: { en: 'shown unlinked', ja: '未リンク表示' },
+    heldSlice: { en: 'shown unlinked', ja: 'リンクなしで表示' },
     same: { en: 'Other words the BSB renders', ja: 'BSB が同じ語に訳す他の語：' },
     rend: { en: 'How the Kougo-yaku renders it', ja: '口語訳での訳語' },
     rendOff: {
       en: 'Hidden. The Japanese renderings come from a machine alignment that no person has checked. Switch on "Unverified alignment" to see the draft.',
-      ja: '非表示です。訳語は人が確認していない機械アラインメントによるものです。「未検証アラインメント」をオンにすると下書きを表示します。'
+      ja: '非表示です。訳語は人が確認していない機械による対応づけです。「未検証の対応づけ」をオンにすると下書きを表示します。'
     },
     draftTag: { en: 'DRAFT, unverified', ja: '下書き・未検証' },
-    linkedN: { en: 'links shown', ja: '表示リンク' }, heldN: { en: 'shown unlinked', ja: '未リンク表示' },
+    linkedN: { en: 'links shown', ja: '表示中のリンク' }, heldN: { en: 'shown unlinked', ja: 'リンクなしで表示' },
     noRend: { en: 'No rendering is shown for this word.', ja: 'この語の訳語は表示しません。' },
     clear: { en: 'Clear', ja: '選択を解除' },
     fallacyH: { en: 'Three mistakes to avoid with any word study', ja: '語句研究で避けたい三つの誤り' },

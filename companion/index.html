@@ -61,6 +61,7 @@ h2 { font: 700 17px var(--greek); margin: 0 0 6px; }
 .lede { margin: 6px 0 0; color: var(--ink-2); max-width: 66ch; }
 .label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
 .num { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num.key { white-space: normal; display: inline-flex; flex-wrap: wrap; gap: 0 14px; } .num.key > span { white-space: nowrap; }
 select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
 select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 18px; }
@@ -246,6 +247,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
   padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
 .a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
+.a2links .a2ws { display: inline-flex; align-items: center; min-height: 24px; }  /* a target of 24 px or more, also when the links wrap */
 @media (max-width: 600px) { .a2bar { margin-top: 0; padding-block: var(--gap-ctl); gap: var(--gap-ctl) 12px; } }  /* phones: the bar takes less of the first screen */
 .a2home .a2ico { width: 18px; height: 18px; }
 .a2bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
@@ -320,7 +322,7 @@ addEventListener('error', function (e) {
   <h1>Passage Companion</h1>
   <p class="lede">Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.</p>
   <div class="row"><label class="label" for="psg">Passage</label><select id="psg"></select>
-    <span class="num"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo &nbsp; <i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></div>
+    <span class="num key"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo</span> <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></span></div>
   <div class="row" id="anyrow" hidden>
     <label class="label" for="abook">Or any chapter</label>
     <select id="abook" aria-label="Book"></select>
@@ -562,8 +564,9 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
       var parts = v.split(/, */), out = [];
       for (var i = 0; i < parts.length; i++) {
         var m = /^(.+?) (\d+)$/.exec(parts[i]);
-        if (!m || !D.books[m[1]]) return null;
-        out.push(D.books[m[1]] + ' ' + m[2]);
+        var b = m && (m[1] === 'Psalm' ? 'Psalms' : m[1]);  /* the word studies name the book Psalm */
+        if (!m || !D.books[b]) return null;
+        out.push(D.books[b] + ' ' + m[2]);
       }
       return out.length > 1 ? out.join('、') : null;
     }

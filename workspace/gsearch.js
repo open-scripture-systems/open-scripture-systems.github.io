@@ -9,7 +9,7 @@
     w2: { en: 'Word 2 (optional)', ja: '語2（なくてもよい）' },
     gram: { en: 'Grammar of word 1', ja: '語1の文法' }, op: { en: 'How to join', ja: 'つなぎ方' },
     and: { en: 'both in the verse (AND)', ja: '両方が同じ節に（かつ）' }, or: { en: 'either (OR)', ja: 'どちらか（または）' },
-    not: { en: 'word 1 without word 2 (NOT)', ja: '語1があり、語2がない（除く）' }, near: { en: 'within 3 words (NEAR)', ja: '3語以内に近く（近接）' },
+    not: { en: 'word 1 without word 2 (NOT)', ja: '語1があり、語2がない（除く）' }, near: { en: 'within 3 words (NEAR)', ja: '3語以内（近接）' },
     book: { en: 'This book', ja: 'この書' }, nt: { en: 'New Testament', ja: '新約全体' }, go: { en: 'Search', ja: '検索' },
     hint: { en: 'Examples: ἀγαπάω, or G25. Accents are not needed: αγαπαω works.', ja: '例：ἀγαπάω、または G25。アクセントは不要です（αγαπαω でも探せます）。' },
     unknown: { en: 'Not found as a lemma:', ja: '見出し語として見つかりません：' }, busy: { en: 'Searching', ja: '検索中' },

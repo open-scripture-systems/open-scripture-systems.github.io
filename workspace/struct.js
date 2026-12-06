@@ -9,11 +9,11 @@
     title: { en: 'Structure', ja: '文の構造' },
     lead: { en: 'The Greek in clause lines, in text order. A clause that does a job inside another is set one step in. Move a line with ‹ › to make your own outline.',
       ja: 'ギリシア語を、節（クローズ）ごとの行に分けて本文の順に並べています。ほかの節の中で働く節は、一段下げてあります。‹ › で行を動かして、自分のアウトラインを作れます。' },
-    labels: { en: 'Show clause kinds', ja: '節の種類を表示' }, reset: { en: 'Back to the data', ja: 'データの形に戻す' },
+    labels: { en: 'Show clause kinds', ja: '節の種類を表示' }, reset: { en: 'Back to the data', ja: '元の形に戻す' },
     save: { en: 'Save my outline as a file', ja: '自分のアウトラインをファイルに保存' },
     mine: { en: 'Your changes are kept on this device only.', ja: '動かした形は、この端末にだけ保存されます。' },
     left: { en: 'Move out', ja: '左へ' }, right: { en: 'Move in', ja: '右へ' },
-    off: { en: 'This build has no structure data.', ja: 'このビルドには構造のデータが入っていません。' },
+    off: { en: 'This build has no structure data.', ja: 'このサイトには構造のデータがまだ入っていません。' },
     src: { en: 'Clause lines from MACULA Greek Linguistic Datasets (CC BY 4.0), arranged by a program from its syntax trees. They are one reading of the sentence, not the only one.',
       ja: '行の分け方は、MACULA Greek（CC BY 4.0）の構文解析から、プログラムで機械的に作ったものです。文の読み方の一つであって、唯一の正解ではありません。' }
   };

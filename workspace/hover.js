@@ -11,7 +11,7 @@
     lemma: { en: 'Lemma', ja: '見出し語' }, parse: { en: 'Parsing', ja: '解析' }, gloss: { en: 'Gloss', ja: '語釈' },
     nt: { en: 'Uses in the NT', ja: '新約での回数' }, books: { en: 'Most in', ja: '多い書' }, part: { en: 'Part in the sentence', ja: '文の成分' },
     lex: { en: 'Lexicon (Abbott-Smith, start of the entry)', ja: '辞書（Abbott-Smith、項目の冒頭）' },
-    keep: { en: 'Keep this word', ja: 'この語で止める' }, follow: { en: 'Follow the mouse again', ja: 'マウスに戻す' }
+    keep: { en: 'Keep this word', ja: 'この語に固定' }, follow: { en: 'Follow the mouse again', ja: '固定を解除' }
   };
   var PART = { s: { en: 'subject', ja: '主語' }, o: { en: 'object', ja: '目的語' }, io: { en: 'indirect object', ja: '間接目的語' }, p: { en: 'predicate', ja: '補語' }, v: { en: 'verb', ja: '動詞' } };
   function L(o) { return state.lang === 'en' ? o.en : o.ja; }

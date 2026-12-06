@@ -14,7 +14,7 @@
     lexicon: { en: 'Lexicon', ja: '辞書' }, commentary: { en: 'Commentary', ja: '注解' },
     lexPick: { en: 'Click a Greek word to see its lexicon entry.', ja: 'ギリシア語の語をクリックすると辞書の項目を表示します。' },
     lexNone: { en: 'No entry for this word.', ja: 'この語の項目はありません。' },
-    lexOff: { en: 'The lexicon is not in this build.', ja: 'このビルドには辞書が入っていません。' },
+    lexOff: { en: 'The lexicon is not in this build.', ja: 'このサイトには辞書がまだ入っていません。' },
     comOff: { en: 'No commentary is in this build. Run scripts/fetch_commentary.py, then build again.', ja: 'このビルドには注解が入っていません。scripts/fetch_commentary.py を実行してから再ビルドしてください。' },
     comSite: { en: 'The commentaries are not on the website yet. Their text is public domain by age, but the printing it was keyed from has not been traced, so it stays off until that is done.', ja: '注解はまだウェブサイトに入っていません。本文は年代によりパブリックドメインですが、もとになった版をまだ確認できていないため、確認が済むまで載せません。' },
     comNone: { en: 'This commentary has nothing on this chapter.', ja: 'この注解にはこの章の記述がありません。' },

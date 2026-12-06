@@ -11,7 +11,7 @@
     uses: { en: 'uses as a verb with its parts marked', ja: '回（文の成分が付いた動詞としての用例）' },
     src: { en: 'From MACULA Greek Linguistic Datasets (CC BY 4.0), counted over the New Testament. Pronouns are counted too.',
       ja: 'MACULA Greek（CC BY 4.0）の構文データを、新約全体で数えたものです。代名詞も数えています。' },
-    off: { en: 'This build has no MACULA data.', ja: 'このビルドには MACULA のデータが入っていません。' }
+    off: { en: 'This build has no MACULA data.', ja: 'このサイトには MACULA のデータがまだ入っていません。' }
   };
   function L(k) { return state.lang === 'en' ? U[k].en : U[k].ja; }
   var cache = {};

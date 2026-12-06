@@ -205,6 +205,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
   padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
 .a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
+.a2links .a2ws { display: inline-flex; align-items: center; min-height: 24px; }  /* a target of 24 px or more, also when the links wrap */
 @media (max-width: 600px) { .a2bar { margin-top: 0; padding-block: var(--gap-ctl); gap: var(--gap-ctl) 12px; } }  /* phones: the bar takes less of the first screen */
 .a2home .a2ico { width: 18px; height: 18px; }
 .a2bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
@@ -656,8 +657,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       var parts = v.split(/, */), out = [];
       for (var i = 0; i < parts.length; i++) {
         var m = /^(.+?) (\d+)$/.exec(parts[i]);
-        if (!m || !D.books[m[1]]) return null;
-        out.push(D.books[m[1]] + ' ' + m[2]);
+        var b = m && (m[1] === 'Psalm' ? 'Psalms' : m[1]);  /* the word studies name the book Psalm */
+        if (!m || !D.books[b]) return null;
+        out.push(D.books[b] + ' ' + m[2]);
       }
       return out.length > 1 ? out.join('、') : null;
     }

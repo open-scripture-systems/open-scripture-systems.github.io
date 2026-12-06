@@ -4,6 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Suggested corrections to the Japanese Freedom Bible (jpnm) in Mark 1, checked against the Byzantine Greek, with the Greek word by word.">
+<!-- ows-tokens: design/tokens.css -->
+<style>
+/* Open Scripture Systems design tokens. The one source of truth for color, type, spacing, radius and focus.
+
+   scripts/build_site.py puts this file inline in the head of every generated page (the tools, the group pages, the Lab,
+   sources, updates, the gallery) and before app.css in the Study Workspace. Pages use var(--name); a color written as a
+   literal anywhere else fails scripts/check_design.py (make check), unless it is one of the values defined here.
+
+   The values are the ones the site already rendered on 2026-11-25 (extracted, not invented). Names the tool templates
+   already use (--paper, --ink, --accent, --s1 ...) keep their names so nothing changes on screen.
+   Contrast: every text pair listed in design/README.md meets WCAG AA in both themes (tests/test_design.py computes it). */
+
+:root {
+  /* ---- Surfaces and text ---- */
+  --paper: #f3f1f1;          /* page background */
+  --sheet: #ffffff;          /* cards, panels, inputs */
+  --ink: #1c1917;            /* body text */
+  --ink-2: #473c39;          /* secondary text (AA on paper and sheet) */
+  --rule: rgba(71, 60, 57, 0.18); /* hairlines and card borders (decoration, not text) */
+  --accent: #0069a8;         /* links, the main interactive color */
+  --focus: #0069a8;          /* focus ring */
+  --bar: #0069a8;            /* charts: the one-series bar */
+  --brand: #1f3a5f;          /* the group's navy: main call-to-action buttons, theme-color */
+  --on-brand: #ffffff;
+
+  /* ---- Meaning: labels on scripture, added words, conflicts, drafts ---- */
+  --scripture: #047857;      /* text of the Bible itself */
+  --added: #8a4b00;          /* words a translation added, machine work, anything not in the source */
+  --conflict: #9f1239;       /* sources disagree, a variant, a warning */
+  --draft-bg: #fff0d6;       /* draft and "under construction" banners */
+  --draft-ink: #8a4b00;
+  --draft-line: #e0a84f;
+
+  /* ---- Study marks: what the reader picked or is looking at, and the note highlights (the Study Workspace and any
+         reading tool). A mark is always a tint behind full-ink text, never the only sign: the current verse also has
+         its number, a difference is also a <mark>, a review state is also an underline style and a word. ---- */
+  --accent-soft: #dce9f8;    /* hover and pressed tint of the accent */
+  --on-accent: #ffffff;      /* text on an accent-filled control */
+  --ok: #047857;             /* checked by a person */
+  --field-line: #78716c;     /* the border of an input, select or button (3 to 1 on paper and sheet) */
+  --mark-verse: #eaf1f6;     /* the verse in view */
+  --mark-same: #fff1b8;      /* other places of the word in view */
+  --mark-hit: #ffd24a;       /* the word picked, a search hit */
+  --mark-diff: #ffe1ea; --mark-diff-line: #d9778f; /* where two versions differ */
+  --hl-yellow: rgba(255, 214, 64, 0.32); --hl-green: rgba(80, 200, 120, 0.26); --hl-blue: rgba(80, 150, 240, 0.24);
+  --hl-pink: rgba(240, 110, 170, 0.24); --hl-orange: rgba(255, 150, 60, 0.28);
+
+  /* ---- Data colors the tools already use (kept by name) ---- */
+  --person: #0069a8; --place: #047857; --other: #a35f00;
+  --s1: #0069a8; --s2: #009966; --s3: #d48c00; --s4: #1d1816; --s5: #7a4f9e; --s6: #c2410c; --s7: #0e7490; --s8: #65a30d; --s9: #9f1239; --s0: #a89e93;
+  --l1: #b45309; --l2: #0069a8; --l3: #047857; --l4: #9f1239; --l5: #4d7c0f; --l6: #6d28d9;
+  --rare: #9f1239; --rep: #047857; --var: #a35f00; --c1: #0069a8; --c2: #a35f00; --c3: #047857; --c4: #9f1239;
+  --ot: #8a4b00; --nt: #0069a8; --note: #047857; --name: #9f1239;
+
+  /* ---- The feature panel (the Study Workspace card on the tool shelf): dark in both themes ---- */
+  --feature-bg: #13263d; --feature-ink: #eef4fb; --feature-muted: #d6e2ef; --feature-kicker: #a9c7e8;
+  --feature-cta: #ffd166; --feature-cta-hover: #ffe08f; --feature-cta-ink: #13263d;
+  --feature-tile: #2a4a6e; --feature-tile-2: #34597f; --feature-tile-line: #4a7099;
+
+  /* ---- Shared chrome injected on every page (feedback button, updates notice). Own names so a page's palette
+         (the Study Workspace redefines --ink and --accent) never changes them. ---- */
+  --ows-fab-bg: #1c1917; --ows-fab-ink: #ffffff; --ows-fab-focus: #ffb800;
+  --ows-panel-bg: #ffffff; --ows-panel-ink: #1c1917; --ows-panel-muted: #44403c; --ows-panel-line: #a8a29e;
+  --ows-field-bg: #ffffff; --ows-field-line: #78716c;
+  --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
+  --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
+  --ows-video-bg: #000000;
+
+  /* ---- Type ---- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Archivo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Archivo", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
+  --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
+  --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
+  --fs-sm: 14px;             /* the floor: nothing on the site is drawn smaller (the text-size script raises it) */
+  --fs-base: 16px;
+  --fs-md: 18px;             /* lede paragraphs */
+  --fs-lg: 22px;             /* h2 */
+  --fs-xl: 28px;
+  --fs-display: clamp(30px, 5vw, 46px); /* h1 */
+  --lh-body: 1.6; --lh-tight: 1.1;
+  --measure: 62ch;           /* longest comfortable line */
+
+  /* ---- Space, size, shape ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 56px;
+  --page-max: 1180px;        /* tool pages */
+  --col-max: 760px;          /* reading pages: group home, Join us, Lab, sources, updates */
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --tap: 44px;               /* smallest touch target */
+  --ctl: 44px;               /* the drawn height of a button in a bar; its touch area is never under --tap (.ows-hit) */
+  --ctl-pad: 14px;           /* side padding inside a button */
+  --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --focus-width: 3px; --focus-offset: 2px;
+}
+
+/* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
+   around it; .ows-hit (components.css) gives back the missing pixels as an invisible edge, so every target stays 44 by
+   44. Fields and selects keep --tap, because a native control cannot take that edge. */
+@media (max-width: 600px) {
+  :root { --ctl: 36px; --ctl-pad: 8px; --gap-ctl: 4px; }
+}
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
+  --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
+  --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
+  --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
+  --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
+  --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
+  --rare: #f27a9a; --rep: #34c38f; --var: #ffb800; --c1: #6cb6ea; --c2: #ffb800; --c3: #34c38f; --c4: #f27a9a;
+  --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
+  --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
+  --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  color-scheme: dark; } }
+
+:root[data-theme="dark"] {
+  --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
+  --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
+  --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
+  --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
+  --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
+  --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
+  --rare: #f27a9a; --rep: #34c38f; --var: #ffb800; --c1: #6cb6ea; --c2: #ffb800; --c3: #34c38f; --c4: #f27a9a;
+  --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
+  --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
+  --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  color-scheme: dark;
+}
+</style>
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
 <title>Freedom Bible Review</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap">
@@ -131,17 +273,39 @@ textarea.jp{font-size:1rem}
 </style>
 
 <style>
-.owsctl { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.owsbig-btn, .owslang-btn { font: 600 15px var(--a2-ui, system-ui, sans-serif); color: var(--ink, #1c1917); background: var(--sheet, #fff);
-  border: 2px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
-.owsbig-btn:hover, .owslang-btn:hover { background: var(--paper, #f3f1f1); }
-.owsbig-btn:focus-visible, .owslang-btn:focus-visible { outline: 3px solid var(--focus, #0069a8); outline-offset: 2px; }
-.owsbig-btn[aria-pressed="true"] { background: var(--ink, #1c1917); color: var(--sheet, #fff); }
+/* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
+.a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.a2bar-home { grid-template-columns: minmax(0, 1fr); }
+.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
+.owsseg { display: inline-flex; }
+/* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
+.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
+.owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
+.owsbig-btn { border-radius: var(--r-pill); }
+.owslang-btn:hover, .owsbig-btn:hover { background: var(--paper); }
+.owslang-btn[aria-pressed="true"], .owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owslang-btn:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
+.a2bar .owsctl span { color: inherit; }
+.owsbig-glyph { font-weight: 700; }
+.owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
+.owsbig-btn[aria-pressed="false"] .owsbig-glyph::after { content: "+"; margin-left: 2px; }
+@media (max-width: 599px) {
+  .owsbig-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
+  html.owsbig .owsctl { grid-column: 1; }
+}
+@media (max-width: 479px) { .a2bar { grid-template-columns: minmax(0, 1fr); } .owsctl { grid-column: 1; } }
+.a2links { grid-row: 1; }
+@media (max-width: 479px) { .a2links { grid-row: 2; } }
+@media (max-width: 599px) { html.owsbig .a2links { grid-row: 2; } }
+</style>
+<style>
 .a2bar-home { justify-content: flex-end; }
 html.owsbig body { zoom: 1.25; }
 html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
-html.owsbig .owsctl { zoom: 0.8; }
-html.owsbig .owsctl button { font-size: 19px; min-height: 55px; }
 html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
 html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
@@ -151,7 +315,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <style>html.owsja:not(.owsja-ready) body{visibility:hidden}.owsja-note{max-width:1180px;margin:6px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:14px/1.6 var(--a2-ui,system-ui,sans-serif);color:var(--ink-2,#473c39)}html.owsja body{font-family:var(--body,system-ui),"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-break:strict}</style>
 </head>
 <body>
-<nav class="a2bar" aria-label="Site"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name">Word of God Workshop</span><span>Free Bible study tools from open data</span><span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button><button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name">Word of God Workshop</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <main class="wrap">
   <header class="lede">
     <h1>Freedom Bible review: Mark 1</h1>
@@ -552,7 +716,8 @@ if(window.claude&&window.claude.use){
     var on = root.classList.contains('owsbig');
     document.querySelectorAll('.owsbig-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? 'Normal text' : 'Larger text';
+      var l = b.querySelector('.owsbig-lbl');
+      (l || b).textContent = on ? 'Normal text' : 'Larger text';
     });
   }
   document.addEventListener('click', function (e) {
@@ -661,8 +826,9 @@ if(window.claude&&window.claude.use){
       var parts = v.split(/, */), out = [];
       for (var i = 0; i < parts.length; i++) {
         var m = /^(.+?) (\d+)$/.exec(parts[i]);
-        if (!m || !D.books[m[1]]) return null;
-        out.push(D.books[m[1]] + ' ' + m[2]);
+        var b = m && (m[1] === 'Psalm' ? 'Psalms' : m[1]);  /* the word studies name the book Psalm */
+        if (!m || !D.books[b]) return null;
+        out.push(D.books[b] + ' ' + m[2]);
       }
       return out.length > 1 ? out.join('、') : null;
     }
