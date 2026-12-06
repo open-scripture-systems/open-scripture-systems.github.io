@@ -9,6 +9,9 @@ Word of God Workshop (みことば工房), by Open Scripture Systems, formerly O
 | OpenBible.info cross references, https://www.openbible.info/labs/cross-references/ | Cross references ranked by reader votes | CC BY 4.0 |
 | unfoldingWord Translation Notes, https://git.door43.org/unfoldingWord/en_tn | Notes on hard phrases; MTS stage (b) context notes | CC BY-SA 4.0 |
 | unfoldingWord Translation Words, https://git.door43.org/unfoldingWord/en_tw | MTS stage (b) context notes: definitions of key terms, names and other terms | CC BY-SA 4.0 |
+| unfoldingWord Translation Questions, https://git.door43.org/unfoldingWord/en_tq | Questions a listener should be able to answer: MTS passage context and commentary sources, BB passage checks (modified: one slip corrected) | CC BY-SA 4.0 |
+| Wikipedia, 名古屋弁, 三河弁 and 大阪弁 (https://ja.wikipedia.org/wiki/名古屋弁) and 熱田神宮, 知立神社, Wikipedia contributors | Single facts, restated, in the dialect files (mts/dialects/) and local guides (mts/guides/) | CC BY-SA 4.0 |
+| 方言文法全国地図 (Grammar Atlas of Japanese Dialects), National Institute for Japanese Language and Linguistics, https://www2.ninjal.ac.jp/hogen/dp/gaj_all/gaj_all.html | Single facts, cited with map numbers, in mts/dialects/; no data rows are copied | Research and education, credit to NINJAL |
 | unfoldingWord Translation Words Links, https://git.door43.org/unfoldingWord/en_twl | Which Translation Words article belongs to which word in a verse; MTS checkpoint cross-check | CC BY-SA 4.0 |
 | MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (Biblica, Inc) | MTS stage (b): clause predicates, verb phrases and pronoun referents (SBLGNT syntax trees) | CC BY 4.0 (Louw-Nida fields not used; see below) |
 | SBL Greek New Testament (SBLGNT), Society of Biblical Literature and Logos Bible Software, https://github.com/LogosBible/SBLGNT | Greek words quoted in MTS stage (b) context notes, as carried in the MACULA trees | CC BY 4.0 |
