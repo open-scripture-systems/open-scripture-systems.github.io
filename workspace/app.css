@@ -39,6 +39,14 @@ button { cursor: pointer; }
 /* The selection bar under the top bar: what is shown, as selects in the same style as the layout picker. Closed, its
    summary still lists every choice, so the reader always sees which texts are on screen. */
 .selbar { border-bottom: 1px solid var(--line); background: var(--panel); padding: 0 var(--sp-3); }
+/* Until app.js fills the bar (data-ready), it keeps the room it will take, so the tiles below do not jump down when it
+   does (layout shift). Measured on the live site 2026-12-05: closed on narrow screens, one 45 px line; open on wide
+   screens, 201, 149 or 97 px as its selectors wrap into three, two or one row (Japanese wraps at 1021 and 1791 px,
+   English at 991 and 1781). Remeasure when the bar gains or loses a selector. */
+.selbar:not([data-ready]) { min-height: 45px; }
+@media (min-width: 901px) { .selbar:not([data-ready]) { min-height: 201px; } }
+@media (min-width: 1020px) { .selbar:not([data-ready]) { min-height: 149px; } }
+@media (min-width: 1790px) { .selbar:not([data-ready]) { min-height: 97px; } }
 .selbar > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); min-height: var(--tap); cursor: pointer; font-size: var(--fs-sm); }
 .selbar[open] > summary .sb-sum { display: none; }
 .selbar .sb-sum { color: var(--mute); }
