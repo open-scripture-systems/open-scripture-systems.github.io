@@ -262,7 +262,10 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .ows-page footer::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: var(--sp-4); }  /* reading pages: the footer sits in the same column as the text */
 .ows-page .a2foot { max-width: none; margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
 .ows-page .a2foot.a2by { margin: var(--sp-4) 0 var(--sp-6); }
-.owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
+/* The loading line sits over the top padding of the page instead of in the flow, so the page does not jump up when it
+   goes away (layout shift); a failure puts it back in the flow so the message never covers the page. */
+.owsload { position: absolute; left: 0; right: 0; max-width: 1180px; margin: 2px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); background: var(--paper); }
+.owsload.owsfail, noscript .owsload { position: static; margin-top: 8px; }
 .owsload a { color: inherit; }
 </style>
 <style>
@@ -336,14 +339,14 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="lede">The Word of God Workshop is here to bring to Japan, through software, the depth of Bible study that exists in English: the original languages, the culture and the history. It has two parts: the Study Workspace, where you read several texts side by side, and single tools that each do one thing.</p>
   <figure class="demo demo-en" id="demo">
     <h2>Watch the demo</h2>
-    <video controls preload="none" playsinline poster="../demo/demo-en-poster.jpg" aria-label="Demo of the Word of God Workshop, about 5 minutes, English captions" width="1920" height="1080">
+    <video controls preload="none" playsinline poster="../demo/demo-en-poster.webp" aria-label="Demo of the Word of God Workshop, about 5 minutes, English captions" width="1920" height="1080">
       <source src="../demo/demo-en.mp4" type="video/mp4">
     </video>
     <figcaption>About 5 minutes. The person who builds it walks through the Study Workspace: John 3 in Japanese with the Greek and English beside it, and tapping a word to see where it is used. English captions are in the video; nothing plays until you press play. <a href="?lang=ja#demo">日本語版 (Japanese version)</a></figcaption>
   </figure>
   <figure class="demo demo-ja" id="demo-ja">
     <h2>デモ動画を見る</h2>
-    <video controls preload="none" playsinline poster="../demo/demo-ja-poster.jpg" aria-label="みことば工房のデモ動画（約5分、日本語字幕つき）" width="1920" height="1080">
+    <video controls preload="none" playsinline poster="../demo/demo-ja-poster.webp" aria-label="みことば工房のデモ動画（約5分、日本語字幕つき）" width="1920" height="1080">
       <source src="../demo/demo-ja.mp4" type="video/mp4">
     </video>
     <figcaption>約5分です。作者がスタディ・ワークスペースを案内します。ヨハネ3章を口語訳で読み、ギリシア語と英語を並べて、語をタップして用例を調べます。日本語の字幕つきで、再生ボタンを押すまで音は出ません。<a href="?lang=en#demo">English version (英語版)</a></figcaption>

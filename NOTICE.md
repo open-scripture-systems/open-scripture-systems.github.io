@@ -10,7 +10,7 @@ Word of God Workshop (みことば工房), by Open Scripture Systems, formerly O
 | unfoldingWord Translation Notes, https://git.door43.org/unfoldingWord/en_tn | Notes on hard phrases; MTS stage (b) context notes | CC BY-SA 4.0 |
 | unfoldingWord Translation Words, https://git.door43.org/unfoldingWord/en_tw | MTS stage (b) context notes: definitions of key terms, names and other terms | CC BY-SA 4.0 |
 | unfoldingWord Translation Questions, https://git.door43.org/unfoldingWord/en_tq | Questions a listener should be able to answer: MTS passage context and commentary sources, BB passage checks (modified: one slip corrected) | CC BY-SA 4.0 |
-| Wikipedia, 名古屋弁, 三河弁 and 大阪弁 (https://ja.wikipedia.org/wiki/名古屋弁) and 熱田神宮, 知立神社, Wikipedia contributors | Single facts, restated, in the dialect files (mts/dialects/) and local guides (mts/guides/) | CC BY-SA 4.0 |
+| Wikipedia, 名古屋弁, 三河弁 and 大阪弁 (https://ja.wikipedia.org/wiki/名古屋弁) and 熱田神宮, 知立神社, 砥鹿神社, Wikipedia contributors | Single facts, restated, in the dialect files (mts/dialects/) and local guides (mts/guides/) | CC BY-SA 4.0 |
 | 方言文法全国地図 (Grammar Atlas of Japanese Dialects), National Institute for Japanese Language and Linguistics, https://www2.ninjal.ac.jp/hogen/dp/gaj_all/gaj_all.html | Single facts, cited with map numbers, in mts/dialects/; no data rows are copied | Research and education, credit to NINJAL |
 | unfoldingWord Translation Words Links, https://git.door43.org/unfoldingWord/en_twl | Which Translation Words article belongs to which word in a verse; MTS checkpoint cross-check | CC BY-SA 4.0 |
 | MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (Biblica, Inc) | MTS stage (b): clause predicates, verb phrases and pronoun referents (SBLGNT syntax trees) | CC BY 4.0 (Louw-Nida fields not used; see below) |
@@ -54,6 +54,17 @@ in lessons.json (a draft); romaji for its single words is made in the browser by
 MIT, copyright 2013 WaniKani Community Github), copied unchanged to frontends/workspace/vendor/wanakana with its licence. The Study Workspace uses the same file for its optional romaji over the reading (rail, Display, off by default). The
 review gaps follow the interval ladder of Verse Mastery (MIT). Speech is the reader's own device voice (Web Speech API);
 no audio is shipped.
+
+## Code from other projects
+
+mts/numbers_names.py (the number and name checks of the MTS script role) is a Python port of checks in Aquilla,
+https://github.com/genesis-ai-dev/aquilla, Copyright (c) 2026 Frontier R&D, MIT licence, from commit
+07762a685ec32265a5863d7c7c2320cb545247a9: db/shared/bible-checks/greek-numbers.ts, number-match.ts,
+evaluate-pack-a.ts, evaluate-names.ts, name-match.ts and text-match.ts. The idea of counting negatives in
+mts/pipeline.py and of planting errors in mts/planted_errors.py is also Aquilla's. Its table of Greek numeral values is
+in its MIT code (greek-numbers.ts), not in its data pack; we key it by Strong's number. Nothing is copied from Aquilla's
+Bible data pack, which is under CC BY and CC BY-SA. The Japanese name forms in mts/keyterms/ja-names.json are names
+as the Freedom Bible (eBible.org jpnm, public domain) writes them, each counted against STEPBible TAGNT (CC BY 4.0).
 
 ## Code licence
 
