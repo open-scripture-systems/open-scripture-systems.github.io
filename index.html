@@ -50,6 +50,10 @@ h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--
 p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
 a { color: var(--accent); }
 a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+/* a group of work: its mark (the ring with one letter) beside its name; the mark is a second way into the same link */
+.proj { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); align-items: center; }
+.proj h3 { margin: 0; } .plogo { display: block; border-radius: var(--r-md); } .plogo img { display: block; width: 96px; height: 96px; }
+@media (max-width: 480px) { .proj { grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-3); align-items: start; } .plogo img { width: 64px; height: 64px; } }
 .note { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-2); }
 </style>
 
@@ -430,10 +434,10 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2 id="glance">At a glance</h2>
   <ul class="ows-cards" id="projects">
-    <li class="ows-card"><h3><a href="./gospel-japanese/">Learn a language with the Gospel</a> <span class="ows-label ows-label-draft">Draft</span></h3>
-      <p>For Christians who want to help reach people in another language. Today: Gospel Japanese, short daily lessons for a first conversation about Jesus, and the <a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a>, where people check a Japanese translation beside the Greek.</p></li>
-    <li class="ows-card"><h3><a href="./workshop/">Word of God Workshop</a></h3>
-      <p>For seminaries in Japan, and anyone who studies the Bible closely. The Japanese text beside the Greek and Hebrew, word studies, and a guided study of a passage in ten steps. A prototype.</p></li>
+    <li class="ows-card"><div class="proj"><a class="plogo" href="./gospel-japanese/" tabindex="-1" aria-hidden="true"><picture><source srcset="./brand/mark-g-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/mark-g.svg" width="96" height="96" alt="" loading="lazy"></picture></a><div><h3><a href="./gospel-japanese/">Learn a language with the Gospel</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>For Christians who want to help reach people in another language. Today: Gospel Japanese, short daily lessons for a first conversation about Jesus, and the <a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a>, where people check a Japanese translation beside the Greek.</p></div></div></li>
+    <li class="ows-card"><div class="proj"><a class="plogo" href="./workshop/" tabindex="-1" aria-hidden="true"><picture><source srcset="./brand/mark-w-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/mark-w.svg" width="96" height="96" alt="" loading="lazy"></picture></a><div><h3><a href="./workshop/">Word of God Workshop</a></h3>
+      <p>For seminaries in Japan, and anyone who studies the Bible closely. The Japanese text beside the Greek and Hebrew, word studies, and a guided study of a passage in ten steps. A prototype.</p></div></div></li>
   </ul>
 
   <h2 id="contribute">Contribute</h2>
@@ -733,7 +737,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="./">
 (function () {
-  var LATEST = "2026-12-07#51", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#52", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

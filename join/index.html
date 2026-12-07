@@ -442,6 +442,8 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h1>Join us</h1>
   <p class="lede">We are looking for people who read Japanese, people who read Greek, and designers, to help make open Bible translations and study tools trustworthy and easy to use.</p>
   <p>This is volunteer work. There is no minimum amount of time, and you can stop whenever you need to.</p>
+  <p id="start">New here? Start with the short walk, or read the whole story first.</p>
+  <p class="ows-row"><a class="ows-btn" href="../#glance">Glance: one minute</a><a class="ows-btn" href="../read/">Read: the whole story</a></p>
 
   <h2 id="short">In 30 seconds</h2>
   <dl class="short">
@@ -804,7 +806,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#51", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#52", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

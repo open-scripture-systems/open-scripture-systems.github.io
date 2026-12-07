@@ -37,6 +37,12 @@
   /* The head of a text tile: the version picker (which text this tile shows) and the place. */
   function textHead(self) { return '<div class="phead">' + WS.versionPicker(self.id) + '<h2>' + esc(WS.bookName() + ' ' + state.ch) + '</h2></div>'; }
 
+  /* The one-line note of a text (the Freedom Bible: a draft; the Kougo-yaku: readings not yet checked against the printed
+     edition), with its close button, or '' when the text has none. The same note, open or closed, wherever it is shown. */
+  function textNote(id) {
+    var info = WS.textInfo(id);
+    return info && info.note ? WS.noteHTML('text.' + id, state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en, t('noteChip')) : '';
+  }
   /* ---------- Bible panel: any one text ---------- */
   function bible(el, params, self) {
     var id = params.text;
@@ -52,8 +58,7 @@
           return;
         }
         /* a text can carry a one-line note shown above its verses (the Freedom Bible: a draft, with no word alignment) */
-        var note = info.note ? WS.noteHTML('text.' + id, state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en, t('noteChip')) : '';
-        el.innerHTML = textHead(self) + note + verseNumbers().map(function (v) {
+        el.innerHTML = textHead(self) + textNote(id) + verseNumbers().map(function (v) {
           var html = WS.verseHTML(id, v);
           if (!html) return '';
           var vn = WS.vnote && WS.vnote(state.book, state.ch, v);
@@ -225,6 +230,8 @@
           }).join('') + '</div></details><label class="pardiff"><input type="checkbox" name="pardiff"' + (mark ? ' checked' : '') + '> ' + esc(t('parDiff')) + '</label>' +
           (marked.length ? '<span class="small">' + esc(t('parBase')) + ' ' + Object.keys(base).filter(function (l) { return marked.some(function (id) { return WS.textInfo(id).lang === l; }); })
             .map(function (l) { return esc(WS.textInfo(base[l]).short); }).join(', ') + '</span>' : '') + '</div>';
+        /* a text whose readings carry a note (unchecked furigana) says so here too, not only in its own tile */
+        html += c.filter(function (id) { return WS.textInfo(id).kind === 'ruby'; }).map(textNote).join('');
         html += '<div class="par" style="--cols:' + c.length + '">' + c.map(function (id) { return '<div class="hd">' + esc(WS.textName(id)) + '</div>'; }).join('');
         for (var v = 1; v <= WS.lastVerse(); v++) {
           for (var k = 0; k < c.length; k++) {

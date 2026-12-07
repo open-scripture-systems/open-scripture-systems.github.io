@@ -425,7 +425,7 @@ window.WS = (function () {
   }
   function wireClicks(root, self) {
     root.addEventListener('click', function (ev) {
-      var w = ev.target.closest('[data-i]');
+      var w = ev.target.closest('[data-i][data-v]');  /* a word carries its verse; other buttons with data-i (the guide's step numbers) are not words */
       if (w) { selectWord(+w.dataset.v, +w.dataset.i, w.dataset.s, self); return; }
       var v = ev.target.closest('[data-verse]');
       if (v) selectVerse(+v.dataset.verse, self);
@@ -802,7 +802,7 @@ window.WS = (function () {
       parts.push(sel('sb-' + l, t('lang_' + l), [['', t('sel_none')]].concat(all.map(function (i) { return [i.id, itemName(i.id)]; })), cur, extra));
       summary.push(cur ? manifest.texts[ITEM[cur].text].short : t('lang_' + l) + ' ' + t('sel_none'));
     });
-    var ruby = !!store.get('ws.ruby', true), rm = !!store.get('ws.romaji', false);
+    var ruby = !!rubyOn(), rm = !!store.get('ws.romaji', false);
     /* only some Japanese texts carry readings: with none of them open the two switches change nothing, so say which do */
     var hasRead = function (id) { return manifest.texts[ITEM[id].text].kind === 'ruby'; }, read = openTexts('ja').some(hasRead);
     var withRead = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && hasRead(i.id); });
@@ -830,6 +830,10 @@ window.WS = (function () {
     else if (n.id === 'sb-romaji') { store.set('ws.romaji', v === '1'); syncChrome(); }
     else if (n.id === 'sb-align') setAlign(v === '1');
   }
+  /* Furigana is on unless the reader chose otherwise, or a text of this build asks to start without it (ruby_default
+     false in the manifest: readings nobody has checked against the printed edition yet, build_workspace.py). */
+  function rubyDefault() { var tx = (manifest && manifest.texts) || {}; return !Object.keys(tx).some(function (id) { return tx[id].ruby_default === false; }); }
+  function rubyOn() { return !!store.get('ws.ruby', rubyDefault()); }
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
     var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Word of God Workshop' : 'みことば工房';
@@ -838,7 +842,7 @@ window.WS = (function () {
     $('cmdBox').placeholder = t('cmd');
     [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['langSeg', 'a_lang'], ['layoutPick', 'layout'],
       ['notices', 'a_notices'], ['rail', 'a_nav']].forEach(function (x) { $(x[0]).setAttribute('aria-label', t(x[1])); });
-    document.documentElement.classList.toggle('noruby', !store.get('ws.ruby', true));
+    document.documentElement.classList.toggle('noruby', !rubyOn());
     document.documentElement.classList.toggle('romaji', !!store.get('ws.romaji', false));
     selBar();
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v + (active !== 'A' ? ' · ' + active : '');
@@ -884,8 +888,8 @@ window.WS = (function () {
         return '<option value="' + code + '"' + (code === state.book ? ' selected' : '') + '>' + esc(bookName(code)) + '</option>';
       }).join('') + '</select></label><label><span>' + esc(t('chapters')) + '</span><select id="chPick" class="ows-select">' + chs + '</select></label></div>' +
       '<h2>' + esc(t('openHead')) + '</h2>' + lib +
-      '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!store.get('ws.ruby', true) + '">' +
-        esc(t('ruby') + '：' + t(store.get('ws.ruby', true) ? 'rubyOn' : 'rubyOff')) + '</button>' +
+      '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!rubyOn() + '">' +
+        esc(t('ruby') + '：' + t(rubyOn() ? 'rubyOn' : 'rubyOff')) + '</button>' +
       '<button class="item" data-romaji="1" aria-pressed="' + !!store.get('ws.romaji', false) + '">' +
         esc(t('romaji') + '：' + t(store.get('ws.romaji', false) ? 'rubyOn' : 'rubyOff')) + '</button>' +
       (manifest.alignment.present ? '<label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"' + (state.align ? ' checked' : '') + '> <span id="flagLabel">' + esc(t('flag')) + '</span></label>' : '') +
@@ -1107,7 +1111,7 @@ window.WS = (function () {
       var b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.open) { var p = ensurePanel(b.dataset.open); if (p) p.api.setActive(); }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
-      else if (b.dataset.ruby) { store.set('ws.ruby', !store.get('ws.ruby', true)); syncChrome(); return; }
+      else if (b.dataset.ruby) { store.set('ws.ruby', !rubyOn()); syncChrome(); return; }
       else if (b.dataset.romaji) { store.set('ws.romaji', !store.get('ws.romaji', false)); syncChrome(); return; }
       if (narrow()) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
