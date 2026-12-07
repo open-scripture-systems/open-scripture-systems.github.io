@@ -836,7 +836,7 @@ window.WS = (function () {
   function rubyOn() { return !!store.get('ws.ruby', rubyDefault()); }
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
-    var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Word of God Workshop' : 'みことば工房';
+    var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Open Logos' : 'みことば工房';
     var bs = document.getElementById('brandSub'); if (bs) bs.textContent = state.lang === 'en' ? 'Study Workspace (prototype)' : 'ワークスペース（試作）';
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'ja';
     $('cmdBox').placeholder = t('cmd');

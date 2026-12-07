@@ -10,18 +10,18 @@
 <link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/companion/">
 <link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/companion/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/companion/">
-<meta property="og:site_name" content="Word of God Workshop">
+<meta property="og:site_name" content="Open Logos">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:image" content="https://open-scripture-systems.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Passage Companion", "alternateName": "聖書箇所コンパニオン", "url": "https://open-scripture-systems.github.io/companion/", "description": "Read any chapter of the Bible with cross references and, in the New Testament, notes on hard phrases, people and places.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher, pastor"}, "isPartOf": {"@type": "WebSite", "name": "Word of God Workshop", "alternateName": ["みことば工房"], "url": "https://open-scripture-systems.github.io/"}, "disambiguatingDescription": "聖書のどの章でも、相互参照と、新約では難しい表現・人名・地名の注を横に置いて読めます。"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Passage Companion", "alternateName": "聖書箇所コンパニオン", "url": "https://open-scripture-systems.github.io/companion/", "description": "Read any chapter of the Bible with cross references and, in the New Testament, notes on hard phrases, people and places.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher, pastor"}, "isPartOf": {"@type": "WebSite", "name": "Open Logos", "alternateName": ["みことば工房"], "url": "https://open-scripture-systems.github.io/"}, "disambiguatingDescription": "聖書のどの章でも、相互参照と、新約では難しい表現・人名・地名の注を横に置いて読めます。"}</script>
 <script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "聖書箇所コンパニオン | みことば工房", "d": "聖書のどの章でも、相互参照と、新約では難しい表現・人名・地名の注を横に置いて読めます。", "u": "https://open-scripture-systems.github.io/companion/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
 <meta name="description" content="Read any chapter of the Bible with cross references and, in the New Testament, notes on hard phrases, people and places.">
-<meta property="og:title" content="Passage Companion | Word of God Workshop">
+<meta property="og:title" content="Passage Companion | Open Logos">
 <meta property="og:description" content="Read any chapter of the Bible with cross references and, in the New Testament, notes on hard phrases, people and places.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://open-scripture-systems.github.io/companion/">
@@ -35,7 +35,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Passage Companion | Word of God Workshop</title>
+<title>Passage Companion | Open Logos</title>
 <style>
 /* Layout: reading with the margin open. Each verse in the main column; tap it and the margin shows where else Scripture speaks to it, notes on hard phrases, and who is named. */
 :root {
@@ -195,6 +195,14 @@ select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px soli
   --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --focus-width: 3px; --focus-offset: 2px;
+
+  /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
+          state. Slow: a progress bar that grows. Nothing bounces. ---- */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -315,7 +323,7 @@ addEventListener('error', function (e) {
   if (s) { s.className += ' owsfail'; s.innerHTML = 'Something went wrong starting this tool. <a href="">Reload the page</a>, or try a newer browser.'; }
 });
 </script>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Word of God Workshop</span><a class="a2ws" href="../workspace/">Study Workspace</a><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Logos</span><a class="a2ws" href="../workspace/">Study Workspace</a><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <p class="owsload" id="ows-load" role="status">Loading the data for this tool.</p>
 <noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>
 <div class="wrap" role="main">
@@ -412,7 +420,7 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
   $('anyrow').hidden = false; fromHash(); addEventListener('hashchange', fromHash);
 }).catch(() => {});
 </script>
-<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>
+<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>if(!window.owsFailed){var l=document.getElementById('ows-load');if(l)l.hidden=true}</script>
 <script>
 (function () {
@@ -590,7 +598,7 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese', 'learn', 'check'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -680,6 +688,13 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
       }, function () { out.textContent = s('fail'); });
     });
   });
+  /* A page can open this panel with a text already in it (the learning app's suggestions and the verifier's marks).
+     Nothing is sent until the reader presses Send here, so they see what goes and where. */
+  window.owsFeedback = function (text) {
+    if (!box) btn.click();
+    var m = document.getElementById('owsfb-m');
+    if (m) { m.value = String(text).slice(0, 4000); m.focus(); }
+  };
 })();
 </script>
 <!-- ows-updates -->
@@ -694,7 +709,7 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#52", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#54", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

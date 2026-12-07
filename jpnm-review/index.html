@@ -104,6 +104,14 @@
   --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --focus-width: 3px; --focus-offset: 2px;
+
+  /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
+          state. Slow: a progress bar that grows. Nothing bounces. ---- */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -315,7 +323,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <style>html.owsja:not(.owsja-ready) body{visibility:hidden}.owsja-note{max-width:1180px;margin:6px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:14px/1.6 var(--a2-ui,system-ui,sans-serif);color:var(--ink-2,#473c39)}html.owsja body{font-family:var(--body,system-ui),"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-break:strict}</style>
 </head>
 <body>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name">Word of God Workshop</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name">Open Logos</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <main class="wrap">
   <header class="lede">
     <h1>Freedom Bible review: Mark 1</h1>
@@ -852,7 +860,7 @@ if(window.claude&&window.claude.use){
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese', 'learn', 'check'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);

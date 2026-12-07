@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/lab/">
 <link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/lab/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/lab/">
-<meta property="og:site_name" content="Word of God Workshop">
+<meta property="og:site_name" content="Open Logos">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:image" content="https://open-scripture-systems.github.io/og-image.png">
@@ -153,6 +153,14 @@ a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset
   --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --focus-width: 3px; --focus-offset: 2px;
+
+  /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
+          state. Slow: a progress bar that grows. Nothing bounces. ---- */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -378,6 +386,117 @@ html:lang(ja) .ows-statement .ows-statement-main, html.owsja .ows-statement .ows
 .ows-feature .ows-btn, .ows-page .wrap .ows-feature a.ows-btn { background: var(--feature-cta); border-color: var(--feature-cta); color: var(--feature-cta-ink); }
 .ows-feature .ows-btn:focus-visible { outline-color: var(--feature-ink); }
 
+/* ==== Learning: the parts of a lesson app (the learn page). State is always a word and a mark, never color alone. ==== */
+
+/* ---- State: who has checked a lesson, a phrase or a verse. Draft, In review, Checked by a person. ---- */
+.ows-state { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px 10px; border-radius: var(--r-pill); border: 1.5px dashed var(--draft-line);
+  background: var(--draft-bg); color: var(--draft-ink); font: 650 var(--fs-sm)/1.5 var(--font-ui), var(--ja-sans); vertical-align: middle; }
+.ows-state::before { content: "\270E"; font-weight: 400; }                        /* a pencil: still being written */
+.ows-state-review { border-style: solid; border-color: currentColor; background: var(--sheet); color: var(--ink); }
+.ows-state-review::before { content: "\2026"; font-weight: 700; }                 /* three dots: someone is reading it */
+.ows-state-checked { border-style: solid; border-color: currentColor; background: var(--sheet); color: var(--ok); }
+.ows-state-checked::before { content: "\2713"; font-weight: 700; }                /* a check mark */
+
+/* ---- Track: one of the few ways into a course, on the app home. Number, name, one line, state, one button. ---- */
+.ows-tracks { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ows-track { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; padding: var(--sp-4); background: var(--sheet); border: 1px solid var(--rule);
+  border-top: 4px solid var(--brand); border-radius: var(--r-md); }
+.ows-track-num { font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); color: var(--ink-2); }
+.ows-page .ows-track h3, .ows-track h3 { margin: 0; font: 700 var(--fs-lg)/1.25 var(--display); }
+html:lang(ja) .ows-track h3, html.owsja .ows-track h3 { font-family: var(--display), var(--ja-sans); }
+.ows-page .ows-track p, .ows-track p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.ows-track .ows-btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 600px) { .ows-tracks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Steps: the lessons of a unit as rows. A row is one link or button; its mark says to do, done or due for review. ---- */
+.ows-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
+.ows-step { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-md); font: inherit; text-decoration: none; cursor: pointer; }
+.ows-page .wrap a.ows-step { color: var(--ink); }
+.ows-step:hover { border-color: var(--accent); }
+.ows-step-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--r-pill);
+  border: 2px solid var(--field-line); font: 700 var(--fs-sm)/1 var(--font-ui); }
+.ows-step.is-done .ows-step-mark { border-color: var(--ok); color: var(--ok); }
+.ows-step.is-done .ows-step-mark::before { content: "\2713"; }
+.ows-step.is-due .ows-step-mark { border-color: var(--accent); color: var(--accent); }
+.ows-step.is-due .ows-step-mark::before { content: "\21BB"; }
+.ows-step-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.ows-step-text b { font-weight: 650; overflow-wrap: anywhere; }
+.ows-step-text span { font-size: var(--fs-sm); color: var(--ink-2); overflow-wrap: anywhere; }
+.ows-step-word { flex: none; font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); color: var(--ink-2); }
+.ows-step.is-done .ows-step-word { color: var(--ok); }
+.ows-step.is-due .ows-step-word { color: var(--accent); }
+
+/* ---- Progress: how far through a lesson. Decoration beside a written "3 of 12", so it is hidden from screen readers. ---- */
+.ows-progress { height: 8px; margin: var(--sp-3) 0 0; background: var(--rule); border-radius: var(--r-pill); overflow: hidden; }
+.ows-progress > span { display: block; height: 100%; background: var(--brand); border-radius: var(--r-pill); transition: width var(--motion-slow) ease; }
+
+/* ---- Choice: one answer among several. Picked: accent border and tint. After the check: a mark and a word on the
+        right one and on a wrong pick (.ows-choice-word), with the border; never the color alone. ---- */
+.ows-choices { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; }
+.ows-choice { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
+  background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); font: inherit; line-height: 1.4; cursor: pointer;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
+.ows-choice:hover { border-color: var(--ink); }
+.ows-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ows-choice[disabled] { cursor: default; }
+.ows-choice[disabled]:hover { border-color: var(--field-line); }
+.ows-choice > :first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.ows-choice-word { flex: none; display: none; font: 700 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); }
+.ows-choice.is-right, .ows-choice.is-right:hover { border-color: var(--ok); background: var(--sheet); }
+.ows-choice.is-wrong, .ows-choice.is-wrong:hover { border-color: var(--conflict); border-style: dashed; background: var(--sheet); }
+.ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { display: inline-flex; gap: var(--sp-1); }
+.ows-choice.is-right .ows-choice-word { color: var(--ok); }
+.ows-choice.is-right .ows-choice-word::before { content: "\2713"; }
+.ows-choice.is-wrong .ows-choice-word { color: var(--conflict); }
+.ows-choice.is-wrong .ows-choice-word::before { content: "\2715"; }
+
+/* ---- Result: the note under a question after Check. "Right." or "Not quite. The answer:" and the answer. ---- */
+.ows-result { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); max-width: var(--measure); background: var(--sheet); border: 2px solid var(--rule);
+  border-radius: var(--r-md); animation: ows-rise var(--motion-fast) ease both; }
+.ows-result > :first-child { margin: 0; font-weight: 700; }
+.ows-page .ows-result p, .ows-result p { margin: var(--sp-1) 0 0; }
+.ows-result.is-right { border-color: var(--ok); }
+.ows-result.is-right > :first-child { color: var(--ok); }
+.ows-result.is-right > :first-child::before { content: "\2713\00a0"; }
+.ows-result.is-wrong { border-color: var(--conflict); border-style: dashed; }
+.ows-result.is-wrong > :first-child { color: var(--conflict); }
+.ows-result.is-wrong > :first-child::before { content: "\2715\00a0"; }
+@keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ows-result { animation: none; } }
+
+/* ---- Tiles: words or pieces to put in order. Two boxes, the answer (dashed) and the pool; a tile is a button, so a
+        tap, Enter or Space moves it to the other box. ---- */
+.ows-tiles { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--sp-2); min-height: calc(var(--tap) + 20px); margin: var(--sp-3) 0 0; padding: var(--sp-2);
+  border: 2px solid transparent; border-radius: var(--r-md); }
+.ows-tiles-answer { border: 2px dashed var(--field-line); }
+.ows-tile { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; max-width: 100%; min-height: var(--tap); min-width: var(--tap);
+  padding: var(--sp-2) var(--sp-3); text-align: start; background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md);
+  font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.ows-tile:hover { border-color: var(--ink); }
+.ows-tile[disabled] { cursor: default; }
+.ows-choice:focus-visible, .ows-tile:focus-visible, .ows-step:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---- Meter: two measures side by side, each a heading, one sentence and a short list of measured numbers with plain
+        names. Never one score, never a bar, and the two are never added together. A missing number says "not measured". ---- */
+.ows-meter { margin: var(--sp-4) 0 0; padding: var(--sp-4); background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.ows-meter-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-5); }
+.ows-meter-col { min-width: 0; }
+.ows-meter-col + .ows-meter-col { padding-left: var(--sp-5); border-left: 1px solid var(--rule); }
+.ows-page .ows-meter h3, .ows-meter h3 { margin: 0; font: 700 var(--fs-md)/1.3 var(--display); }
+html:lang(ja) .ows-meter h3, html.owsja .ows-meter h3 { font-family: var(--display), var(--ja-sans); }
+.ows-page .ows-meter p, .ows-meter p { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-meter dl { margin: var(--sp-3) 0 0; display: grid; gap: var(--sp-2); }
+.ows-meter dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--rule); }
+.ows-meter dt { font-size: 15px; }
+.ows-meter dd { margin: 0; font: 650 var(--fs-base)/1.4 var(--font-ui), var(--ja-sans); font-variant-numeric: tabular-nums; }
+.ows-meter dd.is-none { font-weight: 500; color: var(--ink-2); }
+.ows-page .ows-meter .ows-meter-foot, .ows-meter .ows-meter-foot { margin: var(--sp-4) 0 0; padding-top: var(--sp-3); border-top: 1px dashed var(--draft-line); color: var(--draft-ink); font-weight: 600; }
+@media (max-width: 600px) {
+  .ows-meter-cols { grid-template-columns: minmax(0, 1fr); }
+  .ows-meter-col + .ows-meter-col { padding-left: 0; border-left: 0; padding-top: var(--sp-4); border-top: 1px solid var(--rule); }
+}
+
 /* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
 html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }
 </style>
@@ -433,7 +552,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   </ul>
   <p class="ows-row"><a class="ows-btn" href="../#projects">See all our projects</a></p>
 </div>
-<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>
+<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>
 (function () {
   var root = document.documentElement, KEY = 'ows-text', MIN = 14;
@@ -610,7 +729,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese', 'learn', 'check'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -700,6 +819,13 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       }, function () { out.textContent = s('fail'); });
     });
   });
+  /* A page can open this panel with a text already in it (the learning app's suggestions and the verifier's marks).
+     Nothing is sent until the reader presses Send here, so they see what goes and where. */
+  window.owsFeedback = function (text) {
+    if (!box) btn.click();
+    var m = document.getElementById('owsfb-m');
+    if (m) { m.value = String(text).slice(0, 4000); m.focus(); }
+  };
 })();
 </script>
 <!-- ows-updates -->
@@ -714,7 +840,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#52", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#54", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
