@@ -37,9 +37,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open Scripture Systems | Opening up Scripture, for any language</title>
 <style>
-/* Layout: the group's front door. Vision and mission first, then what people could make or ask
-   for, then one card per project (finished and draft together), the newest updates, one line for other teams, and how
-   decisions are made. Parts come from design/. */
+/* Layout: the group's front door, kept short. One description, a choice of two paths (Glance below, Read on its own
+   page), two groups of work, how to contribute, who we work beside, where to find us. The long text is on read/.
+   Parts come from design/. */
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
 .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-6) var(--sp-8);
@@ -50,8 +50,6 @@ h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--
 p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
 a { color: var(--accent); }
 a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measure); display: grid; gap: var(--sp-2); }
-.news time { font-weight: 650; }
 .note { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-2); }
 </style>
 
@@ -427,72 +425,30 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="homelogo"><picture><source srcset="./brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark-sm.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <h1>Open Scripture Systems</h1>
   <p class="ows-lede">Opening up Scripture, for any language.</p>
-  <div class="ows-statement">
-    <p class="ows-statement-main"><span class="ows-label">Vision</span> People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.</p>
-    <p><span class="ows-label">Mission</span> Together with groups like <a href="https://faithtech.com">FaithTech</a>, we help everyday Christians open up Scripture for a language, a culture, a church or one person's ministry: checking translations, dialects, study software, gospel lessons, art, and websites. What we make is free and open, and it stands beside the translations that churches trust.</p>
-  </div>
-  <p class="ows-row"><a class="ows-btn" href="./workspace/">Open the Study Workspace</a><a class="ows-btn" href="./workshop/">All study tools</a></p>
+  <p>We are volunteers who make free and open tools for reading, sharing and studying the Bible. We began with Japan.</p>
+  <p class="ows-row"><a class="ows-btn ows-btn-main" href="#glance">Glance: one minute</a><a class="ows-btn" href="./read/">Read: the whole story</a></p>
 
-  <h2 id="make">What we could make together</h2>
-  <p>It can be any of these, in any language. We began with Japanese, so that is what you can try today.</p>
-  <ul class="kinds">
-    <li>Websites for churches, Christian groups, and people who are starting a digital ministry.</li>
-    <li>Art, media and other projects that bring Scripture into a culture.</li>
-    <li>Checking Bible translations, and Scripture in <a href="./languages/">local languages and dialects</a>.</li>
-    <li>Free Bible study software for languages that have little of it, like <a href="./workshop/">our study tools</a> in Japanese and English.</li>
-    <li>Short daily gospel lessons, like <a href="./gospel-japanese/">Gospel Japanese</a>. Here is <a href="./lessons/">how to write them in your language</a>.</li>
-  </ul>
-  <p>We are volunteers and do this on the side, so we start small. The answer may be no, or not now.</p>
-  <p class="ows-row"><a class="ows-btn ows-btn-main" href="./join/#propose">Propose a project or ask for help</a><a class="ows-btn" href="./workshop/">Open the study tools</a></p>
-
-  <h2>Why we do this</h2>
-  <p>In Korea and China, ordinary believers learned Scripture and passed it on, and this was one part of how the church grew. Revival is God's work, and no tool can cause it. We want to make it easier for people in Japan to open the Bible together.</p>
-  <p class="ows-row"><a class="ows-btn" href="./revival/">See the history and its sources</a></p>
-
-  <h2 id="projects">Our projects</h2>
-  <p>Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.</p>
-  <ul class="ows-cards">
+  <h2 id="glance">At a glance</h2>
+  <ul class="ows-cards" id="projects">
+    <li class="ows-card"><h3><a href="./gospel-japanese/">Learn a language with the Gospel</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>For Christians who want to help reach people in another language. Today: Gospel Japanese, short daily lessons for a first conversation about Jesus, and the <a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a>, where people check a Japanese translation beside the Greek.</p></li>
     <li class="ows-card"><h3><a href="./workshop/">Word of God Workshop</a></h3>
-      <p>In one phrase: “Logos for Japan”. A free study workspace and single tools for reading the Bible beside the Greek and Hebrew, in Japanese and English. A prototype, with a demo video of about 5 minutes.</p>
-      <p class="ows-card-src"><a href="./why/#workshop">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a></h3>
-      <p>A review of the Japanese Freedom Bible (eBible.org id jpnm), a public domain translation that is still a draft, against the Byzantine Greek text. AI drafted each row, and a person checks each row before it goes to the publisher, eBible.org.</p>
-      <p class="ows-card-src"><a href="https://ebible.org/find/details.php?id=jpnm">Source: the Japanese Freedom Bible on eBible.org</a></p>
-      <p class="ows-card-src"><a href="./why/#freedom-bible">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="./workspace/?word=G746#kougo-draft">Japanese Strong's concordance</a> <span class="ows-label ows-label-draft">Being built</span></h3>
-      <p>We are building a Japanese Strong's concordance: each word of the Kougo-yaku New Testament linked to the Greek word behind it. A computer made the first draft, and it stays marked “draft, unverified” until people have checked it. The link opens the draft for one word, ἀρχή (G746), in Word Study.</p>
-      <p class="ows-card-src"><a href="./why/#strongs">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="./gospel-japanese/">Gospel Japanese</a> <span class="ows-label ows-label-draft">Draft</span></h3>
-      <p>Short daily lessons for English speakers who know no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend.</p>
-      <p class="ows-card-src"><a href="./why/#gospel-japanese">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="./lab/translation-benchmark/">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
-      <p>A public, checkable way to rate Bible translations, and film and television adaptations of the Bible, so that the trade-offs each one makes can be seen.</p>
-      <p class="ows-card-src"><a href="./why/#benchmark">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="./lab/translation-system/">Translation System</a> <span class="ows-label ows-label-draft">Draft</span></h3>
-      <p>A method for translating the Bible for a reader's language and culture that keeps the history and leaves every decision to people.</p>
-      <p class="ows-card-src"><a href="./why/#system">Why we build it, evidence and progress</a></p></li>
+      <p>For seminaries in Japan, and anyone who studies the Bible closely. The Japanese text beside the Greek and Hebrew, word studies, and a guided study of a passage in ten steps. A prototype.</p></li>
   </ul>
-  <p class="note">“Logos for Japan” is only a comparison, to say what kind of tool this is. Logos is a trademark of its owner. We are not affiliated with Logos Bible Software and use none of its content.</p>
 
-  <h2>What is new</h2>
-  <ul class="news">
-    <li class="ows-en"><time datetime="2026-12-05">2026-12-05</time> The Study Workspace has its first text in another language: the Urdu Bible of Biblica (Open Urdu Contemporary Version), which anyone may freely copy, right to left.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-05">2026-12-05</time> スタディ・ワークスペースに、日本語と英語以外で初めての本文を加えました。</li>
-    <li class="ows-en"><time datetime="2026-12-04">2026-12-04</time> You can now read first drafts of one passage, John 3:14-21, in the Nagoya and West Mikawa dialects of Japanese.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-04">2026-12-04</time> 名古屋弁と西三河弁で、ヨハネによる福音書3章14節から21節の最初の下書きを読めるようにしました。</li>
-    <li class="ows-en"><time datetime="2026-12-04">2026-12-04</time> A new page, Gospel lessons in your language, says how to write short gospel lessons for English speakers, where Bible verses may come from, and who checks them.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-04">2026-12-04</time> 新しいページ「あなたのことばで福音のレッスンを」を加えました。</li>
-  </ul>
-  <p class="ows-row"><a class="ows-btn" href="./updates/">All updates</a></p>
+  <h2 id="contribute">Contribute</h2>
+  <p>If you read Japanese, read Greek, or design, there is work you can do today. You can also propose a project or ask for help. The answer may be no, or not now.</p>
+  <p class="ows-row"><a class="ows-btn ows-btn-main" href="./join/#form">Join us: the form</a><a class="ows-btn" href="./join/#propose">Propose a project</a></p>
 
-  <h2>Working with other teams</h2>
-  <p>We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.</p>
-  <p class="ows-row"><a class="ows-btn" href="./join/#form">Collaborate with us</a></p>
+  <h2 id="together">In missions together</h2>
+  <p>We work beside groups like <a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>.</p>
 
-  <h2>Who decides</h2>
-  <p>Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation. A small review committee is being formed to look at suggestions before they are sent.</p>
-  <p>Everyone who helps agrees to a short statement of faith. You can read it on the <a href="./join/">Join us page</a>.</p>
-  <p class="ows-row"><a class="ows-btn" href="./join/">Join us</a></p>
+  <h2 id="find">Find us</h2>
+  <p><a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a> and <a href="https://github.com/open-scripture-systems">on GitHub</a>.</p>
+
+  <h2>That was the short walk</h2>
+  <p>The vision and mission, why we do this, every project, what is new and who decides are on one longer page.</p>
+  <p class="ows-row"><a class="ows-btn" href="./read/">Read the whole story</a></p>
 
   <p class="note">Open Scripture Systems is a volunteer group, not a company, and it is not affiliated with any Bible publisher or Bible software company. Every source and its licence is on the <a href="./sources/">sources page</a>.</p>
 </div>
@@ -777,7 +733,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="./">
 (function () {
-  var LATEST = "2026-12-05#50", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#51", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
