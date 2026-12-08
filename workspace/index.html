@@ -99,6 +99,7 @@
   --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
   --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
   --ows-video-bg: #000000;
+  --other-mark: #000000;    /* another organisation's mark (LinkedIn, GitHub): black on light, white on dark, never tinted */
 
   /* ---- Type ---- */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -162,7 +163,7 @@
   --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
   --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
   --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
-  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
   color-scheme: dark; } }
 
 :root[data-theme="dark"] {
@@ -178,7 +179,7 @@
   --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
   --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
   --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
-  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
   color-scheme: dark;
 }
 </style>
@@ -447,6 +448,32 @@ html:lang(ja) .ows-meter h3, html.owsja .ows-meter h3 { font-family: var(--displ
 
 /* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
 html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }
+
+/* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
+/* Two products side by side, each a large mark over its name; one column on phones. */
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
+.ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
+.ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
+.ows-tag { font-size: var(--fs-md); }
+.ows-duo .ows-more { justify-self: stretch; text-align: left; } .ows-duo .ows-more > summary { justify-content: center; }
+.ows-duo .ows-more > p { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--ink-2); max-width: none; }
+@media (max-width: 600px) { .ows-duo { grid-template-columns: minmax(0, 1fr); } .ows-duo .plogo img { width: 96px; height: 96px; } }
+/* A short path of steps, each a small drawing, one word and a few more; the order is real, so it is an ordered list. */
+.ows-path { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); counter-reset: step; }
+.ows-path > li { display: grid; justify-items: center; text-align: center; gap: 2px; padding: var(--sp-3); border-top: 3px solid var(--brand); background: var(--sheet); border-radius: 0 0 var(--r-md) var(--r-md); }
+.ows-path b { font: 700 var(--fs-md) var(--display); } .ows-path b::before { counter-increment: step; content: counter(step) ". "; }
+.ows-path span { font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-pic { display: block; color: var(--accent); }
+@media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
+/* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
+   on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
+   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+.ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
+.ows-ic { display: block; flex: none; color: var(--other-mark); }
+.a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }
 </style>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">
@@ -618,7 +645,7 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#54", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

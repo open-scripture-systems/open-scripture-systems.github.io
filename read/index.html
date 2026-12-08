@@ -122,6 +122,7 @@ ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var
   --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
   --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
   --ows-video-bg: #000000;
+  --other-mark: #000000;    /* another organisation's mark (LinkedIn, GitHub): black on light, white on dark, never tinted */
 
   /* ---- Type ---- */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -185,7 +186,7 @@ ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var
   --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
   --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
   --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
-  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
   color-scheme: dark; } }
 
 :root[data-theme="dark"] {
@@ -201,7 +202,7 @@ ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var
   --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
   --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
   --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
-  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
   color-scheme: dark;
 }
 </style>
@@ -501,6 +502,32 @@ html:lang(ja) .ows-meter h3, html.owsja .ows-meter h3 { font-family: var(--displ
 
 /* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
 html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }
+
+/* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
+/* Two products side by side, each a large mark over its name; one column on phones. */
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
+.ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
+.ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
+.ows-tag { font-size: var(--fs-md); }
+.ows-duo .ows-more { justify-self: stretch; text-align: left; } .ows-duo .ows-more > summary { justify-content: center; }
+.ows-duo .ows-more > p { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--ink-2); max-width: none; }
+@media (max-width: 600px) { .ows-duo { grid-template-columns: minmax(0, 1fr); } .ows-duo .plogo img { width: 96px; height: 96px; } }
+/* A short path of steps, each a small drawing, one word and a few more; the order is real, so it is an ordered list. */
+.ows-path { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); counter-reset: step; }
+.ows-path > li { display: grid; justify-items: center; text-align: center; gap: 2px; padding: var(--sp-3); border-top: 3px solid var(--brand); background: var(--sheet); border-radius: 0 0 var(--r-md) var(--r-md); }
+.ows-path b { font: 700 var(--fs-md) var(--display); } .ows-path b::before { counter-increment: step; content: counter(step) ". "; }
+.ows-path span { font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-pic { display: block; color: var(--accent); }
+@media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
+/* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
+   on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
+   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+.ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
+.ows-ic { display: block; flex: none; color: var(--other-mark); }
+.a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }
 </style>
 <style>
 /* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
@@ -596,19 +623,19 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2>What is new</h2>
   <ul class="news">
+    <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page.</li>
+    <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> ホームを、読むより見るページにしました。</li>
     <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> Word of God Workshop has a new English name: Open Logos.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> Word of God Workshop の英語の名前を Open Logos に変えました。</li>
     <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> Corrections.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> 訂正です。</li>
-    <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> The home page shows our two groups of work by their marks, the ring with a G and the ring with a W: click one to go in.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> ホームに、二つの取り組みのまとまりを印で示しました。</li>
   </ul>
   <p class="ows-row"><a class="ows-btn" href="../updates/">All updates</a></p>
 
   <h2>Working with other teams</h2>
   <p>We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.</p>
   <p class="ows-row"><a class="ows-btn" href="../join/#form">Collaborate with us</a></p>
-  <p>Find us: <a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a> and <a href="https://github.com/open-scripture-systems">on GitHub</a>.</p>
+  <ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul>
 
   <h2>Who decides</h2>
   <p>Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation. A small review committee is being formed to look at suggestions before they are sent.</p>
@@ -617,7 +644,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <p class="note">Open Scripture Systems is a volunteer group, not a company, and it is not affiliated with any Bible publisher or Bible software company. Every source and its licence is on the <a href="../sources/">sources page</a>.</p>
 </div>
-<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
+<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>
 (function () {
   var root = document.documentElement, KEY = 'ows-text', MIN = 14;
@@ -905,7 +932,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#54", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
