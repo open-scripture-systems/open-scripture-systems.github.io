@@ -131,6 +131,7 @@ a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
   --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
+  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -504,8 +505,8 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 
 /* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
 /* Two products side by side, each a large mark over its name; one column on phones. */
-.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
-.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }  /* each card is as tall as its own content: opening one card's details never moves the other */
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); align-content: start; }
 .ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
 .ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
 .ows-tag { font-size: var(--fs-md); }
@@ -600,7 +601,6 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <li><a class="ows-chip" href="./join/#roles"><span class="w" aria-hidden="true">✎</span> I design</a></li>
   </ul>
   <p class="ows-row"><a class="ows-btn ows-btn-main" href="./join/#form">Join us: the form</a><a class="ows-btn" href="./join/#propose">Propose a project</a></p>
-  <p class="note">The answer may be no, or not now.</p>
 
   <h2 id="together">In missions together</h2>
   <p>We work beside groups like <a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>.</p>
@@ -900,7 +900,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="./">
 (function () {
-  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

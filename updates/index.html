@@ -127,6 +127,7 @@ a { color: var(--accent); }
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
   --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
+  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -500,8 +501,8 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 
 /* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
 /* Two products side by side, each a large mark over its name; one column on phones. */
-.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
-.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }  /* each card is as tall as its own content: opening one card's details never moves the other */
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); align-content: start; }
 .ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
 .ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
 .ows-tag { font-size: var(--fs-md); }
@@ -568,6 +569,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h1>Updates</h1>
   <p>What has been added or changed on this site, newest first.</p>
   <ul class="log">
+    <li><time datetime="2026-12-07">2026-12-07</time><p>The learning app Gospelingo has a first Urdu reading unit, John 3:16-17. It is a draft made by a computer, which no Urdu reader has checked yet, and every screen of it says so. The Bible text is the Open Urdu Contemporary Version of Biblica, unchanged.</p></li>
     <li><time datetime="2026-12-07">2026-12-07</time><p>The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).</p></li>
     <li><time datetime="2026-12-07">2026-12-07</time><p>Word of God Workshop has a new English name: Open Logos. Logos is the Greek word for “word”. The Japanese name, みことば工房, the addresses and the tools are the same. Open Logos is not affiliated with Logos Bible Software or Faithlife.</p></li>
     <li><time datetime="2026-12-07">2026-12-07</time><p>Corrections. Four verse cards in the source named a person as their checker, though nobody had signed them; the name is removed, and the Gospel Japanese note no longer says the verses were checked piece by piece: the wording is the 口語訳 unchanged, and how each verse is cut and read has not been checked by a second person yet. The furigana note in the Study Workspace now says that the 文語訳 also starts without furigana, because the two share one switch. Our own test browsers no longer make sound.</p></li>
@@ -914,7 +916,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
