@@ -11,7 +11,7 @@
    Kept from the start: everything in FILES. The one file outside /learn/ is the site's Japanese strings, so the header
    is in Japanese offline too. The site's web fonts come from another host and are not kept here: offline the browser
    uses its own copy of them if it has one, and the device's fonts if not. */
-var CACHE = 'ows-learn-71cdc7bbe144';
+var CACHE = 'ows-learn-e753141fdbec';
 var FILES = ['./', './check/', './wanakana.min.js', './manifest.webmanifest', './mark.svg', './mark-dark.svg', './icon-192.png', './icon-512.png',
              './icon-512-maskable.png', './apple-touch-icon.png', '../i18n/ja.json'];
 var SCOPE = new URL('./', self.location.href).pathname;
