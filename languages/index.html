@@ -126,7 +126,6 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
   --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
-  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -500,8 +499,8 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 
 /* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
 /* Two products side by side, each a large mark over its name; one column on phones. */
-.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }  /* each card is as tall as its own content: opening one card's details never moves the other */
-.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); align-content: start; }
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
 .ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
 .ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
 .ows-tag { font-size: var(--fs-md); }
@@ -609,6 +608,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <h2>Propose a language</h2>
       <p>Is there a way of speaking that you, your family or your church use at home, and that you would like to hear Scripture in? Tell us what would help most: a translation, notes beside a Bible people already have, study software or <a href="../lessons/">gospel lessons</a>. It is fine not to know yet.</p>
       <p>Any Christian can propose one who agrees with our <a href="../join/#faith">statement of faith</a> and who speaks the language, or works closely with people who do. You do not need Greek, Hebrew or computer skills.</p>
+      <p>The answer may be no, or not now.</p>
       <div class="ows-note"><p><strong>If being known for this could put you or anyone else in danger, please do not use the form or the feedback button.</strong> This includes family or friends in another country. We do not have a safe way to receive such a message yet. Please do not send names, places or churches by email either. We do not publish where helpers live or which church they attend.</p></div>
       <p class="ows-row"><a class="ows-btn ows-btn-main" href="../join/#propose">How to propose it</a></p>
       <p class="ows-note-small">The form is a Google Form, so Google receives your answers. They are read privately and are not published. Please do not write other people's names in it. A number is enough.</p>
@@ -617,6 +617,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <h2>方言や言語を提案する</h2>
       <p>家で、家族と、教会で、ふだん話していることば。そのことばで聖書を聞いてみたいと思ったことはありませんか。いちばん助けになるのは、訳、いまある聖書の隣に置く注、学びの道具、<a href="../lessons/">福音のレッスン</a>のどれですか。まだ分からなくてもかまいません。</p>
       <p>私たちの<a href="../join/#faith">信仰告白</a>に同意するクリスチャンで、そのことばを話す方、または話す人たちのそばで働いている方なら、どなたでも提案できます。ギリシア語、ヘブライ語、パソコンの知識はいりません。</p>
+      <p>お断りしたり、「いまはできません」とお答えしたりすることもあります。</p>
       <div class="ows-note"><p><strong>このことで名前が知られると、あなたやほかの人に危険があるかもしれない場合は、フォームも「ご意見」のボタンも使わないでください。</strong>外国にいる家族や友人に危険がある場合も同じです。安全に受け取る方法が、まだ私たちにはありません。メールでも、名前、場所、教会名は送らないでください。手伝ってくださる方の住んでいる場所や教会名は、公開しません。</p></div>
       <p class="ows-row"><a class="ows-btn ows-btn-main" href="../join/#propose">提案のしかたを見る</a></p>
       <p class="ows-note-small">フォームは Google フォームなので、回答は Google にも届きます。回答は限られた者だけが読み、公開しません。ほかの人の名前は書かないでください。人数だけで十分です。</p>
@@ -1002,7 +1003,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

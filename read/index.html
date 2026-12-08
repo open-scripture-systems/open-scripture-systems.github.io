@@ -132,7 +132,6 @@ ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
   --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
-  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -506,8 +505,8 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 
 /* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
 /* Two products side by side, each a large mark over its name; one column on phones. */
-.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }  /* each card is as tall as its own content: opening one card's details never moves the other */
-.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); align-content: start; }
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
 .ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
 .ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
 .ows-tag { font-size: var(--fs-md); }
@@ -590,7 +589,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <li>Free Bible study software for languages that have little of it, like <a href="../workshop/">our study tools</a> in Japanese and English.</li>
     <li>Short daily gospel lessons, like <a href="../gospel-japanese/">Gospel Japanese</a>. Here is <a href="../lessons/">how to write them in your language</a>.</li>
   </ul>
-  <p>We are volunteers and do this on the side, so we start small.</p>
+  <p>We are volunteers and do this on the side, so we start small. The answer may be no, or not now.</p>
   <p class="ows-row"><a class="ows-btn ows-btn-main" href="../join/#propose">Propose a project or ask for help</a><a class="ows-btn" href="../workshop/">Open the study tools</a></p>
 
   <h2>Why we do this</h2>
@@ -624,12 +623,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2>What is new</h2>
   <ul class="news">
-    <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> The learning app Gospelingo has a first Urdu reading unit, John 3:16-17.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> 学習アプリ「ゴスペリンゴ」に、ウルドゥー語の最初の「読む」単元（ヨハネ3章16節から17節）を加えました。</li>
     <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> ホームを、読むより見るページにしました。</li>
     <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> Word of God Workshop has a new English name: Open Logos.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> Word of God Workshop の英語の名前を Open Logos に変えました。</li>
+    <li class="ows-en"><time datetime="2026-12-07">2026-12-07</time> Corrections.</li>
+    <li class="ows-ja" lang="ja"><time datetime="2026-12-07">2026-12-07</time> 訂正です。</li>
   </ul>
   <p class="ows-row"><a class="ows-btn" href="../updates/">All updates</a></p>
 
@@ -933,7 +932,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

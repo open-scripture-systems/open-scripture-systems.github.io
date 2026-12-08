@@ -125,7 +125,6 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
   --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
   --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
   --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
-  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
@@ -499,8 +498,8 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 
 /* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
 /* Two products side by side, each a large mark over its name; one column on phones. */
-.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }  /* each card is as tall as its own content: opening one card's details never moves the other */
-.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); align-content: start; }
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
 .ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
 .ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
 .ows-tag { font-size: var(--fs-md); }
@@ -681,13 +680,13 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <section id="propose">
     <div class="ows-en">
       <h2>Tell us before you write much</h2>
-      <p>Tell us which language it is and that you would like to write lessons. Someone may already be working on it. We are volunteers and do this on the side.</p>
+      <p>Tell us which language it is and that you would like to write lessons. Someone may already be working on it. We are volunteers and do this on the side. The answer may be no, or not now.</p>
       <p class="ows-row"><a class="ows-btn ows-btn-main" href="../join/#propose">How to propose it</a></p>
       <p class="ows-note-small">The form is a Google Form, so Google receives your answers. Please do not write other people's names in it.</p>
     </div>
     <div class="ows-ja" lang="ja">
       <h2>たくさん書く前に、知らせてください</h2>
-      <p>どのことばか、そしてレッスンを書いてみたいということを教えてください。もう始めている人がいるかもしれません。私たちはボランティアとして、仕事の合間にこの働きをしています。</p>
+      <p>どのことばか、そしてレッスンを書いてみたいということを教えてください。もう始めている人がいるかもしれません。私たちはボランティアとして、仕事の合間にこの働きをしています。お断りしたり、「いまはできません」とお答えしたりすることもあります。</p>
       <p class="ows-row"><a class="ows-btn ows-btn-main" href="../join/#propose">提案のしかたを見る</a></p>
       <p class="ows-note-small">フォームは Google フォームなので、回答は Google にも届きます。ほかの人の名前は書かないでください。</p>
     </div>
@@ -981,7 +980,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-07#55", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
