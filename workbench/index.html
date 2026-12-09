@@ -82,7 +82,7 @@ th { text-align: left; font: 500 11px var(--body); text-transform: uppercase; le
   padding: 6px 8px; border-bottom: 1px solid var(--rule); }
 td { padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 #astatus button { font: inherit; color: var(--accent, inherit); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
-tr.vrow a, .vnote a { color: var(--accent, inherit); }
+tr.vrow a, .vnote a, td.l a { color: var(--accent, inherit); }
 tr.vrow td { font: 600 12px var(--mono); color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
 td.g { font: 18px var(--greek); white-space: nowrap; }
 td.g small { display: block; font: italic 12.5px var(--greek); color: var(--ink-2); }
@@ -362,6 +362,9 @@ addEventListener('error', function (e) {
     <label class="label" for="abook">Or any chapter</label>
     <select id="abook" aria-label="Book"></select>
     <select id="achap" aria-label="Chapter"></select>
+    <span class="label" id="vlabel" hidden>Verses</span>
+    <select id="afrom" aria-label="From verse" hidden></select>
+    <select id="ato" aria-label="To verse" hidden></select>
   </div>
   <p class="label" id="astatus" role="status" style="text-transform:none;letter-spacing:0;font-size:14px;margin:8px 0 0"></p>
   <div class="row noprint"><button type="button" class="printbtn" id="print">Print this study sheet</button></div>
@@ -395,8 +398,9 @@ try { const s = +localStorage.getItem('pw-psg'); if (DATA[s]) cur = s; } catch (
 function parse(m) {
   return ['tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].filter(k => m[k]).map(k => m[k]).join(' ') || m.pos;
 }
+let VIEW = null;  // a verse range cut from the loaded chapter, or null for the whole passage
 function render() {
-  const g = DATA[cur];
+  const g = VIEW || DATA[cur];
   $('rare').innerHTML = g.rare.length ? g.rare.map(x => `<li><span><span class="gk">${esc(x.lemma)}</span> ${esc(x.gloss)}</span><span class="num">${x.nt_count}× NT</span></li>`).join('') : '<li class="empty">None in this passage.</li>';
   $('rep').innerHTML = g.repeated.length ? g.repeated.map(x => `<li><span><span class="gk">${esc(x.lemma)}</span> ${esc(x.gloss)}</span><span class="num">${x.passage_count}× here</span></li>`).join('') : '<li class="empty">No content word appears 3 times.</li>';
   $('var').innerHTML = g.textual_notes.length ? g.textual_notes.map(n => `<li class="vnote"><span class="num">${rlink(n.ref)}</span>${esc(n.text)}</li>`).join('') : '<li class="empty">All eight editions agree here.</li>';
@@ -408,7 +412,7 @@ function render() {
         (w.passage_count >= 3 && ['noun', 'verb', 'adjective'].includes(w.morph.pos) ? `<span class="tag" style="--k:var(--rep)">${w.passage_count}× here</span>` : '') +
         (w.not_in.length || w.instead ? '<span class="tag" style="--k:var(--var)">editions</span>' : '');
       rows.push(`<tr><td class="g">${esc(w.greek)}<small>${esc(w.translit)}</small></td>` +
-        `<td class="l"><span class="gk">${esc(w.lemma)}</span> <span class="num">${esc(w.strongs)} · ${w.nt_count}× NT</span><br>${esc(w.lex_gloss)} ${tags}</td>` +
+        `<td class="l">${/^G\d/.test(w.strongs || '') ? `<a class="gk" href="../word-study/#${esc(w.strongs)}">${esc(w.lemma)}</a>` : `<span class="gk">${esc(w.lemma)}</span>`} <span class="num">${esc(w.strongs)} · ${w.nt_count}× NT</span><br>${esc(w.lex_gloss)} ${tags}</td>` +
         `<td class="p">${esc(parse(w.morph))}</td>` +
         ['BSB', 'ULT', 'UST'].map(k => `<td>${w.renderings[k] ? esc(w.renderings[k]) : '<span class="label">not aligned</span>'}</td>`).join('') + '</tr>');
     });
@@ -420,7 +424,7 @@ function render() {
 $('print').onclick = () => print();
 function picker() { $('psg').innerHTML = DATA.map((g, i) => `<option value="${i}">${esc(g.name)}</option>`).join(''); $('psg').value = cur; }
 picker();
-$('psg').onchange = e => { cur = +e.target.value; try { if (cur < PRESETS) localStorage.setItem('pw-psg', cur); } catch (err) {}
+$('psg').onchange = e => { VIEW = null; ['vlabel', 'afrom', 'ato'].forEach(id => { $(id).hidden = true; }); cur = +e.target.value; try { if (cur < PRESETS) localStorage.setItem('pw-psg', cur); } catch (err) {}
   history.replaceState(null, '', /^\w+\.\d+$/.test(DATA[cur].range) ? '#' + DATA[cur].range : location.pathname + location.search); render(); };
 render();
 // Any New Testament chapter (website build): one compact file per chapter, unpacked into the same shape as the presets.
@@ -434,7 +438,7 @@ function unpack(d, range, name) {
 // UNPACK-END
 let ABOOKS = [], arun = 0;
 function chapOptions() { const b = ABOOKS.find(x => x.c === $('abook').value); $('achap').innerHTML = '<option value="">Chapter</option>' + Array.from({ length: b.ch }, (_, i) => `<option>${i + 1}</option>`).join(''); }
-async function openChapter(code, ch) {
+async function openChapter(code, ch, va, vz) {
   const b = ABOOKS.find(x => x.c === code); if (!b || !(ch >= 1 && ch <= b.ch)) return false;
   const spec = `${code}.${ch}`, mine = ++arun, st = $('astatus');
   let i = DATA.findIndex(g => g.range === spec);
@@ -448,22 +452,58 @@ async function openChapter(code, ch) {
     } catch (e) {
       if (mine !== arun) return true;
       st.innerHTML = `Could not load ${esc(b.n)} ${ch}. Check your connection and <button type="button" id="aretry">try again</button>.`;
-      $('aretry').onclick = () => openChapter(code, ch);
+      $('aretry').onclick = () => openChapter(code, ch, va, vz);
       return true;
     }
   }
   if (mine !== arun) return true;
-  st.textContent = ''; cur = i; picker(); render();
-  $('abook').value = code; chapOptions(); $('achap').value = String(ch);
-  history.replaceState(null, '', '#' + spec);
+  st.textContent = ''; cur = i; picker();
+  const g = DATA[i], n = g.verses.length ? vnum(g.verses[g.verses.length - 1].ref) : 0;
+  va = Math.max(1, Math.min(va || 1, n)); vz = Math.max(va, Math.min(vz || n, n));
+  VIEW = va > 1 || vz < n ? slice(g, va, vz) : null; render();
+  $('abook').value = code; chapOptions(); $('achap').value = String(ch); verseOptions(g, va, vz);
+  history.replaceState(null, '', '#' + (VIEW ? VIEW.range : spec));
   return true;
 }
-function fromHash() { const m = location.hash.slice(1).match(/^([1-3]?[A-Za-z]+)\.(\d+)$/); return m ? openChapter(m[1], +m[2]) : false; }
+function fromHash() { const m = location.hash.slice(1).match(/^([1-3]?[A-Za-z]+)\.(\d+)(?:\.(\d+)(?:-(\d+))?)?$/); return m ? openChapter(m[1], +m[2], m[3] ? +m[3] : 0, m[4] ? +m[4] : (m[3] ? +m[3] : 0)) : false; }
+// A verse range of a chapter, studied on its own: rare words, words repeated within the range and edition notes are
+// counted again for just these verses, so the guide is about the passage the reader chose.
+const vnum = ref => +ref.split(':')[1];
+function slice(g, a, z) {
+  const verses = g.verses.filter(v => vnum(v.ref) >= a && vnum(v.ref) <= z), cnt = {};
+  verses.forEach(v => v.words.forEach(w => { cnt[w.lemma] = (cnt[w.lemma] || 0) + 1; }));
+  const seen = {}, rare = [], repeated = [];
+  const vs = verses.map(v => ({ ref: v.ref, words: v.words.map(w => {
+    const x = Object.assign({}, w, { passage_count: cnt[w.lemma] });
+    if (!seen[w.lemma]) {
+      seen[w.lemma] = 1;
+      const gl = w.lex_gloss || w.gloss;
+      if (w.rare) rare.push({ lemma: w.lemma, gloss: gl, nt_count: w.nt_count });
+      if (cnt[w.lemma] >= 3 && ['noun', 'verb', 'adjective'].includes(w.morph.pos)) repeated.push({ lemma: w.lemma, gloss: gl, passage_count: cnt[w.lemma] });
+    }
+    return x; }) }));
+  rare.sort((p, q) => p.nt_count - q.nt_count); repeated.sort((p, q) => q.passage_count - p.passage_count);
+  const book = g.name.replace(/ \d+$/, '');
+  return { range: `${g.range}.${a}-${z}`, name: `${book} ${g.range.split('.')[1]}:${a}${z > a ? '-' + z : ''}`, verses: vs, rare, repeated,
+    textual_notes: g.textual_notes.filter(n => vnum(n.ref) >= a && vnum(n.ref) <= z), editions: g.editions };
+}
+function verseOptions(g, a, z) {
+  const n = g.verses.length ? vnum(g.verses[g.verses.length - 1].ref) : 0, opts = sel => Array.from({ length: n }, (_, i) => `<option${i + 1 === sel ? ' selected' : ''}>${i + 1}</option>`).join('');
+  $('afrom').innerHTML = opts(a || 1); $('ato').innerHTML = opts(z || n);
+  ['vlabel', 'afrom', 'ato'].forEach(id => { $(id).hidden = !n; });
+}
+function pickRange() {
+  let a = +$('afrom').value, z = +$('ato').value; if (z < a) { z = a; $('ato').value = String(z); }
+  const g = DATA[cur], n = g.verses.length ? vnum(g.verses[g.verses.length - 1].ref) : 0;
+  VIEW = a > 1 || z < n ? slice(g, a, z) : null; render();
+  history.replaceState(null, '', '#' + (VIEW ? VIEW.range : g.range));
+}
 fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list => {
   ABOOKS = list; list.forEach(b => { BOOKS[b.c] = b.n; });
   $('abook').innerHTML = list.map(b => `<option value="${b.c}">${esc(b.n)}</option>`).join(''); chapOptions();
   $('abook').onchange = chapOptions;
   $('achap').onchange = () => { if ($('achap').value) openChapter($('abook').value, +$('achap').value); };
+  $('afrom').onchange = $('ato').onchange = pickRange;
   $('anyrow').hidden = false; render(); fromHash(); addEventListener('hashchange', fromHash);
 }).catch(() => {});
 </script>
@@ -756,7 +796,7 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#59", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#60", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
