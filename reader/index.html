@@ -95,6 +95,9 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
 .detail .more a { display: inline; margin: 0; font-weight: 500; }
 .detail .more .lab { font: 600 12px var(--mono); color: var(--ink-2); }
 .detail .close { position: absolute; top: 10px; right: 10px; font: 500 14px var(--a2-ui); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 4px 10px; min-height: 32px; cursor: pointer; }
+.detail .lexline { margin: 8px 0 0; font-size: 14px; }
+.detail .lexline:empty { display: none; }
+.detail .lexline .lab { font: 600 12px var(--mono); color: var(--ink-2); margin-right: 4px; }
 .detail .cite { margin: 10px 0 0; font-size: 14px; }
 .detail .cite button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
 .detail .cite [role="status"] { color: var(--ink-2); margin-left: 6px; }
@@ -354,7 +357,7 @@ addEventListener('error', function (e) {
     <section class="page" id="text" aria-label="Chapter text"></section>
     <aside class="detail" id="detail" aria-live="polite" aria-label="Selected word"><p class="hint">Tap any word to see the word behind it.</p></aside>
   </div>
-  <p class="note">A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. Turn on Original word order to read every word in the order of the Greek or Hebrew instead, Hebrew from right to left, with the English under each word and the English sentence under the verse; pointing at or tapping a word lights it in both lines. Hebrew pronunciation letters follow the SBL academic style and are made from the pointed text by the open-source hebrew-transliteration library (Charles Loder, MIT). This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.</p>
+  <p class="note">A free study aid from open data and a work in progress. English, Greek, Hebrew and word alignment: Berean Standard Bible and the Berean interlinear tables (public domain). The Greek is the tables' Nestle base text and the Hebrew is the Westminster Leningrad Codex text they use. Word order follows the English, so the Greek or Hebrew words are not in their original order, and words with no English of their own are left out. Turn on Original word order to read every word in the order of the Greek or Hebrew instead, Hebrew from right to left, with the English under each word and the English sentence under the verse; pointing at or tapping a word lights it in both lines. Hebrew pronunciation letters follow the SBL academic style and are made from the pointed text by the open-source hebrew-transliteration library (Charles Loder, MIT). The first sense shown for a Greek word is from Abbott-Smith (1922) through STEPBible TBESG (CC BY 4.0). This is a reading aid, not a replacement for learning the languages or for a full Bible software library. Not affiliated with any Bible software company.</p>
 </div>
 
 <script>
@@ -444,11 +447,29 @@ function showWord(btn) {
     `<p class="big" lang="${he ? 'he' : 'grc'}"${he ? ' dir="rtl"' : ''}>${esc(w[1])}</p><p class="tr">${esc(w[2])}</p><p class="parse">${esc(data.p[w[3]])}${w[4] ? ` · Strong's ${esc(w[4])}` : ''}</p>` +
     (w[4] ? `<a href="../${page}/#${esc(w[4])}">Study this word: every place it appears</a>` : `<p class="parse">No word study entry for this word yet.</p>`) +
     (he ? `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a></p>` : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a></p>`);
+  // Greek: the first sense of the word in Abbott-Smith, read from the Word Study page's own data files (cached by the browser)
+  const lexAt = d.querySelector('a[href^="../word-study/"]');
+  if (!he && w[4] && lexAt) {
+    lexAt.insertAdjacentHTML('beforebegin', '<p class="lexline" id="lexline" lang="en"></p>');
+    lexBrief(w[4]).then(x => { const el = $('lexline'); if (x && el && last === btn) el.innerHTML = `<span class="lab">${esc(x.src)}</span>${esc(x.sense)}`; });
+  }
   d.insertAdjacentHTML('beforeend', `<p class="cite"><button type="button" id="copyv" data-v="${btn.dataset.v}">Copy this verse (BSB) with its reference and link</button><span role="status" id="copied"></span></p>`);
   $('copyv').onclick = () => copyVerse(+$('copyv').dataset.v);
   $('close').onclick = closeDetail;
 }
 
+// The first sense in an Abbott-Smith entry is its second bold phrase (the first is the headword). None when it is Greek.
+const LEXB = {};
+function lexBrief(k) {
+  const b = k.slice(0, 3);
+  if (!LEXB[b]) LEXB[b] = fetch(`../word-study/data/${b}.json`).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(() => { delete LEXB[b]; return {}; });
+  return LEXB[b].then(d => {
+    const lx = d[k] && d[k][11]; if (!lx) return null;
+    const bs = new DOMParser().parseFromString(lx[0], 'text/html').querySelectorAll('b');
+    const t = bs.length > 1 ? bs[1].textContent.replace(/[\s:;,.]+$/, '').trim() : '';
+    return t && !/[\u0370-\u03ff\u1f00-\u1fff]/.test(t) ? { sense: t, src: lx[1] || 'Abbott-Smith' } : null;
+  });
+}
 // "John 3:16 (BSB)", the verse in English (the BSB words in English order), and the address of this verse here
 function citation(v) {
   const b = book(cur.b), row = data.v.find(x => x[0] === v);
@@ -815,7 +836,7 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#60", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#61", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
