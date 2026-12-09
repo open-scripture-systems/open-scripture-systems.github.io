@@ -903,6 +903,12 @@ window.owsLearn = (function () {
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
+    keep: ['Your progress', 'あなたの進み具合'],
+    keepD: ['Your lessons, review and days are kept only in this browser. Some browsers clear them after a week or two without a visit, and a new phone starts empty. Save a copy now and then, and restore it here or on another device.', 'レッスン、復習、日数は、このブラウザの中だけに保存されています。しばらく開かないと消してしまうブラウザもあり、新しいスマートフォンでは最初からになります。ときどき控えを保存し、ここか別の端末で復元してください。'],
+    keepSave: ['Save a copy', '控えを保存'], keepLoad: ['Restore from a copy', '控えから復元'],
+    keepAsk: ['Replace the progress in this browser with the copy saved on ', 'このブラウザの進み具合を、'], keepAsk2: ['?', 'に保存した控えで置き換えますか？'],
+    keepBad: ['This file is not a progress copy from this app, so nothing was changed.', 'このファイルは進み具合の控えではないので、何も変えていません。'],
+    keepLast: ['Last copy saved: ', '前回の控え：'], keepNever: ['No copy saved yet.', 'まだ控えはありません。'],
     extra: ['Extra: home dialects', '番外：ふるさとの方言'], extraD: ['One passage in the Nagoya and the West Mikawa dialect. Machine drafts that nobody has checked; they are not Scripture.', '一つの箇所の名古屋弁と西三河弁。だれも確かめていない機械の下書きで、聖書本文ではありません。'],
     nagoya: ['Nagoya dialect draft', '名古屋弁の下書き'], mikawa: ['West Mikawa dialect draft', '西三河弁の下書き'],
     next: ['Next: Open Logos', '次へ：みことば工房'], nextD: ['Deep study of the same verses: the Greek and Hebrew behind each word.', '同じ聖句をさらに深く。一語一語の背後にあるギリシア語とヘブライ語。'],
@@ -1095,7 +1101,32 @@ window.owsLearn = (function () {
     if (onScript) onScript();
     var s = document.getElementById('lr-script'); if (s) s.focus();
   });
+  /* ---------- a copy of the progress: saved as a small file, restored from it (only the browser's own file APIs) ---------- */
+  function keepSafe() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }  /* asks the browser not to clear this site's data */
+  function saveCopy() {
+    var t = dayKey(new Date());
+    P.saved = t; save(); keepSafe();
+    var blob = new Blob([JSON.stringify({ app: 'ows-learn', saved: t, progress: P })], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'learn-progress-' + t + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    var l = document.getElementById('lr-keep-last'); if (l) l.textContent = T('keepLast') + t;
+  }
+  function loadCopy(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      var c = null; try { c = JSON.parse(r.result); } catch (e) {}
+      var q = c && c.app === 'ows-learn' && c.progress;
+      if (!q || q.v !== 1 || typeof q.items !== 'object' || typeof q.done !== 'object') { alert(T('keepBad')); return; }
+      if (!confirm(T('keepAsk') + (c.saved || '?') + T('keepAsk2'))) return;
+      try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { alert(T('keepBad')); return; }
+      keepSafe(); location.hash = '#home'; location.reload();
+    };
+    r.readAsText(file);
+  }
+  document.addEventListener('change', function (e) { if (e.target.id === 'lr-keep-file' && e.target.files && e.target.files[0]) loadCopy(e.target.files[0]); });
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#lr-keep-save')) saveCopy();
+    if (e.target.closest && e.target.closest('#lr-keep-load')) document.getElementById('lr-keep-file').click();
     var b = e.target.closest && e.target.closest('#lr-romaji');
     if (b) b.setAttribute('aria-pressed', String(root.classList.toggle('lr-showr')));
     var n = e.target.closest && e.target.closest('#lr-naskh');
@@ -1175,7 +1206,7 @@ window.owsLearn = (function () {
       if (prev) prev.addEventListener('click', function () { k--; show(); });
       document.getElementById('lr-next').addEventListener('click', function () {
         if (++k < screens.length) return show();
-        P.setup = { lang: pick.lang, script: pick.script, bible: pick.bible, minutes: pick.minutes, naskh: !!(P.setup && P.setup.naskh) }; save();
+        P.setup = { lang: pick.lang, script: pick.script, bible: pick.bible, minutes: pick.minutes, naskh: !!(P.setup && P.setup.naskh) }; save(); keepSafe();
         if ((pick.lang === 'ur') !== UR || (!UR && DATA.bible && pick.bible !== DATA.bible.id)) { switching = true; location.hash = '#first'; location.reload(); return; }  /* another course or another Bible: the page starts again with it */
         var first = !Object.keys(P.done).length;
         go(first ? '#lesson/' + FIRST : '#home');
@@ -1204,6 +1235,9 @@ window.owsLearn = (function () {
       (UR ? '' : '<li class="ows-card"><h3>' + T('extra') + ' ' + C.stateLabel('draft') + '</h3><p>' + T('extraD') + '</p>' +
       '<p class="ows-card-src"><a href="../languages/nagoya/">' + T('nagoya') + '</a></p><p class="ows-card-src"><a href="../languages/mikawa/">' + T('mikawa') + '</a></p></li>') +
       '<li class="ows-card"><h3>' + T('next') + '</h3><p>' + T('nextD') + '</p><p class="ows-card-src"><a href="../workshop/">' + T('workshop') + '</a></p><p class="ows-card-src">' + T('notAff') + '</p></li></ul>' +
+      '<h2>' + T('keep') + '</h2><p class="lr-muted">' + T('keepD') + '</p><p id="lr-keep-last" class="lr-small">' + (P.saved ? T('keepLast') + esc(P.saved) : T('keepNever')) + '</p>' +
+      '<div class="lr-say lr-act"><button type="button" class="ows-btn" id="lr-keep-save">' + T('keepSave') + '</button><button type="button" class="ows-btn" id="lr-keep-load">' + T('keepLoad') + '</button>' +
+      '<input type="file" id="lr-keep-file" accept="application/json,.json" hidden></div>' +
       '<p><a class="lr-link" href="./check/">' + T(UR ? 'helpCheckUr' : 'helpCheckAll') + '</a></p><p><a class="lr-link" href="#start">' + T('change') + '</a></p>' +
       (UR ? '<div class="ows-draft" role="note"><p>' + T('urDraft') + '</p></div><p>' + T('urAbout') + '</p>' + creditLine() : '');
     app.innerHTML = h;
