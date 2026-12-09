@@ -17,8 +17,8 @@
   function L(x) { return !x ? '' : typeof x === 'string' ? x : state.lang === 'en' ? (x.en || x.ja || '') : (x.ja || x.en || ''); }
   var S = {
     title: { en: 'Guided study', ja: '学びの手引き' },
-    draft: { en: 'Draft: this guide is new and has not yet been checked by a pastor or teacher. It tells you where to look, not what the passage means.',
-      ja: '下書き：この手引きは新しく、まだ牧師や先生の確認を受けていません。どこを見るかを示すもので、箇所の意味を教えるものではありません。' },
+    draft: { en: 'This guide is open to correction and feedback. It tells you where to look, not what the passage means.',
+      ja: 'この手引きについて、訂正とご意見をいつでも歓迎します。どこを見るかを示すもので、箇所の意味を教えるものではありません。' },
     mine: { en: 'Written by a teacher or student, not by this site. Check its steps against Scripture and your teachers.',
       ja: 'このサイトではなく、先生や学生が作った学びです。内容は聖書と先生方の教えに照らして確かめてください。' },
     passage: { en: 'Passage', ja: '箇所' }, step: { en: 'Step', ja: '段階' },

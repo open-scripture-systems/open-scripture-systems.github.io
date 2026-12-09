@@ -1,4 +1,4 @@
-/* Study workspace, the Word Study tile. It docks the two open-word-study tools into one panel:
+/* Study workspace, the Word Study tile. It docks the two Open Logos tools into one panel:
  *   the rings (Greek Word Study): one ring a translation, one slice a way of rendering the word;
  *   the Word Wheel ledger: every occurrence, with what each translation says there.
  * Two diagrams, side by side when the tile is wide and stacked when it is narrow:

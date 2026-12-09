@@ -11,8 +11,8 @@
   function L(x) { return state.lang === 'en' ? x.en : x.ja; }
   var S = {
     title: { en: 'Grammar terms', ja: '文法用語' },
-    draft: { en: 'Draft: these short explanations have not yet been checked by a teacher. A label describes the form of a word; the context decides how it is read.',
-      ja: '下書き：この短い説明は、まだ先生の確認を受けていません。文法の表示は語の形を示すもので、どう読むかは文脈が決めます。' },
+    draft: { en: 'These short explanations are open to correction and feedback. A label describes the form of a word; the context decides how it is read.',
+      ja: 'この短い説明について、訂正とご意見をいつでも歓迎します。文法の表示は語の形を示すもので、どう読むかは文脈が決めます。' },
     here: { en: 'In this chapter', ja: 'この章' }, none: { en: 'not in this chapter', ja: 'この章にはありません' },
     filter: { en: 'Find a term', ja: '用語を探す' }, v: { en: 'v.', ja: '節' }, more: { en: 'more', ja: 'ほか' }
   };

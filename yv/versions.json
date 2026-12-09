@@ -1,0 +1,17 @@
+{
+ "_readme": "The only YouVersion Platform versions an Open Scripture Systems page may show (frontends/yv/yv.js refuses any other). Add a version only after its licence is checked and, where a board card is open for it (yv-oss-biblica for JCB and HD, yv-oss-lockman for Lockman), after Kentaro answered it. Metadata only: never put passage text in this file. JA1955 (4978) is left out: YouVersion gives it no copyright or promotional text, so yv.js could not show it with an attribution, and the site already has the Kougo-yaku from its public-domain source.",
+ "versions": [
+  {
+   "id": 3130,
+   "abbreviation": "grcF35",
+   "language": "grc",
+   "note": "Greek, public domain"
+  },
+  {
+   "id": 3428,
+   "abbreviation": "grcTCGNT",
+   "language": "grc",
+   "note": "Greek, public domain"
+  }
+ ]
+}

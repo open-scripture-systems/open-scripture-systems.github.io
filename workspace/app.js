@@ -837,7 +837,7 @@ window.WS = (function () {
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
     var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Open Logos' : 'みことば工房';
-    var bs = document.getElementById('brandSub'); if (bs) bs.textContent = state.lang === 'en' ? 'Study Workspace (prototype)' : 'ワークスペース（試作）';
+    var bs = document.getElementById('brandSub'); if (bs) bs.textContent = state.lang === 'en' ? 'Study Workspace' : 'ワークスペース';
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'ja';
     $('cmdBox').placeholder = t('cmd');
     [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['langSeg', 'a_lang'], ['layoutPick', 'layout'],

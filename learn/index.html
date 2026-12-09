@@ -129,6 +129,10 @@ html.owsja .lr-q, html.owsja .lr-step, html.owsja .lr-bar label { font-family: v
 .lr-status { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md); }
 .lr-status p { margin: 0; }
 .lr-status b { font: 700 var(--fs-lg)/1.2 var(--font-ui); }
+.lr-goal { flex: 1 1 12em; }  /* today's minutes and a bar toward the goal the learner chose; nothing is lost on a day off */
+.lr-goal .ows-progress { display: block; }
+.lr-how { margin: var(--sp-4) 0 0; }
+.lr-how ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); max-width: var(--measure); }
 .ows-step-text .ows-state { justify-self: start; }
 .ows-choice .lr-jp { flex: 1 1 auto; }
 .ows-choice[aria-disabled="true"] { cursor: not-allowed; opacity: .7; border-style: dashed; }
@@ -686,8 +690,8 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="ows-en">Gospelingo is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first; an Urdu draft followed.</p>
   <p class="ows-ja" lang="ja">ゴスペリンゴは、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語で、次にウルドゥー語の下書きができました。</p>
   <div class="ows-draft" role="note">
-    <p class="ows-en">Draft. The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings of the verses were made by a computer, and no one has checked them yet. The exercises are a draft that no one has checked yet. The speaking phrases, their romaji and the notes have not been checked by a native Japanese speaker yet.</p>
-    <p class="ows-ja" lang="ja">下書きです。聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、聖句の英語の意味はコンピュータで作ったもので、まだ誰も確認していません。練習問題は下書きで、まだ誰も確認していません。会話のフレーズとそのローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。</p>
+    <p class="ows-en">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings were made with a computer's help and reviewed by the maintainer, as were the exercises and the speaking phrases. We are always open to correction and feedback on all of it: use "Help check this" under any question, or the <a href="./check/">page for people who check the lessons</a>.</p>
+    <p class="ows-ja" lang="ja">聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、英語の意味はコンピュータの助けを借りて作り、練習問題や会話のフレーズと一緒に、運営者が確認しました。どんなことでも、いつでも訂正とご意見を歓迎します。各問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確認する人のページ</a>からお知らせください。</p>
   </div>
   <p class="ows-en">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。選んだ設定と進み具合は、この端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。自分の声の録音はページの中だけにあり、どこにも送信されません。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なところは、問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確かめる方のページ</a>からお知らせください。</p>
@@ -711,7 +715,7 @@ window.owsLearn = (function () {
   'use strict';
   var root = document.documentElement, JA = root.classList.contains('owsja');
   var S = {
-    draft: ['Draft', '下書き'], review: ['In review', '確認中'], checked: ['Checked by a person', '人が確認済み'],
+    draft: ['Draft', '下書き'], open: ['Open to correction', '訂正歓迎'], review: ['In review', '確認中'], checked: ['Checked by a person', '人が確認済み'],
     listen: ['Listen', '聞く'], slow: ['Slowly', 'ゆっくり'],
     rec: ['Record yourself', '自分の声を録音する'], stop: ['Stop recording', '録音を止める'], again: ['Record again', 'もう一度録音する'],
     recording: ['Recording. Read it aloud, then stop.', '録音中です。声に出して読み、終わったら止めてください。'],
@@ -729,8 +733,8 @@ window.owsLearn = (function () {
   function B(o) { return o ? o[JA ? 'ja' : 'en'] : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function stateLabel(st) {
-    var k = st === 'checked' || st === 'review' ? st : 'draft';
-    return '<span class="ows-state' + (k === 'draft' ? '' : ' ows-state-' + k) + '">' + T(k) + '<\/span>';
+    var k = st === 'checked' || st === 'review' || st === 'open' ? st : 'draft';
+    return '<span class="ows-state' + (k === 'draft' || k === 'open' ? '' : ' ows-state-' + k) + '">' + T(k) + '<\/span>';
   }
 
   /* ---------- the device's own voice (Web Speech API); the pages work without one. A page with two languages (the
@@ -908,6 +912,14 @@ window.owsLearn = (function () {
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
+    howTitle: ['How to use this course', 'このコースの使い方'],
+    how1: ['Do one lesson a day, in the minutes you chose. Continue takes you to the next one.', '選んだ時間で、一日一つのレッスンをしましょう。「続きから」で次のレッスンに進めます。'],
+    how2: ['When words are due, Review comes first: a short round that brings back what you are about to forget.', '復習の日が来たことばがあれば、先に「復習」をしましょう。忘れかけたことばを短く思い出す練習です。'],
+    how3: ['Missed a day? Nothing is lost. Come back and go on where you stopped.', '一日休んでも、何も失われません。戻ってきて、止まったところから続けましょう。'],
+    goalBar: ['Minutes today toward your goal', '今日の目標までの時間'], goOn: ['Continue', '続きから'], nextLesson: ['Next lesson', '次のレッスン'],
+    reviewUnit: ['Review this unit', 'この単元を復習する'],
+    reviewSpeak: ['Review your phrases', 'フレーズを復習する'], reviewSpeakD: ['The phrases of the Speaking lessons you have done, due or not.', '終えた話すレッスンのフレーズを、復習の日が来ていなくても練習します。'],
+    reviewUnitD: ['The words of the lessons you have done in this unit, due or not.', 'この単元で終えたレッスンのことばを、復習の日が来ていなくても練習します。'],
     keep: ['Your progress', 'あなたの進み具合'],
     keepD: ['Your lessons, review and days are kept only in this browser. Some browsers clear them after a week or two without a visit, and a new phone starts empty. Save a copy now and then, and restore it here or on another device.', 'レッスン、復習、日数は、このブラウザの中だけに保存されています。しばらく開かないと消してしまうブラウザもあり、新しいスマートフォンでは最初からになります。ときどき控えを保存し、ここか別の端末で復元してください。'],
     keepSave: ['Save a copy', '控えを保存'], keepLoad: ['Restore from a copy', '控えから復元'],
@@ -954,7 +966,7 @@ window.owsLearn = (function () {
     /* Translating with the Freedom Bible: a draft that its translator still revises */
     trLedeJ: ['Read a verse piece by piece beside its meaning. If a piece could be said more naturally, write how. The verses are the Freedom Bible, a modern translation that is still a draft: its translator still revises it.', '節を区切りごとに、意味と並べて読みます。もっと自然に言える区切りがあれば、書いてください。聖句はフリーダム・バイブルです。まだ草案の現代訳で、翻訳者がいまも改訂を続けています。'],
     goesJ: ['It goes, with the verse reference, to the people who maintain Gospelingo. They check suggestions against the Greek or Hebrew and may pass good ones on to the translator, who chooses what to use.', '節の箇所と一緒に、ゴスペリンゴの管理者に届きます。管理者は提案をギリシア語やヘブライ語と照らして確かめ、よいものを翻訳者に伝えることがあります。何を使うかは翻訳者が判断します。'],
-    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made by a computer (a draft).', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータで作った読みと意味を添えています（下書き）。'],
+    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made with a computer\'s help and reviewed by the maintainer.', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータの助けを借りて作り運営者が確認した読みと意味を添えています。'],
     sources: ['Sources and licences', '出典とライセンス'],
     greek: ['See the Greek or Hebrew behind this verse in Open Logos', 'この節の背後にあるギリシア語・ヘブライ語を、みことば工房で見る'],
     twoM: ['Two measures of this translation', 'この翻訳の二つの見方'], twoMD: ['Side by side, never added into one number.', '並べて示し、一つの数字に足すことはしません。'],
@@ -1182,14 +1194,15 @@ window.owsLearn = (function () {
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
   }
+  function jo(st) { return !UR && st === 'draft' ? 'open' : st; }  /* Japanese: reviewed by the maintainer, open to correction (2026-12-09); Urdu stays Draft */
   function foot(c) {  /* under every exercise: who has checked it, and the way to the verifier page at this item */
-    return c ? '<p class="lr-foot">' + C.stateLabel(c.state) + (UR ? ' <span class="lr-muted">' + T('urNoReader') + '</span>' : '') + ' <a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
+    return c ? '<p class="lr-foot">' + C.stateLabel(jo(c.state)) + (UR ? ' <span class="lr-muted">' + T('urNoReader') + '</span>' : '') + ' <a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
   }
   function urFlag() { return '<p class="lr-urflag" data-urflag>' + C.stateLabel('draft') + ' <span>' + T('urNoReader') + '</span></p>'; }  /* Urdu: at the top of every view */
   /* Urdu: the credit of the Bible text and its licence, on every lesson screen, and the note that it is shown with changes */
   function licenceLink() { var b = DATA.bible; return '<a href="' + esc(b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>'; }
   function creditLine() {
-    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('draft') + ' <a href="../sources/">' + T('sources') + '</a></p>';
+    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('open') + ' <a href="../sources/">' + T('sources') + '</a></p>';
     return UR ? '<p class="lr-credit lr-small" data-credit>' + T('credit') + ': ' + esc(B(DATA.bible.credit)) + ' ' + licenceLink() + '. ' + T('changedShort') + ' <a href="#credit">' + T('fullCredit') + '</a></p>' : '';
   }
   function creditFull() {
@@ -1262,16 +1275,30 @@ window.owsLearn = (function () {
 
   /* ---------- home: the three tracks ---------- */
   function trackState(list) { var s = {}; list.forEach(function (x) { s[x.state] = 1; }); return s.draft ? 'draft' : s.review ? 'review' : list.length ? 'checked' : 'draft'; }
+  /* The next lesson not yet done: Reading in order, then Speaking. Shown on the home once one lesson is done. */
+  function nextLesson() {
+    var r = DATA.reading.filter(function (x) { return !P.done[x.id]; })[0];
+    if (r) return { href: '#lesson/' + r.id, name: UR ? 'R' + r.n + ': ' + B(r.title) : B(VERSES[r.ref].reference) };
+    if (!UR) { var L = DATA.speaking.filter(function (x) { return !P.done[x.id]; })[0]; if (L) return { href: '#lesson/' + L.id, name: B(L.title) }; }
+    return null;
+  }
+  function continueBlock() {
+    var to = Object.keys(P.done).length ? nextLesson() : null;
+    return to ? '<div class="lr-say"><a class="ows-btn ows-btn-main" id="lr-continue" href="' + to.href + '">' + T('goOn') + ': ' + esc(to.name) + '</a></div>' : '';
+  }
   function home() {
     onScript = null;
     var d = dueIds(), goal = P.setup.minutes || 10, mins = minutesToday(), n = daysInWord();
     var h = '<h2>' + T('tracks') + '</h2>' + (UR ? urFlag() : '') + (away() ? '<p><b>' + T('welcome') + '</b></p>' : '') +
       '<div class="lr-status"><p><b>' + n + '</b> ' + T('days') + '<span class="lr-small">' + T('rest') + '</span></p>' +
-      '<p><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + ' (' + T('today') + ')' + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') + '</p></div>' +
+      '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + ' (' + T('today') + ')' + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
+      '<span class="ows-progress" role="progressbar" aria-label="' + T('goalBar') + '" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(mins, goal) + '"><span style="width:' + Math.min(100, Math.round(100 * mins / goal)) + '%"></span></span></p></div>' +
+      continueBlock() +
+      '<details class="ows-more lr-how"><summary>' + T('howTitle') + '</summary><ol><li>' + T('how1') + '</li><li>' + T('how2') + '</li><li>' + T('how3') + '</li></ol></details>' +
       '<p class="lr-muted">' + T('tracksNote') + '</p><ul class="ows-tracks">' +
       [['1', 'reading', trackState(DATA.reading), '#reading'], ['2', 'speaking', trackState(DATA.speaking), '#speaking', 'urSpeak'], ['3', 'translating', 'draft', '#translating', 'urTrans']].map(function (t, i) {
         if (UR && i) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
-        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(t[2]) + '</p>' +
+        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(jo(t[2])) + '</p>' +
                '<a class="ows-btn' + (i === 0 ? ' ows-btn-main' : '') + '" href="' + t[3] + '" aria-label="' + T('open') + ': ' + T(t[1]) + '">' + T('open') + '</a></li>';
       }).join('') + '</ul>' +
       '<h2>' + T('review') + '</h2>' + (d.length ? '<p>' + d.length + T('dueN') + '</p><div class="lr-say"><a class="ows-btn" href="#review">' + T('reviewDue') + '</a></div>' : '<p class="lr-muted">' + T('noneDue') + '</p>') +
@@ -1290,7 +1317,7 @@ window.owsLearn = (function () {
   /* ---------- a track: its unit and lessons ---------- */
   function row(href, name, sub, st, done, due) {
     return '<li><a class="ows-step' + (due ? ' is-due' : done ? ' is-done' : '') + '" href="' + href + '"><span class="ows-step-mark" aria-hidden="true"></span>' +
-      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span>' + (st ? C.stateLabel(st) : '') + '</span>' +
+      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span>' + (st ? C.stateLabel(jo(st)) : '') + '</span>' +
       (due ? '<span class="ows-step-word">' + T('due') + '</span>' : done ? '<span class="ows-step-word">' + T('done') + '</span>' : '') + '</a></li>';
   }
   function backHome() { return '<p><a class="ows-btn" href="#home">' + T('home') + '</a></p>'; }
@@ -1309,7 +1336,7 @@ window.owsLearn = (function () {
         h += '<h3>' + T(u[1]) + ': ' + T(u[2]) + '</h3><ol class="ows-steps">' + list.map(function (r) {
           var v = VERSES[r.ref];
           return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
-        }).join('') + '</ol>';
+        }).join('') + '</ol>' + (unitWords(u[0]).length ? '<div class="lr-say"><a class="ows-btn" href="#unit/' + u[0] + '" aria-label="' + T('reviewUnit') + ': ' + T(u[1]) + '">' + T('reviewUnit') + '</a></div><p class="lr-small">' + T('reviewUnitD') + '</p>' : '');
       });
       h += '<p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
     }
@@ -1333,7 +1360,7 @@ window.owsLearn = (function () {
     app.innerHTML = backHome() + '<h2>' + T('speaking') + '</h2><p>' + T('speakingD') + '</p><h3>' + T('unit1') + ': ' + T('unitSpeak') + '</h3><ol class="ows-steps">' +
       DATA.speaking.map(function (L) {
         return row('#lesson/' + L.id, esc(B(L.title)), esc(B(L.goal)), L.state, P.done[L.id], L.phrases.some(function (p) { return isDue(p.id); }));
-      }).join('') + '</ol>';
+      }).join('') + '</ol>' + (speakWords().length ? '<div class="lr-say"><a class="ows-btn" href="#speaking-review">' + T('reviewSpeak') + '</a></div><p class="lr-small">' + T('reviewSpeakD') + '</p>' : '');
     focusTop();
   }
 
@@ -1495,9 +1522,11 @@ window.owsLearn = (function () {
     }
     next(true);
   }
-  function endButtons(back) {
-    var goal = P.setup && P.setup.minutes || 10;
-    return (minutesToday() >= goal ? '<p><b>' + T('doneToday') + '</b></p>' : '') + '<div class="lr-act lr-say"><a class="ows-btn ows-btn-main" href="' + back + '">' + T('backTo') + '</a><a class="ows-btn" href="#home">' + T('home') + '</a></div>';
+  function endButtons(back, afterLesson) {  /* after a lesson: the next unfinished lesson comes first */
+    var goal = P.setup && P.setup.minutes || 10, to = afterLesson ? nextLesson() : null;
+    return (minutesToday() >= goal ? '<p><b>' + T('doneToday') + '</b></p>' : '') + '<div class="lr-act lr-say">' +
+      (to ? '<a class="ows-btn ows-btn-main" id="lr-next-lesson" href="' + to.href + '">' + T('nextLesson') + ': ' + esc(to.name) + '</a>' : '') +
+      '<a class="ows-btn' + (to ? '' : ' ows-btn-main') + '" href="' + back + '">' + T('backTo') + '</a><a class="ows-btn" href="#home">' + T('home') + '</a></div>';
   }
 
   /* ---------- a Reading lesson: one verse, in the eight steps of the design ---------- */
@@ -1558,7 +1587,7 @@ window.owsLearn = (function () {
         (JM ? '' : '<p class="lr-muted">' + esc(B(DATA.bible.credit)) + '. <a href="../sources/">' + T('sources') + '</a></p>') + '</div>' + creditLine() +
         '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' +
         '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(r.pray)) + '</p></div>' +
-        '<p><a class="lr-link" href="../workspace/">' + T('studyVerse') + '</a></p>' + endButtons('#reading') + foot(ck);
+        '<p><a class="lr-link" href="../workspace/">' + T('studyVerse') + '</a></p>' + endButtons('#reading', true) + foot(ck);
     } });
   }
 
@@ -1617,7 +1646,7 @@ window.owsLearn = (function () {
       else h = '<h2>' + T('youCanRead') + '</h2>' + urFlag() + '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p></div>';
       el.innerHTML = h + (st.asked ? '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' : '') +
         (last ? '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(last)) + '</p></div><p><a class="lr-link" href="../workspace/">' + T('studyUrdu') + '</a></p><p><a class="lr-link" href="../workshop/">' + T('workshop') + '</a></p><p class="lr-muted">' + T('notAff') + '</p>' : '') +
-        creditFull() + endButtons('#reading') + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
+        creditFull() + endButtons('#reading', true) + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
     } });
   }
 
@@ -1656,7 +1685,7 @@ window.owsLearn = (function () {
     run({ id: L.id, title: B(L.title), back: '#speaking', steps: steps, end: function (el, st) {
       el.innerHTML = '<h2>' + T('youCanSay') + '</h2><ul class="lr-pieces">' + L.phrases.map(function (p) {
         return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="en">' + esc(p.meaning) + '</span></button></li>';
-      }).join('') + '</ul><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p><div id="lr-rec-end"></div>' + endButtons('#speaking') + foot({ id: 'phrase:' + L.phrases[0].id, state: L.state });
+      }).join('') + '</ul><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p><div id="lr-rec-end"></div>' + endButtons('#speaking', true) + foot({ id: 'phrase:' + L.phrases[0].id, state: L.state });
       addRecorder(document.getElementById('lr-rec-end'));
     } });
   }
@@ -1671,12 +1700,37 @@ window.owsLearn = (function () {
     if (d >= 3 && has('listen')) return 'listen';
     return 'meaning';
   }
+  function reviewRun(ids, title, back) {
+    run({ id: null, title: title, back: back, steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
+      el.innerHTML = '<h2>' + title + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons(back);
+    } });
+  }
   function reviewLesson() {
     var ids = shuffle(dueIds()).slice(0, 12);
     if (!ids.length) return go('#home');
-    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
-      el.innerHTML = '<h2>' + T('review') + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons('#home');
-    } });
+    reviewRun(ids, T('review'), '#home');
+  }
+  /* One unit of Reading: the words of its lessons that are done, due or not (practice before a review day is fine for the
+     scheduler: an early right answer gains little, a wrong one brings the word back sooner). */
+  function unitWords(n) {
+    var out = [];
+    DATA.reading.forEach(function (r) { if ((r.unit || 1) === n && P.done[r.id]) VERSES[r.ref].words.forEach(function (w) { if (ITEMS[w.id]) out.push(w.id); }); });
+    return out;
+  }
+  function speakWords() {  /* the phrases of the Speaking lessons that are done */
+    var out = [];
+    DATA.speaking.forEach(function (L) { if (P.done[L.id]) L.phrases.forEach(function (p) { if (ITEMS[p.id]) out.push(p.id); }); });
+    return out;
+  }
+  function speakReview() {
+    var ids = shuffle(speakWords()).slice(0, 12);
+    if (!ids.length) return go('#speaking');
+    reviewRun(ids, T('reviewSpeak'), '#speaking');
+  }
+  function unitReview(n) {
+    var ids = shuffle(unitWords(n)).slice(0, 12);
+    if (!ids.length) return go('#reading');
+    reviewRun(ids, T('reviewUnit'), '#reading');
   }
 
   /* ---------- Translating: a verse beside its meaning, two measures, a box for each piece ---------- */
@@ -1744,6 +1798,8 @@ window.owsLearn = (function () {
     if (UR && /^translating(\/|$)/.test(h)) return notMade('translating', 'urTrans');
     if (h === 'speaking') return trackSpeaking();
     if (h === 'review') return withVoice(reviewLesson);
+    if (!UR && (m = /^unit\/(\d+)$/.exec(h))) return withVoice(function () { unitReview(+m[1]); });
+    if (!UR && h === 'speaking-review') return withVoice(speakReview);
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);
     if ((m = /^lesson\/(.+)$/.exec(h))) {
@@ -1763,7 +1819,7 @@ window.owsLearn = (function () {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=test\b/.test(location.search))) navigator.serviceWorker.register('./sw.js').catch(function () {});
 })();
 </script>
-<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
+<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>
 (function () {
   var root = document.documentElement, KEY = 'ows-text', MIN = 14;
@@ -2051,7 +2107,7 @@ window.owsLearn = (function () {
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#62", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#64", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
