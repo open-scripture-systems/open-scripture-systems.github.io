@@ -318,6 +318,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-label-beta { color: var(--ink); border-style: dashed; border-width: 2px; }
 
 /* ---- Tables: scroll sideways inside their box, never the page ---- */
+.ows-table-wrap:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .ows-table-wrap { overflow-x: auto; margin: var(--sp-4) 0 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
 .ows-table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .ows-table caption { text-align: left; padding: var(--sp-3) var(--sp-4) 0; font-weight: 650; }
@@ -677,7 +678,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2 id="markets">How many people this could serve</h2>
   <p>These are people and groups, not users, and some overlap.</p>
-  <div class="ows-table-wrap">
+  <div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="markets">
   <table class="ows-table">
     <caption>Size of each group, with its source</caption>
     <thead><tr><th scope="col">Group</th><th scope="col">Size</th><th scope="col">Year</th><th scope="col">Project</th></tr></thead>

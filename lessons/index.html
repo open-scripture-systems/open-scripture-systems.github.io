@@ -318,6 +318,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-label-beta { color: var(--ink); border-style: dashed; border-width: 2px; }
 
 /* ---- Tables: scroll sideways inside their box, never the page ---- */
+.ows-table-wrap:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .ows-table-wrap { overflow-x: auto; margin: var(--sp-4) 0 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
 .ows-table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .ows-table caption { text-align: left; padding: var(--sp-3) var(--sp-4) 0; font-weight: 650; }
@@ -591,9 +592,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <section id="write">
     <div class="ows-en">
-      <h2>What you write</h2>
+      <h2 id="write-what">What you write</h2>
       <p>Start with one lesson: four to six phrases and one Bible verse. Any document will do, or paper. We put it into the form the site needs.</p>
-      <div class="ows-table-wrap"><table class="ows-table">
+      <div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="write-what"><table class="ows-table">
         <caption>One lesson, with examples from Gospel Japanese</caption>
         <thead><tr><th scope="col">What</th><th scope="col">Example</th></tr></thead>
         <tbody>
@@ -612,9 +613,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       </ul>
     </div>
     <div class="ows-ja" lang="ja">
-      <h2>書くもの</h2>
+      <h2 id="write-what-ja">書くもの</h2>
       <p>まずは1課だけ、フレーズを4つから6つと、聖句を1つ書いてみてください。文書ソフトでも、紙でもかまいません。サイトで使う形には、私たちが整えます。</p>
-      <div class="ows-table-wrap"><table class="ows-table">
+      <div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="write-what-ja"><table class="ows-table">
         <caption>1課の内容（例は「福音を伝える日本語」から）</caption>
         <thead><tr><th scope="col">書くこと</th><th scope="col">例</th></tr></thead>
         <tbody>

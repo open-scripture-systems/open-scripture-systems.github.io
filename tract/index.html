@@ -322,6 +322,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-label-beta { color: var(--ink); border-style: dashed; border-width: 2px; }
 
 /* ---- Tables: scroll sideways inside their box, never the page ---- */
+.ows-table-wrap:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .ows-table-wrap { overflow-x: auto; margin: var(--sp-4) 0 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
 .ows-table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .ows-table caption { text-align: left; padding: var(--sp-3) var(--sp-4) 0; font-weight: 650; }
@@ -585,9 +586,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   </div>
 
   <div class="ows-en">
-    <h2>The files</h2>
+    <h2 id="files">The files</h2>
     <p>Each PDF has two pages: page 1 is the front, page 2 is the back. The PNG files are 300 dpi, one per side.</p>
-    <div class="ows-table-wrap"><table class="ows-table">
+    <div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="files"><table class="ows-table">
       <caption>Cards to print</caption>
       <thead><tr><th scope="col">Size</th><th scope="col">Japanese</th><th scope="col">English</th></tr></thead>
       <tbody>
@@ -611,9 +612,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     </ul>
   </div>
   <div class="ows-ja" lang="ja">
-    <h2>ファイル</h2>
+    <h2 id="files-ja">ファイル</h2>
     <p>PDF は2ページです。1ページ目が表、2ページ目が裏です。PNG は 300 dpi で、表と裏が別のファイルです。</p>
-    <div class="ows-table-wrap"><table class="ows-table">
+    <div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="files-ja"><table class="ows-table">
       <caption>印刷用のカード</caption>
       <thead><tr><th scope="col">サイズ</th><th scope="col">日本語</th><th scope="col">英語</th></tr></thead>
       <tbody>
