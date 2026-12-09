@@ -94,6 +94,13 @@ h2 + ul { margin-top: 12px; }
 .demo figcaption a { color: var(--accent); }
 html[lang="ja"] .demo-en { display: none; }
 html:not([lang="ja"]) .demo-ja { display: none; }
+.go { margin: 22px 0 0; max-width: 620px; }
+.go label { display: block; font: 600 var(--fs-sm, 14px) var(--font-ui, var(--body)); color: var(--ink-2); margin-bottom: 6px; }
+.go .gorow { display: flex; gap: var(--gap-ctl, 8px); }
+.go input { flex: 1; min-width: 0; min-height: var(--tap, 44px); font: var(--fs-base, 16px) var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--field-line, var(--rule)); border-radius: var(--r-pill, 999px); padding: 0 16px; }
+.go button { min-height: var(--tap, 44px); padding: 0 var(--ctl-pad, 14px); font: 600 var(--fs-sm, 14px) var(--font-ui, var(--body)); color: var(--on-brand); background: var(--brand); border: 0; border-radius: var(--r-pill, 999px); cursor: pointer; }
+.go input:focus-visible, .go button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.go .gohint { margin: 6px 0 0; font-size: var(--fs-sm, 14px); color: var(--ink-2); }
 </style>
 
 <!-- ows-tokens: design/tokens.css -->
@@ -325,6 +332,11 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="formerly">Formerly Word of God Workshop, and before that Open Word Study.</p>
   <p class="formerly">Not affiliated with Logos Bible Software or Faithlife. Logos (λόγος) is the Greek word for “word”.</p>
   <p class="lede"><strong>Free tools for studying the words of the Bible in Greek and Hebrew.</strong> No account and no cost. Every source and its licence is listed on the <a href="../sources/">sources page</a>.</p>
+  <form class="go" id="go" role="search">
+    <label for="goq">Go to a verse, a passage or a word</label>
+    <div class="gorow"><input id="goq" type="search" autocomplete="off" placeholder="John 3:16, ヨハネ 3:16-21, G26, λόγος, love"><button type="submit">Go</button></div>
+    <p class="gohint" id="gohint" role="status">A verse opens the Interlinear Reader, a range opens the Passage Workbench, a Strong's number opens Word Study, and a Greek, Hebrew or English word opens Word Study's search.</p>
+  </form>
   <section class="allin" aria-labelledby="allin-h"><div><p class="kicker">All-in-one study</p><h2 id="allin-h">Study Workspace</h2><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament. A prototype. The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.</p><a class="allin-go" href="../workspace/">Open the Study Workspace</a><p class="allin-tm">Open Logos is not affiliated with Logos Bible Software or Faithlife. Logos (λόγος) is the Greek word for “word”.</p></div><div class="allin-pic" aria-hidden="true"><i></i><i></i><i></i></div></section>
   <h2>Single tools</h2>
   <p class="sub">Simple pages for one thing at a time: one word, one chapter, one comparison.</p>
@@ -368,6 +380,69 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <p class="about">Projects that are still drafts are listed with <a href="../#projects">our other projects</a>, marked as drafts.</p>
   <p class="note">Data: STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0, Tyndale House Cambridge), Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0). Not affiliated with any Bible software company. <a href="../sources/">Full sources and licences</a>.</p>
 </div>
+
+<script>
+/* Go box: a reference, a Strong's number or a word, sent to the tool that answers it. Book names: the Kougo-yaku (1955)
+   names and the short forms the Kougo-yaku concordance page accepts, the English names and codes of the reader. */
+(function () {
+  var CODES = 'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ');
+  var JA = '創世記 出エジプト記 レビ記 民数記 申命記 ヨシュア記 士師記 ルツ記 サムエル記上 サムエル記下 列王紀上 列王紀下 歴代志上 歴代志下 エズラ記 ネヘミヤ記 エステル記 ヨブ記 詩篇 箴言 伝道の書 雅歌 イザヤ書 エレミヤ書 哀歌 エゼキエル書 ダニエル書 ホセア書 ヨエル書 アモス書 オバデヤ書 ヨナ書 ミカ書 ナホム書 ハバクク書 ゼパニヤ書 ハガイ書 ゼカリヤ書 マラキ書 マタイ マルコ ルカ ヨハネ 使徒 ローマ Ⅰコリント Ⅱコリント ガラテヤ エペソ ピリピ コロサイ Ⅰテサロニケ Ⅱテサロニケ Ⅰテモテ Ⅱテモテ テトス ピレモン ヘブル ヤコブ Ⅰペテロ Ⅱペテロ Ⅰヨハネ Ⅱヨハネ Ⅲヨハネ ユダ 黙示録'.split(' ');
+  var JA_ALIAS = { '使徒行伝': 'Act', '使徒の働き': 'Act', '黙示': 'Rev', 'ヨハネの黙示録': 'Rev', 'エフェソ': 'Eph', 'フィリピ': 'Php', 'ヘブライ': 'Heb', '詩編': 'Psa', 'コヘレト': 'Ecc' };
+  var EN = { mt: 'Mat', matt: 'Mat', mk: 'Mrk', lk: 'Luk', jn: 'Jhn', ps: 'Psa', psalm: 'Psa', song: 'Sng', songofsongs: 'Sng', songofsolomon: 'Sng', phil: 'Php', jude: 'Jud' };
+  var NUM = { '1': 'Ⅰ', '2': 'Ⅱ', '3': 'Ⅲ', '一': 'Ⅰ', '二': 'Ⅱ', '三': 'Ⅲ', '第一': 'Ⅰ', '第二': 'Ⅱ', '第三': 'Ⅲ' };
+  var BOOKS = null, $ = function (id) { return document.getElementById(id); };
+  var reader = document.querySelector('a.tool[href$="reader/"]');
+  var base = reader ? reader.getAttribute('href').replace(/reader\/$/, '') : '../';
+  function load() {
+    if (!BOOKS) BOOKS = fetch(base + 'reader/data/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { BOOKS = null; return []; });
+    return Promise.resolve(BOOKS);
+  }
+  function book(name, list) {
+    var n = name.replace(/[\s.]/g, ''), low = n.toLowerCase(), i;
+    i = JA.indexOf(n); if (i >= 0) return CODES[i];
+    if (JA_ALIAS[n]) return JA_ALIAS[n];
+    var ep = n.match(/^(.+?)(?:人への|への|の)(第[一二三])の手紙$/);  // Kougo-yaku: コリント人への第一の手紙, ヨハネの第一の手紙
+    if (ep) { i = JA.indexOf(NUM[ep[2]] + ep[1]); if (i >= 0) return CODES[i]; }
+    var stem = n.replace(/(による福音書|福音書|人への手紙|への手紙|の手紙|記|書)$/, '');
+    for (i = 0; i < JA.length; i++) if (JA[i].replace(/(記|書)$/, '') === stem) return CODES[i];
+    var m = n.match(/^(第?[123一二三])(.+)$/);
+    if (m && NUM[m[1]]) { i = JA.indexOf(NUM[m[1]] + m[2]); if (i >= 0) return CODES[i]; }
+    for (i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === low) return CODES[i];
+    if (EN[low]) return EN[low];
+    for (i = 0; i < list.length; i++) if (list[i].n.replace(/\s/g, '').toLowerCase() === low) return list[i].c;
+    for (i = 0; i < list.length; i++) if (low.length >= 3 && list[i].n.replace(/\s/g, '').toLowerCase().indexOf(low) === 0) return list[i].c;
+    for (i = 0; i < JA.length; i++) if (n.length >= 2 && JA[i].indexOf(n) === 0) return CODES[i];
+    return null;
+  }
+  function where(q, list) {
+    q = q.trim();
+    var m = q.match(/^([GgHh])\s*0*(\d{1,4})([a-zA-Z]?)$/);
+    if (m) { var k = m[1].toUpperCase() + ('0000' + m[2]).slice(-4) + m[3].toUpperCase(); return (k[0] === 'G' ? 'word-study/#' : 'hebrew/#') + k; }
+    m = q.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .match(/^(.+?)\s*(\d+)(?:\s*[:：章.]\s*(\d+)\s*節?(?:\s*[-‐–~〜～]\s*(\d+)\s*節?)?)?\s*章?$/);
+    if (m) {
+      var c = book(m[1], list), b = list.filter(function (x) { return x.c === c; })[0];
+      if (c && (!b || +m[2] <= b.ch)) {
+        if (m[4] && +m[4] > +m[3]) return (b && b.lang === 'he' ? 'reader/#' + c + '.' + m[2] + '.' + m[3] : 'workbench/#' + c + '.' + m[2] + '.' + m[3] + '-' + m[4]);
+        return 'reader/#' + c + '.' + m[2] + (m[3] ? '.' + m[3] : '');
+      }
+    }
+    if (!q) return null;
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q) && !/[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]/.test(q)) return '';  // Japanese words: no search for them on the site yet
+    return (/[\u0590-\u05ff]/.test(q) ? 'hebrew/#q=' : 'word-study/#q=') + encodeURIComponent(q);
+  }
+  $('go').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('goq').value;
+    load().then(function (list) {
+      var to = where(q, list || []);
+      if (to) location.href = base + to;
+      else if (to === '') $('gohint').textContent = 'Searching by a Japanese word is not on the site yet. Type a verse (ヨハネ 3:16), a Strong’s number (G26), or a Greek or English word.';
+    });
+  });
+  window.owsGoWhere = where;  // for the page test
+})();
+</script>
 <footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>
 <script>
 (function () {
@@ -656,7 +731,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#61", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#62", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
