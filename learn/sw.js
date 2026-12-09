@@ -6,13 +6,13 @@
    worker, it keeps a fresh copy of every file in a new cache and throws the old cache away. Nothing stale is kept.
 
    A page (and the Japanese strings of the shared header): the network first, so a new release is seen at once; the kept
-   copy answers only when the network does not. The app's other files (icons, the mark, the romaji helper, the
-   manifest): the kept copy first, since it belongs to this build; the network when it is not kept yet.
+   copy answers only when the network does not. The app's other files (icons, the mark, the romaji helper, the review
+   scheduler, the manifest): the kept copy first, since it belongs to this build; the network when it is not kept yet.
    Kept from the start: everything in FILES. The one file outside /learn/ is the site's Japanese strings, so the header
    is in Japanese offline too. The site's web fonts come from another host and are not kept here: offline the browser
    uses its own copy of them if it has one, and the device's fonts if not. */
-var CACHE = 'ows-learn-afcb153afa68';
-var FILES = ['./', './check/', './wanakana.min.js', './manifest.webmanifest', './mark.svg', './mark-dark.svg', './icon-192.png', './icon-512.png',
+var CACHE = 'ows-learn-5a3473a93bd3';
+var FILES = ['./', './check/', './wanakana.min.js', './fsrs.js', './manifest.webmanifest', './mark.svg', './mark-dark.svg', './icon-192.png', './icon-512.png',
              './icon-512-maskable.png', './apple-touch-icon.png', '../i18n/ja.json'];
 var SCOPE = new URL('./', self.location.href).pathname;
 
