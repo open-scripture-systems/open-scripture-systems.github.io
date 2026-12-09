@@ -574,7 +574,8 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
   const asked = parseRef(location.hash.slice(1));
   if (refOk(asked)) return load(asked);
   let saved = null; try { saved = parseRef(localStorage.getItem('reader-at') || ''); } catch (e) {}
-  const start = refOk(saved) ? saved : { b: 'Jhn', c: 1, v: 14 };
+  // no verse in the address: open at the top of the chapter (the last one read, or John 1), never part-way down the page
+  const start = refOk(saved) ? { b: saved.b, c: saved.c, v: 0 } : { b: 'Jhn', c: 1, v: 0 };
   load(start, location.hash.length > 1 ? `That reference was not found, so this is ${refOk(saved) ? 'the last place you were reading' : 'John 1'}.` : '');
 })();
 </script>

@@ -203,7 +203,8 @@ table.src th, table.src td { border-bottom: 1px solid var(--line); padding: 6px 
 table.src tr.unv td { background: var(--warn-bg); }
 a { color: var(--accent); }
 :focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 1px; }
-.tab { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 var(--sp-3); white-space: nowrap; font-weight: 600; }
+.tab { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 var(--sp-3); white-space: nowrap; font-weight: 600; font-size: var(--fs-sm); }
+.dv-tabs-and-actions-container .dv-tab, .dv-tabs-and-actions-container .dv-default-tab { font-size: var(--fs-sm); }  /* dockview sets 13px on its tabs; the floor here is 14 */
 /* The tiles (dockview) wear the site's paper, sheet, ink and rules in both themes; the tab in front has an accent bar. */
 .dockview-theme-light, .dockview-theme-dark {
   --dv-group-view-background-color: var(--sheet); --dv-tabs-and-actions-container-background-color: var(--paper);

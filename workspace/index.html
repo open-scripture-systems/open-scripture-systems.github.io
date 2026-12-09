@@ -500,7 +500,7 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
     <div class="seg" role="group" aria-label="表示言語" id="langSeg">
       <button data-lang="ja" data-ows-control="lang">日本語</button><button data-lang="en" data-ows-control="lang">EN</button><button data-lang="both" data-ows-control="lang">日英</button>
     </div>
-    <button id="bigText" class="bigbtn" type="button" aria-pressed="false" data-ows-control="big"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
+    <button id="bigText" class="bigbtn" type="button" aria-pressed="false" data-ows-control="big"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl">文字を大きく</span></button>
   </div>
 </header>
 <div role="region" id="selwrap" aria-label="表示中の訳と表示の設定"><details id="selbar" class="selbar"></details></div>
@@ -520,7 +520,7 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
   <div id="status" class="status" role="status" aria-live="polite"></div>
 </div>
 <script>(function () { try {
-  var S = {"en": "Draft: the links from Japanese words to Greek words are machine work. A person has checked only a small sample. Do not rely on them or quote them; check the Greek text yourself.", "ja": "下書き：日本語の語とギリシア語の語の対応は、機械による作業です。人が確認したのは一部の抜き取りだけです。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。"}, B = ["Mat", "Mrk", "Luk", "Jhn", "Act", "Rom", "1Co", "2Co", "Gal", "Eph", "Php", "Col", "1Th", "2Th", "1Ti", "2Ti", "Tit", "Phm", "Heb", "Jas", "1Pe", "2Pe", "1Jn", "2Jn", "3Jn", "Jud", "Rev"], g = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var S = {"en": "Machine draft: the links from Japanese words to Greek words were made by a computer, and no person has checked them. They need review. Do not rely on them or quote them; check the Greek text yourself. Corrections are welcome: use the Feedback button on this page.", "ja": "機械による下書き：日本語の語とギリシア語の語の対応は、コンピュータが作ったもので、まだ誰も確認していません。確認が必要です。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。訂正を歓迎します。このページの「フィードバック」ボタンからお知らせください。"}, B = ["Mat", "Mrk", "Luk", "Jhn", "Act", "Rom", "1Co", "2Co", "Gal", "Eph", "Php", "Col", "1Th", "2Th", "1Ti", "2Ti", "Tit", "Phm", "Heb", "Jas", "1Pe", "2Pe", "1Jn", "2Jn", "3Jn", "Jud", "Rev"], g = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var l = window.WS_LANG_FORCE || g('ws.lang', window.WS_LANG || 'ja'), t = l === 'en' ? S.en : l === 'ja' ? S.ja : (S.ja === S.en ? S.ja : S.ja + ' · ' + S.en);
   var at = g('ws.at', null), h = 0, i;
   if (B.indexOf(at && at[0] || 'Jhn') < 0) return;

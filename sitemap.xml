@@ -121,6 +121,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/gospel-japanese/"/>
   </url>
   <url>
+    <loc>https://open-scripture-systems.github.io/learn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/"/>
+  </url>
+  <url>
     <loc>https://open-scripture-systems.github.io/lessons/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/lessons/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/lessons/?lang=ja"/>
@@ -143,18 +155,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/tract/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/tract/?lang=ja"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/tract/"/>
-  </url>
-  <url>
-    <loc>https://open-scripture-systems.github.io/lab/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/lab/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/lab/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/lab/"/>
-  </url>
-  <url>
-    <loc>https://open-scripture-systems.github.io/lab/?lang=ja</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/lab/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/lab/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/lab/"/>
   </url>
   <url>
     <loc>https://open-scripture-systems.github.io/lab/translation-benchmark/</loc>

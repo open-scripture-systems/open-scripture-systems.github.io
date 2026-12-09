@@ -37,8 +37,8 @@ window.WS = (function () {
       ja: '下書き：口語訳とギリシア語の機械による対応づけ（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
     },
     bannerSite: {
-      en: 'Draft: the links from Japanese words to Greek words are machine work. A person has checked only a small sample. Do not rely on them or quote them; check the Greek text yourself.',
-      ja: '下書き：日本語の語とギリシア語の語の対応は、機械による作業です。人が確認したのは一部の抜き取りだけです。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。'
+      en: 'Machine draft: the links from Japanese words to Greek words were made by a computer, and no person has checked them. They need review. Do not rely on them or quote them; check the Greek text yourself. Corrections are welcome: use the Feedback button on this page.',
+      ja: '機械による下書き：日本語の語とギリシア語の語の対応は、コンピュータが作ったもので、まだ誰も確認していません。確認が必要です。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。訂正を歓迎します。このページの「フィードバック」ボタンからお知らせください。'
     },
     library: { en: 'Library', ja: 'ライブラリ' }, guides: { en: 'Guides', ja: 'ガイド' },
     notes: { en: 'Notes', ja: 'メモ' }, layouts: { en: 'Layouts', ja: 'レイアウト' },
