@@ -844,6 +844,8 @@
   "Copied": "コピーしました",
   "Could not copy": "コピーできませんでした",
   "In the reader, a button under any word you tap copies its verse in English (BSB) with the reference and a link back to that verse. The [ and ] keys go to the previous and next chapter.": "聖書リーダーで語を押すと出る欄に、その節を英語（BSB）で、箇所とその節へのリンクつきでコピーするボタンを加えました。[ と ] のキーで前の章と次の章へ移れます。",
+  "Print this study sheet": "この学習シートを印刷",
+  "Passage Workbench can be printed as a study sheet: a Print button lays out the passage's rare words, repeated words, edition differences and every word with its parse and three translations in black on white, with the passage name, the page address and the date at the top.": "Passage Workbench を学習シートとして印刷できるようになりました。「印刷」ボタンで、その箇所の珍しい語、繰り返される語、写本の読みの違い、すべての語とその文法情報と3つの訳を、白地に黒で並べます。上には箇所の名前、ページのアドレス、日付が入ります。",
   "Study Workspace": "スタディ・ワークスペース",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament. A prototype. The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.": "本文を並べて読める作業画面です。タイルはドラッグで動かせます。口語訳と文語訳（ふりがな付き）、現代語の電網聖書（13書の草稿）、eBible.org のフリーダム・バイブル（パブリックドメインの草案）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。"
  },

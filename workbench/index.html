@@ -91,6 +91,31 @@ td.l .gk { font-size: 15px; }
   border-radius: 4px; margin: 2px 4px 0 0; color: var(--ink); background: color-mix(in srgb, var(--k) 18%, var(--sheet)); border: 1px solid var(--k); }
 td.p { font-size: 13px; color: var(--ink-2); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+.printbtn { font: inherit; font-size: 14px; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.printhead { display: none; }
+/* The printed study sheet: the passage, what to notice and every word, in black on white, with where it came from. */
+@media print {
+  @page { margin: 12mm; }
+  /* beats the site's dark-theme tokens (:root:not([data-theme="light"]), 0,2,0), which load after this style */
+  html:root:not([data-print]) { --paper: #ffffff; --sheet: #ffffff; --ink: #1c1917; --ink-2: #473c39; --rule: rgba(71, 60, 57, 0.18); --accent: #0069a8; color-scheme: light; }
+  body { background: var(--paper); font-size: 10.5pt; line-height: 1.3; }
+  .a2bar, footer, .a2foot, .owsfb, .owsfb-btn, .owsup, .owsja-note, #ows-load, .row, #astatus, .lede, .noprint { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 20pt; }
+  .printhead { display: block; margin: 4px 0 0; font-size: 10pt; color: var(--ink-2); }
+  .notice { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .box, .words { border-radius: 0; padding: 8px; break-inside: avoid; }
+  .words { margin-top: 10px; break-inside: auto; }
+  .tbl { overflow: visible; }
+  table { min-width: 0; font-size: 9pt; }
+  th, td { padding: 3px 5px; }
+  td.p { font-size: 8.5pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  td.g { font-size: 13pt; }
+  a { color: inherit; text-decoration: none; }
+  .note { margin-top: 12px; font-size: 8.5pt; max-width: none; }
+}
 </style>
 
 <!-- ows-tokens: design/tokens.css -->
@@ -339,6 +364,8 @@ addEventListener('error', function (e) {
     <select id="achap" aria-label="Chapter"></select>
   </div>
   <p class="label" id="astatus" role="status" style="text-transform:none;letter-spacing:0;font-size:14px;margin:8px 0 0"></p>
+  <div class="row noprint"><button type="button" class="printbtn" id="print">Print this study sheet</button></div>
+  <p class="printhead" id="printhead"></p>
 
   <div class="notice">
     <section class="box" style="--k:var(--rare)" aria-labelledby="h-rare"><h2 id="h-rare">Rare words</h2><div class="label">10 or fewer times in the NT</div><ul id="rare"></ul></section>
@@ -387,7 +414,10 @@ function render() {
     });
   });
   $('tbl').tBodies[0].innerHTML = rows.join('');
+  // printed sheets say what passage they are and where they came from
+  $('printhead').textContent = `${g.name} · ${location.href.split('?')[0]} · printed ${new Date().toISOString().slice(0, 10)}`;
 }
+$('print').onclick = () => print();
 function picker() { $('psg').innerHTML = DATA.map((g, i) => `<option value="${i}">${esc(g.name)}</option>`).join(''); $('psg').value = cur; }
 picker();
 $('psg').onchange = e => { cur = +e.target.value; try { if (cur < PRESETS) localStorage.setItem('pw-psg', cur); } catch (err) {}
@@ -726,7 +756,7 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-08#58", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#59", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
