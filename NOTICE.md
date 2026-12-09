@@ -18,6 +18,7 @@ Open Logos (みことば工房), by Open Scripture Systems, formerly Open Word S
 | Creeds.json, https://github.com/NonlinearFruit/Creeds.json | Exact Nicene and Apostles' Creed lines quoted in mts/checkpoints.json | Texts marked Public Domain; repo under the Unlicense |
 | STEPBible TAHOT, Tyndale House Cambridge, https://github.com/STEPBible/STEPBible-Data | Hebrew OT words, lemmas, glosses, morphology | CC BY 4.0 |
 | STEPBible TBESH, Tyndale House Cambridge, https://github.com/STEPBible/STEPBible-Data | Hebrew word class, relations and the gloss that names the word a sense belongs to | CC BY 4.0 |
+| STEPBible TBESG, Tyndale House Cambridge, https://github.com/STEPBible/STEPBible-Data | Abbott-Smith lexicon entries (1922) on the Greek Word Study page; markup simplified, NT references turned into reader links (scripts/tbesg.py) | CC BY 4.0 |
 | Open Scriptures Hebrew Bible lexical index, https://github.com/openscriptures/HebrewLexicon | Hebrew words from the same root, with part of speech | CC BY 4.0 |
 | hebrew-transliteration, Charles Loder, https://www.npmjs.com/package/hebrew-transliteration | Hebrew pronunciation letters in the Interlinear Reader | MIT |
 | Berean Standard Bible and Berean interlinear tables, https://berean.bible | English renderings aligned to Greek | Public domain |

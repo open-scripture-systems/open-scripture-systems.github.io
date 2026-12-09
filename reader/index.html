@@ -95,6 +95,9 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
 .detail .more a { display: inline; margin: 0; font-weight: 500; }
 .detail .more .lab { font: 600 12px var(--mono); color: var(--ink-2); }
 .detail .close { position: absolute; top: 10px; right: 10px; font: 500 14px var(--a2-ui); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 4px 10px; min-height: 32px; cursor: pointer; }
+.detail .cite { margin: 10px 0 0; font-size: 14px; }
+.detail .cite button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
+.detail .cite [role="status"] { color: var(--ink-2); margin-left: 6px; }
 .hint { margin: 0; font-size: 14px; color: var(--ink-2); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 </style>
@@ -357,7 +360,7 @@ addEventListener('error', function (e) {
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const HINT = '<p class="hint">Tap any word to see the word behind it.</p>';
+const HINT = '<p class="hint">Tap any word to see the word behind it.</p><p class="hint">Keys: [ and ] go to the previous and next chapter.</p>';
 let BOOKS = [], cur = { b: 'Jhn', c: 1, v: 0 }, data = null, run = 0, last = null, shown = {};
 const book = c => BOOKS.find(x => x.c === c);
 
@@ -441,7 +444,27 @@ function showWord(btn) {
     `<p class="big" lang="${he ? 'he' : 'grc'}"${he ? ' dir="rtl"' : ''}>${esc(w[1])}</p><p class="tr">${esc(w[2])}</p><p class="parse">${esc(data.p[w[3]])}${w[4] ? ` · Strong's ${esc(w[4])}` : ''}</p>` +
     (w[4] ? `<a href="../${page}/#${esc(w[4])}">Study this word: every place it appears</a>` : `<p class="parse">No word study entry for this word yet.</p>`) +
     (he ? `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a></p>` : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a></p>`);
+  d.insertAdjacentHTML('beforeend', `<p class="cite"><button type="button" id="copyv" data-v="${btn.dataset.v}">Copy this verse (BSB) with its reference and link</button><span role="status" id="copied"></span></p>`);
+  $('copyv').onclick = () => copyVerse(+$('copyv').dataset.v);
   $('close').onclick = closeDetail;
+}
+
+// "John 3:16 (BSB)", the verse in English (the BSB words in English order), and the address of this verse here
+function citation(v) {
+  const b = book(cur.b), row = data.v.find(x => x[0] === v);
+  const text = row ? row[1].map(w => w[0]).filter(Boolean).join(' ').replace(/\s+([,.;:!?\u2019\u201d)])/g, '$1').replace(/([\u2018\u201c(])\s+/g, '$1') : '';
+  const url = location.href.split('#')[0].split('?')[0] + `#${cur.b}.${cur.c}.${v}`;
+  return `${b.n === 'Psalms' ? 'Psalm' : b.n} ${cur.c}:${v} (BSB)\n${text}\n${url}`;
+}
+async function copyVerse(v) {
+  const t = citation(v), st = $('copied');
+  try { await navigator.clipboard.writeText(t); st.textContent = 'Copied'; }
+  catch (e) {  // no clipboard permission (an embedded or old browser): select the text for the reader to copy
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+    ta.remove(); st.textContent = ok ? 'Copied' : 'Could not copy';
+  }
 }
 
 function step(by) {
@@ -467,7 +490,13 @@ $('text').addEventListener('click', e => {
 });
 ['mouseover', 'focusin'].forEach(t => $('text').addEventListener(t, e => { const x = e.target.closest('.w, .ew'); if (x) light(x.dataset.v, x.dataset.r, true); }));
 ['mouseout', 'focusout'].forEach(t => $('text').addEventListener(t, e => { const x = e.target.closest('.w, .ew'); if (x) { light(x.dataset.v, x.dataset.r, false); lightPressed(); } }));
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('detail').querySelector('#close')) closeDetail(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('detail').querySelector('#close')) return closeDetail();
+  // [ and ]: previous and next chapter, unless the reader is typing or a modifier key is held
+  if ((e.key === '[' || e.key === ']') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, select, textarea, [contenteditable]')) {
+    e.preventDefault(); step(e.key === '[' ? -1 : 1);
+  }
+});
 $('book').onchange = () => load({ b: $('book').value, c: 1, v: 0 });
 $('chap').onchange = () => load({ b: cur.b, c: +$('chap').value, v: 0 });
 $('prev').onclick = () => step(-1);
@@ -786,7 +815,7 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-08#58", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

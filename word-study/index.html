@@ -106,6 +106,13 @@ td.gk { font-size: 17px; }
 .same button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; border: 0; background: none; padding: 5px 6px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--ink); }
 .rootline { margin: 6px 0 8px; display: flex; align-items: baseline; gap: 8px; }
 .same button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.lex { font-size: 15px; line-height: 1.6; max-height: 15em; overflow: hidden; overflow-wrap: anywhere; }
+.lex.open { max-height: none; }
+.lex a { color: var(--bar); }
+.lex .lx-syn { display: block; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--rule); color: var(--ink-2); }
+.lexmore { font: inherit; font-size: 14px; color: var(--bar); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
+.lexcredit { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.lexcredit a { color: var(--bar); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 /* The Japanese ring (Greek page, website build): a machine draft, so it sits in the draft box and says so in words. */
 .jabox { background: var(--draft-bg, var(--sheet)); border: 2px dashed var(--draft-line, var(--rule)); }
@@ -388,6 +395,11 @@ addEventListener('error', function (e) {
       </section>
     </div>
     <div class="stack">
+      <section class="box" id="lexbox" aria-labelledby="h-lex" hidden><h2 id="h-lex">Lexicon</h2><div class="label" id="lexsub">Abbott-Smith, in English</div>
+        <div class="lex" id="lex" lang="en"></div>
+        <button type="button" class="lexmore" id="lexmore" aria-controls="lex" aria-expanded="false" hidden>Show the whole entry</button>
+        <p class="lexcredit">From <a href="https://STEPBible.github.io/STEPBible-Data">STEPBible TBESG</a> (Tyndale House Cambridge, CC BY 4.0), based on Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922). Markup simplified for this page; New Testament references link to the reader.</p>
+      </section>
       <section class="box" aria-labelledby="h-books"><h2 id="h-books">Where it appears</h2><svg id="bars" class="bars" role="img"></svg></section>
       <section class="box" aria-labelledby="h-forms"><h2 id="h-forms">Forms</h2><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Forms table, scrolls sideways"><table id="forms"></table></div></section>
       <section class="box" id="kinbox" aria-labelledby="h-kin" hidden><h2 id="h-kin">Other entries for this word</h2><div class="label">its other meanings and spellings, and its Hebrew or Aramaic twin, as STEPBible lists them</div><ul class="same" id="kin"></ul></section>
@@ -395,7 +407,7 @@ addEventListener('error', function (e) {
       <section class="box" aria-labelledby="h-same"><h2 id="h-same">Translated the same way</h2><div class="label" id="same-sub"></div><ul class="same" id="same"></ul></section>
     </div>
   </div>
-  <p class="note">A free study aid from open data and a work in progress. Greek words, lemmas, glosses and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge), NA28 words. Renderings: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0), STEPBible glosses. Renderings are grouped by their main English word. "Translated the same way" lists other Greek words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.</p>
+  <p class="note">A free study aid from open data and a work in progress. Greek words, lemmas, glosses and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge), NA28 words. Renderings: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0), STEPBible glosses. Lexicon entries: Abbott-Smith (1922) through STEPBible TBESG (CC BY 4.0), markup simplified. Renderings are grouped by their main English word. "Translated the same way" lists other Greek words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.</p>
 </div>
 
 <script>
@@ -522,6 +534,15 @@ async function show(k) {
   $('rootline').innerHTML = roots.length ? `<span class="label">Root</span> <span class="gk" lang="he" style="font-size:20px">${esc(root[0])}</span>` : '';
   $('roots').innerHTML = roots.map(([o, pos]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])} <span class="num parse">${esc(pos)}</span></span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
   document.querySelectorAll('#wrel button, #kin button, #roots button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
+  // lexicon (Greek page only: index 11 is [html cleaned at build time by scripts/tbesg.py, source])
+  const lx = L[k][11], lexEl = $('lex'), more = $('lexmore');
+  $('lexbox').hidden = !lx;
+  if (lx) {
+    lexEl.innerHTML = lx[0]; lexEl.classList.remove('open');
+    $('lexsub').textContent = lx[1] === 'Middle Liddell' ? 'Middle Liddell, in English' : 'Abbott-Smith, in English';
+    more.textContent = 'Show the whole entry'; more.setAttribute('aria-expanded', 'false');
+    more.hidden = lexEl.scrollHeight <= lexEl.clientHeight + 4;
+  }
   // book bars
   const used = B.map((b, i) => [b, by[i]]).filter(x => x[1]);
   const max = Math.max(...used.map(x => x[1])), rowH = 18, W = 420, lw = 46, svg = $('bars');
@@ -584,6 +605,11 @@ function drawRings() {
   $('refs').innerHTML = LEG.map(v => { const [top, idx] = rings[v], j = top.indexOf(sel); const rs = j < 0 ? [] : occ.filter((_, i) => idx[i] === j);
     return `<b>${v}</b> ${rs.length}${rs.length ? ': ' + rs.slice(0, 60).map(refLink).join(', ') + (rs.length > 60 ? ' …' : '') : ''}`; }).join('<br>');
 }
+$('lexmore').onclick = () => {
+  const open = $('lex').classList.toggle('open');
+  $('lexmore').textContent = open ? 'Show less' : 'Show the whole entry';
+  $('lexmore').setAttribute('aria-expanded', open ? 'true' : 'false');
+};
 function pick(l) { sel = sel === l ? null : l; drawRings(); }
 
 // JAPANESE-RING-START
@@ -983,7 +1009,7 @@ show(cur);
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-07#56", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-08#58", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
