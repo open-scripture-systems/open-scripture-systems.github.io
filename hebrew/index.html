@@ -118,6 +118,9 @@ td.gk { font-size: 17px; }
 .senses .dom { font: 600 14px var(--body); }
 .senses .gl { font-weight: 600; }
 .senses .def { display: block; color: var(--ink-2); font-size: 14px; }
+.senses .svbtn { font: inherit; font-size: 14px; color: var(--bar); background: none; border: 0; padding: 8px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
+.senses .sv { font: 13px var(--mono); color: var(--ink-2); max-height: 9.5em; overflow: auto; }
+.senses .sv a { color: var(--bar); }
 .lexcredit { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
 .lexcredit a { color: var(--bar); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
@@ -667,8 +670,15 @@ function senseBox(k) {
     const ss = d[base];
     if (!ss || !ss.length || cur !== k) return;
     $('sensecredit-h').hidden = !HE; $('sensecredit-g').hidden = HE;
-    $('senses').innerHTML = ss.map(([dom, def, gl, n, code]) =>
-      `<li><span class="dom">${esc(dom)}</span> <span class="num">${code ? esc(code) + ' · ' : ''}${n}×</span><br><span class="gl">${esc(gl.join(', '))}</span><span class="def">${esc(def)}</span></li>`).join('');
+    $('senses').innerHTML = ss.map(([dom, def, gl, n, code, vs], i) =>
+      `<li><span class="dom">${esc(dom)}</span> <span class="num">${code ? esc(code) + ' · ' : ''}${n}×</span><br><span class="gl">${esc(gl.join(', '))}</span><span class="def">${esc(def)}</span>` +
+      (vs ? `<button type="button" class="svbtn" data-i="${i}" aria-expanded="false">Show the verses with this meaning</button><div class="sv" hidden></div>` : '') + '</li>').join('');
+    $('senses').querySelectorAll('.svbtn').forEach(btn => btn.onclick = () => {
+      const box = btn.nextElementSibling, open = box.hidden;
+      if (open && !box.innerHTML) { let acc = 0; box.innerHTML = ss[+btn.dataset.i][5].split('.').map(x => refLink(acc += parseInt(x, 36))).join(', '); }
+      box.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide the verses' : 'Show the verses with this meaning';
+    });
     box.hidden = false;
   });
 }
@@ -1077,7 +1087,7 @@ if (GOQ) {
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#66", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-10#67", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
