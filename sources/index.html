@@ -592,9 +592,6 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <li><h3>Open Scriptures Hebrew Lexicon, Brown-Driver-Briggs</h3>
       <p class="lic">Open Scriptures Hebrew Bible Project. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/openscriptures/HebrewLexicon">Source</a>.</p>
       <p>The lexicon entry for each Hebrew word in Hebrew Word Study: Brown, Driver and Briggs, A Hebrew and English Lexicon of the Old Testament (1906, public domain), as transcribed by the Open Scriptures Hebrew Bible Project (a work in progress). Changed here: the markup is simplified, and references link to the reader.</p></li>
-    <li><h3>UBS open dictionaries of New Testament Greek and Biblical Hebrew</h3>
-      <p class="lic">United Bible Societies. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/ubsicap/ubs-open-license">Source</a>.</p>
-      <p>The Senses box of Word Study and Hebrew Word Study: for each word, its meanings with a domain, a definition, glosses and the number of references. UBS Dictionary of New Testament Greek, © United Bible Societies, 2023 (adapted from the Semantic Dictionary of Biblical Greek and from Louw and Nida's Greek-English Lexicon of the New Testament: Based on Semantic Domains), and UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023 (adapted from the Semantic Dictionary of Biblical Hebrew). Changed here: only those fields are kept, the comments are left out, and link markup is shown as plain words. The files made from them (word-study/ubs/, hebrew/ubs/) are under the same licence.</p></li>
     <li><h3>TIPNR, Translators Individualised Proper Names with all References</h3>
       <p class="lic">STEPBible.org, based on work at Tyndale House Cambridge. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/STEPBible/STEPBible-Data">Source</a>.</p>
       <p>People, places and things, with their names and references. Used in People and Places, Verse Finder and Passage Companion.</p></li>
@@ -616,7 +613,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <p>The learning app shows John 3:16-17 of this text in its Spanish lessons, with the wording unchanged. The lessons themselves are a machine draft that no native Spanish speaker has checked yet: where the verses are cut, the English meanings, the say-it line and the notes on spelling were made by a computer, and every screen says so.</p></li>
     <li><h3>Chinese Union Version of 1919 (和合本)</h3>
       <p class="lic">Public domain. <a href="https://zh.wikisource.org/wiki/聖經_(和合本)">Source</a>.</p>
-      <p>The learning app shows John 3:16-17 of the 1919 text, as Chinese Wikisource gives it, in its Mandarin Chinese lessons. The characters are changed to simplified ones by a computer (OpenCC, Apache 2.0) and the comma mark of 1919 is written as today's comma; no word is changed, and a footnote is left out; with traditional characters chosen, the text is shown as Wikisource prints it. The 1988 edition with new punctuation is not used. The lessons themselves are a machine draft that no native Chinese speaker has checked yet: where the verses are cut, the English meanings, the pinyin line and the notes on the writing were made by a computer, and every screen says so. The pinyin was first made with pypinyin (MIT), and CC-CEDICT (CC BY-SA 4.0) was looked up for characters with more than one reading.</p></li>
+      <p>The learning app shows John 3:16-17 of the 1919 text, as Chinese Wikisource gives it, in its Mandarin Chinese lessons. The characters are changed to simplified ones by a computer (OpenCC, Apache 2.0) and the comma mark of 1919 is written as today's comma; no word is changed, and a footnote is left out. The 1988 edition with new punctuation is not used. The lessons themselves are a machine draft that no native Chinese speaker has checked yet: where the verses are cut, the English meanings, the pinyin line and the notes on the writing were made by a computer, and every screen says so. The pinyin was first made with pypinyin (MIT), and CC-CEDICT (CC BY-SA 4.0) was looked up for characters with more than one reading.</p></li>
     <li><h3>Berean Standard Bible and Berean interlinear tables</h3>
       <p class="lic">Public domain. <a href="https://berean.bible">Source</a>.</p>
       <p>English text and renderings aligned to the Greek and Hebrew. Used in every tool that shows English Scripture. The Interlinear Reader is built from these tables alone, with their Nestle base Greek and Westminster Leningrad Codex Hebrew.</p></li>
@@ -973,7 +970,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#66", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#65", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
