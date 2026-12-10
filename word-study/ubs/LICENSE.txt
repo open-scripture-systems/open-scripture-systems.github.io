@@ -1,0 +1,4 @@
+The files in this folder are adapted from the UBS open dictionaries (https://github.com/ubsicap/ubs-open-license)
+and are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ .
+UBS Dictionary of New Testament Greek, (c) United Bible Societies, 2023.
+Changes: only domain, definition, glosses, reference counts and Louw-Nida codes are kept; link markup reduced to text.

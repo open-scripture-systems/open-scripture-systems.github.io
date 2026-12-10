@@ -112,6 +112,12 @@ td.gk { font-size: 17px; }
 .lex .lx-syn { display: block; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--rule); color: var(--ink-2); }
 .lexmore { font: inherit; font-size: 14px; color: var(--bar); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
 .lex hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
+.senses { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; }
+.senses li { border-top: 1px solid var(--rule); padding-top: 8px; }
+.senses li:first-child { border-top: 0; padding-top: 0; }
+.senses .dom { font: 600 14px var(--body); }
+.senses .gl { font-weight: 600; }
+.senses .def { display: block; color: var(--ink-2); font-size: 14px; }
 .lexcredit { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
 .lexcredit a { color: var(--bar); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
@@ -424,6 +430,11 @@ addEventListener('error', function (e) {
       </section>
     </div>
     <div class="stack">
+      <section class="box" id="sensebox" aria-labelledby="h-sense" hidden><h2 id="h-sense">Senses</h2><div class="label" id="sensesub">by meaning, with how often each occurs</div>
+        <ul class="senses" id="senses" lang="en"></ul>
+        <p class="lexcredit" id="sensecredit-g">UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://github.com/ubsicap/ubs-open-license">ubs-open-license</a>. Shown here: domain, definition, glosses and the number of references; the comments are left out.</p>
+        <p class="lexcredit" id="sensecredit-h" hidden>UBS Dictionary of Biblical Hebrew © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2023 United Bible Societies. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://github.com/ubsicap/ubs-open-license">ubs-open-license</a>. Shown here: domain, definition, glosses and the number of references; the comments are left out.</p>
+      </section>
       <section class="box" id="lexbox" aria-labelledby="h-lex" hidden><h2 id="h-lex">Lexicon</h2><div class="label" id="lexsub">Abbott-Smith, in English</div>
         <div class="lex" id="lex" lang="en"></div>
         <button type="button" class="lexmore" id="lexmore" aria-controls="lex" aria-expanded="false" hidden>Show the whole entry</button>
@@ -564,6 +575,8 @@ async function show(k) {
   $('rootline').innerHTML = roots.length ? `<span class="label">Root</span> <span class="gk" lang="he" style="font-size:20px">${esc(root[0])}</span>` : '';
   $('roots').innerHTML = roots.map(([o, pos]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])} <span class="num parse">${esc(pos)}</span></span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
   document.querySelectorAll('#wrel button, #kin button, #roots button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
+  // senses (UBS dictionaries, CC BY-SA 4.0, their own files beside the page: ubs/<first three characters>.json)
+  senseBox(k);
   // lexicon (index 11 is [html cleaned at build time, source or status]: Greek scripts/tbesg.py, Hebrew scripts/bdb.py)
   const lx = L[k][11], lexEl = $('lex'), more = $('lexmore');
   $('lexbox').hidden = !lx;
@@ -645,6 +658,20 @@ $('lexmore').onclick = () => {
   $('lexmore').textContent = open ? 'Show less' : 'Show the whole entry';
   $('lexmore').setAttribute('aria-expanded', open ? 'true' : 'false');
 };
+const UBS = {};
+function senseBox(k) {
+  const box = $('sensebox'), b = k.slice(0, 3), base = k.slice(0, 5);
+  box.hidden = true;
+  if (!UBS[b]) UBS[b] = fetch(`ubs/${b}.json`).then(r => r.ok ? r.json() : {}).catch(() => { delete UBS[b]; return {}; });
+  UBS[b].then(d => {
+    const ss = d[base];
+    if (!ss || !ss.length || cur !== k) return;
+    $('sensecredit-h').hidden = !HE; $('sensecredit-g').hidden = HE;
+    $('senses').innerHTML = ss.map(([dom, def, gl, n, code]) =>
+      `<li><span class="dom">${esc(dom)}</span> <span class="num">${code ? esc(code) + ' · ' : ''}${n}×</span><br><span class="gl">${esc(gl.join(', '))}</span><span class="def">${esc(def)}</span></li>`).join('');
+    box.hidden = false;
+  });
+}
 function pick(l) { sel = sel === l ? null : l; drawRings(); }
 
 // JAPANESE-RING-START
@@ -1050,7 +1077,7 @@ if (GOQ) {
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#65", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#66", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
