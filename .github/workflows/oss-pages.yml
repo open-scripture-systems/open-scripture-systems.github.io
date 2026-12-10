@@ -11,11 +11,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  # Two jobs, as GitHub's own Pages starter workflows do: deploy-pages lists the run's artifacts once, and right after an
+  # upload in the same job that list can still be empty ("No artifacts named github-pages", 2026-12-10, twice in a row;
+  # actions/deploy-pages#451). A separate job starts only after the upload job has finished.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: YouVersion app key into yv/config.js from the repo secret (never committed)
@@ -29,5 +29,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -226,7 +226,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2foot { max-width: 1180px; margin: 0 auto 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   font: 13px/1.5 var(--a2-ui); color: var(--ink-2); }
 .osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
-.a2name { display: inline-flex; align-items: center; gap: 8px; }
+.brandname { display: inline-flex; align-items: center; gap: 8px; }
 .a2by { display: flex; align-items: center; gap: 10px; }
 .ows-page footer { max-width: var(--col-max); margin: var(--sp-7) auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .ows-page footer::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: var(--sp-4); }  /* reading pages: the footer sits in the same column as the text */
@@ -570,7 +570,7 @@ html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
 html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk, .greek, .heb, .hebrew, .orig) { font-size: 112%; }
 </style>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.a2name{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="a2name"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <div class="wrap" role="main">
   <p class="homelogo"><picture><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <p class="crumb"><a href="../#glance">The short version: Glance</a></p>
@@ -625,12 +625,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2>What is new</h2>
   <ul class="news">
+    <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0).</li>
+    <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> Word Study と Hebrew Word Study に「語義」の欄を加えました。</li>
     <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> Word Study and Hebrew Word Study can be printed as a word sheet: a Print button lays out the word, its whole lexicon entry, where it appears, its forms and its renderings in black on white, with the page address and the date.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> Word Study と Hebrew Word Study を、語のシートとして印刷できるようになりました。</li>
     <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> In the reader, tapping a Hebrew word now also shows its first definitions from Brown-Driver-Briggs, above the link to its full entry in Hebrew Word Study.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> 聖書リーダーでヘブライ語の語を押すと、Brown-Driver-Briggs による最初の語義も出るようになりました。</li>
-    <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> Hebrew Word Study now shows a lexicon entry for almost every word of the Old Testament: Brown-Driver-Briggs (1906), from the Open Scriptures Hebrew Lexicon.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> ヘブライ語の Word Study に、旧約聖書のほぼすべての語の辞書の項目を加えました。</li>
   </ul>
   <p class="ows-row"><a class="ows-btn" href="../updates/">All updates</a></p>
 
@@ -934,7 +934,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-09#65", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-09#66", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
