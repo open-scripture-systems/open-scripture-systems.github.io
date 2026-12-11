@@ -10,15 +10,15 @@
 <link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/read/">
 <link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/read/?lang=ja">
 <link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/read/">
-<meta property="og:site_name" content="Open Logos">
+<meta property="og:site_name" content="Open Scripture Systems">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:image" content="https://open-scripture-systems.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Read: the whole story", "alternateName": "全体を読む", "url": "https://open-scripture-systems.github.io/read/", "description": "The whole story of Open Scripture Systems on one page: vision and mission, what we could make together, why we do this, every project, what is new, and who decides. The home page is the short version.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "Open Scripture Systems の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "全体を読む | Open Scripture Systems", "d": "Open Scripture Systems の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。", "u": "https://open-scripture-systems.github.io/read/?lang=ja"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Read: the whole story", "alternateName": "全体を読む", "url": "https://open-scripture-systems.github.io/read/", "description": "The whole story of Open Scripture Systems on one page: vision and mission, what we could make together, why we do this, every project, what is new, and who decides. The home page is the short version.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "みことば工房の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。"}</script>
+<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "全体を読む | みことば工房", "d": "みことば工房の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。", "u": "https://open-scripture-systems.github.io/read/?lang=ja", "s": "みことば工房"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
 <meta name="description" content="The whole story of Open Scripture Systems on one page: vision and mission, what we could make together, why we do this, every project, what is new, and who decides. The home page is the short version.">
 <meta property="og:title" content="Read: the whole story | Open Scripture Systems">
@@ -358,7 +358,11 @@ button.ows-label { cursor: pointer; font-size: var(--fs-sm); flex: none; white-s
 /* ---- Select: one choice from a list that is too long to show (a Bible version, a book, a layout). The native control,
         with optgroup for groups (versions by language). The current choice is what the closed control shows. ---- */
 .ows-select { min-height: var(--tap); max-width: 100%; padding: 0 var(--sp-2); border: 1px solid var(--field-line); border-radius: var(--r-sm);
-  background: var(--sheet); color: var(--ink); font: 600 var(--fs-base)/1.2 var(--font-ui), var(--ja-sans); cursor: pointer; }
+  background: var(--sheet); color: var(--ink); font: 600 var(--fs-base)/1.2 var(--font-ui), var(--ja-sans); cursor: pointer;
+  /* One drawn chevron in every browser: Safari otherwise ignores min-height and draws its own up and down arrows. */
+  -webkit-appearance: none; appearance: none; padding-right: calc(var(--sp-2) + 20px);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .ows-select:hover { border-color: var(--accent); }
 .ows-select:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 
@@ -601,36 +605,35 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   <h2 id="projects">Our projects</h2>
   <p>Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.</p>
   <ul class="ows-cards">
-    <li class="ows-card"><h3><a href="../workshop/">Open Logos</a></h3>
+    <li class="ows-card"><h3><a href="../workshop/">Open Word</a></h3>
       <p>A free study workspace and single tools for reading the Bible beside the Greek and Hebrew, in Japanese and English. There is a demo video of about 5 minutes.</p>
       <p class="ows-card-src"><a href="../why/#workshop">Why we build it, evidence and progress</a></p></li>
     <li class="ows-card"><h3><a href="https://open-scripture-systems.github.io/jpnm-review/">Freedom Bible Review</a></h3>
-      <p>A review of the Japanese Freedom Bible (eBible.org id jpnm), a public domain translation that is still a draft, against the Byzantine Greek text. AI drafted each row, and a person checks each row before it goes to the publisher, eBible.org.</p>
+      <p>A review of the Japanese Freedom Bible (eBible.org id jpnm), a public domain translation that is still a draft, against the Byzantine Greek text. A person checks each row before it goes to the publisher, eBible.org.</p>
       <p class="ows-card-src"><a href="https://ebible.org/find/details.php?id=jpnm">Source: the Japanese Freedom Bible on eBible.org</a></p>
       <p class="ows-card-src"><a href="../why/#freedom-bible">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="../workspace/?word=G746#kougo-draft">Japanese Strong's concordance</a> <span class="ows-label ows-label-draft">Being built</span></h3>
-      <p>We are building a Japanese Strong's concordance: each word of the Kougo-yaku New Testament linked to the Greek word behind it. A computer made the first draft, and it stays marked “draft, unverified” until people have checked it. The link opens the draft for one word, ἀρχή (G746), in Word Study.</p>
+    <li class="ows-card"><h3><a href="../workspace/?word=G746#kougo-draft">Japanese Strong's concordance</a> <span class="ows-label ows-label-beta">Being built</span></h3>
+      <p>We are building a Japanese Strong's concordance: each word of the Kougo-yaku New Testament linked to the Greek word behind it. The link opens one word, ἀρχή (G746), in Word Study.</p>
       <p class="ows-card-src"><a href="../why/#strongs">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="../gospel-japanese/">Gospel Japanese</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+    <li class="ows-card"><h3><a href="../gospel-japanese/">Gospel Japanese</a></h3>
       <p>Short daily lessons for English speakers who know no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend.</p>
       <p class="ows-card-src"><a href="../why/#gospel-japanese">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="../lab/translation-benchmark/">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+    <li class="ows-card"><h3><a href="../lab/translation-benchmark/">Translation Benchmark</a> <span class="ows-label ows-label-beta">Under construction</span></h3>
       <p>A public, checkable way to rate Bible translations, and film and television adaptations of the Bible, so that the trade-offs each one makes can be seen.</p>
       <p class="ows-card-src"><a href="../why/#benchmark">Why we build it, evidence and progress</a></p></li>
-    <li class="ows-card"><h3><a href="../lab/translation-system/">Translation System</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+    <li class="ows-card"><h3><a href="../lab/translation-system/">Translation System</a> <span class="ows-label ows-label-beta">Under construction</span></h3>
       <p>A method for translating the Bible for a reader's language and culture that keeps the history and leaves every decision to people.</p>
       <p class="ows-card-src"><a href="../why/#system">Why we build it, evidence and progress</a></p></li>
   </ul>
-  <p class="note">Open Logos is not affiliated with Logos Bible Software or Faithlife. Logos (λόγος) is the Greek word for “word”.</p>
 
   <h2>What is new</h2>
   <ul class="news">
+    <li class="ows-en"><time datetime="2026-12-10">2026-12-10</time> Open Logos is now called Open Word.</li>
+    <li class="ows-ja" lang="ja"><time datetime="2026-12-10">2026-12-10</time> Open Logos の名前を Open Word に変えました。</li>
     <li class="ows-en"><time datetime="2026-12-10">2026-12-10</time> In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-10">2026-12-10</time> Word Study と Hebrew Word Study の「語義」欄で、意味ごとに、その意味で使われている節の一覧を開けるようになりました。</li>
     <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0).</li>
     <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> Word Study と Hebrew Word Study に「語義」の欄を加えました。</li>
-    <li class="ows-en"><time datetime="2026-12-09">2026-12-09</time> Word Study and Hebrew Word Study can be printed as a word sheet: a Print button lays out the word, its whole lexicon entry, where it appears, its forms and its renderings in black on white, with the page address and the date.</li>
-    <li class="ows-ja" lang="ja"><time datetime="2026-12-09">2026-12-09</time> Word Study と Hebrew Word Study を、語のシートとして印刷できるようになりました。</li>
   </ul>
   <p class="ows-row"><a class="ows-btn" href="../updates/">All updates</a></p>
 
@@ -934,7 +937,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <script data-home="../">
 (function () {
-  var LATEST = "2026-12-10#67", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var LATEST = "2026-12-10#68", KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
   var seen = null;
   try { seen = localStorage.getItem(KEY); } catch (e) {}
   if (/\/updates\/?(index\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }

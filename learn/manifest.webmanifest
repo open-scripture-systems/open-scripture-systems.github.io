@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Gospelingo",
  "short_name": "Gospelingo",
- "description": "Learn to read Scripture and talk about the Gospel in another language. Free, no account. A draft.",
+ "description": "Learn to read Scripture and talk about the Gospel in another language. Free, no account.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

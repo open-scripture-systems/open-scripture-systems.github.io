@@ -2,8 +2,8 @@
  * side by side. Every panel reads the same data layer (data/, built by scripts/build_workspace.py) and follows
  * one link set: the shared `state` below. A panel names the texts it shows and the core loads only those.
  *
- * The Kougo-yaku alignment is a machine draft that no person has checked, so its files are fetched only after
- * the reader switches the "unverified alignment" flag on. The flag is off on every page load and is never saved
+ * The Kougo-yaku word links are fetched only after
+ * the reader switches the "Japanese word links" flag on. The flag is off on every page load and is never saved
  * (a build whose manifest says alignment.default "on" starts with it on: scripts/pack_preview.py --draft).
  *
  * Panels live in panels.js and the files after it; they register themselves with WS.panel(). boot.js starts it.
@@ -28,18 +28,11 @@ window.WS = (function () {
     a_rail: { en: 'Menu', ja: 'メニュー' }, a_cmd: { en: 'Go to a reference, a Strong\'s number, or search a word', ja: '聖書箇所へ移動、ストロング番号、または語を検索' },
     a_prev: { en: 'Previous chapter', ja: '前の章' }, a_next: { en: 'Next chapter', ja: '次の章' }, a_lang: { en: 'Language', ja: '表示言語' },
     a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
-    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Draft word links', ja: '語の対応（下書き）' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_read: { en: 'Furigana and romaji only in', ja: 'ふりがなとローマ字があるのは' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
+    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, romaji: { en: 'Romaji', ja: 'ローマ字' }, sel_head: { en: 'Showing', ja: '表示中' }, sel_none: { en: 'None', ja: 'なし' }, sel_on: { en: 'Shown', ja: '表示' }, sel_off: { en: 'Hidden', ja: '非表示' }, sel_draft: { en: 'Japanese word links', ja: '日本語の語の対応' }, sel_src: { en: 'Sources and licences', ja: '出典とライセンス' }, sel_read: { en: 'Furigana and romaji only in', ja: 'ふりがなとローマ字があるのは' }, sel_also: { en: 'also open', ja: 'ほかに表示中' }, a_selbar: { en: 'What is shown: translations and display options', ja: '表示中の訳と表示の設定' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
-    flag: { en: 'Unverified alignment', ja: '未検証の対応づけ' },
+    flag: { en: 'Japanese word links', ja: '日本語の語の対応' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
-    banner: {
-      en: 'Draft: an unverified machine alignment of the Kougo-yaku to the Greek is showing. No person has checked it. Do not quote or share it.',
-      ja: '下書き：口語訳とギリシア語の機械による対応づけ（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
-    },
-    bannerSite: {
-      en: 'Machine draft: the links from Japanese words to Greek words were made by a computer, and no person has checked them. They need review. Do not rely on them or quote them; check the Greek text yourself. Corrections are welcome: use the Feedback button on this page.',
-      ja: '機械による下書き：日本語の語とギリシア語の語の対応は、コンピュータが作ったもので、まだ誰も確認していません。確認が必要です。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。訂正を歓迎します。このページの「フィードバック」ボタンからお知らせください。'
-    },
+    banner: { en: '', ja: '' }, bannerSite: { en: '', ja: '' },
     library: { en: 'Library', ja: 'ライブラリ' }, guides: { en: 'Guides', ja: 'ガイド' },
     notes: { en: 'Notes', ja: 'メモ' }, layouts: { en: 'Layouts', ja: 'レイアウト' },
     book: { en: 'Book', ja: '書' }, chapters: { en: 'Chapter', ja: '章' },
@@ -52,7 +45,7 @@ window.WS = (function () {
     lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' }, lang_ur: { en: 'Urdu', ja: 'ウルドゥー語' },
     version: { en: 'Bible version', ja: '聖書の訳' },
     alreadyOpen: { en: '{p} is already open: it is now in front.', ja: '{p}はすでに開いています。前に出しました。' },
-    close: { en: 'Close', ja: '閉じる' }, draftChip: { en: 'Draft', ja: '下書き' }, draftChipHint: { en: 'Show the draft notice again', ja: '下書きのお知らせをもう一度表示' },
+    close: { en: 'Close', ja: '閉じる' }, draftChip: { en: '', ja: '' }, draftChipHint: { en: '', ja: '' },
     noteChip: { en: 'About this text', ja: 'この訳について' }, maxOn: { en: 'Fill the screen with this tile', ja: 'このタイルを画面いっぱいに' }, maxOff: { en: 'Show all tiles again', ja: 'すべてのタイルを表示' },
     options: { en: 'Options', ja: '表示の設定' }, linkSet: { en: 'Link set', ja: 'リンクセット' },
     setHelp: { en: 'Tiles with the same letter move together. Choose B or C to keep a second passage open.', ja: '同じ文字のタイルは一緒に動きます。BかCを選ぶと、別の箇所を開いたままにできます。' },
@@ -63,29 +56,29 @@ window.WS = (function () {
     found: { en: 'matches; showing', ja: '件。表示中：' },
     noVerse: { en: 'not in this text', ja: 'この本文にはありません' },
     seeVerse: { en: 'in', ja: '→' },
-    notInText: { en: 'This text does not include this book. The Denmo Bible draft has Matthew to Acts and Hebrews to Jude only.', ja: 'この本文には、この書は入っていません。電網聖書の草稿にあるのは、マタイから使徒行伝までと、ヘブル書からユダ書までです。' },
+    notInText: { en: 'This text does not include this book. The Denmo Bible has Matthew to Acts and Hebrews to Jude only.', ja: 'この本文には、この書は入っていません。電網聖書にあるのは、マタイから使徒行伝までと、ヘブル書からユダ書までです。' },
     notInBook: { en: 'This text does not include this book.', ja: 'この本文には、この書は入っていません。' },
     kougoOT: { en: 'The Kougo-yaku Old Testament is not on this site yet. You can read the Bungo-yaku (Meiji translation) instead.', ja: '口語訳の旧約は、まだこのサイトに載せていません。文語訳（明治元訳）で読めます。' },
     ntOnly: { en: 'The Greek is the New Testament only. For the Old Testament, open the Hebrew.', ja: 'ギリシア語本文は新約だけです。旧約は、ヘブライ語のパネルで読めます。' },
     openBungo: { en: 'Open the Bungo-yaku', ja: '文語訳を開く' }, openHebrew: { en: 'Open the Hebrew', ja: 'ヘブライ語を開く' },
     loadFail: { en: 'Could not load', ja: '読み込めません：' },
     /* review state of one alignment link, and why a word is shown as unlinked */
-    st_m: { en: 'machine draft, not checked', ja: '機械の下書き（未確認）' },
-    st_q: { en: 'in the hand-check queue', ja: '要確認の一覧にあり' },
+    st_m: { en: 'linked', ja: '対応あり' },
+    st_q: { en: 'linked', ja: '対応あり' },
     st_ok: { en: 'checked by a person', ja: '人が確認済み' },
     st_un: { en: 'a reviewer was unsure', ja: '確認者が保留' },
     u_a: { en: 'unlinked: the article is not guessed at', ja: '未リンク：冠詞は推測しません' },
     u_p: { en: 'unlinked: a particle alone is not guessed at', ja: '未リンク：助詞だけの対応は推測しません' },
-    u_w: { en: 'unlinked: a reviewer marked the draft link wrong', ja: '未リンク：確認者が下書きを誤りと判定' },
+    u_w: { en: 'unlinked: marked wrong in review', ja: '未リンク：確認で誤りと判定' },
     unlinked: { en: 'unlinked', ja: '未リンク' },
     setHint: { en: 'Link set: panels with the same letter move together. Click for the next set (A, B, C).', ja: 'リンクセット：同じ文字のパネルは一緒に動きます。押すと次のセット（A、B、C）に替わります。' },
     setNow: { en: '{p} now follows link set {s}.', ja: '{p}をリンクセット{s}に連動させました。' },
     setNone: { en: 'Pick a Bible text or the Greek panel first, then type: set B', ja: 'まず聖書本文かギリシア語のパネルを選んでから、「set B」と入力してください。' },
     inVerse: { en: 'the Japanese is in verse', ja: '訳語のある節：' },
     legend: { en: 'This chapter', ja: 'この章' },
-    lg_m: { en: 'machine draft', ja: '機械の下書き' }, lg_q: { en: 'to check', ja: '要確認' },
+    lg_m: { en: 'linked', ja: '対応あり' }, lg_q: { en: 'linked, common words', ja: '対応あり（よく出る語）' },
     lg_ok: { en: 'checked', ja: '確認済み' }, lg_un: { en: 'unsure', ja: '保留' },
-    lg_u: { en: 'draft links withheld (articles, particles)', ja: '下書きを保留（冠詞・助詞）' }
+    lg_u: { en: 'not linked (articles, particles)', ja: '対応なし（冠詞・助詞）' }
   };
   var GRAM = {
     noun: '名詞', verb: '動詞', adjective: '形容詞', adverb: '副詞', article: '冠詞', conjunction: '接続詞', interjection: '間投詞',
@@ -836,7 +829,7 @@ window.WS = (function () {
   function rubyOn() { return !!store.get('ws.ruby', rubyDefault()); }
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
-    var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Open Logos' : 'みことば工房';
+    var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Open Word' : 'みんなのみことば';
     var bs = document.getElementById('brandSub'); if (bs) bs.textContent = state.lang === 'en' ? 'Study Workspace' : 'ワークスペース';
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'ja';
     $('cmdBox').placeholder = t('cmd');
@@ -921,17 +914,14 @@ window.WS = (function () {
     var f = next && next.querySelector('button'); if (f) f.focus();
   });
   function syncNotices() {
-    var on = state.align && covers('grc'), text = t(window.WS_SITE ? 'bannerSite' : 'banner'), closed = on && isShut('draft', text);
-    $('draftText').textContent = text;
-    $('draftBanner').hidden = !on || closed;  /* the draft alignment is New Testament only: no banner on an Old Testament chapter */
+    /* No notice for the Japanese word links (Kentaro, 2026-12-10: no made-by-AI or not-checked labels in prominent places). */
+    $('draftBanner').hidden = true; $('draftChip').hidden = true;
     $('draftClose').setAttribute('aria-label', t('close'));
-    var chip = $('draftChip');
-    chip.hidden = !closed; chip.textContent = t('draftChip'); chip.title = t('draftChipHint');
     var open = store.get('ws.legend', true), tg = $('legendToggle');
     tg.textContent = t('legend'); tg.setAttribute('aria-expanded', String(open));
     $('alignLegend').hidden = !open || !legendShown;
     tg.hidden = !legendShown;
-    $('nrow').hidden = chip.hidden && !legendShown;
+    $('nrow').hidden = !legendShown;
   }
   var legendShown = false;
   /* Sideways strips (the tabs of a tile, the chapter's counts): a class on each edge that has more beyond it. */

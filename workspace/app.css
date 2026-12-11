@@ -15,7 +15,7 @@ body { background: var(--bg); color: var(--ink); font: var(--fs-sm)/1.5 var(--sa
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 6px var(--sp-3); border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
-.brand { white-space: nowrap; font: 700 var(--fs-base)/1.2 var(--display), var(--ja-sans); margin: 0; } .brand span { font-weight: 400; color: var(--mute); }
+.brand { display: flex; align-items: center; gap: var(--sp-2); white-space: nowrap; font: 700 var(--fs-base)/1.2 var(--display), var(--ja-sans); margin: 0; }  /* flex, so the mark and name (an inline-flex link) and the subtitle share one centre line */ .brand span { font-weight: 400; color: var(--mute); }
 /* Buttons in the top bar are drawn --ctl high (36 on phones) and keep a --tap touch area through an invisible edge
    (.ows-hit in design/components.css; the same rule is repeated here for the bar's own classes). */
 .icon { border: 1px solid var(--field-line); background: var(--panel); border-radius: var(--r-sm); min-width: var(--ctl); height: var(--ctl); padding: 0; font-size: var(--fs-md); line-height: 1; }
