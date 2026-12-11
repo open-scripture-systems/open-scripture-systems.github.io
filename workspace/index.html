@@ -24,12 +24,12 @@
 <meta property="og:site_name" content="Open Scripture Systems">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:image" content="https://open-scripture-systems.github.io/og-image.png">
+<meta property="og:image" content="https://open-scripture-systems.github.io/og/openword-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
+<meta property="og:image:alt" content="Open Word: Seminary-level Bible study, open to every language">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Study Workspace", "alternateName": "スタディ・ワークスペース", "url": "https://open-scripture-systems.github.io/workspace/", "description": "A free study workspace for the New Testament: Japanese (Kougo-yaku, Bungo-yaku, the Denmo Bible draft in modern Japanese, the Freedom Bible draft), Greek with grammar, English, a lexicon and word study, side by side in tiles you can drag.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher, pastor"}, "isPartOf": {"@type": "WebSite", "name": "Open Scripture Systems", "alternateName": ["みことば工房"], "url": "https://open-scripture-systems.github.io/"}, "disambiguatingDescription": "新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）・電網聖書（現代語の草稿）・フリーダム・バイブル（草案）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "スタディ・ワークスペース | みんなのみことば", "d": "新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）・電網聖書（現代語の草稿）・フリーダム・バイブル（草案）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。", "u": "https://open-scripture-systems.github.io/workspace/?lang=ja", "s": "みことば工房"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "スタディ・ワークスペース | みんなのみことば", "d": "新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）・電網聖書（現代語の草稿）・フリーダム・バイブル（草案）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。", "u": "https://open-scripture-systems.github.io/workspace/?lang=ja", "s": "みことば工房", "i": "https://open-scripture-systems.github.io/og/openword-ja.png"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;o=q('meta[property="og:image"]');if(o)o.content=J.i;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
 
 <!-- ows-tokens: design/tokens.css -->
@@ -99,7 +99,7 @@
   --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
   --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
   --ows-video-bg: #000000;
-  --other-mark: #000000;    /* another organisation's mark (LinkedIn, GitHub): black on light, white on dark, never tinted */
+  --other-mark: #000000;    /* another organisation's drawn mark (GitHub): black on light, white on dark, never tinted; LinkedIn's is its own file */
 
   /* ---- Type ---- */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -474,15 +474,61 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 @media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
 /* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
    on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
-   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
-   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is LinkedIn's own file from its download page
+   (frontends/brand/linkedin, terms accepted by the group's owner 2026-12-10), black or white by theme, never redrawn: 21
+   pixels tall, the minimum LinkedIn names, with one [in] width of clear space before its name. */
 .ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
 .ows-ic { display: block; flex: none; color: var(--other-mark); }
+.ows-li { display: block; flex: none; margin-inline-end: calc(23px - var(--sp-2)); }
+.ows-li img { display: block; height: 21px; width: auto; }
 .a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }
 </style>
+<!-- ows-motion: design/motion.css -->
+<style>
+/* Open Scripture Systems motion (design/components.md, "Motion"). Small and purposeful, so the site feels like an app
+   while it stays a static site: a page change cross-fades under a header that stays put, a section rises once as it
+   comes into view, a pressed control gives a little, a step of a lesson rises in, a right answer grows once.
+
+   Rules: durations come only from --motion-fast and --motion-slow (tokens.css), which are 0 when the reader asks for less
+   motion; nothing loops, nothing plays by itself, nothing bounces; nothing is hidden until a script shows it (a section
+   that has not risen yet is fully visible), so a page without scripts, a screenshot and a screen reader see everything;
+   only transform and opacity move, so nothing shifts the layout. scripts/build_site.py puts this file inline on every
+   page (with the tokens) and in the Study Workspace; MOTION_JS in scripts/site_parts.py runs the reveals. */
+
+/* Page to page: the browser's own cross-document View Transitions (Chrome and Edge 126+, Safari 18.2+). A browser without
+   them simply opens the next page, as before. The header bar keeps its place while the page under it changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: var(--motion-slow); }
+  .a2bar { view-transition-name: ows-bar; }
+}
+
+/* A section rises once as it comes into view (MOTION_JS adds .ows-rise-in; the first screen is never animated). */
+.ows-rise-in { animation: ows-rise var(--motion-slow) ease both; }
+
+/* Pressed: a control gives a little under the finger or the mouse, and comes back. */
+.ows-btn, .ows-choice, .ows-tile, .ows-step, .ows-card, .owslang-btn, .owsbig-btn {
+  transition-property: transform, border-color, background-color, color, box-shadow;
+  transition-duration: var(--motion-fast); transition-timing-function: ease; }
+.ows-btn:active, .ows-choice:not([disabled]):active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+.owslang-btn:active, .owsbig-btn:active { transform: scale(0.97); }
+
+/* Learning app (Gospelingo): each step of a lesson rises in; a tile rises where it lands; the right answer grows once. */
+#lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
+.ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
+.ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+@keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
+@keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+  .owslang-btn:active, .owsbig-btn:active { transform: none; }
+}
+</style>
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="../fonts/urdu.css">
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
 </head>
 <body>

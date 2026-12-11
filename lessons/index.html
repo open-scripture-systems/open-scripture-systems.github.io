@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Lessons in your language", "alternateName": "あなたのことばで福音のレッスンを", "url": "https://open-scripture-systems.github.io/lessons/", "description": "How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "disambiguatingDescription": "英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "あなたのことばで福音のレッスンを | みことば工房", "d": "英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。", "u": "https://open-scripture-systems.github.io/lessons/?lang=ja", "s": "みことば工房"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "あなたのことばで福音のレッスンを | みことば工房", "d": "英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。", "u": "https://open-scripture-systems.github.io/lessons/?lang=ja", "s": "みことば工房", "i": "https://open-scripture-systems.github.io/og/oss-ja.png"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;o=q('meta[property="og:image"]');if(o)o.content=J.i;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
 <meta name="description" content="How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming.">
 <meta property="og:title" content="Gospel lessons in your language | Open Scripture Systems">
@@ -31,8 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1f3a5f">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="../fonts/fonts.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gospel lessons in your language | Open Scripture Systems</title>
@@ -115,7 +114,7 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
   --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
   --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
   --ows-video-bg: #000000;
-  --other-mark: #000000;    /* another organisation's mark (LinkedIn, GitHub): black on light, white on dark, never tinted */
+  --other-mark: #000000;    /* another organisation's drawn mark (GitHub): black on light, white on dark, never tinted; LinkedIn's is its own file */
 
   /* ---- Type ---- */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -521,29 +520,88 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 @media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
 /* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
    on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
-   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
-   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is LinkedIn's own file from its download page
+   (frontends/brand/linkedin, terms accepted by the group's owner 2026-12-10), black or white by theme, never redrawn: 21
+   pixels tall, the minimum LinkedIn names, with one [in] width of clear space before its name. */
 .ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
 .ows-ic { display: block; flex: none; color: var(--other-mark); }
+.ows-li { display: block; flex: none; margin-inline-end: calc(23px - var(--sp-2)); }
+.ows-li img { display: block; height: 21px; width: auto; }
 .a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }
+</style>
+<!-- ows-motion: design/motion.css -->
+<style>
+/* Open Scripture Systems motion (design/components.md, "Motion"). Small and purposeful, so the site feels like an app
+   while it stays a static site: a page change cross-fades under a header that stays put, a section rises once as it
+   comes into view, a pressed control gives a little, a step of a lesson rises in, a right answer grows once.
+
+   Rules: durations come only from --motion-fast and --motion-slow (tokens.css), which are 0 when the reader asks for less
+   motion; nothing loops, nothing plays by itself, nothing bounces; nothing is hidden until a script shows it (a section
+   that has not risen yet is fully visible), so a page without scripts, a screenshot and a screen reader see everything;
+   only transform and opacity move, so nothing shifts the layout. scripts/build_site.py puts this file inline on every
+   page (with the tokens) and in the Study Workspace; MOTION_JS in scripts/site_parts.py runs the reveals. */
+
+/* Page to page: the browser's own cross-document View Transitions (Chrome and Edge 126+, Safari 18.2+). A browser without
+   them simply opens the next page, as before. The header bar keeps its place while the page under it changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: var(--motion-slow); }
+  .a2bar { view-transition-name: ows-bar; }
+}
+
+/* A section rises once as it comes into view (MOTION_JS adds .ows-rise-in; the first screen is never animated). */
+.ows-rise-in { animation: ows-rise var(--motion-slow) ease both; }
+
+/* Pressed: a control gives a little under the finger or the mouse, and comes back. */
+.ows-btn, .ows-choice, .ows-tile, .ows-step, .ows-card, .owslang-btn, .owsbig-btn {
+  transition-property: transform, border-color, background-color, color, box-shadow;
+  transition-duration: var(--motion-fast); transition-timing-function: ease; }
+.ows-btn:active, .ows-choice:not([disabled]):active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+.owslang-btn:active, .owsbig-btn:active { transform: scale(0.97); }
+
+/* Learning app (Gospelingo): each step of a lesson rises in; a tile rises where it lands; the right answer grows once. */
+#lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
+.ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
+.ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+@keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
+@keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+  .owslang-btn:active, .owsbig-btn:active { transform: none; }
+}
 </style>
 <style>
 /* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
 .a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .a2bar-home { grid-template-columns: minmax(0, 1fr); }
 .owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
-.owsseg { display: inline-flex; }
+.owslang { position: relative; }
 /* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
-.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
-  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
-.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
-.owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
-.owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
+.owsglobe, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0;
+  border-radius: var(--r-pill); }
+.owsglobe::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.owsglobe-ic { display: block; flex: none; }
+.owsglobe[aria-expanded="true"] { background: var(--ink); color: var(--sheet); }
+/* the language menu: a list of the languages, each in its own language, under the globe; the current one filled with ink */
+.owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 11em;
+  background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 0 6px 20px var(--ows-shadow); }
+.owslang-menu[hidden] { display: none; }
+.owslang-menu:not([hidden]) { animation: ows-rise var(--motion-fast) ease both; }
+.owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
+  font: 600 15px/1.2 var(--font-ui); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
+.owslang-btn[lang="ja"] { font-family: var(--ja-sans); }
+.owslang-btn[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; padding-left: var(--sp-3); }
+@media (prefers-reduced-motion: reduce) { .owslang-menu:not([hidden]) { animation: none; } }
 .owsbig-btn { border-radius: var(--r-pill); }
-.owslang-btn:hover, .owsbig-btn:hover { background: var(--paper); }
-.owslang-btn[aria-pressed="true"], .owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-.owslang-btn:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
+.owslang-btn:hover, .owsglobe:hover, .owsbig-btn:hover { background: var(--paper); }
+.owsglobe[aria-expanded="true"]:hover { background: var(--ink); }
+.owslang-btn[aria-pressed="true"] { background: var(--paper); }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owslang-btn:focus-visible, .owsglobe:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
 .a2bar .owsctl span { color: inherit; }
 .owsbig-glyph { font-weight: 700; }
 .owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
@@ -567,7 +625,7 @@ html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
 html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk, .greek, .heb, .hebrew, .orig) { font-size: 112%; }
 </style>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><span class="owsseg" role="group" aria-label="Language / 言語"><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <div class="wrap" role="main">
   <p class="crumb"><a href="../">Open Scripture Systems</a></p>
   <div class="ows-en">
@@ -698,7 +756,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     </div>
   </section>
 </div>
-<footer><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Scripture Systems</span></p></footer>
+<footer><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.unfoldingword.org/">unfoldingWord</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li" style="display:block;flex:none"><source srcset="../brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)"><img src="../brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Scripture Systems</span></p></footer>
 <script>
 (function () {
   var root = document.documentElement, KEY = 'ows-text', MIN = 14;
@@ -753,15 +811,54 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   show();
 })();
 </script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.ows-page .wrap > section, .ows-page .wrap > h2, .ows-cards > li, .ows-duo > li, .ows-path > li, .ows-tracks > li, .ows-feature, .tool, .lc-list > li';
+  function start() {
+    var fold = window.innerHeight, seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ows-rise-in'); seen.unobserve(e.target); } });
+    }, { threshold: 0 });
+    [].forEach.call(document.querySelectorAll(SEL), function (el) { if (el.getBoundingClientRect().top > fold) seen.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 <script data-home="../">
 (function () {
   var root = document.documentElement, home = document.currentScript.getAttribute('data-home'), ja = root.classList.contains('owsja');
-  [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-lang') === 'ja') === ja)); });
+  var cur = ja ? 'ja' : 'en';
+  [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
+  /* The globe button opens the list of languages (design/components.md, Header controls): a disclosure, so Tab, Enter and
+     Space work as for any button; the arrow keys move in the list, Escape or a click elsewhere closes it. */
+  [].forEach.call(document.querySelectorAll('.owslang'), function (box) {
+    var g = box.querySelector('.owsglobe'), menu = box.querySelector('.owslang-menu'), opts = [].slice.call(menu.querySelectorAll('.owslang-btn')),
+        now = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
+    g.querySelector('.owsglobe-cur').textContent = cur === 'ja' ? '日本語' : 'EN';
+    /* the name starts with the words the button shows (WCAG 2.5.3, label in name), then says what it opens */
+    g.setAttribute('aria-label', cur === 'ja' ? '日本語、言語 / Language' : 'EN (English), Language / 言語');
+    function show(open, back) {
+      menu.hidden = !open; g.setAttribute('aria-expanded', String(open));
+      if (open) now.focus(); else if (back) g.focus();
+    }
+    g.addEventListener('click', function () { show(menu.hidden); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); show(false, true); return; }
+      var i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (menu.hidden) { show(true); return; }
+        opts[(Math.max(i, 0) + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
+      }
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !box.contains(e.target)) show(false); });
+    box.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !box.contains(e.relatedTarget)) show(false); });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.owslang-btn');
     if (!b) return;
     var to = b.getAttribute('data-lang') || (ja ? 'en' : 'ja'), u = new URL(location.href);
-    if ((to === 'ja') === ja) return;
+    if (to === cur) { var m = b.closest('.owslang-menu'); if (m) { m.hidden = true; m.parentNode.querySelector('.owsglobe').setAttribute('aria-expanded', 'false'); } return; }
     try { localStorage.setItem('ows-lang', to); } catch (err) {}
     u.searchParams.set('lang', to);
     location.href = u.toString();
@@ -816,7 +913,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     var oneWordIn = D.oneWordIn, gramIn = D.grammarIn.join(','), abbrIn = D.abbrIn.join(',');
     function text(n) {
       var p = n.parentNode;
-      if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return;
+      if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('[translate="no"]')) return;  /* the language menu names each language in its own words */
       var raw = n.nodeValue, k = norm(raw);
       if (!k || !/[A-Za-z]/.test(k)) return;
       var r = null;

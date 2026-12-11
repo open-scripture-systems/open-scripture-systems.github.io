@@ -570,3 +570,14 @@ html.owsbig.romaji .rm { font-size: 12px; }
 .vc .vc-words { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
 .vc .vc-words .vc-w { font: 600 var(--fs-lg) var(--serif); margin-right: var(--sp-2); }
 .vc .vc-list { display: flex; flex-wrap: wrap; gap: var(--gap-ctl); }
+
+/* Motion (design/motion.css, design/components.md "Motion"): a tile that opens rises in once; the rail items, the switches,
+   the chips and the tile tabs give a little when pressed. Durations are the tokens, which are 0 when less motion is asked. */
+.pane { animation: ows-rise var(--motion-fast) ease both; }
+.rail button.item, .rail a.item, .seg button, .chips button, .dv-tab, .vc button.vc-o {
+  transition: transform var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+.rail button.item:active, .rail a.item:active, .seg button:active, .chips button:active, .dv-tab:active, .vc button.vc-o:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .pane { animation: none; }
+  .rail button.item:active, .rail a.item:active, .seg button:active, .chips button:active, .dv-tab:active, .vc button.vc-o:active { transform: none; }
+}
