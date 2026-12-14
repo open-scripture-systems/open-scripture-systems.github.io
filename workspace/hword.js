@@ -12,7 +12,7 @@
     src: { en: 'Lexicon: STEPBible TBESH, based on the abridged BDB (CC BY 4.0). Counts and places: STEPBible TAHOT (CC BY 4.0). English only for now.',
       ja: '辞書：STEPBible TBESH（簡約 BDB にもとづく、CC BY 4.0）。回数と箇所：STEPBible TAHOT（CC BY 4.0）。今は英語のみです。' }
   };
-  function L(o) { return state.lang === 'en' ? o.en : o.ja; }
+  function L(o) { return WS.pick(o); }
   var cache = {};
   function bucket(kind, s) {
     var k = kind + '/' + s.slice(0, 3);

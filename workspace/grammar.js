@@ -8,7 +8,7 @@
  * Data: the workspace's SBLGNT words with TAGNT tags (already loaded for the Greek panel). Nothing new is fetched. */
 (function () {
   var state = WS.state, esc = WS.esc;
-  function L(x) { return state.lang === 'en' ? x.en : x.ja; }
+  function L(x) { return WS.pick(x); }
   var S = {
     title: { en: 'Grammar terms', ja: '文法用語' },
     draft: { en: 'These short explanations are open to correction and feedback. A label describes the form of a word; the context decides how it is read.',
@@ -69,6 +69,8 @@
     nominative: '主格', genitive: '属格', dative: '与格', accusative: '対格', vocative: '呼格',
     first: '一人称', second: '二人称', third: '三人称', singular: '単数', plural: '複数', masculine: '男性', feminine: '女性', neuter: '中性' };
 
+  /* the term in the reader's language: Japanese, or the Spanish, Chinese or French term (the English stands beside it) */
+  function own(x) { return WS.enLike() && state.lang !== 'en' ? WS.gram([x]) : JA[x]; }
   function grammar(el) {
     el.classList.add('gram');
     var find = '';
@@ -96,15 +98,15 @@
       var nt = !WS.covers || WS.covers('grc'), h = nt ? hits() : {};
       var body = GROUPS.map(function (g) {
         var rows = g.terms.filter(function (t) {
-          return !find || t[0].indexOf(find) >= 0 || JA[t[0]].indexOf(find) >= 0 || t[1].ja.indexOf(find) >= 0;
+          return !find || t[0].indexOf(find) >= 0 || JA[t[0]].indexOf(find) >= 0 || t[1].ja.indexOf(find) >= 0 || own(t[0]).toLowerCase().indexOf(find) >= 0 || L(t[1]).toLowerCase().indexOf(find) >= 0;
         }).map(function (t) {
           var list = h[(t[2] || g.f) + ':' + t[0]] || [];
           var ex = list.slice(0, 4).map(function (r) {
             return '<button class="gex" data-gv="' + r[0] + '" data-gi="' + r[1].i + '" data-gs="' + esc(r[1].s || '') + '"><span lang="grc">' + esc(r[1].t) + '</span> <span class="small">' +
-              r[0] + (state.lang === 'en' ? '' : S.v.ja) + '</span></button>';
+              r[0] + (WS.enLike() ? '' : S.v.ja) + '</span></button>';
           }).join('');
-          return '<div class="gterm"><dt><b>' + esc(JA[t[0]]) + '</b> <span lang="en" class="small">' + esc(t[0]) + '</span></dt><dd>' + esc(L(t[1])) +
-            (!nt ? '' : '<div class="small">' + esc(L(S.here)) + '：' + (list.length ? list.length + ' ' + ex + (list.length > 4 ? ' ' + esc(L(S.more)) : '') : esc(L(S.none))) + '</div>') + '</dd></div>';
+          return '<div class="gterm"><dt><b>' + esc(own(t[0])) + '</b> <span lang="en" class="small">' + esc(t[0]) + '</span></dt><dd>' + esc(L(t[1])) +
+            (!nt ? '' : '<div class="small">' + esc(L(S.here)) + WS.colon() + (list.length ? list.length + ' ' + ex + (list.length > 4 ? ' ' + esc(L(S.more)) : '') : esc(L(S.none))) + '</div>') + '</dd></div>';
         }).join('');
         return rows ? '<h3>' + esc(L(g.h)) + '</h3><dl>' + rows + '</dl>' : '';
       }).join('');

@@ -3,22 +3,28 @@
 <head>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
-<script>try{var m=/[?&]lang=(ja|en)\b/.exec(location.search),l=m?m[1]:localStorage.getItem('ows-lang');if(m)localStorage.setItem('ows-lang',l);if(l==='ja'){document.documentElement.classList.add('owsja');document.documentElement.lang='ja';setTimeout(function(){document.documentElement.classList.add('owsja-ready')},2500)}}catch(e){}</script>
-<style>html.owsja:not(.owsja-ready) body{visibility:hidden}.owsja-note{max-width:1180px;margin:6px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:14px/1.6 var(--a2-ui,system-ui,sans-serif);color:var(--ink-2,#473c39)}html.owsja body{font-family:var(--body,system-ui),"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-break:strict}</style>
+<script>(function(){try{var L=["ja","es","zh","fr"],H={"zh":"zh-Hans"},r=document.documentElement,m=/[?&]lang=([a-z-]+)\b/.exec(location.search),l=m&&(m[1]==='en'||L.indexOf(m[1])>=0)?m[1]:null;if(l)localStorage.setItem('ows-lang',l);else l=localStorage.getItem('ows-lang');if(L.indexOf(l)>=0){r.classList.add('owstr','ows-lang-'+l);if(l==='ja')r.classList.add('owsja');r.lang=H[l]||l;setTimeout(function(){r.classList.add('owstr-ready','owsja-ready')},2500)}}catch(e){}})()</script>
+<style>html.owstr:not(.owstr-ready) body{visibility:hidden}.owsja-note{max-width:1180px;margin:6px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));font:14px/1.6 var(--a2-ui,system-ui,sans-serif);color:var(--ink-2,#473c39)}html.owsja body{font-family:var(--body,system-ui),"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;line-break:strict}html.ows-lang-zh body{font-family:var(--body);line-break:strict}</style>
 <!-- ows-seo -->
 <link rel="canonical" href="https://open-scripture-systems.github.io/learn/">
 <link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/">
 <link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/?lang=ja">
+<link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/?lang=es">
+<link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/?lang=zh">
+<link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/?lang=fr">
 <link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/">
 <meta property="og:site_name" content="Open Scripture Systems">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:image" content="https://open-scripture-systems.github.io/og/gospelingo-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gospelingo: Kingdom work in any language">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gospelingo", "alternateName": "Gospelingo", "url": "https://open-scripture-systems.github.io/learn/", "description": "Gospelingo, a free language course that points to Jesus Christ: learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and to help check open Bible translations. No account. Every lesson says who has checked it.", "inLanguage": ["en", "ja"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher, pastor"}, "isPartOf": {"@type": "WebSite", "name": "Open Scripture Systems", "alternateName": ["みことば工房"], "url": "https://open-scripture-systems.github.io/"}, "disambiguatingDescription": "ゴスペリンゴ：聖書と福音の語学レッスン（無料）。イエス・キリストを指し示す語学コース。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。"}</script>
-<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J={"t": "ゴスペリンゴ：読む・話す・翻訳を手伝う（ベータ） | みことば工房", "d": "ゴスペリンゴ：聖書と福音の語学レッスン（無料）。イエス・キリストを指し示す語学コース。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。", "u": "https://open-scripture-systems.github.io/learn/?lang=ja", "s": "みことば工房", "i": "https://open-scripture-systems.github.io/og/gospelingo-ja.png"};function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;o=q('meta[property="og:image"]');if(o)o.content=J.i;}A();addEventListener("DOMContentLoaded",A)})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gospelingo", "alternateName": "Gospelingo", "url": "https://open-scripture-systems.github.io/learn/", "description": "Gospelingo, a free language course that points to Jesus Christ: learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and to help check open Bible translations. No account. Every lesson says who has checked it.", "inLanguage": ["en", "ja", "es", "zh-Hans", "fr"], "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Open Scripture Systems", "url": "https://open-scripture-systems.github.io/", "logo": "https://open-scripture-systems.github.io/icon-512.png"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "audience": {"@type": "EducationalAudience", "educationalRole": "student, teacher, pastor"}, "isPartOf": {"@type": "WebSite", "name": "Open Scripture Systems", "alternateName": ["みことば工房"], "url": "https://open-scripture-systems.github.io/"}, "disambiguatingDescription": "ゴスペリンゴ：聖書と福音の語学レッスン（無料）。イエス・キリストを指し示す語学コース。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。"}</script>
+<script>(function(){var r=document.documentElement,m=/(?:^| )ows-lang-([a-z-]+)/.exec(r.className),J={"ja": {"t": "ゴスペリンゴ：読む・話す・翻訳を手伝う（ベータ） | みことば工房", "d": "ゴスペリンゴ：聖書と福音の語学レッスン（無料）。イエス・キリストを指し示す語学コース。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。", "u": "https://open-scripture-systems.github.io/learn/?lang=ja", "s": "みことば工房", "i": "https://open-scripture-systems.github.io/og/gospelingo-ja.png"}, "es": {"t": "Gospelingo: leer, hablar, ayudar a traducir (beta) | Open Scripture Systems", "d": "Gospelingo, un curso de idiomas gratuito que señala a Jesucristo: aprende a leer las Escrituras en otro idioma, a hablar del Evangelio con un amigo en ese idioma, y a ayudar a revisar traducciones abiertas de la Biblia. Sin cuenta. Cada lección dice quién la ha revisado.", "u": "https://open-scripture-systems.github.io/learn/?lang=es", "s": "Open Scripture Systems", "i": "https://open-scripture-systems.github.io/og/gospelingo-es.png"}, "zh": {"t": "Gospelingo：阅读、开口说、帮忙翻译（测试版） | Open Scripture Systems", "d": "Gospelingo 是一门指向耶稣基督的免费语言课程：学习用另一种语言阅读圣经，用那种语言与朋友谈论福音，并帮忙核对开放的圣经译本。不需要账号。每节课都写明谁核对过。", "u": "https://open-scripture-systems.github.io/learn/?lang=zh", "s": "Open Scripture Systems", "i": "https://open-scripture-systems.github.io/og/gospelingo-en.png"}, "fr": {"t": "Gospelingo : lire, parler, aider à traduire (bêta) | Open Scripture Systems", "d": "Gospelingo, un cours de langue gratuit qui oriente vers Jésus-Christ : apprenez à lire les Écritures dans une autre langue, à parler de l'Évangile avec un ami dans cette langue, et à aider à vérifier des traductions libres de la Bible. Sans compte. Chaque leçon dit qui l'a vérifiée.", "u": "https://open-scripture-systems.github.io/learn/?lang=fr", "s": "Open Scripture Systems", "i": "https://open-scripture-systems.github.io/og/gospelingo-en.png"}};J=J[m?m[1]:r.classList.contains("owsja")?"ja":""];if(!J)return;function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q('link[rel="canonical"]');if(c)c.href=J.u;["meta[name=\"description\"]","meta[property=\"og:description\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});var o=q('meta[property="og:title"]');if(o)o.content=J.t;o=q('meta[property="og:url"]');if(o)o.content=J.u;o=q('meta[property="og:site_name"]');if(o)o.content=J.s;o=q('meta[property="og:image"]');if(o)o.content=J.i;}A();addEventListener("DOMContentLoaded",A)})();</script>
 <!-- /ows-seo -->
 <meta name="description" content="Gospelingo, a free language course that points to Jesus Christ: learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and to help check open Bible translations. No account. Every lesson says who has checked it.">
 <meta property="og:title" content="Gospelingo: read, speak, help translate (beta) | Open Scripture Systems">
@@ -150,6 +156,8 @@ html.owsja .lr-tr label { font-family: var(--font-ui), var(--ja-sans); }
 /* inside a lesson, a track or a verse (html.lr-in) the page's opening lines and About make way for the work */
 html.lr-in .lr-chrome { display: none !important; }
 .lr-hidden { display: none !important; }
+/* a language whose strings are a file beside the app (common.js, ready): the column waits for them */
+html.lr-wait .wrap { visibility: hidden; }
 /* On a phone the site's Feedback button is not fixed on these two pages: fixed, it passed over lesson buttons and track
    titles. It sits in the flow at the end of the page, the same button with the same panel. Wider screens keep it fixed.
    Only this page's own style says so; the shared button (site_parts.FEEDBACK) is unchanged for every other page. */
@@ -239,6 +247,7 @@ html.lr-in .lr-chrome { display: none !important; }
   --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
   --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
   --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --zh-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;  /* Chinese interface, Simplified script: the faces each system ships, so nothing is downloaded and Chinese is never drawn with Japanese letter shapes */
   --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
   --fs-sm: 14px;             /* the floor: nothing on the site is drawn smaller (the text-size script raises it) */
   --fs-base: 16px;
@@ -270,6 +279,15 @@ html.lr-in .lr-chrome { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; }
+}
+
+/* Chinese (the site's language script sets the class; a page that sets lang="zh" itself gets the same): the Latin faces
+   stay first for names and numbers, then the Simplified Chinese faces, before any system fallback that could pick a
+   Japanese face for the same characters. Spanish and French need nothing: Archivo and Inter hold their letters. */
+html.ows-lang-zh, html:lang(zh) {
+  --font-ui: "Inter", var(--zh-sans);
+  --body: "Archivo", "Inter", var(--zh-sans);
+  --display: "Archivo", var(--zh-sans);
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -360,9 +378,12 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .ows-lede { font-size: var(--fs-md); }
 .ows-muted { color: var(--ink-2); }
 html:lang(ja) .ows-page, html.owsja .ows-page { font-family: var(--body), var(--ja-sans); line-break: strict; }
+html:lang(zh) .ows-page, html.ows-lang-zh .ows-page { line-break: strict; }  /* its faces: tokens.css, --zh-sans */
 
 /* ---- Both languages written in the page (for a page written first in Japanese, or text the strings file cannot hold):
-        the build's language switch sets html.owsja; the other language's block is hidden ---- */
+        the build's language switch sets html.owsja; the other language's block is hidden. Every other language of the
+        site (html.ows-lang-<code>) is shown the English block, and the language script translates it from that
+        language's strings file like any other text, so its English must be in the file (scripts/i18n_tool.py extra). ---- */
 html.owsja .ows-en, html:not(.owsja) .ows-ja { display: none !important; }
 
 /* ---- Touch area: a control drawn smaller than --tap (on phones, --ctl is 36) keeps a 44 by 44 target through an
@@ -652,6 +673,18 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 .ows-li { display: block; flex: none; margin-inline-end: calc(23px - var(--sp-2)); }
 .ows-li img { display: block; height: 21px; width: auto; }
 .a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }
+/* ---- Draft line of a language (2026-12-14) ---- */
+/* One line under the header of every page read in a language whose speakers have not yet reviewed the site's text
+   (site_parts.DRAFT_LANGS): the Draft label, one sentence, and a link that opens the Feedback panel so a reader can
+   report a line. The language script adds it; its words are in that language's strings file (ui.draft). */
+.ows-langdraft { box-sizing: border-box; max-width: var(--page-max); margin: var(--sp-2) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font: var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-2); }
+.ows-langdraft .ows-label { flex: none; }
+.ows-langdraft-report { position: relative; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ows-langdraft-report::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.ows-langdraft-report:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+/* ---- end of the draft line of a language ---- */
 </style>
 <!-- ows-motion: design/motion.css -->
 <style>
@@ -740,6 +773,7 @@ a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img
 .owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
   font: 600 15px/1.2 var(--font-ui); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
 .owslang-btn[lang="ja"] { font-family: var(--ja-sans); }
+.owslang-btn[lang="zh"] { font-family: var(--zh-sans); }
 .owslang-btn[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; padding-left: var(--sp-3); }
 @media (prefers-reduced-motion: reduce) { .owslang-menu:not([hidden]) { animation: none; } }
 .owsbig-btn { border-radius: var(--r-pill); }
@@ -762,6 +796,24 @@ a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img
 @media (max-width: 479px) { .a2links { grid-row: 2; } }
 @media (max-width: 599px) { html.owsbig .a2links { grid-row: 2; } }
 </style>
+<!-- ows-langdraft: design/components.css -->
+<style>
+.ows-label { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px 10px; border-radius: var(--r-pill); border: 1.5px solid currentColor;
+  font: 650 var(--fs-sm)/1.5 var(--font-ui); background: var(--sheet); vertical-align: middle; }
+.ows-label-draft { color: var(--draft-ink); background: var(--draft-bg); border-color: var(--draft-line); }
+/* ---- Draft line of a language (2026-12-14) ---- */
+/* One line under the header of every page read in a language whose speakers have not yet reviewed the site's text
+   (site_parts.DRAFT_LANGS): the Draft label, one sentence, and a link that opens the Feedback panel so a reader can
+   report a line. The language script adds it; its words are in that language's strings file (ui.draft). */
+.ows-langdraft { box-sizing: border-box; max-width: var(--page-max); margin: var(--sp-2) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font: var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-2); }
+.ows-langdraft .ows-label { flex: none; }
+.ows-langdraft-report { position: relative; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ows-langdraft-report::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.ows-langdraft-report:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+/* ---- end of the draft line of a language ---- */
+</style>
 <style>
 .a2bar-home { justify-content: flex-end; }
 html.owsbig body { zoom: 1.25; }
@@ -771,30 +823,30 @@ html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
 html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk, .greek, .heb, .hebrew, .orig) { font-size: 112%; }
 </style>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="28" height="28" alt="" style="display:block"></picture>Open Scripture Systems</span><a class="a2ws" href="../languages/">Local languages</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <div class="wrap" role="main">
-  <p class="lr-chrome"><span class="ows-label ows-label-beta"><span class="ows-en">Under construction, beta</span><span class="ows-ja" lang="ja">準備中（ベータ版）</span></span></p>
+  <p class="lr-chrome"><span class="ows-label ows-label-beta"><span class="ows-en" data-ui="index:html.beta">Under construction, beta</span><span class="ows-ja" lang="ja">準備中（ベータ版）</span></span></p>
   <!-- one heading for each language, so a heading never holds both -->
   <h1 class="lr-title ows-en"><picture><source srcset="./mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./mark.svg" alt="" width="44" height="44"></picture>Gospelingo</h1>
   <h1 class="lr-title ows-ja" lang="ja"><picture><source srcset="./mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./mark.svg" alt="" width="44" height="44"></picture>ゴスペリンゴ</h1>
   <p class="lr-chrome ows-tag ows-ja" lang="ja">聖書と福音の語学レッスン（無料）</p>
-  <p class="lr-chrome ows-lede ows-en">A free language course that points to Jesus Christ. Learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and then to help check and improve open Bible translations.</p>
+  <p class="lr-chrome ows-lede ows-en" data-ui="index:html.lede">A free language course that points to Jesus Christ. Learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and then to help check and improve open Bible translations.</p>
   <p class="lr-chrome ows-lede ows-ja" lang="ja">イエス・キリストを指し示す、無料の語学コースです。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認と改善を手伝えるように学びます。</p>
   <p class="lr-muted" id="lr-voice-note" role="status"></p>
   <noscript><p>This page needs JavaScript to run the lessons. このページのレッスンには JavaScript が必要です。</p></noscript>
-  <div id="lr-app"></div>
+  <div id="lr-app" data-app="Gospelingo"></div>
 
   <div class="lr-chrome lr-jaonly">
   <div id="about"></div>
-  <h2 class="ows-en">About</h2>
+  <h2 class="ows-en" data-ui="index:html.about">About</h2>
   <h2 class="ows-ja" lang="ja">このページについて</h2>
-  <p class="ows-en">Gospelingo is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first, then Urdu, Spanish and Mandarin Chinese, and an English course for Japanese speakers.</p>
+  <p class="ows-en" data-ui="index:html.aboutWho">Gospelingo is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first, then Urdu, Spanish and Mandarin Chinese, and an English course for Japanese speakers.</p>
   <p class="ows-ja" lang="ja">ゴスペリンゴは、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語で、ウルドゥー語、スペイン語、中国語、日本語を話す方のための英語コースもあります。</p>
   <div class="ows-note" role="note">
-    <p class="ows-en">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.</p>
+    <p class="ows-en" data-ui="index:html.aboutBible">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.</p>
     <p class="ows-ja" lang="ja">聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。</p>
   </div>
-  <p class="ows-en">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
+  <p class="ows-en" data-ui="index:html.aboutFree">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。選んだ設定と進み具合は、この端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。自分の声の録音はページの中だけにあり、どこにも送信されません。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なところは、問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確かめる方のページ</a>からお知らせください。</p>
   </div>
 </div>
@@ -811,12 +863,25 @@ window.gjPronounce = function (yomi) { return window.wanakana ? window.wanakana.
 </script>
 <script>
 /* Shared by the learning app (index.html) and its verifier page (check.html). scripts/learn_pack.py puts this file into
-   both pages. It holds what both need: the two-language helper, the state label, the device voice (the same Web Speech
-   code as the lesson player, frontends/gospel-japanese/index.html), the recorder, and the way a text is sent through
-   the site's own feedback form (site_parts.FEEDBACK, window.owsFeedback). */
+   both pages. It holds what both need: the language of the screens and its strings, the state label, the device voice
+   (the same Web Speech code as the lesson player, frontends/gospel-japanese/index.html), the recorder, and the way a text
+   is sent through the site's own feedback form (site_parts.FEEDBACK, window.owsFeedback).
+
+   The language of the screens. English and Japanese are written in the pages themselves, as tables of
+   ['English', 'Japanese'] pairs. Every other language is one file beside the app, ui-<code>.json (Spanish es, Chinese zh,
+   French fr): "ui" holds, for each pair of the tables by its name (index:stepOf, check:v.natural, common:listen), the
+   English, the translation and the part of the app; "data" holds the lines of the courses' own data ({en, ja} objects),
+   English to translation. A line the file does not have is shown in English. The language is read from ?lang=<code>,
+   then from a review set made for one language (?set=ui-es), then from the site's own choice (html.owsja, html lang,
+   the stored ows-lang). mts/review_sets.py checks the files against the tables. */
 window.owsLearn = (function () {
   'use strict';
-  var root = document.documentElement, JA = root.classList.contains('owsja');
+  var root = document.documentElement, CODES = ['en', 'ja', 'es', 'zh', 'fr'], FILED = ['es', 'zh', 'fr'];
+  function code(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return CODES.indexOf(x) >= 0 ? x : ''; }
+  var stored = ''; try { stored = code(localStorage.getItem('ows-lang')); } catch (e) {}
+  var LANG = code((/[?&]lang=([A-Za-z_-]+)/.exec(location.search) || [])[1]) || code((/[?&]set=(?:ui|site)-([a-z]+)\b/.exec(location.search) || [])[1]) ||
+             (root.classList.contains('owsja') ? 'ja' : '') || (code(root.lang) !== 'en' ? code(root.lang) : '') || stored || 'en';
+  var JA = LANG === 'ja', U = null;  /* U: the strings file of the language, once it is loaded */
   var S = {
     draft: ['Draft', '下書き'], open: ['Open to correction', '訂正歓迎'], review: ['In review', '確認中'], checked: ['Checked by a person', '人が確認済み'],
     listen: ['Listen', '聞く'], slow: ['Slowly', 'ゆっくり'],
@@ -832,8 +897,59 @@ window.owsLearn = (function () {
     kept: ['Copied. Nothing was sent. Your text is also in the box below.', 'コピーしました。何も送信されていません。下の枠にも文面があります。'],
     notKept: ['Nothing was sent. Your text is in the box below; copy it from there.', '何も送信されていません。文面は下の枠にあります。そこからコピーしてください。']
   };
-  function T(k) { return S[k][JA ? 1 : 0]; }
-  function B(o) { return o ? o[JA ? 'ja' : 'en'] : ''; }
+  function put(s, vars) { return vars && s.indexOf('{') >= 0 ? s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }) : s; }
+  /* A page's own T from its table of pairs: T(name), or T(name, {N: ...}, group) for a line with {N} in it or a pair
+     inside a group (v: { natural: [...] }). always: the words every line of the page may hold ({N}: the language taught). */
+  function table(file, pairs, always) {
+    return function (k, vars, group) {
+      var u = U && U.ui[file + ':' + (group ? group + '.' : '') + k], p = (group ? (pairs[group] || {})[k] : pairs[k]) || ['', ''];
+      return put(u && u[1] ? u[1] : p[JA ? 1 : 0], vars || always);
+    };
+  }
+  var T = table('common', S);
+  /* A line of a course's data, {en, ja}: in the language of the screens where the data or the strings file has it (a Bible
+     reference by the name of its book), else in English. said(o) is the language of what B(o) gives, for lang="". */
+  function line(e) {
+    var d = U ? U.data : null, m;
+    if (!d || e == null) return null;
+    if (d[e]) return d[e];
+    m = /^(.+?) (\d+(?::[\d-]+)?)$/.exec(e);
+    return m && d[m[1]] ? d[m[1]] + ' ' + m[2] : null;
+  }
+  function B(o) { if (!o) return ''; if (o[LANG] != null) return o[LANG]; var t = line(o.en); return t != null ? t : o.en == null ? '' : o.en; }
+  function said(o) { return o && (o[LANG] != null || line(o.en) != null) ? LANG : 'en'; }
+  /* The strings file of a language, read once: a promise of the file, or of null where there is none. */
+  var files = {};
+  function strings(base, c) {
+    if (FILED.indexOf(c) < 0 || !window.fetch) return Promise.resolve(null);
+    if (!files[c]) files[c] = fetch(base + 'ui-' + c + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.ui || !d.data) return null;
+      var app = document.querySelector('[data-app]'), name = app ? app.getAttribute('data-app') : '', rx = new RegExp('__' + 'NAME' + '__', 'g');
+      Object.keys(d.ui).forEach(function (k) { d.ui[k][1] = d.ui[k][1].replace(rx, name); });  /* the app's name is written in one place (scripts/learn_pack.py) */
+      return d;
+    }, function () { return null; });
+    return files[c];
+  }
+  /* Run a page once its language is ready. English and Japanese run at once. Another language waits for its file (four
+     seconds at most; without it the page runs in English), then the fixed lines of the page that carry data-ui take
+     their translation. base: where the files are from this page ('./' in /learn/, '../' in /learn/check/). */
+  function ready(base, run) {
+    if (FILED.indexOf(LANG) < 0) return run();
+    var was = root.lang, done = false;
+    function go(d) {
+      if (done) return;
+      done = true;
+      if (d) {
+        U = d; root.lang = LANG;
+        [].forEach.call(document.querySelectorAll('[data-ui]'), function (el) { var u = d.ui[el.getAttribute('data-ui')]; if (u && u[1]) { el.innerHTML = u[1]; el.lang = LANG; } });
+      } else root.lang = was;
+      root.classList.remove('lr-wait');
+      run();
+    }
+    root.classList.add('lr-wait');  /* the page's own style hides its column until then, so no English shows first */
+    setTimeout(go, 4000);
+    strings(base, LANG).then(go);
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function stateLabel(st) {
     var k = st === 'checked' || st === 'review' || st === 'open' ? st : 'draft';
@@ -954,12 +1070,12 @@ window.owsLearn = (function () {
     return q.length ? form + (form.indexOf('?') < 0 ? '?' : '&') + 'usp=pp_url&' + q.join('&') : form;
   }
 
-  return { JA: JA, T: T, B: B, esc: esc, stateLabel: stateLabel, voice: voice, sayButtons: sayButtons, canRecord: canRecord, recorder: recorder, send: send, copy: copy, formHref: formHref };
+  return { JA: JA, LANG: LANG, FILED: FILED, T: T, B: B, said: said, table: table, strings: strings, ready: ready, own: function () { return U; }, esc: esc, stateLabel: stateLabel, voice: voice, sayButtons: sayButtons, canRecord: canRecord, recorder: recorder, send: send, copy: copy, formHref: formHref };
 })();
 
 </script>
 <script>
-(function () {
+window.owsLearn.ready('./', function () {
   'use strict';
   var C = window.owsLearn, root = document.documentElement, JA = C.JA, esc = C.esc, B = C.B;
   var BASE = JSON.parse(document.getElementById('lr-data').textContent), DATA = BASE;
@@ -1110,13 +1226,13 @@ window.owsLearn = (function () {
     right: ['Right.', '正解です。'], wrong: ['Not quite. The answer:', '惜しい。正解は：'], rightWord: ['Right', '正解'], wrongWord: ['Not this one', 'これではありません'],
     helpCheck: ['Help check this', '確認を手伝う'], done: ['Done', '完了'], due: ['Review due', '復習の時期'], lesson: ['Lesson', 'レッスン'],
     meet: ['Meet the word', 'ことばに出会う'], meaning: ['What does this mean?', 'これはどういう意味ですか？'],
-    whichWord: ['Which word means this?', 'この意味のことばはどれですか？'], say: ['How do you say this in ' + N.en + '?', N.ja + 'でどう言いますか？'],
+    whichWord: ['Which word means this?', 'この意味のことばはどれですか？'], say: ['How do you say this in {N}?', '{N}でどう言いますか？'],
     hearQ: ['Listen. What does it mean?', '聞いて、意味を選んでください。'], order: ['Put the parts in order.', '正しい順に並べてください。'],
     pieces: ['Read the pieces', '区切りごとに読む'], piecesD: ['Each piece of the verse with its meaning. Tap a piece to hear it.', '節の区切りと、その意味です。区切りを押すと音声が聞けます。'],
     build: ['Build the verse: put the pieces in order.', '節を組み立てる：区切りを正しい順に並べてください。'], part: ['Part', 'その'],
     gap: ['Which word is missing?', '抜けていることばはどれですか？'], mixed: ['What the pieces mean, in mixed order:', '区切りの意味（順番はばらばらです）：'], blank: ['blank', '空欄'],
     aloud: ['Read it aloud', '声に出して読む'], aloudD: ['The whole verse. Listen, then read it aloud yourself.', '節の全体です。聞いてから、自分で声に出して読みましょう。'],
-    hearTitle: ['What ' + LNG.listener.en + ' hears', LNG.listener.ja + 'にはどう聞こえるか'],
+    hearTitle: ['What {listener} hears', '{listener}にはどう聞こえるか'],
     youCanRead: ['You can now read this verse', 'この聖句が読めるようになりました'], youCanSay: ['You can now say', '言えるようになったフレーズ'],
     pray: ['Pray', '祈り'], studyVerse: ['Study this verse in Open Word', 'この聖句をみんなのみことばで学ぶ'], backTo: ['Back to the lessons', 'レッスン一覧へ'],
     firstTime: ['right the first time', '問を一度で正解'], goal: ['Goal', '目標'], note: ['Good to know', '知っておきたいこと'],
@@ -1159,7 +1275,30 @@ window.owsLearn = (function () {
     credit: ['Bible text', '聖書本文'], changedCut: ['Shown here with one change of ours: cut into pieces.', '私たちによる変更：区切りに分けています。'], changedShort: ['Shown here cut into pieces, with a line in Roman letters.', 'ここでは区切りに分け、ローマ字の行を添えています。'],
     fullCredit: ['Full credit, licence and changes', 'クレジット、ライセンス、変更点の全文'], creditTitle: ['The Bible text, its licence and what is changed here', '聖書本文、そのライセンス、ここでの変更点'],
     romanTitle: ['How the Roman letters are spelled', 'ローマ字のつづり方'], studyUrdu: ['Read John 3 in Urdu in Open Word', 'みんなのみことばでヨハネ3章をウルドゥー語で読む'],
-    noVoice: ['No ' + N.en + ' voice was found on this device, so the Listen buttons are off and the listening questions are left out. Most phones and computers can add one in their speech settings.', 'この端末には' + N.ja + 'の読み上げ音声が見つからないので、「聞く」ボタンは使えず、聞き取りの問題は出ません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。']
+    noVoice: ['No {N} voice was found on this device, so the Listen buttons are off and the listening questions are left out. Most phones and computers can add one in their speech settings.', 'この端末には{N}の読み上げ音声が見つからないので、「聞く」ボタンは使えず、聞き取りの問題は出ません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
+    /* small parts of a line */
+    lp: [' (', '（'], rp: [')', '）'], written: ['written', '件の書き込み'],
+    screensOnly: ['The screens in this language; the meanings in English.', '画面はこの言語で、意味の説明は英語です。'],
+    /* The lines that name a course's language, made from its own data, so every course says the same honest things.
+       {e}: the language a reader must know to check the course; {re}: the name of its Roman line. */
+    cs: {
+      q2: ['How do you want to read {e}?', '{e}をどの文字で読みますか？'],
+      speak: ['Speaking lessons in {e} are not made yet.', '{e}の「話す」レッスンは、まだ作られていません。'],
+      trans: ['The Translating screen for {e} is not made yet.', '{e}の「翻訳を手伝う」画面は、まだ作られていません。'],
+      next: ['These are all the units for now.', 'いまある単元はここまでです。'],
+      helpCheck: ['Do you read {e} well? Help check the lessons', '{e}がよく読める方へ：レッスンの確認を手伝う'],
+      howReview: ['How to review this course', 'このコースの確認のしかた'],
+      showRoman: ['Show the {re} line', '{re}の行を表示']
+    },
+    /* the same for a course whose target is checked text (a Bible): what is unchecked is the learner's own language.
+       {t}: the language taught; {e}: the learner's own */
+    csx: {
+      speak: ['Speaking lessons in {t} are not made yet.', '{t}の「話す」レッスンは、まだ作られていません。'],
+      trans: ['The Translating screen for this course is not made yet.', 'このコースの「翻訳を手伝う」画面は、まだ作られていません。'],
+      next: ['These are all the units for now.', 'いまある単元はここまでです。'],
+      helpCheck: ['Something wrong or unnatural in the {e}? Tell us', '{e}のおかしな所・不自然な所を知らせる'],
+      howReview: ['How to send corrections', '訂正の送り方'], showRoman: ['', ''], q2: ['', '']
+    }
   };
   /* mix and match: the picker and the verse units of a pair with no course of its own */
   var SX = {
@@ -1171,28 +1310,12 @@ window.owsLearn = (function () {
     mixPray: ['Pray this verse to God in your own words.', 'この聖句を、自分のことばで神に祈りましょう。']
   };
   Object.keys(SX).forEach(function (k) { S[k] = SX[k]; });
-  function T(k) { return S[k][JA ? 1 : 0]; }
-  /* The lines that name a course's language and Bible, made from its own data, so every course says the same honest things. */
-  function CS(c) {
-    var e = (c.check_language || c.language).name.en, j = (c.check_language || c.language).name.ja, v = c.bible.version, re = c.roman ? c.roman.name.en : '', rj = c.roman ? c.roman.name.ja : '';  /* who must check it: a reader of the language that is not the learner's */
-    if (c.check_language && c.check_language.code !== c.language.code) return {  /* the target is checked text (a Bible); what is unchecked is the learner's own language */
-      speak: ['Speaking lessons in ' + c.language.name.en + ' are not made yet.', c.language.name.ja + 'の「話す」レッスンは、まだ作られていません。'],
-      trans: ['The Translating screen for this course is not made yet.', 'このコースの「翻訳を手伝う」画面は、まだ作られていません。'],
-      next: ['These are all the units for now.', 'いまある単元はここまでです。'],
-      helpCheck: ['Something wrong or unnatural in the ' + e + '? Tell us', j + 'のおかしな所・不自然な所を知らせる'],
-      howReview: ['How to send corrections', '訂正の送り方'], showRoman: ['', ''], q2: ['', ''],
-    };
-    return {
-      q2: ['How do you want to read ' + e + '?', j + 'をどの文字で読みますか？'],
-      speak: ['Speaking lessons in ' + e + ' are not made yet.', j + 'の「話す」レッスンは、まだ作られていません。'],
-      trans: ['The Translating screen for ' + e + ' is not made yet.', j + 'の「翻訳を手伝う」画面は、まだ作られていません。'],
-      next: ['These are all the units for now.', 'いまある単元はここまでです。'],
-      helpCheck: ['Do you read ' + e + ' well? Help check the lessons', j + 'がよく読める方へ：レッスンの確認を手伝う'],
-      howReview: ['How to review this course', 'このコースの確認のしかた'],
-      showRoman: ['Show the ' + re + ' line', rj + 'の行を表示']
-    };
+  var T = C.table('index', S, { N: B(N), listener: B(LNG.listener) });
+  function CT(k, c) {  /* a line of S.cs or S.csx for a course (the one running when none is given) */
+    c = c || CUR;
+    var own = c.check_language || c.language;  /* who must check it: a reader of the language that is not the learner's */
+    return T(k, { e: B(own.name), t: B(c.language.name), re: c.roman ? B(c.roman.name) : '' }, own.code !== c.language.code ? 'csx' : 'cs');
   }
-  function CT(k, c) { return CS(c || CUR)[k][JA ? 1 : 0]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var app = document.getElementById('lr-app');
   /* A lesson or review opened straight from its address waits until the device has said whether it has a voice (at most
@@ -1417,7 +1540,7 @@ window.owsLearn = (function () {
     return '<div class="lr-credit" data-credit>' + one(DATA.bible, true) + (MX ? one(CUR.help, false) : '') + '</div>';
   }
   function hearNote(v) {
-    if (v.note) return '<div class="lr-hear"><p><b>' + T('note') + '</b></p><p lang="' + (JA ? 'ja' : 'en') + '">' + esc(B(v.note)) + '</p></div>';  /* a card course: a note on the language */
+    if (v.note) return '<div class="lr-hear"><p><b>' + T('note') + '</b></p><p lang="' + C.said(v.note) + '">' + esc(B(v.note)) + '</p></div>';  /* a card course: a note on the language */
     return v.hear ? '<div class="lr-hear"><p><b>' + T('hearTitle') + '</b></p><p' + (JA ? ' lang="ja"' : '') + '>' + esc(B(v.hear)) + '</p></div>' : '';
   }
   function addRecorder(el) { var r = C.recorder(); if (r) el.appendChild(r); }
@@ -1430,8 +1553,18 @@ window.owsLearn = (function () {
     var SRC = PAIRS ? PAIRS.langs.map(function (l) { return { code: l.language.code, name: l.language.name }; }) :  /* mix and match: every language with a Bible here */
       [BASE.for].concat(CL.map(function (c) { return c.for || BASE.for; })).filter(function (x, i, a) { return a.map(function (y) { return y.code; }).indexOf(x.code) === i; });
     var fromSaved = null; try { fromSaved = sessionStorage.getItem('ows-learn-from'); } catch (e) {}
-    var from0 = fromSaved || (P.setup && P.setup.from) || (UR && CUR.for ? CUR.for.code : 'en');
+    var from0 = fromSaved || (P.setup && P.setup.from) || (UR && CUR.for ? CUR.for.code : C.FILED.indexOf(C.LANG) >= 0 ? C.LANG : 'en');  /* a first visit in Spanish or Chinese starts from that language */
     if (!SRC.some(function (x) { return x.code === from0; })) from0 = 'en';
+    /* The screens follow "I speak". A language with screens of its own and no Bible here yet (French) is listed too: its
+       screens, with the courses for English speakers. */
+    var SCREENS = ['en', 'ja'].concat(C.FILED), ONLY = [{ code: 'fr', own: 'Français' }].filter(function (x) { return !SRC.some(function (y) { return y.code === x.code; }); });
+    var only = ONLY.some(function (x) { return x.code === C.LANG; }) && from0 === 'en' ? C.LANG : '';  /* the screens-only language in use */
+    function relang(to) {  /* load the page again with its screens in another language, at this choice */
+      try { sessionStorage.setItem('ows-learn-from', pick.from); localStorage.setItem('ows-lang', to); } catch (e) {}
+      var sp = null; try { sp = new URLSearchParams(location.search); } catch (e) {}
+      if (sp && sp.get('lang')) { sp.set('lang', to); location.replace(location.pathname + '?' + sp.toString() + '#start'); return; }  /* ?lang= in the address would bring the old one back */
+      location.hash = '#start'; location.reload();
+    }
     function forOf(lang) { var c = COURSES[lang]; return lang === 'ja' ? 'en' : (c && c.for ? c.for.code : 'en'); }
     var pick = { from: from0, to: (P.setup && P.setup.to) || (UR ? CODE : 'ja'), lang: MX ? 'mx' : CODE, script: script(), bible: UR ? CUR.bibles[0].id : DATA.bible ? DATA.bible.id : JDEF, minutes: P.setup && P.setup.minutes || 10 }, k = 0, screens;
     onScript = null;
@@ -1459,7 +1592,8 @@ window.owsLearn = (function () {
     function make() {  /* the four screens; the second and third follow the language picked on the first */
       var u = pickCourse();
       return [
-      SRC.length < 2 ? null : { q: 'q0', key: 'from', lead: T('purpose'), opts: SRC.map(function (x) { return { v: x.code, h: '<b lang="' + esc(x.code) + '">' + esc(x.name.own) + '</b><span class="lr-small">' + esc(B(x.name)) + '</span>' }; }) },
+      SRC.length < 2 ? null : { q: 'q0', key: 'from', lead: T('purpose'), opts: SRC.map(function (x) { return { v: x.code, on: !only && pick.from === x.code, h: '<b lang="' + esc(x.code) + '">' + esc(x.name.own) + '</b><span class="lr-small">' + esc(B(x.name)) + '</span>' }; })
+          .concat(ONLY.map(function (x) { return { v: 'screens:' + x.code, on: only === x.code, h: '<b lang="' + esc(x.code) + '">' + esc(x.own) + '</b><span class="lr-small">' + T('screensOnly') + '</span>' }; })) },
       PAIRS ? { q: 'q1x', key: 'to', opts: PAIRS.langs.filter(function (l) { return l.language.code !== pick.from; }).map(function (l) {  /* every other language with a Bible here */
           var c = COURSES[laneOf(pick.from, l.language.code)];
           return { v: l.language.code, h: '<b lang="' + esc(l.language.code) + '">' + esc(l.language.name.own) + '</b><span class="lr-small">' + esc(B(l.language.name)) + (c && c.state === 'draft' ? ' ' + C.stateLabel('draft') : '') + '</span>' }; }) } :
@@ -1485,7 +1619,7 @@ window.owsLearn = (function () {
         '<div class="ows-progress" aria-hidden="true"><span style="width:' + Math.round(100 * k / screens.length) + '%"></span></div>' +
         '<h2 class="lr-q">' + title + '</h2>' + (s.lead ? '<p>' + s.lead + '</p>' : '') +
         '<div class="ows-choices" role="group" aria-label="' + title + '">' + s.opts.map(function (o) {
-          return '<button type="button" class="ows-choice" data-v="' + esc(o.v) + '" aria-pressed="' + (String(pick[s.key]) === String(o.v)) + '"' + (o.off ? ' aria-disabled="true"' : '') + '><span>' + o.h + '</span></button>';
+          return '<button type="button" class="ows-choice" data-v="' + esc(o.v) + '" aria-pressed="' + (o.on != null ? o.on : String(pick[s.key]) === String(o.v)) + '"' + (o.off ? ' aria-disabled="true"' : '') + '><span>' + o.h + '</span></button>';
         }).join('') + '</div>' +  (s.note ? '<p class="lr-muted">' + s.note + '</p>' : '') +
         '<div class="lr-act lr-say">' + (k ? '<button type="button" class="ows-btn" id="lr-prev">' + T('backStep') + '</button>' : '') +
         '<button type="button" class="ows-btn ows-btn-main" id="lr-next">' + (k === screens.length - 1 ? T('begin') : T('cont')) + '</button></div>';
@@ -1493,10 +1627,16 @@ window.owsLearn = (function () {
       [].forEach.call(app.querySelectorAll('.ows-choice'), function (b) {
         b.addEventListener('click', function () {
           if (b.getAttribute('aria-disabled') === 'true') return;
-          pick[s.key] = s.key === 'minutes' ? +b.getAttribute('data-v') : b.getAttribute('data-v');
+          var val = b.getAttribute('data-v'), to = '';
           if (s.key === 'from') {  /* the interface speaks the learner's language: choosing it changes the site's language and starts again here */
+            if (val.indexOf('screens:') === 0) { to = val.slice(8); val = 'en'; }  /* screens only: the courses for English speakers */
+            else if (SCREENS.indexOf(val) >= 0) to = val;  /* a language with no screens of its own (Urdu) keeps the screens as they are */
+            only = to !== val ? to : '';
+          }
+          pick[s.key] = s.key === 'minutes' ? +val : val;
+          if (s.key === 'from') {
             fitLang();
-            if (pick.from === 'ja' && !JA) { try { sessionStorage.setItem('ows-learn-from', pick.from); localStorage.setItem('ows-lang', pick.from === 'ja' ? 'ja' : 'en'); } catch (e) {} location.hash = '#start'; location.reload(); return; }
+            if (to && to !== C.LANG) return relang(to);
           }
           if (s.key === 'to') { pick.lang = laneOf(pick.from, pick.to); fitTo(); }  /* the pair's course, its script and its Bible */
           if (s.key === 'lang') {  /* the script and the Bible belong to the language */
@@ -1542,7 +1682,7 @@ window.owsLearn = (function () {
     var d = dueIds(), goal = P.setup.minutes || 10, mins = minutesToday(), n = daysInWord();
     var h = '<h2>' + T('tracks') + '</h2>' + (UR ? urFlag() : '') + (away() ? '<p><b>' + T('welcome') + '</b></p>' : '') +
       '<div class="lr-status"><p><b>' + n + '</b> ' + T(n === 1 ? 'day1' : 'days') + '<span class="lr-small">' + T('rest') + '</span></p>' +
-      '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + (JA ? '（' + T('today') + '）' : ' (' + T('today') + ')') + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
+      '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + T('lp') + T('today') + T('rp') + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
       '<span class="ows-progress" role="progressbar" aria-label="' + T('goalBar') + '" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(mins, goal) + '"><span style="width:' + Math.min(100, Math.round(100 * mins / goal)) + '%"></span></span></p></div>' +
       continueBlock() +
       '<details class="ows-more lr-how"><summary>' + T('howTitle') + '</summary><ol><li>' + T('how1') + '</li><li>' + T('how2') + '</li><li>' + T('how3') + '</li></ol></details>' +
@@ -1605,7 +1745,7 @@ window.owsLearn = (function () {
     var ro = CUR.roman || { name: { en: '', ja: '' }, note: { en: '', ja: '' }, rules: [] };
     app.innerHTML = backHome() + '<h2>' + T('creditTitle') + '</h2>' + urFlag() + creditFull() + draftBox('draft') +
       (CUR.roman ? '<h3>' + (CODE === 'ur' ? T('romanTitle') : esc(B(ro.name))) + '</h3><p>' + esc(B(ro.note)) + '</p><ul class="lr-points">' + ro.rules.map(function (x) { return '<li>' + esc(B(x)) + '</li>'; }).join('') + '</ul>' : '') +
-      '<p><a class="lr-link" href="../sources/">' + (JA ? '出典とライセンス' : 'Sources and licences') + '</a></p>';
+      '<p><a class="lr-link" href="../sources/">' + T('sources') + '</a></p>';
     focusTop();
   }
   function trackSpeaking() {
@@ -1669,7 +1809,7 @@ window.owsLearn = (function () {
       };
       ans.addEventListener('click', move); pool.addEventListener('click', move);
       return function () {
-        var got = [].map.call(ans.querySelectorAll('.ows-tile'), function (b) { return b.getAttribute('data-t'); });
+        var got = [].map.call(ans.querySelectorAll('.ows-tile'), function (b) { return b.getAttribute('data-ui'); });
         return got.length === want.length && got.every(function (v, i) { return v === want[i]; });
       };
     } };
@@ -2074,7 +2214,7 @@ window.owsLearn = (function () {
       app.innerHTML = backHome() + '<h2>' + T('translating') + '</h2><p>' + T(JM ? 'trLedeJ' : 'trLede') + '</p><p class="lr-muted">' + T('trNot') + '</p>' + creditLine() +
         (DATA.verses.length ? '<h3>' + T('verses') + '</h3><ol class="ows-steps">' + DATA.reading.map(function (r) {
           var x = VERSES[r.ref], n = x.pieces.filter(function (p) { return P.notes[p.id]; }).length;
-          return row('#translating/' + r.ref, esc(B(x.reference)), esc(DATA.bible.version) + (n ? ', ' + n + ' ' + (JA ? '件の書き込み' : 'written') : ''), x.state, false, false);
+          return row('#translating/' + r.ref, esc(B(x.reference)), esc(DATA.bible.version) + (n ? ', ' + n + ' ' + T('written') : ''), x.state, false, false);
         }).join('') + '</ol>' : '<p>' + T('noVerses') + '</p>');
       return focusTop();
     }
@@ -2139,7 +2279,7 @@ window.owsLearn = (function () {
   /* lessons work offline once the page has been opened: a small service worker for this folder only (sw.js) */
   /* on https only, so a preview on this computer is never kept; ?sw=test turns it on there for scripts/learn_pwa_check.py */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=test\b/.test(location.search))) navigator.serviceWorker.register('./sw.js').catch(function () {});
-})();
+});
 </script>
 <footer><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.unfoldingword.org/">unfoldingWord</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">Every source and its licence: see <a href="../sources/">sources and licences</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">This site collects no data about you: no accounts, no cookies, no analytics.</p><p class="a2foot"><a href="../updates/">Updates</a></p><div class="a2foot"><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li" style="display:block;flex:none"><source srcset="../brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)"><img src="../brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><p class="a2foot a2by"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Gospelingo, by Open Scripture Systems</span></p></footer>
 <script>
@@ -2211,17 +2351,24 @@ window.owsLearn = (function () {
 </script>
 <script data-home="../">
 (function () {
-  var root = document.documentElement, home = document.currentScript.getAttribute('data-home'), ja = root.classList.contains('owsja');
-  var cur = ja ? 'ja' : 'en';
+  var root = document.documentElement, home = document.currentScript.getAttribute('data-home');
+  /* The languages of this build (site_parts.LANGS): code -> [its name in its own language, the short label on the globe] */
+  var LANGS = {"en": ["English", "EN"], "ja": ["日本語", "日本語"], "es": ["Español", "ES"], "zh": ["中文", "中文"], "fr": ["Français", "FR"]}, DRAFT = {"codes": ["es", "zh", "fr"], "en": {"label": "Draft", "text": "This translation is a draft: speakers of this language have not yet reviewed it.", "report": "Report a line", "now": "The line as it reads now:", "better": "How it should read:"}};
+  var cls = /(?:^| )ows-lang-([a-z-]+)/.exec(root.className), cur = cls && LANGS[cls[1]] ? cls[1] : 'en', ja = cur === 'ja';
+  /* What the globe is called: the words it shows first (WCAG 2.5.3, label in name), then what it opens, in the reader's
+     language once its strings are in and in English */
+  function globeName(word, comma) {
+    var n = LANGS[cur];
+    return (n[0] === n[1] ? n[1] : n[1] + ' (' + n[0] + ')') + (cur === 'en' ? ', Language / 言語' : (word ? comma + word + ' / ' : ', ') + 'Language');
+  }
   [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
   /* The globe button opens the list of languages (design/components.md, Header controls): a disclosure, so Tab, Enter and
      Space work as for any button; the arrow keys move in the list, Escape or a click elsewhere closes it. */
   [].forEach.call(document.querySelectorAll('.owslang'), function (box) {
     var g = box.querySelector('.owsglobe'), menu = box.querySelector('.owslang-menu'), opts = [].slice.call(menu.querySelectorAll('.owslang-btn')),
         now = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
-    g.querySelector('.owsglobe-cur').textContent = cur === 'ja' ? '日本語' : 'EN';
-    /* the name starts with the words the button shows (WCAG 2.5.3, label in name), then says what it opens */
-    g.setAttribute('aria-label', cur === 'ja' ? '日本語、言語 / Language' : 'EN (English), Language / 言語');
+    g.querySelector('.owsglobe-cur').textContent = LANGS[cur][1];
+    g.setAttribute('aria-label', ja ? '日本語、言語 / Language' : globeName());
     function show(open, back) {
       menu.hidden = !open; g.setAttribute('aria-expanded', String(open));
       if (open) now.focus(); else if (back) g.focus();
@@ -2242,16 +2389,46 @@ window.owsLearn = (function () {
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.owslang-btn');
     if (!b) return;
-    var to = b.getAttribute('data-lang') || (ja ? 'en' : 'ja'), u = new URL(location.href);
+    var to = b.getAttribute('data-lang') || (cur === 'en' ? 'ja' : 'en'), u = new URL(location.href);
     if (to === cur) { var m = b.closest('.owslang-menu'); if (m) { m.hidden = true; m.parentNode.querySelector('.owsglobe').setAttribute('aria-expanded', 'false'); } return; }
     try { localStorage.setItem('ows-lang', to); } catch (err) {}
     u.searchParams.set('lang', to);
     location.href = u.toString();
   });
-  if (!ja) return;
-  function ready() { root.classList.add('owsja-ready'); }
-  fetch(home + 'i18n/ja.json').then(function (r) { return r.json(); }).then(start).catch(function (e) { window.owsLangError = String(e && e.stack || e); ready(); });
+  if (cur === 'en') return;
+  function ready() { root.classList.add('owstr-ready', 'owsja-ready'); }
+  /* The draft line of a language whose speakers have not yet reviewed the site's text (design/components.md): the Draft
+     label, one sentence, and a link that opens the Feedback panel with the page and the language already written. */
+  function draftLine(D) {
+    var bar = document.querySelector('.a2bar');
+    if (DRAFT.codes.indexOf(cur) < 0 || !bar || document.querySelector('.ows-langdraft')) return;
+    var own = D && D.ui && D.ui.draft || {}, s = function (k) { return own[k] || DRAFT.en[k]; };
+    var line = document.createElement('div'), label = document.createElement('span'), words = document.createElement('span'), go = document.createElement('button');
+    line.className = 'ows-langdraft'; line.setAttribute('translate', 'no'); line.setAttribute('role', 'note');
+    label.className = 'ows-label ows-label-draft'; label.textContent = s('label');
+    words.textContent = s('text');
+    go.type = 'button'; go.className = 'ows-langdraft-report'; go.textContent = s('report');
+    go.addEventListener('click', function () {
+      if (window.owsFeedback) window.owsFeedback('[' + cur + '] ' + location.pathname.replace(/index\.html$/, '') + '\n' + s('now') + '\n\n\n' + s('better') + '\n');
+    });
+    line.appendChild(label); line.appendChild(words); line.appendChild(go);
+    var after = document.querySelector('.owsja-note') || bar;
+    after.parentNode.insertBefore(line, after.nextSibling);
+    /* the link needs the Feedback panel: a build without it (no form connected) shows the line alone */
+    function panel() { if (!window.owsFeedback) go.remove(); }
+    if (document.readyState === 'complete') panel(); else addEventListener('load', panel);
+  }
+  fetch(home + 'i18n/' + cur + '.json').then(function (r) { return r.json(); }).then(start).catch(function (e) { window.owsLangError = String(e && e.stack || e); draftLine(null); ready(); });
   function start(D) {
+    ['text', 'blocks', 'books', 'bookAbbr', 'grammar'].forEach(function (k) { D[k] = D[k] || {}; });
+    ['patterns', 'grammarIn', 'abbrIn'].forEach(function (k) { D[k] = D[k] || []; });
+    /* the punctuation of a reference and of a list in this language (the strings file, "format"); English where it has none */
+    var F = D.format || {}, FE = {"chapter": "", "verseSep": ":", "parenOpen": " (", "parenClose": ")", "comma": ", "};
+    Object.keys(FE).forEach(function (k) { if (typeof F[k] !== 'string') F[k] = FE[k]; });
+    /* What this script wrote, so that it never reads its own output as English to translate again (a Spanish or French
+       word can be spelled like an English key): text nodes and attribute values as it left them */
+    var wrote = new WeakMap();
+    [].forEach.call(document.querySelectorAll('.owsglobe'), function (g) { g.setAttribute('aria-label', globeName(D.ui && D.ui.language, F.comma)); });
     var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
     var pats = D.patterns.map(function (p) { return [new RegExp(p[0]), p[1]]; });
     var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
@@ -2280,14 +2457,14 @@ window.owsLearn = (function () {
     function tr(s) {
       if (D.text[s] !== undefined) return D.text[s];
       var m = refRe.exec(s);
-      if (m) return D.books[m[1]] + ' ' + m[2] + (m[3] ? ':' + m[3] : '章');
+      if (m) return D.books[m[1]] + ' ' + m[2] + (m[3] ? F.verseSep + m[3] : F.chapter);
       m = abbrRe.exec(s);
-      if (m) return D.bookAbbr[m[1]] + ' ' + m[2] + ':' + m[3];
+      if (m) return D.bookAbbr[m[1]] + ' ' + m[2] + F.verseSep + m[3];
       for (var i = 0; i < pats.length; i++) {
         m = pats[i][0].exec(s);
         if (m) return pats[i][1].replace(/\{g:\$(\d)\}/g, function (_, n) { return gram(m[n]) || m[n]; })
-          .replace(/\{l:\$(\d)\}/g, function (_, n) {  // a list of names with notes in brackets, set in Japanese punctuation
-            var x = m[n].replace(/ \(([^)]*)\)/g, '（$1）').replace(/, /g, '、');
+          .replace(/\{l:\$(\d)\}/g, function (_, n) {  // a list of names with notes in brackets, set in the language's own punctuation
+            var x = m[n].replace(/ \(([^)]*)\)/g, function (_, note) { return F.parenOpen + note + F.parenClose; }).replace(/, /g, function () { return F.comma; });
             (D.listTerms || []).forEach(function (t) { x = x.split(t[0]).join(t[1]); });
             return x; })
           .replace(/\{\$(\d)\}/g, function (_, n) { return tr(m[n]) || D.books[m[n]] || m[n]; })
@@ -2295,12 +2472,12 @@ window.owsLearn = (function () {
       }
       return null;
     }
-    var oneWordIn = D.oneWordIn, gramIn = D.grammarIn.join(','), abbrIn = D.abbrIn.join(',');
+    var oneWordIn = D.oneWordIn || 'a', gramIn = D.grammarIn.join(',') || 'ows-none', abbrIn = D.abbrIn.join(',') || 'ows-none';
     function text(n) {
       var p = n.parentNode;
       if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('[translate="no"]')) return;  /* the language menu names each language in its own words */
       var raw = n.nodeValue, k = norm(raw);
-      if (!k || !/[A-Za-z]/.test(k)) return;
+      if (!k || !/[A-Za-z]/.test(k) || wrote.get(n) === raw) return;
       var r = null;
       if (k.indexOf(' ') < 0 && D.text[k] !== undefined && !p.matches(oneWordIn)) r = null;
       else r = tr(k);
@@ -2308,8 +2485,9 @@ window.owsLearn = (function () {
       if (r === null && p.matches(gramIn)) r = gram(k);
       if (r === null && p.closest(abbrIn) && D.bookAbbr[k]) r = D.bookAbbr[k];
       if (r === null && p.tagName === 'OPTION' && D.books[k]) r = D.books[k];
-      if (r !== null && r !== k) n.nodeValue = raw.replace(/\S[\s\S]*\S|\S/, function () { return r; });
+      if (r !== null && r !== k) { n.nodeValue = raw.replace(/\S[\s\S]*\S|\S/, function () { return r; }); wrote.set(n, n.nodeValue); }
     }
+    function mine(n) { wrote.set(n, n.nodeValue); return n; }
     function block(el) {
       if (!el.children.length || el.hasAttribute('data-ja')) return;
       var t = el.textContent;
@@ -2318,11 +2496,11 @@ window.owsLearn = (function () {
       if (j === undefined) return;
       var kids = [].slice.call(el.children), frag = document.createDocumentFragment(), re = /<(\d+)>([\s\S]*?)<\/\1>/g, at = 0, m;
       while ((m = re.exec(j))) {
-        if (m.index > at) frag.appendChild(document.createTextNode(j.slice(at, m.index)));
+        if (m.index > at) frag.appendChild(mine(document.createTextNode(j.slice(at, m.index))));
         var c = kids[m[1] - 1] ? kids[m[1] - 1].cloneNode(false) : document.createElement('span');
-        c.textContent = m[2]; frag.appendChild(c); at = re.lastIndex;
+        c.textContent = m[2]; if (c.firstChild) mine(c.firstChild); frag.appendChild(c); at = re.lastIndex;
       }
-      if (at < j.length) frag.appendChild(document.createTextNode(j.slice(at)));
+      if (at < j.length) frag.appendChild(mine(document.createTextNode(j.slice(at))));
       el.textContent = ''; el.appendChild(frag); el.setAttribute('data-ja', '1');
     }
     var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
@@ -2335,12 +2513,15 @@ window.owsLearn = (function () {
         if (!m || !D.books[b]) return null;
         out.push(D.books[b] + ' ' + m[2]);
       }
-      return out.length > 1 ? out.join('、') : null;
+      return out.length > 1 ? out.join(F.comma) : null;
     }
     function attrs(el) {
       for (var i = 0; i < ATTRS.length; i++) {
-        var v = el.getAttribute(ATTRS[i]);
-        if (v && /[A-Za-z]/.test(v)) { var r = tr(norm(v)); if (r === null) r = list(norm(v)); if (r !== null && r !== v) el.setAttribute(ATTRS[i], r); }
+        var v = el.getAttribute(ATTRS[i]), w = wrote.get(el);
+        if (v && /[A-Za-z]/.test(v) && !(w && w[ATTRS[i]] === v)) {
+          var r = tr(norm(v)); if (r === null) r = list(norm(v));
+          if (r !== null && r !== v) { el.setAttribute(ATTRS[i], r); if (!w) wrote.set(el, w = {}); w[ATTRS[i]] = r; }
+        }
       }
     }
     function sweep(top) {
@@ -2362,8 +2543,9 @@ window.owsLearn = (function () {
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
     }
+    draftLine(D);
     sweep(document.body);
-    [].forEach.call(document.querySelectorAll('.owslang-btn:not([data-lang])'), function (b) { b.textContent = D.switch.toEn; b.lang = 'en'; });
+    [].forEach.call(document.querySelectorAll('.owslang-btn:not([data-lang])'), function (b) { b.textContent = D.switch && D.switch.toEn || 'English'; b.lang = 'en'; });
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
         if (m.type === 'attributes') attrs(m.target);
@@ -2399,19 +2581,16 @@ window.owsLearn = (function () {
 <script>
 (function () {
   var CFG = {"endpoint": "https://docs.google.com/forms/d/e/1FAIpQLScbdIFMa6fK2oNm-3XzsN3w24x-2OJOV3LlElWYLEPMZq3wag/formResponse", "fields": {"message": "entry.1109621352", "page": "entry.1392149875", "lang": "entry.1696363649", "contact": "entry.720795985"}, "page": "learn"}, root = document.documentElement;
-  var S = {
-    btn: ['Feedback', 'ご意見'], title: ['Tell us what you think', 'ご意見をお聞かせください'],
-    lead: ['What helped, what did not, what is missing? A mistake in the data is useful too.', '役に立った点、使いにくい点、足りないもの。データの誤りの指摘も助かります。'],
-    msg: ['Your note', 'ご意見'], contact: ['Email, only if you would like a reply (optional)', 'メールアドレス（返信が必要な場合のみ・任意）'],
-    priv: ['Your note goes to a Google Form, so Google receives it, as it does any web request. Sent with it: the name of this page and its language, and your email only if you write one. No account and no tracking on this site. Your words are read privately and are not published.',
-           'ご意見は Google フォームに送られるため、通常のウェブの通信と同じく Google が受け取ります。一緒に送られるのは、このページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。このサイトにはアカウントも追跡もありません。いただいた文面は非公開で読み、公開しません。'],
-    send: ['Send', '送信'], close: ['Close', '閉じる'], empty: ['Please write a few words first.', '先にひとことお書きください。'],
-    ok: ['Sent. Thank you.', '送信しました。ありがとうございます。'],
-    fail: ['Could not send. Your note is still here; please check your connection and try again.', '送信できませんでした。文面は残っています。接続を確認して、もう一度お試しください。'],
-    preview: ['Preview only: the form is not connected yet, so nothing was sent.', 'プレビューです。フォームがまだつながっていないため、送信されていません。']
-  };
-  function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
-  function s(k) { return S[k][ja() ? 1 : 0]; }
+  /* The panel's words, by language: English from site_parts.FEEDBACK_EN, the others from each strings file (ui.feedback) */
+  var S = {"btn": {"en": "Feedback", "ja": "ご意見", "es": "Comentarios", "zh": "反馈", "fr": "Commentaires"}, "title": {"en": "Tell us what you think", "ja": "ご意見をお聞かせください", "es": "Cuéntanos qué piensas", "zh": "告诉我们你的想法", "fr": "Dites-nous ce que vous en pensez"}, "lead": {"en": "What helped, what did not, what is missing? A mistake in the data is useful too.", "ja": "役に立った点、使いにくい点、足りないもの。データの誤りの指摘も助かります。", "es": "¿Qué te ayudó, qué no, qué falta? Un error en los datos también nos sirve.", "zh": "哪些有帮助，哪些没有帮助，还缺什么？指出数据中的错误也很有用。", "fr": "Qu'est-ce qui vous a aidé, qu'est-ce qui ne vous a pas aidé, que manque-t-il ? Une erreur dans les données est utile à signaler aussi."}, "msg": {"en": "Your note", "ja": "ご意見", "es": "Tu nota", "zh": "你的留言", "fr": "Votre note"}, "contact": {"en": "Email, only if you would like a reply (optional)", "ja": "メールアドレス（返信が必要な場合のみ・任意）", "es": "Correo electrónico, solo si deseas una respuesta (opcional)", "zh": "电子邮箱，仅在你希望得到回复时填写（选填）", "fr": "E-mail, seulement si vous souhaitez une réponse (facultatif)"}, "priv": {"en": "Your note goes to a Google Form, so Google receives it, as it does any web request. Sent with it: the name of this page and its language, and your email only if you write one. No account and no tracking on this site. Your words are read privately and are not published.", "ja": "ご意見は Google フォームに送られるため、通常のウェブの通信と同じく Google が受け取ります。一緒に送られるのは、このページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。このサイトにはアカウントも追跡もありません。いただいた文面は非公開で読み、公開しません。", "es": "Tu nota va a un formulario de Google, así que Google la recibe, como recibe cualquier solicitud web. Con ella se envían: el nombre de esta página y su idioma, y tu correo electrónico solo si lo escribes. Sin cuenta y sin rastreo en este sitio. Tus palabras se leen en privado y no se publican.", "zh": "你的留言会发送到一个 Google 表单，所以 Google 会收到它，就像收到任何网络请求一样。一同发送的有：本页的名称和语言；只有在你填写时才包括你的电子邮箱。本网站没有账号，也没有跟踪。你写的内容只供内部阅读，不会公开。", "fr": "Votre note est envoyée à un Google Form : Google la reçoit donc, comme toute requête web. Envoyés avec elle : le nom de cette page et sa langue, et votre e-mail seulement si vous en écrivez un. Pas de compte ni de suivi sur ce site. Vos mots sont lus en privé et ne sont pas publiés."}, "send": {"en": "Send", "ja": "送信", "es": "Enviar", "zh": "发送", "fr": "Envoyer"}, "close": {"en": "Close", "ja": "閉じる", "es": "Cerrar", "zh": "关闭", "fr": "Fermer"}, "empty": {"en": "Please write a few words first.", "ja": "先にひとことお書きください。", "es": "Por favor escribe primero unas palabras.", "zh": "请先写几句话。", "fr": "Merci d'écrire d'abord quelques mots."}, "ok": {"en": "Sent. Thank you.", "ja": "送信しました。ありがとうございます。", "es": "Enviado. Gracias.", "zh": "已发送。谢谢你。", "fr": "Envoyé. Merci."}, "fail": {"en": "Could not send. Your note is still here; please check your connection and try again.", "ja": "送信できませんでした。文面は残っています。接続を確認して、もう一度お試しください。", "es": "No se pudo enviar. Tu nota sigue aquí; por favor revisa tu conexión e inténtalo de nuevo.", "zh": "无法发送。你的留言还在这里；请检查网络连接，然后再试一次。", "fr": "Envoi impossible. Votre note est toujours là ; merci de vérifier votre connexion et de réessayer."}, "preview": {"en": "Preview only: the form is not connected yet, so nothing was sent.", "ja": "プレビューです。フォームがまだつながっていないため、送信されていません。", "es": "Solo vista previa: el formulario todavía no está conectado, así que no se envió nada.", "zh": "仅为预览：表单尚未接通，所以没有发送任何内容。", "fr": "Aperçu seulement : le formulaire n'est pas encore connecté, rien n'a donc été envoyé."}}, HTML_LANG = {"zh": "zh-Hans"};
+  /* The language the reader has: on the site the class the build's early script set (ows-lang-<code>); in the Study
+     Workspace its own choice, where anything but English that this panel has no words for reads as Japanese, as before */
+  function lang() {
+    if (window.WS && WS.state) { var w = WS.state.lang; return w === 'en' ? 'en' : S.btn[w] ? w : 'ja'; }
+    var m = /(?:^| )ows-lang-([a-z-]+)/.exec(root.className);
+    return m ? m[1] : root.classList.contains('owsja') ? 'ja' : 'en';
+  }
+  function s(k) { var v = S[k]; return v[lang()] || v.en; }
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'owsfb-btn'; btn.setAttribute('aria-haspopup', 'dialog');
   function label() { btn.textContent = s('btn'); }
@@ -2423,7 +2602,7 @@ window.owsLearn = (function () {
   btn.addEventListener('click', function () {
     label();
     box = document.createElement('div');
-    box.className = 'owsfb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'owsfb-t'); box.lang = ja() ? 'ja' : 'en';
+    box.className = 'owsfb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'owsfb-t'); box.lang = HTML_LANG[lang()] || lang();
     box.innerHTML = '<h2 id="owsfb-t">' + esc(s('title')) + '</h2><p>' + esc(s('lead')) + '</p>' +
       '<label for="owsfb-m">' + esc(s('msg')) + '</label><textarea id="owsfb-m" maxlength="4000"></textarea>' +
       '<label for="owsfb-c">' + esc(s('contact')) + '</label><input id="owsfb-c" type="email" autocomplete="off" maxlength="200">' +
@@ -2439,7 +2618,7 @@ window.owsLearn = (function () {
       if (!text) { out.textContent = s('empty'); m.focus(); return; }
       if (!CFG.endpoint) { out.textContent = s('preview'); return; }
       var body = new URLSearchParams(), f = CFG.fields;
-      body.set(f.message, text); body.set(f.page, CFG.page); body.set(f.lang, ja() ? 'ja' : 'en');
+      body.set(f.message, text); body.set(f.page, CFG.page); body.set(f.lang, lang());
       if (c.value.trim()) body.set(f.contact, c.value.trim());
       // no-cors: the browser sends the note and tells the page nothing back, so "Sent" means the request left without a network error
       fetch(CFG.endpoint, { method: 'POST', mode: 'no-cors', body: body, credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function () {
@@ -2476,13 +2655,19 @@ window.owsLearn = (function () {
    * newer entry is added after this visit. */
   if (!seen) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
   if (seen >= LATEST) return;
-  function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
+  /* by language: English from site_parts.UPDATES_EN, the others from each strings file (ui.updates) */
+  var S = {"label": {"en": "Updates", "ja": "更新情報", "es": "Novedades", "zh": "更新", "fr": "Mises à jour"}, "new": {"en": "New updates", "ja": "更新情報があります", "es": "Hay novedades", "zh": "有新的更新", "fr": "Nouvelles mises à jour"}, "close": {"en": "Close", "ja": "閉じる", "es": "Cerrar", "zh": "关闭", "fr": "Fermer"}}, HTML_LANG = {"zh": "zh-Hans"};
+  function lang() {
+    if (window.WS && WS.state) { var w = WS.state.lang; return w === 'en' ? 'en' : S.label[w] ? w : 'ja'; }
+    var m = /(?:^| )ows-lang-([a-z-]+)/.exec(root.className);
+    return m ? m[1] : root.classList.contains('owsja') ? 'ja' : 'en';
+  }
   function put() {
-    var bar = document.createElement('div'), j = ja();
-    bar.className = 'owsup'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', j ? '更新情報' : 'Updates');
-    bar.setAttribute('data-ja', '1'); bar.lang = j ? 'ja' : 'en';
-    var a = document.createElement('a'); a.href = HOME + 'updates/' + (j ? '?lang=ja' : ''); a.textContent = j ? '更新情報があります' : 'New updates';
-    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', j ? '閉じる' : 'Close');
+    var bar = document.createElement('div'), l = lang(), s = function (k) { return S[k][l] || S[k].en; };
+    bar.className = 'owsup'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', s('label'));
+    bar.setAttribute('data-ja', '1'); bar.lang = HTML_LANG[l] || l;
+    var a = document.createElement('a'); a.href = HOME + 'updates/' + (l === 'en' ? '' : '?lang=' + l); a.textContent = s('new');
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', s('close'));
     x.addEventListener('click', function () { try { localStorage.setItem(KEY, LATEST); } catch (e) {} bar.remove(); });
     bar.appendChild(a); bar.appendChild(x);
     var spot = document.getElementById('notices');

@@ -17,7 +17,7 @@
     more: { en: 'Only the first 300 are listed.', ja: '最初の300節だけを表示しています。' },
     save: { en: 'Save the list as a file', ja: '一覧をファイルに保存' }, any: { en: 'any form', ja: 'すべての形' }
   };
-  function L(k) { return state.lang === 'en' ? G[k].en : G[k].ja; }
+  function L(k) { return WS.pick(G[k]); }
   var GRAM = [['', 'any'], ['tense:aorist', { en: 'aorist', ja: 'アオリスト' }], ['tense:present', { en: 'present', ja: '現在' }],
     ['tense:imperfect', { en: 'imperfect', ja: '未完了過去' }], ['tense:perfect', { en: 'perfect', ja: '現在完了' }], ['tense:future', { en: 'future', ja: '未来' }],
     ['mood:imperative', { en: 'imperative', ja: '命令法' }], ['mood:subjunctive', { en: 'subjunctive', ja: '接続法' }],
@@ -91,7 +91,7 @@
     }
     function draw() {
       var opt = function (v, label, cur) { return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>'; };
-      var gl = function (g) { return typeof g[1] === 'string' ? L(g[1]) : state.lang === 'en' ? g[1].en : g[1].ja; };
+      var gl = function (g) { return typeof g[1] === 'string' ? L(g[1]) : WS.pick(g[1]); };
       var res = '';
       if (S.bad) res = '<p>' + esc(L('unknown')) + ' <span lang="grc">' + esc(S.bad) + '</span></p>';
       else if (S.hits) res = '<p class="count" role="status">' + (S.busy ? esc(L('busy')) + '… ' : '') + S.total + ' ' + esc(L('verses')) + '</p>' +

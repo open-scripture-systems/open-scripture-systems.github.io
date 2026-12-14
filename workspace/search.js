@@ -56,7 +56,7 @@
       var m = WS.manifest, list = '';
       if (!m.texts[S.text]) S.text = WS.ja();
       if (S.hits) {
-        list = '<p class="count" role="status">「' + esc(S.q) + '」 ' + esc(WS.textInfo(S.text).short) + ' · ' + esc(S.where) + ' · ' +
+        list = '<p class="count" role="status">「' + esc(S.q) + '」 ' + esc(WS.textShort(S.text)) + ' · ' + esc(S.where) + ' · ' +
           (S.busy ? esc(t('s_busy')) + '… ' : '') + S.total + ' ' + esc(t('s_verses')) + '</p>' +
           (!S.busy && !S.total ? '<p>' + esc(t('s_none')) + '</p>' : '') +
           '<ol class="' + WS.textClass(S.text) + '">' + S.hits.map(function (h) {
@@ -67,7 +67,7 @@
       var box = el.querySelector('input'), had = box && document.activeElement === box, typed = box ? box.value : S.q;
       el.innerHTML = '<h2>' + esc(t('search')) + '</h2><form role="search"><input type="search" autocomplete="off" aria-label="' + esc(t('s_word')) + '">' +
         '<select data-k="text" aria-label="' + esc(t('s_text')) + '">' + texts().map(function (id) {
-          return '<option value="' + id + '"' + (id === S.text ? ' selected' : '') + '>' + esc(m.texts[id].short) + '</option>'; }).join('') + '</select>' +
+          return '<option value="' + id + '"' + (id === S.text ? ' selected' : '') + '>' + esc(WS.textShort(id)) + '</option>'; }).join('') + '</select>' +
         '<select data-k="scope" aria-label="' + esc(t('s_scope')) + '"><option value="book"' + (S.scope === 'book' ? ' selected' : '') + '>' + esc(t('s_book')) +
         '</option><option value="nt"' + (S.scope === 'nt' ? ' selected' : '') + '>' + esc(t('s_nt')) + '</option></select>' +
         '<button type="submit">' + esc(t('s_go')) + '</button></form>' + (S.hits ? list : '<p class="small">' + esc(t('s_hint')) + '</p>');

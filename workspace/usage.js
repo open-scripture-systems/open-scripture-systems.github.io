@@ -13,7 +13,7 @@
       ja: 'MACULA Greek（CC BY 4.0）の構文データを、新約全体で数えたものです。代名詞も数えています。' },
     off: { en: 'This build has no MACULA data.', ja: 'このサイトには MACULA のデータがまだ入っていません。' }
   };
-  function L(k) { return state.lang === 'en' ? U[k].en : U[k].ja; }
+  function L(k) { return WS.pick(U[k]); }
   var cache = {};
   function bucket(s) { var e = (WS.lex || {})[s]; return e && e.w; }
   function panel(el) {

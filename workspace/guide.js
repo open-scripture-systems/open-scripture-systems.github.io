@@ -14,7 +14,7 @@
  */
 (function () {
   var state = WS.state, esc = WS.esc;
-  function L(x) { return !x ? '' : typeof x === 'string' ? x : state.lang === 'en' ? (x.en || x.ja || '') : (x.ja || x.en || ''); }
+  function L(x) { return WS.pick(x); }
   var S = {
     title: { en: 'Guided study', ja: '学びの手引き' },
     draft: { en: 'This guide is open to correction and feedback. It tells you where to look, not what the passage means.',
@@ -371,31 +371,31 @@
       var id = sid(), st = study(), d = load(), n = st.steps.length;
       if (d.at >= n) d.at = n - 1;
       var s = st.steps[d.at], doneN = Object.keys(d.done).filter(function (i) { return d.done[i] && +i < n; }).length;
-      var site = window.WS_SITE, q = state.lang === 'en' ? '?lang=en' : '?lang=ja';
+      var site = window.WS_SITE, q = '?lang=' + WS.siteLang();
       /* In the Old Testament the original-language steps open the Hebrew; panels that are Greek only are left out. */
       var ot = WS.covers && !WS.covers('grc'), GK = { greek: 'hebrew', wordtable: 'hebrew', grammar: 'hebrew', gsearch: null, usage: null };
       var swap = function (id) { return ot && id in GK ? GK[id] : id; };
       var openId = swap(s.open === 'ja' ? WS.ja() : s.open), alsoId = swap(s.also);
       if (alsoId === openId) alsoId = null;
-      var act = openId ? '<button class="btn" data-g="open" data-p="' + esc(openId) + '">' + esc(L(S.open) + '：' + WS.itemName(openId)) + '</button>' +
-          (alsoId ? ' <button class="btn" data-g="open" data-p="' + esc(alsoId) + '">' + esc(L(S.open) + '：' + WS.itemName(alsoId)) + '</button>' : '')
+      var act = openId ? '<button class="btn" data-g="open" data-p="' + esc(openId) + '">' + esc(L(S.open) + WS.colon() + WS.itemName(openId)) + '</button>' +
+          (alsoId ? ' <button class="btn" data-g="open" data-p="' + esc(alsoId) + '">' + esc(L(S.open) + WS.colon() + WS.itemName(alsoId)) + '</button>' : '')
         : s.chapterNav ? '<button class="btn" data-g="chap" data-d="-1">‹ ' + esc(L(S.prev)) + '</button> <button class="btn" data-g="chap" data-d="1">' + esc(L(S.next)) + ' ›</button>'
         : s.tool && site ? '<p class="small">' + esc(L(S.soon)) + '</p><a class="btn" href="' + site.home + s.tool + '/' + q + '" target="_blank" rel="noopener">' +
-            esc(L(S.open) + '：' + (site.tools.filter(function (x) { return x[0] === s.tool; })[0] || [0, s.tool, s.tool])[state.lang === 'en' ? 1 : 2]) + '</a>' : '';
+            esc(L(S.open) + WS.colon() + (function (x) { return WS.pick({ en: x[1], ja: x[2] }); })(site.tools.filter(function (x) { return x[0] === s.tool; })[0] || [0, s.tool, s.tool])) + '</a>' : '';
       var all_ = all();
       el.innerHTML = '<h2>' + esc(L(S.title)) + '</h2>' +
         '<label class="gpick"><span class="small">' + esc(L(S.pick)) + '</span> <select id="gpick">' + Object.keys(all_).map(function (k) {
           return '<option value="' + esc(k) + '"' + (k === id ? ' selected' : '') + '>' + esc(L(all_[k].title) + (isMine(k) ? ' ✎' : '')) + '</option>';
         }).join('') + '</select></label>' +
-        '<p class="gdraft" role="note">' + esc(L(isMine(id) ? S.mine : S.draft)) + (st.author ? ' ' + esc(L(S.by) + '：' + st.author) : '') + '</p>' +
-        '<p class="small">' + esc(L(S.passage)) + '：' + esc(WS.bookName() + ' ' + state.ch) + ' · ' + esc(L(S.done)) + ' ' + doneN + '/' + n + '</p>' +
+        '<p class="gdraft" role="note">' + esc(L(isMine(id) ? S.mine : S.draft)) + (st.author ? ' ' + esc(L(S.by) + WS.colon() + st.author) : '') + '</p>' +
+        '<p class="small">' + esc(L(S.passage)) + WS.colon() + esc(WS.bookName() + ' ' + state.ch) + ' · ' + esc(L(S.done)) + ' ' + doneN + '/' + n + '</p>' +
         '<ol class="gsteps">' + st.steps.map(function (x, i) {
-          return '<li><button data-g="go" data-i="' + i + '" aria-current="' + (i === d.at) + '" class="' + (d.done[i] ? 'gdone' : '') + '" aria-label="' + esc(L(S.step) + ' ' + (i + 1) + '：' + L(x.h)) + '">' + (i + 1) + '</button></li>';
+          return '<li><button data-g="go" data-i="' + i + '" aria-current="' + (i === d.at) + '" class="' + (d.done[i] ? 'gdone' : '') + '" aria-label="' + esc(L(S.step) + ' ' + (i + 1) + WS.colon() + L(x.h)) + '">' + (i + 1) + '</button></li>';
         }).join('') + '</ol>' +
-        '<h3>' + esc(L(S.step)) + ' ' + (d.at + 1) + '/' + n + '：' + esc(L(s.h)) + '</h3>' +
-        (L(s.why) ? '<p><b>' + esc(L(S.why)) + '：</b>' + esc(L(s.why)) + '</p>' : '') +
+        '<h3>' + esc(L(S.step)) + ' ' + (d.at + 1) + '/' + n + WS.colon() + esc(L(s.h)) + '</h3>' +
+        (L(s.why) ? '<p><b>' + esc(L(S.why)) + WS.colon() + '</b>' + esc(L(s.why)) + '</p>' : '') +
         '<div class="gact">' + act + '</div>' +
-        (L(s.q) ? '<p><b>' + esc(L(S.q)) + '：</b>' + esc(L(s.q)) + '</p>' : '') +
+        (L(s.q) ? '<p><b>' + esc(L(S.q)) + WS.colon() + '</b>' + esc(L(s.q)) + '</p>' : '') +
         '<label class="small" for="gnote">' + esc(L(S.note)) + '</label><textarea id="gnote"></textarea><p class="small">' + esc(L(S.saved)) + '</p>' +
         '<div class="grow"><button class="btn" data-g="prev">' + esc(L(S.prev)) + '</button>' +
         '<button class="btn" data-g="done">' + esc(L(d.done[d.at] ? S.undo : S.done)) + '</button>' +
@@ -421,10 +421,10 @@
     function drawHandin() {
       var h = handin;
       el.innerHTML = '<h2>' + esc(L(S.hTitle)) + '</h2>' +
-        '<p class="small">' + esc(L(S.hFrom)) + '：' + esc(h.name || '-') + ' · ' + esc(L(S.passage)) + '：' + esc(h.passage) + ' · ' + esc(L(S.hDate)) + '：' + esc(h.date) + '</p>' +
+        '<p class="small">' + esc(L(S.hFrom)) + WS.colon() + esc(h.name || '-') + ' · ' + esc(L(S.passage)) + WS.colon() + esc(h.passage) + ' · ' + esc(L(S.hDate)) + WS.colon() + esc(h.date) + '</p>' +
         '<h3>' + esc(L(h.study.title)) + '</h3>' +
         h.study.steps.map(function (s, i) {
-          return '<section class="ghand"><h4>' + (i + 1) + '. ' + esc(L(s.h)) + '</h4>' + (L(s.q) ? '<p class="small"><b>' + esc(L(S.q)) + '：</b>' + esc(L(s.q)) + '</p>' : '') +
+          return '<section class="ghand"><h4>' + (i + 1) + '. ' + esc(L(s.h)) + '</h4>' + (L(s.q) ? '<p class="small"><b>' + esc(L(S.q)) + WS.colon() + '</b>' + esc(L(s.q)) + '</p>' : '') +
             '<p class="gans">' + (h.notes[i] ? esc(h.notes[i]).replace(/\n/g, '<br>') : '<span class="small">' + esc(L(S.empty)) + '</span>') + '</p></section>';
         }).join('') +
         '<div class="grow"><button class="btn" data-g="hclose">' + esc(L(S.hClose)) + '</button></div>';
@@ -432,7 +432,7 @@
 
     /* ---------- the editor ---------- */
     function blankStep() { return { h: { ja: '', en: '' }, why: { ja: '', en: '' }, q: { ja: '', en: '' } }; }
-    function lk() { return state.lang === 'en' ? 'en' : 'ja'; }
+    function lk() { return WS.enLike() ? 'en' : 'ja'; }  /* a study has two slots: one written in Spanish, Chinese or French goes in the second */
     function readForm() {
       var s = draftEdit.s, k = lk();
       el.querySelectorAll('[data-f]').forEach(function (f) {
@@ -503,15 +503,15 @@
   function printOut(st, notes, ref, byUser) {
     var w = window.open('', '_blank');
     if (!w) return;
-    var lang = state.lang === 'en' ? 'en' : 'ja';
+    var lang = WS.siteLang();
     w.document.write('<!doctype html><html lang="' + lang + '"><head><meta charset="utf-8"><title>' + esc(L(st.title) + ' ' + ref) + '</title>' +
       '<style>body{font:15px/1.7 "Hiragino Mincho ProN","Yu Mincho",serif;max-width:46em;margin:2em auto;padding:0 1em;color:#000;background:#fff}' +
       'h1{font-size:20px}h2{font-size:16px;margin-top:1.4em;break-after:avoid}.q{color:#333}.a{white-space:pre-wrap;border-left:3px solid #999;padding-left:.6em;min-height:4em}' +
       '.why{font-size:13px;color:#444}.foot{margin-top:2em;font-size:12px;color:#555}</style></head><body>' +
-      '<h1>' + esc(L(st.title)) + '：' + esc(ref) + '</h1>' +
+      '<h1>' + esc(L(st.title)) + WS.colon() + esc(ref) + '</h1>' +
       st.steps.map(function (s, i) {
         return '<h2>' + (i + 1) + '. ' + esc(L(s.h)) + '</h2>' + (L(s.why) ? '<p class="why">' + esc(L(s.why)) + '</p>' : '') +
-          (L(s.q) ? '<p class="q"><b>' + esc(L(S.q)) + '：</b>' + esc(L(s.q)) + '</p>' : '') + '<div class="a">' + esc((notes[i] || '').trim()) + '</div>';
+          (L(s.q) ? '<p class="q"><b>' + esc(L(S.q)) + WS.colon() + '</b>' + esc(L(s.q)) + '</p>' : '') + '<div class="a">' + esc((notes[i] || '').trim()) + '</div>';
       }).join('') +
       '<p class="foot">' + esc(L(byUser ? S.mine : S.draft)) + '</p></body></html>');
     w.document.close();

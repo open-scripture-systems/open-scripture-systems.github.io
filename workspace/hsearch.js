@@ -10,7 +10,7 @@
     go: { en: 'Search', ja: '検索' }, none: { en: 'No word found.', ja: '見つかりませんでした。' },
     uses: { en: 'uses', ja: '回' }, many: { en: 'Only the 60 most used are listed.', ja: 'よく使われる順に60語だけ表示しています。' }
   };
-  function L(o) { return state.lang === 'en' ? o.en : o.ja; }
+  function L(o) { return WS.pick(o); }
   function bare(t) { return (t || '').normalize('NFD').replace(/[֑-ׇ]/g, '').replace(/[ךםןףץ]/g, function (c) { return { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c]; }); }
   function latin(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, ''); }
   var idx = null, q = '';

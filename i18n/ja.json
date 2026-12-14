@@ -1,5 +1,5 @@
 {
- "_readme": "Japanese interface strings for the public site. Edit the Japanese on the right-hand side only; the English keys must match the pages exactly (tests/test_site.py checks them). blocks: a paragraph with links, where <1>...</1> is the first link or bold part of the English paragraph. text: one piece of text or a label. patterns: text with numbers or names in it ($1 is the first captured part; {$1} also translates it). books, bookAbbr, grammar: word lists. grammarPhrases: several English words read as one term. grammarGreek: a term said differently for Greek than for Hebrew. grammarMenu: the fuller form used in menus. pageNote: one more line of the note, on the page whose folder is the key.",
+ "_readme": "Japanese interface strings for the public site. Edit the Japanese on the right-hand side only; the English keys must match the pages exactly (tests/test_site.py checks them). blocks: a paragraph with links, where <1>...</1> is the first link or bold part of the English paragraph. text: one piece of text or a label. patterns: text with numbers or names in it ($1 is the first captured part; {$1} also translates it). books, bookAbbr, grammar: word lists. grammarPhrases: several English words read as one term. grammarGreek: a term said differently for Greek than for Hebrew. grammarMenu: the fuller form used in menus. pageNote: one more line of the note, on the page whose folder is the key. format: the punctuation of a reference and of a list in this language (chapter: written after a chapter number that has no verse; verseSep; parenOpen and parenClose; comma). ui: the words of the header, the Feedback panel and the updates notice. Every other language of the site has a file of the same shape beside this one (scripts/i18n_tool.py).",
  "switch": {
   "toJa": "日本語",
   "toEn": "English"
@@ -1023,6 +1023,7 @@
   "Simple, easy to use multilingual tools that we make and keep updating. Each page does one thing. All free, with no account.": "かんたんに使える多言語ツールです。作っては更新を続けています。一つのページで一つのことができます。すべて無料で、アカウントはいりません。",
   "In-depth work that is still in progress. Each one has something you can open today, and none is finished.": "じっくり取り組んでいる、進行中の取り組みです。どれも今日開けるものがあり、どれもまだ完成していません。",
   "Being built: each word of the Kougo-yaku New Testament linked to the Greek word behind it. The link opens one word, ἀρχή (G746).": "作成中です。口語訳新約聖書の一語一語を、もとのギリシア語につなげています。リンクは ἀρχή（G746）の一語を開きます。",
+  "Gospelingo verse units for any pair of languages, and a partial Strong's concordance": "ゴスペリンゴの全言語の組み合わせの聖句単元と、部分的なストロング番号コンコーダンス",
   "Study Workspace": "スタディ・ワークスペース",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament.": "本文を並べて読める作業画面です。タイルはドラッグで動かせます。口語訳と文語訳（ふりがな付き）、現代語の電網聖書（13書の草稿）、eBible.org のフリーダム・バイブル（パブリックドメインの草案）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。"
  },
@@ -1512,6 +1513,33 @@
    "STEPBible の語釈"
   ]
  ],
- "Gospelingo verse units for any pair of languages, and a partial Strong's concordance": "ゴスペリンゴの全言語の組み合わせの聖句単元と、部分的なストロング番号コンコーダンス",
- "The learning app can teach any of its languages to a speaker of any other. For a pair with no course of its own, it shows the verses of its five units in the language being learned, with the learner's own Bible beside each verse, each credited on every screen. The wording is not changed; the verse being learned is cut into pieces. Where both languages have words in the partial Strong's concordance (English from the Berean interlinear tables, Spanish from the Strong's numbers in the Palabra de Dios para ti file), the words of a verse are taught with the learner's own Bible's word for the same number. Japanese, Chinese and Urdu have no words in it yet. The concordance file is shared under CC BY-SA 4.0, because it holds words of these Bibles.": "学習アプリでは、アプリにあるどの言語も、ほかのどの言語を話す人に向けて学べます。専用のコースがない組み合わせでは、五つの単元の聖句を学ぶ言語で表示し、各節の横に学ぶ人自身のことばの聖書を並べます。どちらの聖書も、すべての画面にクレジットを表示します。本文のことばは変えていません。学ぶ側の節は区切りに分けています。両方の言語が部分的なストロング番号コンコーダンスに語を持つ場合（英語は Berean の対訳表から、スペイン語は Palabra de Dios para ti のファイルにあるストロング番号から）、節の語を、同じ番号に対する学ぶ人自身の聖書の語と一緒に教えます。日本語、中国語、ウルドゥー語の語はまだ入っていません。コンコーダンスのファイルはこれらの聖書の語を含むため、CC BY-SA 4.0 で公開しています。"
+ "format": {
+  "chapter": "章",
+  "verseSep": ":",
+  "parenOpen": "（",
+  "parenClose": "）",
+  "comma": "、"
+ },
+ "ui": {
+  "language": "言語",
+  "feedback": {
+   "btn": "ご意見",
+   "title": "ご意見をお聞かせください",
+   "lead": "役に立った点、使いにくい点、足りないもの。データの誤りの指摘も助かります。",
+   "msg": "ご意見",
+   "contact": "メールアドレス（返信が必要な場合のみ・任意）",
+   "priv": "ご意見は Google フォームに送られるため、通常のウェブの通信と同じく Google が受け取ります。一緒に送られるのは、このページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。このサイトにはアカウントも追跡もありません。いただいた文面は非公開で読み、公開しません。",
+   "send": "送信",
+   "close": "閉じる",
+   "empty": "先にひとことお書きください。",
+   "ok": "送信しました。ありがとうございます。",
+   "fail": "送信できませんでした。文面は残っています。接続を確認して、もう一度お試しください。",
+   "preview": "プレビューです。フォームがまだつながっていないため、送信されていません。"
+  },
+  "updates": {
+   "label": "更新情報",
+   "new": "更新情報があります",
+   "close": "閉じる"
+  }
+ }
 }

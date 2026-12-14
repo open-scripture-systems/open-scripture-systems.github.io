@@ -10,7 +10,7 @@
     note: { en: 'Hebrew text, glosses and tags: STEPBible TAHOT (Tyndale House, CC BY 4.0). Glosses are short English labels, not a translation. Verse numbers follow the English Bibles.',
       ja: 'ヘブライ語本文、語釈、タグ：STEPBible TAHOT（Tyndale House、CC BY 4.0）。語釈は短い英語のラベルで、訳ではありません。節番号は英語・日本語の聖書に合わせています。' }
   };
-  function L(o) { return state.lang === 'en' ? o.en : o.ja; }
+  function L(o) { return WS.pick(o); }
   function panel(el) {
     el.classList.add('hb');
     el.addEventListener('click', function (ev) {

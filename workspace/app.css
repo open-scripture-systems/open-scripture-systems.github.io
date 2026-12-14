@@ -35,6 +35,34 @@ button { cursor: pointer; }
 .seg button:hover { background: var(--bg); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
 .seg button:focus-visible { outline-offset: -3px; }
+/* The language menu: the site's globe menu (design/components.md, "Header controls"; the rules follow CONTROLS_CSS in
+   scripts/site_parts.py), in the workspace's own colours. Six choices do not fit a segmented control at 320px. */
+.owslang { position: relative; }
+.owsglobe { font: 600 15px/1 var(--sans); color: var(--ink); background: var(--panel); border: 2px solid var(--ink); position: relative; min-height: var(--ctl); min-width: var(--tap);
+  padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; border-radius: var(--r-pill); white-space: nowrap; }
+.owsglobe::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.owsglobe-ic { display: block; flex: none; }
+.owsglobe:hover { background: var(--bg); }
+.owsglobe[aria-expanded="true"], .owsglobe[aria-expanded="true"]:hover { background: var(--ink); color: var(--panel); }
+.owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 12em;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 0 6px 20px var(--ows-shadow); }
+.owslang-menu[hidden] { display: none; }
+.owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
+  font: 600 15px/1.2 var(--sans); color: var(--ink); background: transparent; cursor: pointer; text-align: start; white-space: nowrap; }
+.owslang-btn:hover, .owslang-btn[aria-pressed="true"] { background: var(--bg); }
+.owslang-btn[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; padding-left: var(--sp-3); }
+/* Chinese screen text in Chinese faces (the Japanese faces come last in --sans for the Japanese Bible text) */
+html[lang="zh"] { --sans: var(--font-ui), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", var(--ja-sans); }
+/* An interface language that is still a draft: the Draft label, one line, and where to send a wrong line */
+.uidraft { display: flex; align-items: center; gap: var(--sp-1) var(--sp-3); padding: 4px var(--sp-3); border-bottom: 1px solid var(--line); background: var(--panel); font-size: var(--fs-sm); }
+.uidraft[hidden], .uidraft-b[hidden] { display: none; }
+.uidraft-t { flex: 1 1 auto; min-width: 0; color: var(--mute); }
+.uidraft-b { flex: none; border: 1px solid var(--field-line); background: var(--panel); border-radius: var(--r-pill); min-height: 32px; padding: 2px 14px; font-weight: 600; }
+.uidraft-b:hover { background: var(--accent-soft); }
+/* a phone keeps the label, the button and the one line about English data; the longer line is the button's title and stays for screen readers */
+@media (max-width: 900px) { .uidraft { flex-wrap: wrap; padding: 4px 8px; } .uidraft-t { order: 3; flex-basis: 100%; } .uidraft-b { margin-left: auto; }
+  #uiDraftText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+html.owsbig .uidraft { zoom: 1.25; }
 .lay { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: 600; }
 /* The selection bar under the top bar: what is shown, as selects in the same style as the layout picker. Closed, its
    summary still lists every choice, so the reader always sees which texts are on screen. */

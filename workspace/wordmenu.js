@@ -10,7 +10,7 @@
     say: { en: 'Read aloud', ja: '読み' }, sayNote: { en: 'Erasmian, a guide only', ja: 'エラスムス式の目安' },
     copy: { en: 'Copy', ja: 'コピー' }, copied: { en: 'Copied.', ja: 'コピーしました。' }, close: { en: 'Close', ja: '閉じる' }
   };
-  function L(k) { return state.lang === 'en' ? M[k].en : M[k].ja; }
+  function L(k) { return WS.pick(M[k]); }
   function find(v, i) {
     var gv = WS.verse('grc', v);
     return gv && gv.w ? gv.w.filter(function (w) { return w.i === i; })[0] : null;
@@ -23,7 +23,7 @@
   function reading(t) {
     if (!WS.kana) return '';
     var k = WS.kana(t), note = ' <span class="small">(' + esc(L('sayNote')) + ')</span>';
-    return state.lang === 'en' ? '<span lang="en">' + esc(k.en) + '</span>' + note : esc(k.ja) + ' · <span lang="en">' + esc(k.en) + '</span>' + note;
+    return WS.enLike() ? '<span lang="en">' + esc(k.en) + '</span>' + note : esc(k.ja) + ' · <span lang="en">' + esc(k.en) + '</span>' + note;
   }
   WS.reading = reading;
   function close() { if (card) { card.remove(); card = null; } }

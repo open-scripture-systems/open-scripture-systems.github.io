@@ -41,7 +41,7 @@
      edition), with its close button, or '' when the text has none. The same note, open or closed, wherever it is shown. */
   function textNote(id) {
     var info = WS.textInfo(id);
-    return info && info.note ? WS.noteHTML('text.' + id, state.lang === 'en' ? info.note.en : state.lang === 'ja' ? info.note.ja : info.note.ja + ' ' + info.note.en, t('noteChip')) : '';
+    return info && info.note ? WS.noteHTML('text.' + id, WS.pair(info.note, ' '), t('noteChip')) : '';
   }
   /* ---------- Bible panel: any one text ---------- */
   function bible(el, params, self) {
@@ -78,8 +78,8 @@
    * Erasmian reading many Japanese seminaries teach beginners; it is a reading aid, not the authority on pronunciation. */
   var KN = { on: { en: 'Show readings', ja: '読み（カタカナ）を表示' }, off: { en: 'Hide readings', ja: '読み（カタカナ）を隠す' },
     note: { en: '', ja: '読み：エラスムス式（日本の神学校で初めに教えることの多い読み方）による読み上げの助けです。正しい発音を決めるものではありません。η と ω は長音（ー）、υ はユ、ου はウーで示しています。先生によって読み方は違います。' } };
-  function kanaOn() { return state.lang !== 'en' && !!WS.kana && WS.store.get('ws.kana', true); }
-  function PL(x) { return state.lang === 'en' ? x.en : x.ja; }
+  function kanaOn() { return !WS.enLike() && !!WS.kana && WS.store.get('ws.kana', true); }
+  function PL(x) { return WS.pick(x); }
   function greek(el) {
     var parts = null;
     el.addEventListener('click', function (ev) {
@@ -94,7 +94,7 @@
         if (!WS.covers('grc')) return '';
         var on = WS.store.get('ws.parts', false), kn = kanaOn();
         return '<button class="btn" data-parts="1" aria-pressed="' + on + '">' + esc(PL(PT.on)) + '</button>' +
-          (state.lang !== 'en' && WS.kana ? '<button class="btn" data-kana="1" aria-pressed="' + kn + '">' + esc(PL(KN.on)) + '</button>' : '');
+          (!WS.enLike() && WS.kana ? '<button class="btn" data-kana="1" aria-pressed="' + kn + '">' + esc(PL(KN.on)) + '</button>' : '');
       },
       ready: function () {
         parts = null;
@@ -124,7 +124,7 @@
               '<span class="m">' + esc(w.s) + ' ' + esc(w.m) + '</span>' +
               (parts && parts[v] && parts[v][w.i] ? '<span class="pt pt-' + parts[v][w.i] + '">' + esc(PL(PART[parts[v][w.i]])) + '</span>' : '') +
               (!state.align ? '' : !l ? '<span class="j">&nbsp;</span>' :
-                l.u ? '<span class="j un" title="' + esc(WS.stateText(l)) + '">' + (state.lang === 'en' ? 'unlinked' : '未リンク') + '</span>' :
+                l.u ? '<span class="j un" title="' + esc(WS.stateText(l)) + '">' + esc(WS.pick(WS.T.unlinked)) + '</span>' :
                   '<span class="j st-' + l.st + '" lang="ja" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + (l.where ? ' <small>→' + esc(l.where) + '</small>' : '') + '</span>') + '</button>';
           }).join('') + '</div>';
         }).join('');
@@ -195,7 +195,7 @@
   function parallel(el) {
     function cols() {
       var saved = WS.store.get('ws.par.cols', null);
-      var c = saved || (state.lang === 'en' ? ['grc', 'bsb', 'web', 'kjv'] : state.lang === 'ja' ? [WS.ja(), 'kougo', 'bungo', 'grc'] : [WS.ja(), 'kougo', 'bungo', 'bsb', 'web', 'kjv']);
+      var c = saved || (WS.enLike() ? ['grc', 'bsb', 'web', 'kjv'] : state.lang === 'ja' ? [WS.ja(), 'kougo', 'bungo', 'grc'] : [WS.ja(), 'kougo', 'bungo', 'bsb', 'web', 'kjv']);
       c = ORDER.filter(function (id) { return c.indexOf(id) >= 0 && WS.textInfo(id); });
       return c.length ? c : [WS.ja()];
     }
@@ -222,14 +222,14 @@
         var have = ORDER.filter(WS.textInfo), langs = [];
         have.forEach(function (id) { var l = WS.textInfo(id).lang; if (langs.indexOf(l) < 0) langs.push(l); });
         var focusCol = el.contains(document.activeElement) && document.activeElement.dataset.col;
-        var html = '<div class="parbar"><details class="ows-more" data-parpick' + (pickOpen ? ' open' : '') + '><summary>' + esc(t('parPick')) + '<span class="ows-count">' + esc(t('parCols')) + '：' + c.length + '</span></summary>' +
+        var html = '<div class="parbar"><details class="ows-more" data-parpick' + (pickOpen ? ' open' : '') + '><summary>' + esc(t('parPick')) + '<span class="ows-count">' + esc(t('parCols')) + WS.colon() + c.length + '</span></summary>' +
           '<div class="mbody">' + langs.map(function (l) {
             return '<div class="pgroup chips" role="group" aria-label="' + esc(WS.T['lang_' + l] ? t('lang_' + l) : l) + '"><b>' + esc(WS.T['lang_' + l] ? t('lang_' + l) : l) + '</b>' + have.filter(function (id) { return WS.textInfo(id).lang === l; }).map(function (id) {
               return '<button data-col="' + id + '" aria-pressed="' + (c.indexOf(id) >= 0) + '">' + esc(WS.textName(id)) + '</button>';
             }).join('') + '</div>';
           }).join('') + '</div></details><label class="pardiff"><input type="checkbox" name="pardiff"' + (mark ? ' checked' : '') + '> ' + esc(t('parDiff')) + '</label>' +
           (marked.length ? '<span class="small">' + esc(t('parBase')) + ' ' + Object.keys(base).filter(function (l) { return marked.some(function (id) { return WS.textInfo(id).lang === l; }); })
-            .map(function (l) { return esc(WS.textInfo(base[l]).short); }).join(', ') + '</span>' : '') + '</div>';
+            .map(function (l) { return esc(WS.textShort(base[l])); }).join(', ') + '</span>' : '') + '</div>';
         /* a text whose readings carry a note (unchecked furigana) says so here too, not only in its own tile */
         html += c.filter(function (id) { return WS.textInfo(id).kind === 'ruby'; }).map(textNote).join('');
         html += '<div class="par" style="--cols:' + c.length + '">' + c.map(function (id) { return '<div class="hd">' + esc(WS.textName(id)) + '</div>'; }).join('');
@@ -239,7 +239,7 @@
             var b = marked.indexOf(id) >= 0 ? WS.verse(base[info.lang], v) : null;
             if (x != null && b != null) body = (WS.label(id, v) ? '<span class="vl">' + esc(WS.label(id, v)) + '</span> ' : '') + (info.kind === 'ruby' ? jaMarked(b, x) : enMarked(b, x));
             else body = WS.verseHTML(id, v) || '<span class="vp">' + esc(t('noVerse')) + '</span>';
-            html += '<div class="' + WS.textClass(id) + (k ? '' : ' first') + '" data-text="' + id + '" lang="' + info.lang + '" data-verse="' + v + '"><span class="vn">' + v + '</span><span class="tl">' + esc(info.short || info.en) + '</span>' + body + '</div>';
+            html += '<div class="' + WS.textClass(id) + (k ? '' : ' first') + '" data-text="' + id + '" lang="' + info.lang + '" data-verse="' + v + '"><span class="vn">' + v + '</span><span class="tl">' + esc(WS.textShort(id)) + '</span>' + body + '</div>';
           }
         }
         el.innerHTML = heading() + html + '</div>';
@@ -263,7 +263,7 @@
     load: { en: 'Load a backup', ja: 'バックアップを読み込む' }, loaded: { en: 'Loaded. Notes already here were kept.', ja: '読み込みました。今あるメモはそのまま残しています。' },
     device: { en: 'Saved on this device only.', ja: 'この端末にだけ保存されます。' }
   };
-  function NL(k) { return state.lang === 'en' ? NS[k].en : NS[k].ja; }
+  function NL(k) { return WS.pick(NS[k]); }
   function allNotes() {
     var n = WS.store.get('ws.vnotes', null);
     if (!n) {  // first run: bring in the older chapter notes, losing nothing
@@ -280,7 +280,7 @@
   function refName(key) {
     var p = key.split('.'), b = WS.manifest.books[p[0]];
     if (!b) return key;
-    var name = state.lang === 'en' ? b.en : b.short || b.ja;
+    var name = WS.bookName(p[0], true) || b.ja;
     return name + ' ' + p[1] + (p[2] !== '0' ? ':' + p[2] : '');
   }
   function sortKey(k) { var p = k.split('.'); return [WS.manifest.order.indexOf(p[0]), +p[1], +p[2]]; }

@@ -13,7 +13,7 @@
     note: { en: 'Glosses are short English labels from STEPBible TAGNT, not translations. Articles, conjunctions, particles, prepositions, pronouns and adverbs are left out of the summary.',
       ja: '語釈は STEPBible TAGNT の短い英語のラベルで、訳ではありません。冠詞、接続詞、小辞、前置詞、代名詞、副詞は、上の一覧から外しています。' }
   };
-  function L(k) { return state.lang === 'en' ? W[k].en : W[k].ja; }
+  function L(k) { return WS.pick(W[k]); }
   var SKIP = /^(T-|CONJ|PRT|PREP|P-|R-|D-|ADV)/;  // article, conjunctions, particles, prepositions, pronouns, adverbs: left out of the summary lists
   function parse(code) {
     var f = (WS.morph || {})[code] || {};
@@ -45,8 +45,8 @@
       var opts = '<option value="0">' + esc(L('allv')) + '</option>';
       for (var k = 1; k <= last; k++) opts += '<option value="' + k + '"' + (k === only ? ' selected' : '') + '>' + k + '</option>';
       el.innerHTML = '<h2>' + esc(L('title') + ' · ' + WS.bookName() + ' ' + state.ch) + '</h2>' +
-        '<p class="small"><b>' + esc(L('rep')) + '：</b>' + (rep.length ? rep.map(function (s) { return name(s) + ' ×' + count[s]; }).join('、') : esc(L('none'))) + '</p>' +
-        '<p class="small"><b>' + esc(L('rare')) + '：</b>' + (rare.length ? rare.map(function (s) { return name(s) + ' (' + lex[s].n + ')'; }).join('、') : esc(L('none'))) + '</p>' +
+        '<p class="small"><b>' + esc(L('rep')) + WS.colon() + '</b>' + (rep.length ? rep.map(function (s) { return name(s) + ' ×' + count[s]; }).join('、') : esc(L('none'))) + '</p>' +
+        '<p class="small"><b>' + esc(L('rare')) + WS.colon() + '</b>' + (rare.length ? rare.map(function (s) { return name(s) + ' (' + lex[s].n + ')'; }).join('、') : esc(L('none'))) + '</p>' +
         '<label class="small">' + esc(L('only')) + ' <select id="wtv">' + opts + '</select></label>' +
         '<div class="wtab-scroll"><table><thead><tr><th>' + esc(L('v')) + '</th><th>' + esc(L('word')) + '</th><th>' + esc(L('lemma')) + '</th><th>' + esc(L('parse')) +
         '</th><th>' + esc(L('gloss')) + '</th><th>' + esc(L('nt')) + '</th></tr></thead><tbody>' +

@@ -7,7 +7,7 @@
  */
 (function () {
   var state = WS.state, esc = WS.esc;
-  function L(x) { return !x ? '' : typeof x === 'string' ? x : state.lang === 'en' ? (x.en || x.ja) : (x.ja || x.en); }
+  function L(x) { return WS.pick(x); }
   var S = {
     title: { en: 'Reading plan', ja: '通読計画' },
     none: { en: 'No plan yet. A teacher can write one below, or open a plan file or link.', ja: 'まだ計画がありません。下で作るか、計画のファイルやリンクを開いてください。' },
@@ -154,10 +154,10 @@
           return '<option value="' + esc(k) + '"' + (k === id ? ' selected' : '') + '>' + esc(all[k].title) + '</option>'; }).join('') + '</select></label>' +
         '<p class="small">' + n + ' ' + esc(L(S.of)) + ' ' + p.items.length + ' ' + esc(L(S.read)) + '</p>' +
         '<progress max="' + p.items.length + '" value="' + n + '"></progress>' +
-        (nextI < 0 ? '<p>' + esc(L(S.all)) + '</p>' : '<p><b>' + esc(L(S.next)) + '：</b><button class="btn" data-r="go" data-b="' + esc(p.items[nextI].b) + '" data-c="' + p.items[nextI].c + '">' +
+        (nextI < 0 ? '<p>' + esc(L(S.all)) + '</p>' : '<p><b>' + esc(L(S.next)) + WS.colon() + '</b><button class="btn" data-r="go" data-b="' + esc(p.items[nextI].b) + '" data-c="' + p.items[nextI].c + '">' +
           esc(WS.bookName(p.items[nextI].b) + ' ' + p.items[nextI].c) + '</button></p>') +
         '<ol class="rlist">' + p.items.map(function (x, i) {
-          return '<li' + (d[i] ? ' class="rdone"' : '') + '><input type="checkbox" data-tick="' + i + '"' + (d[i] ? ' checked' : '') + ' aria-label="' + esc(L(S.tick) + '：' + WS.bookName(x.b) + ' ' + x.c) + '">' +
+          return '<li' + (d[i] ? ' class="rdone"' : '') + '><input type="checkbox" data-tick="' + i + '"' + (d[i] ? ' checked' : '') + ' aria-label="' + esc(L(S.tick) + WS.colon() + WS.bookName(x.b) + ' ' + x.c) + '">' +
             (x.d ? '<span class="small">' + esc(x.d) + '</span> ' : '') +
             '<button class="rgo" data-r="go" data-b="' + esc(x.b) + '" data-c="' + x.c + '">' + esc(WS.bookName(x.b) + ' ' + x.c) + '</button></li>';
         }).join('') + '</ol>' + teach(id) + '<p id="rsay" class="small" role="status" aria-live="polite"></p>';

@@ -38,6 +38,102 @@ Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew a
 - [Verse Finder](https://open-scripture-systems.github.io/finder/): Find New Testament verses that meet several conditions: words, people, places and grammar. 日本語（節の検索）：語、人物、場所、文法など、いくつかの条件を同時に満たす新約聖書の節を探します。
 - [People and Places](https://open-scripture-systems.github.io/factbook/): The people, places and things the New Testament names, with every mention. 日本語（人名・地名事典）：新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。
 
+## Español (?lang=es)
+
+Every page opens in Español with ?lang=es added to its address, or at https://open-scripture-systems.github.io/es/<page>/. A draft: speakers of the language have not yet reviewed it.
+
+- [Lenguas y dialectos locales](https://open-scripture-systems.github.io/languages/?lang=es): Las Escrituras en las palabras que la gente habla en casa: lenguas y dialectos locales, en qué punto está cada uno, cómo se hace y se revisa un texto, y cómo proponer uno. Un comienzo: primeros borradores de un pasaje en dos dialectos.
+- [Borrador en el dialecto de Nagoya](https://open-scripture-systems.github.io/languages/nagoya/?lang=es): Un primer borrador de Juan 3:14-21 en el dialecto japonés de Nagoya. No son las Escrituras. Por favor dinos qué está mal.
+- [Borrador en el dialecto de Mikawa occidental](https://open-scripture-systems.github.io/languages/mikawa/?lang=es): Un primer borrador de Juan 3:14-21 en el dialecto japonés de Mikawa occidental. No son las Escrituras. Por favor dinos qué está mal.
+- [Open Word](https://open-scripture-systems.github.io/workshop/?lang=es): Open Word es un espacio de estudio gratuito para la Biblia junto a su griego y su hebreo. Sin cuenta, sin costo. Cada fuente y su licencia aparecen en la página de fuentes.
+- [Únete](https://open-scripture-systems.github.io/join/?lang=es): Para personas que leen japonés, personas que leen griego y diseñadores: ayuda a que las traducciones abiertas de la Biblia y las herramientas de estudio sean confiables y fáciles de usar. Los voluntarios sugieren; los editores de cada traducción deciden.
+- [Leer: la historia completa](https://open-scripture-systems.github.io/read/?lang=es): La historia completa de Open Scripture Systems en una página: visión y misión, lo que podríamos hacer juntos, por qué hacemos esto, cada proyecto, las novedades y quién decide. La página de inicio es la versión breve.
+- [Lo que la historia muestra sobre el avivamiento](https://open-scripture-systems.github.io/revival/?lang=es): Lo que la historia de las iglesias de rápido crecimiento en Corea, China y Vietnam muestra sobre creyentes comunes que aprenden las Escrituras, lo que no muestra, y cómo da forma a lo que construimos para Japón. Cada afirmación tiene un enlace a su fuente.
+- [Por qué construimos cada proyecto](https://open-scripture-systems.github.io/why/?lang=es): Por qué existe cada proyecto de Open Scripture Systems: evidencia pública de que alguien lo necesita, qué ha pasado hasta ahora, el tamaño de cada grupo al que podría servir, y qué habla en su contra.
+- [Japonés para el Evangelio](https://open-scripture-systems.github.io/gospel-japanese/?lang=es): Lecciones diarias breves para hablantes de inglés que no saben japonés: las frases, los versículos bíblicos y las preguntas de una primera conversación sobre Jesús con un amigo japonés. Gratis, sin cuenta. Abierto a correcciones.
+- [Gospelingo](https://open-scripture-systems.github.io/learn/?lang=es): Gospelingo, un curso de idiomas gratuito que señala a Jesucristo: aprende a leer las Escrituras en otro idioma, a hablar del Evangelio con un amigo en ese idioma, y a ayudar a revisar traducciones abiertas de la Biblia. Sin cuenta. Cada lección dice quién la ha revisado.
+- [Lecciones del Evangelio en tu idioma](https://open-scripture-systems.github.io/lessons/?lang=es): Cómo escribir lecciones breves del Evangelio en tu idioma para hablantes de inglés: qué escribir, de dónde vienen los versículos bíblicos, quién los revisa y cómo proponerlas. Sin programar.
+- [Una tarjeta para un nuevo amigo](https://open-scripture-systems.github.io/tract/?lang=es): Una tarjeta gratuita para regalar a un nuevo amigo: las buenas nuevas de Jesús con versículos bíblicos al frente, y al reverso una tabla de ventajas entre tipos para un juego móvil de combates de criaturas. En japonés y en inglés, en tamaño tarjeta de presentación y postal. No es para la venta.
+- [Herramientas](https://open-scripture-systems.github.io/tools/?lang=es): Las herramientas multilingües sencillas y fáciles de usar de Open Scripture Systems en una página, agrupadas según lo que quieres hacer: leer y comparar, estudiar una palabra, estudiar un pasaje, compartir el Evangelio. Gratis, sin cuenta.
+- [Proyectos](https://open-scripture-systems.github.io/projects/?lang=es): El trabajo a fondo de Open Scripture Systems que todavía está en curso: el Sistema de traducción, la Evaluación de traducciones, la Revisión de la Freedom Bible, las lenguas y dialectos locales, y una concordancia de Strong en japonés.
+- [Evaluación de traducciones](https://open-scripture-systems.github.io/lab/translation-benchmark/?lang=es): En construcción: una propuesta de una manera pública y comprobable de evaluar las traducciones de la Biblia (BB-Text) y las adaptaciones para cine y televisión (BB-Screen) en legibilidad, contexto, fidelidad y doctrina, para que se vea lo que cada una gana y lo que cede.
+- [Sistema de traducción](https://open-scripture-systems.github.io/lab/translation-system/?lang=es): En construcción: una propuesta para traducir la Biblia al idioma y la cultura del lector, que conserva la historia, hace visible el contexto y deja las decisiones en manos de personas.
+- [Espacio de estudio](https://open-scripture-systems.github.io/workspace/?lang=es): Un espacio de estudio gratuito para el Nuevo Testamento: japonés (Kougo-yaku, Bungo-yaku, el borrador de la Biblia Denmo en japonés moderno, el borrador de la Freedom Bible), griego con gramática, inglés, un léxico y estudio de palabras, lado a lado en mosaicos que puedes arrastrar.
+- [Lector interlineal](https://open-scripture-systems.github.io/reader/?lang=es): Lee la Biblia en inglés con la palabra griega o hebrea debajo de cada palabra en inglés. No hace falta saber griego ni hebreo.
+- [Comparar traducciones](https://open-scripture-systems.github.io/compare/?lang=es): Mira cómo tres traducciones abiertas al inglés dicen el mismo versículo del Nuevo Testamento, y rastrea las diferencias hasta el griego.
+- [Estudio de palabras](https://open-scripture-systems.github.io/word-study/?lang=es): Cualquier palabra del Nuevo Testamento griego: dónde aparece, sus formas, y cómo la vierten las traducciones abiertas al inglés.
+- [Estudio de palabras hebreas](https://open-scripture-systems.github.io/hebrew/?lang=es): Cualquier palabra del Antiguo Testamento hebreo: dónde aparece, sus formas, y cómo la expresan los equivalentes abiertos en inglés.
+- [Rueda de palabras](https://open-scripture-systems.github.io/wheel/?lang=es): Una palabra griega o hebrea, cada aparición, un anillo por cada traducción abierta al inglés.
+- [Mesa de trabajo del pasaje](https://open-scripture-systems.github.io/workbench/?lang=es): Cualquier capítulo del Nuevo Testamento palabra por palabra: palabras poco frecuentes, palabras repetidas, y dónde difieren las ediciones griegas.
+- [Compañero del pasaje](https://open-scripture-systems.github.io/companion/?lang=es): Lee cualquier capítulo de la Biblia con referencias cruzadas y, en el Nuevo Testamento, notas sobre frases difíciles, personas y lugares.
+- [Lente gramatical](https://open-scripture-systems.github.io/lens/?lang=es): Colorea los mandatos, los participios o una palabra a lo largo de cualquier capítulo de la Biblia para ver su forma, en griego o en hebreo.
+- [Buscador de versículos](https://open-scripture-systems.github.io/finder/?lang=es): Encuentra versículos del Nuevo Testamento que cumplen varias condiciones: palabras, personas, lugares y gramática.
+- [Personas y lugares](https://open-scripture-systems.github.io/factbook/?lang=es): Las personas, los lugares y las cosas que el Nuevo Testamento nombra, con cada mención.
+
+## 中文 (?lang=zh)
+
+Every page opens in 中文 with ?lang=zh added to its address, or at https://open-scripture-systems.github.io/zh/<page>/. A draft: speakers of the language have not yet reviewed it.
+
+- [本地语言和方言](https://open-scripture-systems.github.io/languages/?lang=zh): 用人们在家里说的话读圣经：本地语言和方言、各自的进展、文本怎样制作和核对，以及怎样提议一种语言。一个开始：一段经文的两种方言初稿。
+- [名古屋方言草稿](https://open-scripture-systems.github.io/languages/nagoya/?lang=zh): 约翰福音 3:14-21 的日语名古屋方言初稿。它不是圣经。请告诉我们哪里不对。
+- [西三河方言草稿](https://open-scripture-systems.github.io/languages/mikawa/?lang=zh): 约翰福音 3:14-21 的日语西三河方言初稿。它不是圣经。请告诉我们哪里不对。
+- [Open Word](https://open-scripture-systems.github.io/workshop/?lang=zh): Open Word 是一个免费的研经空间，可以对照希腊文和希伯来文阅读圣经。不需要账号，也不收费。每个来源及其许可都列在来源页面上。
+- [加入我们](https://open-scripture-systems.github.io/join/?lang=zh): 面向能读日语的人、能读希腊文的人和设计师：帮助让开放的圣经译本和研经工具值得信赖、容易使用。志愿者提出建议；各译本的编辑作决定。
+- [细读：完整的故事](https://open-scripture-systems.github.io/read/?lang=zh): 在一个页面上读完 Open Scripture Systems 的完整故事：异象和使命、我们可以一起做的事、我们为什么做这件事、每个项目、最新动态，以及谁来决定。首页是简短版本。
+- [关于复兴，历史告诉我们什么](https://open-scripture-systems.github.io/revival/?lang=zh): 韩国、中国和越南教会快速增长的历史，在普通信徒学习圣经这件事上说明了什么、没有说明什么，以及它怎样影响我们为日本所做的工作。每项说法都附有来源链接。
+- [我们为什么做每个项目](https://open-scripture-systems.github.io/why/?lang=zh): Open Scripture Systems 的每个项目为什么存在：有人需要它的公开证据、目前的进展、它可以服务的各个群体的规模，以及反对的理由。
+- [福音日语](https://open-scripture-systems.github.io/gospel-japanese/?lang=zh): 为不懂日语的英语使用者预备的每日短课：与日本朋友第一次谈论耶稣时用得上的短语、经文和问题。免费，不需要账号。欢迎指正。
+- [Gospelingo](https://open-scripture-systems.github.io/learn/?lang=zh): Gospelingo 是一门指向耶稣基督的免费语言课程：学习用另一种语言阅读圣经，用那种语言与朋友谈论福音，并帮忙核对开放的圣经译本。不需要账号。每节课都写明谁核对过。
+- [用你的语言写福音课程](https://open-scripture-systems.github.io/lessons/?lang=zh): 怎样用你的语言为说英语的人编写简短的福音课程：写什么、经文取自哪里、由谁核对，以及怎样提交。不需要编程。
+- [送给新朋友的卡片](https://open-scripture-systems.github.io/tract/?lang=zh): 一张送给新朋友的免费卡片：正面是耶稣的好消息和圣经经文，背面是一款手机精灵对战游戏的属性相克表。日语和英语，有名片和明信片两种尺寸。非卖品。
+- [工具](https://open-scripture-systems.github.io/tools/?lang=zh): Open Scripture Systems 简单易用的多语言工具都在这一页，按你想做的事分组：阅读和比较、研究一个词、研读一段经文、分享福音。免费，不需要账号。
+- [项目](https://open-scripture-systems.github.io/projects/?lang=zh): Open Scripture Systems 仍在进行中的深度工作：翻译系统、翻译评测基准、Freedom Bible 校阅、本地语言和方言，以及日语斯特朗经文汇编。
+- [翻译评测基准](https://open-scripture-systems.github.io/lab/translation-benchmark/?lang=zh): 建设中：一份提案，用公开、可核对的方式，从可读性、处境、忠实度和教义几方面评价圣经译本（BB-Text）和影视改编作品（BB-Screen），让其中的取舍看得见。
+- [翻译系统](https://open-scripture-systems.github.io/lab/translation-system/?lang=zh): 建设中：一份提案，为读者的语言和文化翻译圣经，保留历史，让处境看得见，并把决定留给人来做。
+- [研经工作区](https://open-scripture-systems.github.io/workspace/?lang=zh): 一个免费的新约研经工作区：日语（口语译本、文语译本、现代日语的电网圣经草稿、Freedom Bible 草稿）、带语法的希腊文、英文、词典和字词研究，并排放在可以拖动的面板里。
+- [逐词对照阅读器](https://open-scripture-systems.github.io/reader/?lang=zh): 用英文阅读圣经，每个英文词下面都有对应的希腊文或希伯来文词。不需要懂希腊文或希伯来文。
+- [译本比较](https://open-scripture-systems.github.io/compare/?lang=zh): 看看三个开放英文译本怎样翻译同一节新约经文，并把差异追溯到希腊文。
+- [字词研究](https://open-scripture-systems.github.io/word-study/?lang=zh): 希腊文新约的任何一个词：出现在哪里、有哪些词形，以及开放的英文译本怎样翻译。
+- [希伯来文字词研究](https://open-scripture-systems.github.io/hebrew/?lang=zh): 希伯来文旧约的任何一个词：出现在哪里、有哪些词形，以及开放的英文译法怎样翻译。
+- [字词轮](https://open-scripture-systems.github.io/wheel/?lang=zh): 一个希腊文或希伯来文词，每一处出现，每个开放英文译本一个圆环。
+- [经文工作台](https://open-scripture-systems.github.io/workbench/?lang=zh): 逐词查看新约任何一章：罕见词、重复出现的词，以及希腊文各版本的差异之处。
+- [经文伴读](https://open-scripture-systems.github.io/companion/?lang=zh): 阅读圣经的任何一章，附串珠经文；在新约中，还有关于难解短语、人物和地点的注释。
+- [语法透镜](https://open-scripture-systems.github.io/lens/?lang=zh): 在圣经的任何一章中给命令语气、分词或某一个词上色，看出经文的结构，希腊文和希伯来文都可以。
+- [经节查找](https://open-scripture-systems.github.io/finder/?lang=zh): 查找同时满足多个条件的新约经节：词语、人物、地点和语法。
+- [人物与地点](https://open-scripture-systems.github.io/factbook/?lang=zh): 新约提到的人物、地点和事物，以及每一处提及。
+
+## Français (?lang=fr)
+
+Every page opens in Français with ?lang=fr added to its address, or at https://open-scripture-systems.github.io/fr/<page>/. A draft: speakers of the language have not yet reviewed it.
+
+- [Langues locales et dialectes](https://open-scripture-systems.github.io/languages/?lang=fr): Les Écritures dans les mots que les gens parlent à la maison : langues locales et dialectes, où en est chacun, comment un texte est réalisé et vérifié, et comment en proposer un. Un début : des premiers brouillons d'un passage dans deux dialectes.
+- [Brouillon dans le dialecte de Nagoya](https://open-scripture-systems.github.io/languages/nagoya/?lang=fr): Un premier brouillon de Jean 3:14-21 dans le dialecte japonais de Nagoya. Ce ne sont pas les Écritures. Merci de nous dire ce qui ne va pas.
+- [Brouillon dans le dialecte de Mikawa occidental](https://open-scripture-systems.github.io/languages/mikawa/?lang=fr): Un premier brouillon de Jean 3:14-21 dans le dialecte japonais de Mikawa occidental. Ce ne sont pas les Écritures. Merci de nous dire ce qui ne va pas.
+- [Open Word](https://open-scripture-systems.github.io/workshop/?lang=fr): Open Word est un espace d'étude gratuit pour la Bible à côté de son grec et de son hébreu. Sans compte, sans frais. Toutes les sources et leurs licences sont listées sur la page des sources.
+- [Rejoignez-nous](https://open-scripture-systems.github.io/join/?lang=fr): Pour les personnes qui lisent le japonais, les personnes qui lisent le grec, et les designers : aidez à rendre les traductions libres de la Bible et les outils d'étude dignes de confiance et faciles à utiliser. Les bénévoles suggèrent ; les éditeurs de chaque traduction décident.
+- [Lire : toute l'histoire](https://open-scripture-systems.github.io/read/?lang=fr): Toute l'histoire d'Open Scripture Systems sur une seule page : vision et mission, ce que nous pourrions réaliser ensemble, pourquoi nous faisons cela, chaque projet, les nouveautés, et qui décide. La page d'accueil en est la version courte.
+- [Ce que l'histoire montre sur le réveil](https://open-scripture-systems.github.io/revival/?lang=fr): Ce que l'histoire des Églises à croissance rapide en Corée, en Chine et au Vietnam montre sur de simples croyants qui apprennent les Écritures, ce qu'elle ne montre pas, et comment elle oriente ce que nous construisons pour le Japon. Chaque affirmation a un lien vers sa source.
+- [Pourquoi nous construisons chaque projet](https://open-scripture-systems.github.io/why/?lang=fr): Pourquoi chaque projet d'Open Scripture Systems existe : les éléments publics qui montrent que quelqu'un en a besoin, ce qui s'est passé jusqu'ici, la taille de chaque groupe qu'il pourrait servir, et ce qui plaide contre lui.
+- [Japonais de l'Évangile](https://open-scripture-systems.github.io/gospel-japanese/?lang=fr): De courtes leçons quotidiennes pour les anglophones qui ne parlent pas japonais : les phrases, les versets bibliques et les questions d'une première conversation sur Jésus avec un ami japonais. Gratuit, sans compte. Ouvert aux corrections.
+- [Gospelingo](https://open-scripture-systems.github.io/learn/?lang=fr): Gospelingo, un cours de langue gratuit qui oriente vers Jésus-Christ : apprenez à lire les Écritures dans une autre langue, à parler de l'Évangile avec un ami dans cette langue, et à aider à vérifier des traductions libres de la Bible. Sans compte. Chaque leçon dit qui l'a vérifiée.
+- [Leçons sur l'Évangile dans votre langue](https://open-scripture-systems.github.io/lessons/?lang=fr): Comment écrire de courtes leçons sur l'Évangile dans votre langue pour les anglophones : quoi écrire, d'où viennent les versets bibliques, qui les vérifie, et comment les proposer. Sans programmation.
+- [Une carte pour un nouvel ami](https://open-scripture-systems.github.io/tract/?lang=fr): Une carte gratuite à donner à un nouvel ami : la bonne nouvelle de Jésus avec des versets bibliques au recto, un tableau des affinités de types pour un jeu mobile de combats de créatures au verso. En japonais et en anglais, formats carte de visite et carte postale. Pas à vendre.
+- [Outils](https://open-scripture-systems.github.io/tools/?lang=fr): Les outils multilingues d'Open Scripture Systems, simples et faciles à utiliser, sur une seule page, regroupés selon ce que vous voulez faire : lire et comparer, étudier un mot, étudier un passage, partager l'Évangile. Gratuit, sans compte.
+- [Projets](https://open-scripture-systems.github.io/projects/?lang=fr): Les travaux approfondis d'Open Scripture Systems encore en cours : le Système de traduction, le Banc d'essai des traductions, la Révision de la Freedom Bible, les langues locales et les dialectes, et une concordance Strong japonaise.
+- [Banc d'essai des traductions](https://open-scripture-systems.github.io/lab/translation-benchmark/?lang=fr): En construction : une proposition de méthode publique et vérifiable pour évaluer les traductions de la Bible (BB-Text) et les adaptations au cinéma et à la télévision (BB-Screen) selon la lisibilité, le contexte, la fidélité et la doctrine, pour que l'on voie leurs compromis.
+- [Système de traduction](https://open-scripture-systems.github.io/lab/translation-system/?lang=fr): En construction : une proposition pour traduire la Bible dans la langue et la culture d'un lecteur, qui garde l'histoire, rend le contexte visible et laisse les décisions à des personnes.
+- [Espace d'étude](https://open-scripture-systems.github.io/workspace/?lang=fr): Un espace d'étude gratuit pour le Nouveau Testament : le japonais (Kougo-yaku, Bungo-yaku, le brouillon de la Denmo Bible en japonais moderne, le brouillon de la Freedom Bible), le grec avec la grammaire, l'anglais, un lexique et l'étude de mots, côte à côte dans des tuiles que vous pouvez déplacer.
+- [Lecteur interlinéaire](https://open-scripture-systems.github.io/reader/?lang=fr): Lisez la Bible en anglais avec le mot grec ou hébreu sous chaque mot anglais. Pas besoin de connaître le grec ou l'hébreu.
+- [Comparer les traductions](https://open-scripture-systems.github.io/compare/?lang=fr): Voyez comment trois traductions anglaises libres disent le même verset du Nouveau Testament, et retracez les différences jusqu'au grec.
+- [Étude de mots](https://open-scripture-systems.github.io/word-study/?lang=fr): N'importe quel mot du Nouveau Testament grec : où il apparaît, ses formes, et comment les traductions anglaises libres le rendent.
+- [Étude de mots hébreux](https://open-scripture-systems.github.io/hebrew/?lang=fr): N'importe quel mot de l'Ancien Testament hébreu : où il apparaît, ses formes, et comment les rendus anglais libres le traduisent.
+- [Roue des mots](https://open-scripture-systems.github.io/wheel/?lang=fr): Un mot grec ou hébreu, toutes ses occurrences, un anneau par traduction anglaise libre.
+- [Atelier de passage](https://open-scripture-systems.github.io/workbench/?lang=fr): N'importe quel chapitre du Nouveau Testament mot à mot : mots rares, mots répétés, et endroits où les éditions grecques diffèrent.
+- [Compagnon de passage](https://open-scripture-systems.github.io/companion/?lang=fr): Lisez n'importe quel chapitre de la Bible avec des références croisées et, dans le Nouveau Testament, des notes sur les expressions difficiles, les personnes et les lieux.
+- [Loupe grammaticale](https://open-scripture-systems.github.io/lens/?lang=fr): Coloriez les ordres, les participes, ou un mot à travers n'importe quel chapitre de la Bible pour en voir la forme, en grec ou en hébreu.
+- [Recherche de versets](https://open-scripture-systems.github.io/finder/?lang=fr): Trouvez les versets du Nouveau Testament qui remplissent plusieurs conditions : mots, personnes, lieux et grammaire.
+- [Personnes et lieux](https://open-scripture-systems.github.io/factbook/?lang=fr): Les personnes, les lieux et les choses que nomme le Nouveau Testament, avec chaque mention.
+
 ## What to know before citing it
 
 - Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version, 口語訳 (1954) and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).

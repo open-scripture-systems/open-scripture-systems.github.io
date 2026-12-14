@@ -15,7 +15,7 @@
     src: { en: 'Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.',
       ja: '関連箇所：OpenBible.info（CC BY 4.0）。本文：Berean Standard Bible（パブリックドメイン、英語）。' }
   };
-  function L(k) { return state.lang === 'en' ? X[k].en : X[k].ja; }
+  function L(k) { return WS.pick(X[k]); }
   var NT = { Matt: 'Mat', Mark: 'Mrk', Luke: 'Luk', John: 'Jhn', Acts: 'Act', Rom: 'Rom', '1Cor': '1Co', '2Cor': '2Co', Gal: 'Gal', Eph: 'Eph',
     Phil: 'Php', Col: 'Col', '1Thess': '1Th', '2Thess': '2Th', '1Tim': '1Ti', '2Tim': '2Ti', Titus: 'Tit', Phlm: 'Phm', Heb: 'Heb', Jas: 'Jas',
     '1Pet': '1Pe', '2Pet': '2Pe', '1John': '1Jn', '2John': '2Jn', '3John': '3Jn', Jude: 'Jud', Rev: 'Rev' };
@@ -50,7 +50,7 @@
         if (!state.v) { el.innerHTML = head + '<p>' + esc(L('pick')) + '</p>'; return; }
         var v = data.verses.filter(function (x) { return x.ref && new RegExp(':' + state.v + '$').test(x.ref); })[0];
         var list = v && v.xrefs || [];
-        var q = state.lang === 'en' ? '?lang=en' : '?lang=ja';
+        var q = '?lang=' + WS.siteLang();
         el.innerHTML = head + '<p class="small">' + esc(L('lead')) + '</p>' + (list.length ? '<ol class="xlist">' + list.map(function (x) {
           var m = /^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)/.exec(x.osis || ''), code = m && (NT[m[1]] || osisCode(m[1]));
           var go = code ? '<button class="btn" data-x="' + code + '.' + m[2] + '.' + m[3] + '">' + esc(L('open')) + '</button>'

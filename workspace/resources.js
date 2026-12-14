@@ -8,7 +8,7 @@
   'use strict';
   var WS = window.WS, esc = WS.esc, state = WS.state, T = WS.T;
   function t(k) { return WS.t(k); }
-  function name(info) { return state.lang === 'en' ? info.en : state.lang === 'ja' ? info.ja : info.ja + ' · ' + info.en; }
+  function name(info) { return WS.pair(info); }
 
   Object.assign(T, {
     lexicon: { en: 'Lexicon', ja: '辞書' }, commentary: { en: 'Commentary', ja: '注解' },

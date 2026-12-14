@@ -78,7 +78,16 @@ window.WS = (function () {
     legend: { en: 'This chapter', ja: 'この章' },
     lg_m: { en: 'linked', ja: '対応あり' }, lg_q: { en: 'linked, common words', ja: '対応あり（よく出る語）' },
     lg_ok: { en: 'checked', ja: '確認済み' }, lg_un: { en: 'unsure', ja: '保留' },
-    lg_u: { en: 'not linked (articles, particles)', ja: '対応なし（冠詞・助詞）' }
+    lg_u: { en: 'not linked (articles, particles)', ja: '対応なし（冠詞・助詞）' },
+    notSbl: { en: 'not in SBLGNT', ja: 'SBLGNTにない節' }, brandSub: { en: 'Study Workspace', ja: 'ワークスペース' },
+    pd: { en: 'Public domain', ja: 'パブリックドメイン' }, pdJp: { en: 'Public domain in Japan', ja: '日本ではパブリックドメイン' },
+    pdSince: { en: 'Public domain since {d}', ja: '{d} からパブリックドメイン' },
+    noData: { en: 'Data not found. Run: python3 scripts/build_workspace.py', ja: 'データが見つかりません。実行: python3 scripts/build_workspace.py' },
+    /* the interface in Spanish, Chinese and French is a draft until speakers of each have reviewed it */
+    uiDraft: { en: 'Draft', ja: '草稿' }, uiReport: { en: 'Report a wrong line', ja: '訳の誤りを知らせる' },
+    uiReportHint: { en: 'The screen text in this language is a draft. Tell us which line is wrong and what you would say.', ja: 'この言語の画面の文言は草稿です。おかしい行と、あなたならどう言うかを教えてください。' },
+    uiReportText: { en: 'Interface language: {l}\nPlace: {r}\nPanel: {p}\nThe line that is wrong: \nWhat I would say: ', ja: '画面の言語：{l}\n箇所：{r}\nパネル：{p}\nおかしい行：\n私ならこう言う：' },
+    dataEn: { en: 'Glosses, lexicon entries and source notes are in English.', ja: '語釈、辞書の項目、出典の注記は英語です。' }
   };
   var GRAM = {
     noun: '名詞', verb: '動詞', adjective: '形容詞', adverb: '副詞', article: '冠詞', conjunction: '接続詞', interjection: '間投詞',
@@ -91,21 +100,76 @@ window.WS = (function () {
     indicative: '直説法', subjunctive: '接続法', optative: '希求法', imperative: '命令法', infinitive: '不定詞', participle: '分詞',
     first: '一人称', second: '二人称', third: '三人称'
   };
+  /* ---------- interface languages ----------
+   * Japanese and English are written inline, as { en, ja } entries here and in every module. Spanish, Chinese and
+   * French are overlay files next to this one (ui-es.json, ui-zh.json, ui-fr.json): "ui" maps the English string to its
+   * translation, "grammar" the grammar terms, "books" the book names by code, "data" the English names that come with
+   * the data (texts, notes, tools). A string an overlay lacks is shown in English, never in Japanese.
+   * scripts/workspace_strings.py lists the English strings; tests/test_workspace_i18n.py checks each overlay has them all.
+   * For layout (which texts open first, furigana, punctuation) an overlay language behaves like English. */
+  var OVERLAY = ['es', 'zh', 'fr'], LANG_NAME = { 'ja': '日本語', 'en': 'English', 'both': '日本語 + English', 'es': 'Español', 'zh': '中文', 'fr': 'Français' },
+    LANG_SHORT = { 'ja': '日本語', 'en': 'EN', 'both': '日英', 'es': 'ES', 'zh': '中文', 'fr': 'FR' }, OV = {}, ovJob = {};
+  function overlaid() { return OVERLAY.indexOf(state.lang) >= 0; }
+  /* true when the page reads like the English one: English itself and every overlay language */
+  function enLike() { return state.lang !== 'ja' && state.lang !== 'both'; }
+  function ovPart(part) { var o = OV[state.lang]; return (o && o[part]) || {}; }
+  /* An English string in the language in view, when that is an overlay language and it has the string; else as given. */
+  function tr(en) {
+    if (!overlaid() || en == null) return en;
+    var o = OV[state.lang] || {};
+    return (o.ui && o.ui[en]) || (o.data && o.data[en]) || en;
+  }
+  /* One { en, ja } entry in the language in view. With both languages showing, the Japanese (pair() gives the two). */
+  function pick(e) {
+    if (!e) return '';
+    if (typeof e === 'string') return e;
+    if (!enLike()) return e.ja || e.en || '';
+    var en = e.en || e.ja || '';
+    return state.lang === 'en' ? en : tr(en);
+  }
+  /* The same, but with both languages showing it is "Japanese sep English". */
+  function pair(e, sep) {
+    if (state.lang !== 'both' || !e || typeof e === 'string') return pick(e);
+    return e.ja === e.en ? e.ja : e.ja + (sep == null ? ' · ' : sep) + e.en;
+  }
+  /* The overlay of a language, fetched once. A language without one (ja, en, both) resolves at once; a file that does
+   * not load leaves the page in English. */
+  function loadLang(code) {
+    if (OVERLAY.indexOf(code) < 0 || OV[code]) return Promise.resolve();
+    if (!ovJob[code]) {
+      ovJob[code] = fetch('ui-' + code + '.json').then(function (r) { if (!r.ok) throw new Error('ui-' + code + ' ' + r.status); return r.json(); })
+        .then(function (d) { OV[code] = d; }, function () { delete ovJob[code]; });
+    }
+    return ovJob[code];
+  }
+  /* The colon between a label and its value. The page was written with the full-width one of Japanese, in English too;
+   * Spanish and French get their own (French sets a space before it). */
+  function colon() { return state.lang === 'es' ? ': ' : state.lang === 'fr' ? ' : ' : '：'; }
+  /* The code the other site pages know this choice by (?lang=, ows-lang): "both" is a view of this page alone. */
+  function siteLang() { return state.lang === 'both' ? 'ja' : state.lang; }
   /* A list of grammar terms (English, from the data) in the language in view. */
   function gram(terms) {
     var en = terms.join(', '), ja = terms.map(function (x) { return GRAM[x] || x; }).join('・');
+    if (overlaid()) { var g = ovPart('grammar'); return terms.map(function (x) { return g[x] || x; }).join(state.lang === 'zh' ? '、' : ', '); }
     return state.lang === 'en' ? en : state.lang === 'ja' ? ja : ja + ' · ' + en;
   }
   function t(key) {
     var e = T[key];
     if (!e) return key;
-    if (state.lang === 'en') return e.en;
-    if (state.lang === 'ja') return e.ja;
-    return e.ja === e.en ? e.ja : e.ja + ' · ' + e.en;
+    return pair(e);
   }
 
+  /* The language the page opens in: ?lang=<code> wins, then the choice made on any site page (ows-lang, which the site's
+   * own early script also hands over as WS_LANG_FORCE), then this page's own choice, then Japanese. */
+  function startLang() {
+    var ok = ['ja', 'en', 'both'].concat(OVERLAY), m = /[?&]lang=([a-z]{2})\b/.exec(location.search), o = null;
+    try { o = localStorage.getItem('ows-lang'); } catch (e) { /* private window */ }
+    var own = store.get('ws.lang', null), want = [m && m[1], window.WS_LANG_FORCE, own === 'both' && o === 'ja' ? 'both' : null, o, own, window.WS_LANG, 'ja'];
+    for (var i = 0; i < want.length; i++) if (want[i] && ok.indexOf(want[i]) >= 0) return want[i];
+    return 'ja';
+  }
   /* ---------- shared state (link set A) ---------- */
-  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: window.WS_LANG_FORCE || store.get('ws.lang', window.WS_LANG || 'ja'), align: false };
+  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: startLang(), align: false };
   var subs = [];
   function on(fn) { subs.push(fn); return function () { subs.splice(subs.indexOf(fn), 1); }; }
   /* Link sets: a Bible text or the Greek panel can follow set B or C instead of A, so two passages stay open side by
@@ -230,8 +294,10 @@ window.WS = (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bookName(code, short) {
     var b = manifest.books[code || state.book];
-    if (short) return state.lang === 'en' ? b.en : b.short;
-    return state.lang === 'en' ? b.en : state.lang === 'ja' ? b.ja : b.ja + ' / ' + b.en;
+    var o = overlaid() && ovPart('books')[code || state.book];   /* [name, short name] in an overlay language */
+    if (o) return short ? o[1] || o[0] : o[0];
+    if (short) return enLike() ? b.en : b.short;
+    return enLike() ? b.en : state.lang === 'ja' ? b.ja : b.ja + ' / ' + b.en;
   }
   function say(msg) { $('status').textContent = msg || ''; }
   function fail(e) { say(t('loadFail') + ' ' + (e && e.message || e)); }
@@ -338,7 +404,7 @@ window.WS = (function () {
   }
   /* A verse the SBLGNT does not print is shown from TAGNT, marked, with the editions that carry it. */
   function notSbl(gv) {
-    return gv.src === 'tagnt' ? '<span class="ns" title="' + esc(gv.ed) + '">' + (state.lang === 'en' ? 'not in SBLGNT' : 'SBLGNTにない節') + ' · TAGNT</span> ' : '';
+    return gv.src === 'tagnt' ? '<span class="ns" title="' + esc(gv.ed) + '">' + esc(pick(T.notSbl)) + ' · TAGNT</span> ' : '';
   }
   function grHTML(gv) {
     return notSbl(gv) + gv.w.map(function (w) {
@@ -359,8 +425,11 @@ window.WS = (function () {
   function textInfo(id) { return manifest.texts[id]; }
   function textName(id) {
     var i = textInfo(id);
-    return state.lang === 'en' ? i.en : state.lang === 'ja' ? i.ja : (i.ja === i.en ? i.ja : i.ja + ' · ' + i.en);
+    return pair(i);
   }
+  /* The short name of a text (its tab in a list, the label of a column). The data's short names are Japanese; an
+   * overlay language has its own ("short" in its file), or the full name. */
+  function textShort(id) { var i = textInfo(id), o = overlaid() && ovPart('short')[id]; return o || i.short || pair(i); }
   function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : i.lang === 'ur' ? 't-ur' : 't-en'; }
 
   /* The BSB words that render the Greek word in view, from the Berean translation tables (the Word Study data).
@@ -557,7 +626,7 @@ window.WS = (function () {
     var d = ITEM[id];
     if (d.text) return textName(d.text);
     if (typeof d.title === 'string') return t(d.title);
-    return state.lang === 'en' ? d.title.en : state.lang === 'ja' ? d.title.ja : d.title.ja + ' · ' + d.title.en;
+    return state.lang === 'both' ? d.title.ja + ' · ' + d.title.en : pick(d.title);
   }
   function title(id) {
     var d = ITEM[id], one = narrow() && state.lang === 'both';  /* a phone tab has room for one language */
@@ -772,9 +841,9 @@ window.WS = (function () {
     var m = (manifest.sources || []).filter(function (x) { return x.id === src; })[0];
     if (!m || !m.license) return '';
     var en = m.license.split(/[:(;]|\. /)[0].trim();
-    if (state.lang !== 'ja') return en;
+    if (state.lang === 'en' || state.lang === 'both') return en;
     var d = en.match(/^Public domain since (\S+)$/);
-    return d ? d[1] + ' からパブリックドメイン' : en === 'Public domain in Japan' ? '日本ではパブリックドメイン' : en === 'Public domain' ? 'パブリックドメイン' : en;
+    return d ? pick(T.pdSince).replace('{d}', d[1]) : en === 'Public domain in Japan' ? pick(T.pdJp) : en === 'Public domain' ? pick(T.pd) : en;
   }
   function selBar() {
     var el = $('selbar');
@@ -791,9 +860,9 @@ window.WS = (function () {
       if (!all.length) return;
       var open = openTexts(l), cur = open[0] || '';
       var lic = cur ? shortLicence(manifest.texts[ITEM[cur].text].source) : '';
-      var extra = (lic ? ' <span class="sb-lic">' + esc(lic) + '</span>' : '') + (open.length > 1 ? ' <span class="sb-lic">' + esc(t('sel_also')) + ': ' + open.slice(1).map(itemName).map(esc).join(', ') + '</span>' : '');
+      var extra = (lic ? ' <span class="sb-lic">' + esc(lic) + '</span>' : '') + (open.length > 1 ? ' <span class="sb-lic">' + esc(t('sel_also')) + (overlaid() ? colon() : ': ') + open.slice(1).map(itemName).map(esc).join(', ') + '</span>' : '');
       parts.push(sel('sb-' + l, t('lang_' + l), [['', t('sel_none')]].concat(all.map(function (i) { return [i.id, itemName(i.id)]; })), cur, extra));
-      summary.push(cur ? manifest.texts[ITEM[cur].text].short : t('lang_' + l) + ' ' + t('sel_none'));
+      summary.push(cur ? textShort(ITEM[cur].text) : t('lang_' + l) + ' ' + t('sel_none'));
     });
     var ruby = !!rubyOn(), rm = !!store.get('ws.romaji', false);
     /* only some Japanese texts carry readings: with none of them open the two switches change nothing, so say which do */
@@ -801,7 +870,7 @@ window.WS = (function () {
     var withRead = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && hasRead(i.id); });
     parts.push(sel('sb-ruby', t('ruby'), onoff, ruby ? '1' : '0'));
     parts.push(sel('sb-romaji', t('romaji'), onoff, rm ? '1' : '0',
-      !read && withRead.length ? ' <span class="sb-lic">' + esc(t('sel_read') + (state.lang === 'ja' ? '：' : ': ') + withRead.map(function (i) { return itemName(i.id); }).join(state.lang === 'ja' ? '、' : ', ')) + '</span>' : ''));
+      !read && withRead.length ? ' <span class="sb-lic">' + esc(t('sel_read') + (state.lang === 'ja' || overlaid() ? colon() : ': ') + withRead.map(function (i) { return itemName(i.id); }).join(state.lang === 'ja' || state.lang === 'zh' ? '、' : ', ')) + '</span>' : ''));
     if (ruby && read) summary.push(t('ruby'));
     if (rm && read) summary.push(t('romaji'));
     if (manifest.alignment && manifest.alignment.present) { parts.push(sel('sb-align', t('sel_draft'), onoff, state.align ? '1' : '0')); if (state.align) summary.push(t('sel_draft')); }
@@ -829,11 +898,12 @@ window.WS = (function () {
   function rubyOn() { return !!store.get('ws.ruby', rubyDefault()); }
   function syncChrome() { return use(active, syncChromeIn); }
   function syncChromeIn() {
-    var bn = document.getElementById('brandName'); if (bn) bn.textContent = state.lang === 'en' ? 'Open Word' : 'みんなのみことば';
-    var bs = document.getElementById('brandSub'); if (bs) bs.textContent = state.lang === 'en' ? 'Study Workspace' : 'ワークスペース';
-    document.documentElement.lang = state.lang === 'en' ? 'en' : 'ja';
+    var bn = document.getElementById('brandName'); if (bn) bn.textContent = enLike() ? 'Open Word' : 'みんなのみことば';
+    var bs = document.getElementById('brandSub'); if (bs) bs.textContent = pick(T.brandSub);
+    document.documentElement.lang = siteLang();
+    syncLangMenu();
     $('cmdBox').placeholder = t('cmd');
-    [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['langSeg', 'a_lang'], ['layoutPick', 'layout'],
+    [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['layoutPick', 'layout'],
       ['notices', 'a_notices'], ['rail', 'a_nav']].forEach(function (x) { $(x[0]).setAttribute('aria-label', t(x[1])); });
     document.documentElement.classList.toggle('noruby', !rubyOn());
     document.documentElement.classList.toggle('romaji', !!store.get('ws.romaji', false));
@@ -844,10 +914,9 @@ window.WS = (function () {
     $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
     $('bigText').setAttribute('aria-pressed', String(big));   /* its name is its own text; the Aa glyph is hidden from screen readers */
     syncNotices();
-    document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
-    var pick = $('layoutPick');
-    pick.innerHTML = LAYOUTS.map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
-    pick.value = currentLayout;
+    var lay = $('layoutPick');   /* not "pick": that is the helper that chooses a string's language, used above */
+    lay.innerHTML = LAYOUTS.map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
+    lay.value = currentLayout;
     var b = manifest.books[state.book], chs = '';
     for (var c = 1; c <= b.chapters; c++) chs += '<option value="' + c + '"' + (c === state.ch ? ' selected' : '') + '>' + c + '</option>';
     /* A menu's toggle event can arrive after a redraw has already begun (it is queued), so the menus on screen are
@@ -871,10 +940,10 @@ window.WS = (function () {
         '<span class="ows-count">' + items.length + '</span></summary><div class="mbody">' + body + '</div></details>';
     }).join('');
     /* On the website the rail also lists the single tools, so the workspace and the tools share one navigation. */
-    var site = window.WS_SITE, q = state.lang === 'en' ? '?lang=en' : '?lang=ja';
+    var site = window.WS_SITE, q = '?lang=' + siteLang();
     var homeBtn = !site ? '' : '<a class="item homebtn" href="' + site.home + q + '">' + (site.house || '') + '<span>' + esc(t('siteHome')) + '</span></a>';
     var tools = !site ? '' : '<details class="ows-more last" data-menu="tools"' + (railOpen.tools ? ' open' : '') + '><summary>' + esc(t('siteTools')) + '<span class="ows-count">' + site.tools.length + '</span></summary><div class="mbody">' + site.tools.map(function (x) {
-        return '<a class="item" href="' + site.home + x[0] + '/' + q + '">' + esc(state.lang === 'en' ? x[1] : state.lang === 'ja' ? x[2] : x[2] + ' · ' + x[1]) + '</a>';
+        return '<a class="item" href="' + site.home + x[0] + '/' + q + '">' + esc(pair({ en: x[1], ja: x[2] })) + '</a>';
       }).join('') + '</div></details>';
     var rail = $('rail'), keep = rail.contains(document.activeElement) ? focusKey(document.activeElement) : '';
     rail.innerHTML = homeBtn + '<h2>' + esc(t('goTo')) + '</h2><div class="goto"><label><span>' + esc(t('book')) + '</span><select id="bookPick" class="ows-select">' + manifest.order.map(function (code) {
@@ -882,9 +951,9 @@ window.WS = (function () {
       }).join('') + '</select></label><label><span>' + esc(t('chapters')) + '</span><select id="chPick" class="ows-select">' + chs + '</select></label></div>' +
       '<h2>' + esc(t('openHead')) + '</h2>' + lib +
       '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!rubyOn() + '">' +
-        esc(t('ruby') + '：' + t(rubyOn() ? 'rubyOn' : 'rubyOff')) + '</button>' +
+        esc(t('ruby') + colon() + t(rubyOn() ? 'rubyOn' : 'rubyOff')) + '</button>' +
       '<button class="item" data-romaji="1" aria-pressed="' + !!store.get('ws.romaji', false) + '">' +
-        esc(t('romaji') + '：' + t(store.get('ws.romaji', false) ? 'rubyOn' : 'rubyOff')) + '</button>' +
+        esc(t('romaji') + colon() + t(store.get('ws.romaji', false) ? 'rubyOn' : 'rubyOff')) + '</button>' +
       (manifest.alignment.present ? '<label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"' + (state.align ? ' checked' : '') + '> <span id="flagLabel">' + esc(t('flag')) + '</span></label>' : '') +
       '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>' + (tools ? '<h2>' + esc(t('siteTools')) + '</h2>' + tools : '');
     var back = keep && rail.querySelector(keep);
@@ -913,6 +982,64 @@ window.WS = (function () {
     var next = box.nextElementSibling; box.remove();
     var f = next && next.querySelector('button'); if (f) f.focus();
   });
+  /* ---------- the language menu (the site's globe menu: design/components.md, "Header controls") ---------- */
+  function langMenu(open) {
+    var g = $('langBtn'), m = $('langMenu');
+    m.hidden = !open; g.setAttribute('aria-expanded', String(!!open));
+  }
+  function syncLangMenu() {
+    var g = $('langBtn'); if (!g) return;
+    g.querySelector('.owsglobe-cur').textContent = LANG_SHORT[state.lang] || state.lang;
+    /* its name starts with the letters it shows ("ES (Español), Idioma"), as the site's globe button does */
+    var shown = LANG_SHORT[state.lang] || state.lang, full = LANG_NAME[state.lang] || state.lang;
+    g.setAttribute('aria-label', (shown === full ? full : shown + ' (' + full + ')') + ', ' + t('a_lang'));
+    document.querySelectorAll('#langSeg [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
+    /* an overlay language is a draft until its speakers have reviewed it: the one label, and where to send a wrong line */
+    var row = $('uiDraft'); if (!row) return;
+    row.hidden = !overlaid();
+    if (!overlaid()) return;
+    $('uiDraftLabel').textContent = pick(T.uiDraft);
+    $('uiDraftText').textContent = pick(T.uiReportHint);
+    $('uiDataEn').textContent = pick(T.dataEn);
+    var b = $('uiReport'); b.textContent = pick(T.uiReport); b.title = pick(T.uiReportHint);
+    b.hidden = typeof window.owsFeedback !== 'function';
+  }
+  /* Choose the interface language: the overlay is fetched first, so the page is never drawn half in English. */
+  function setLang(code) {
+    if (!LANG_NAME[code]) return Promise.resolve();
+    return loadLang(code).then(function () {
+      state.lang = code; store.set('ws.lang', code);
+      // the other site pages read this key, so the language carries over between them and the workspace
+      try { localStorage.setItem('ows-lang', siteLang()); } catch (e) { /* private window */ }
+      syncChrome(); retitle(); redrawMax(); emit('lang');
+    });
+  }
+  function wireLangMenu() {
+    var box = $('langSeg'), g = $('langBtn'), m = $('langMenu');
+    var opts = function () { return [].slice.call(m.querySelectorAll('[data-lang]')); };
+    g.addEventListener('click', function () { langMenu(m.hidden); if (!m.hidden) (m.querySelector('[aria-pressed="true"]') || opts()[0]).focus(); });
+    m.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-lang]'); if (!b) return;
+      langMenu(false); g.focus(); setLang(b.dataset.lang);
+    });
+    box.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !m.hidden) { langMenu(false); g.focus(); return; }
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      ev.preventDefault();
+      if (m.hidden) langMenu(true);
+      var o = opts(), n = o.indexOf(document.activeElement);
+      o[(n + (ev.key === 'ArrowDown' ? 1 : o.length - 1) + (n < 0 && ev.key === 'ArrowUp' ? 1 : 0)) % o.length].focus();
+    });
+    document.addEventListener('click', function (ev) { if (!m.hidden && !box.contains(ev.target)) langMenu(false); });
+    box.addEventListener('focusout', function (ev) { if (!m.hidden && ev.relatedTarget && !box.contains(ev.relatedTarget)) langMenu(false); });
+    /* The reviewer's path: the site's own Feedback panel, opened with the language, the place and the panel written in. */
+    $('uiReport').addEventListener('click', function () {
+      if (typeof window.owsFeedback !== 'function') return;
+      var ap = dock && dock.activePanel;
+      window.owsFeedback('[workspace ui ' + state.lang + '] ' + pick(T.uiReportText).replace('{l}', LANG_NAME[state.lang] + ' (' + state.lang + ')')
+        .replace('{r}', bookName() + ' ' + state.ch + ':' + state.v).replace('{p}', ap && ITEM[ap.id] ? itemName(ap.id) : ''));
+    });
+  }
   function syncNotices() {
     /* No notice for the Japanese word links (Kentaro, 2026-12-10: no made-by-AI or not-checked labels in prominent places). */
     $('draftBanner').hidden = true; $('draftChip').hidden = true;
@@ -952,11 +1079,18 @@ window.WS = (function () {
   /* ---------- command box ---------- */
   function nameKey(s) { return s.normalize('NFKC').toLowerCase().replace(/[\s.。・の]/g, ''); }
   function bare(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ'); }
+  /* the book names of the overlay language in view, as a reader types them ("Juan 3:16", "约翰福音 3:16", "Jean 3:16") */
+  function ovAlias() {
+    var o = OV[state.lang];
+    if (!o || !o.books) return {};
+    if (!o.alias) { o.alias = {}; Object.keys(o.books).forEach(function (code) { o.books[code].forEach(function (n) { if (n) o.alias[nameKey(n)] = code; }); }); }
+    return o.alias;
+  }
   /* "John 3:16", "ヨハネ 3:16", "1コリント13章4節", "第一コリント 13:4", "3:16", "16" (a chapter), "Jude 5" (a verse) */
   function parseRef(q) {
-    var m = q.normalize('NFKC').match(/^(.*?)(\d+)(?:\s*[:.章,、]\s*(\d+))?\s*節?$/);
+    var m = q.normalize('NFKC').match(/^(.*?)(\d+)(?:\s*[:.章,、]\s*(\d+))?\s*[節节]?$/);
     if (!m) return null;
-    var name = nameKey(m[1]), book = name ? manifest.alias[name] : state.book;
+    var name = nameKey(m[1]), book = name ? ovAlias()[name] || manifest.alias[name] : state.book;
     if (!book) return name ? { unknown: m[1].trim() } : null;
     var b = manifest.books[book], ch = +m[2], v = +m[3] || 0;
     if (b.chapters === 1 && !m[3]) { v = ch; ch = 1; }
@@ -1070,13 +1204,7 @@ window.WS = (function () {
     $('cmd').addEventListener('submit', function (ev) { ev.preventDefault(); command($('cmdBox').value); });
     $('prevCh').addEventListener('click', function () { step(-1); });
     $('nextCh').addEventListener('click', function () { step(1); });
-    $('langSeg').addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-lang]'); if (!b) return;
-      state.lang = b.dataset.lang; store.set('ws.lang', state.lang);
-      // the other site pages read this key, so the language carries over between them and the workspace
-      try { if (state.lang !== 'both') localStorage.setItem('ows-lang', state.lang); } catch (e) {}
-      syncChrome(); retitle(); redrawMax(); emit('lang');
-    });
+    wireLangMenu();
     $('layoutPick').addEventListener('change', function (ev) { applyLayout(ev.target.value); });
     // the same key and class as the Larger text button on the other site pages, so the choice carries over
     $('bigText').addEventListener('click', function () {
@@ -1129,20 +1257,20 @@ window.WS = (function () {
     }, 200);
   }
   function start() {
-    Promise.all([getJSON('manifest.json'), getJSON('lex.json'), getJSON('morph.json')]).then(function (r) {
+    Promise.all([getJSON('manifest.json'), getJSON('lex.json'), getJSON('morph.json'), loadLang(state.lang)]).then(function (r) {
       manifest = r[0]; lex = r[1]; morph = r[2];
       api.manifest = manifest; api.lex = lex; api.morph = morph;
       begin();
     }).catch(function (e) {
-      say('Data not found. Run: python3 scripts/build_workspace.py (' + (e.message || e) + ')');
+      say(pick(T.noData) + ' (' + (e.message || e) + ')');
     });
   }
 
   var api = {
-    ja: J, state: state, store: store, T: T, t: t, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
+    ja: J, state: state, store: store, T: T, t: t, pick: pick, pair: pair, tr: tr, enLike: enLike, siteLang: siteLang, setLang: setLang, colon: colon, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
-    bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
+    bookName: bookName, textName: textName, textShort: textShort, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
     go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
     panel: panel, ensurePanel: ensurePanel, noteHTML: noteHTML, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
   };

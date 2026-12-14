@@ -19,7 +19,7 @@
   };
   var KIND = { '': { en: '', ja: '' }, adv: { en: 'adverbial', ja: '副詞的' }, o: { en: 'object', ja: '目的語' }, s: { en: 'subject', ja: '主語' },
     p: { en: 'predicate', ja: '補語' }, io: { en: 'ind. object', ja: '間接目的語' }, mod: { en: 'modifier', ja: '修飾' }, vc: { en: 'verb', ja: '動詞' }, aux: { en: 'aux', ja: '補助' } };
-  function L(o) { return state.lang === 'en' ? o.en : o.ja; }
+  function L(o) { return WS.pick(o); }
   function key() { return 'ws.struct.' + state.book + '.' + state.ch; }
   function panel(el) {
     el.classList.add('st');

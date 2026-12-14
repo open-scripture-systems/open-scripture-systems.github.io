@@ -14,7 +14,7 @@
     keep: { en: 'Keep this word', ja: 'この語に固定' }, follow: { en: 'Follow the mouse again', ja: '固定を解除' }
   };
   var PART = { s: { en: 'subject', ja: '主語' }, o: { en: 'object', ja: '目的語' }, io: { en: 'indirect object', ja: '間接目的語' }, p: { en: 'predicate', ja: '補語' }, v: { en: 'verb', ja: '動詞' } };
-  function L(o) { return state.lang === 'en' ? o.en : o.ja; }
+  function L(o) { return WS.pick(o); }
   function parse(code) {
     var f = (WS.morph || {})[code] || {};
     return WS.gram(['pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].map(function (k) { return f[k]; }).filter(Boolean));
