@@ -167,9 +167,10 @@
           state. Slow: a progress bar that grows. Nothing bounces. ---- */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
+  --motion-turn: 4s;  /* one turn of the ring mark (motion.css, "The ring turns"); under five seconds, so it needs no pause control */
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -577,11 +578,23 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 #lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
 .ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
 .ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+/* The ring turns (2026-12-14, the group's owner: "animate the Open Scripture Systems wheel, make it turn"). The ring mark
+   is a wheel of the word "word" in six scripts, so it may turn: on the home page it makes one slow turn when the page
+   opens and then rests; it turns once more while a pointer is on it or while it is pressed, and turns back after. The
+   small mark in the header turns the same way under a pointer. One turn takes --motion-turn (4 s, under the five seconds
+   after which WCAG 2.2.2 asks for a pause control), it never loops, and only transform moves, so nothing shifts. The
+   marks with a letter (mark-g, mark-o) do not turn: a letter would turn upside down. */
+.homelogo.ows-ring img, .osslogo img { transition: transform var(--motion-turn) ease-in-out; }
+.homelogo.ows-ring img { animation: ows-turn var(--motion-turn) ease-in-out 1; }
+.homelogo.ows-ring img:hover, .homelogo.ows-ring img:active, .a2bar .brandname:hover .osslogo img, .wsbrand:hover .osslogo img { transform: rotate(360deg); }
+@keyframes ows-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
 @keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word, .homelogo.ows-ring img { animation: none; }
+  .homelogo.ows-ring img, .osslogo img { transition: none; }
+  .homelogo.ows-ring img:hover, .homelogo.ows-ring img:active, .a2bar .brandname:hover .osslogo img, .wsbrand:hover .osslogo img { transform: none; }
   .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
   .owslang-btn:active, .owsbig-btn:active { transform: none; }
 }
@@ -840,6 +853,8 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2 id="motion">Motion</h2>
   <p>Press and hold a button or a choice: it gives a little. Below, a tile rises as it moves when you press it, and the bar grows. Further down any page, each section rises once as it comes into view. With less motion asked for in the device settings, none of this moves.</p>
+  <p class="homelogo ows-ring"><picture><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
+  <p>The ring mark makes one slow turn when a page opens, and turns once more under a pointer or a press.</p>
   <div class="ows-row"><button type="button" class="ows-btn" id="g-grow">Grow the bar</button></div>
   <div class="ows-progress" aria-hidden="true"><span id="g-bar" style="width: 20%"></span></div>
   <div class="ows-tiles ows-tiles-answer" id="g-ans" role="group" aria-label="Your answer"></div>

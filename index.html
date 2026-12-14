@@ -37,7 +37,7 @@
 <title>Open Scripture Systems | Opening up Scripture, for any language</title>
 <style>
 /* Layout: the group's front door, told with pictures and few words (2026-12-07). The ring and one line, the choice of two
-   paths (Glance below, Read on its own page), the two products as large marks you can press, a three-step picture of how
+   paths (Glance below, Read on its own page), the two products as large marks you can press, the tools as four chips and one button (the list is on tools/), a three-step picture of how
    they fit, three ways to help as chips, the groups we work beside, and where to find us as logo buttons. Detail sits
    behind "What is inside" and on read/. Parts come from design/. */
 * { box-sizing: border-box; }
@@ -160,9 +160,10 @@ a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset
           state. Slow: a progress bar that grows. Nothing bounces. ---- */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
+  --motion-turn: 4s;  /* one turn of the ring mark (motion.css, "The ring turns"); under five seconds, so it needs no pause control */
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
@@ -570,11 +571,23 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 #lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
 .ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
 .ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+/* The ring turns (2026-12-14, the group's owner: "animate the Open Scripture Systems wheel, make it turn"). The ring mark
+   is a wheel of the word "word" in six scripts, so it may turn: on the home page it makes one slow turn when the page
+   opens and then rests; it turns once more while a pointer is on it or while it is pressed, and turns back after. The
+   small mark in the header turns the same way under a pointer. One turn takes --motion-turn (4 s, under the five seconds
+   after which WCAG 2.2.2 asks for a pause control), it never loops, and only transform moves, so nothing shifts. The
+   marks with a letter (mark-g, mark-o) do not turn: a letter would turn upside down. */
+.homelogo.ows-ring img, .osslogo img { transition: transform var(--motion-turn) ease-in-out; }
+.homelogo.ows-ring img { animation: ows-turn var(--motion-turn) ease-in-out 1; }
+.homelogo.ows-ring img:hover, .homelogo.ows-ring img:active, .a2bar .brandname:hover .osslogo img, .wsbrand:hover .osslogo img { transform: rotate(360deg); }
+@keyframes ows-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
 @keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word, .homelogo.ows-ring img { animation: none; }
+  .homelogo.ows-ring img, .osslogo img { transition: none; }
+  .homelogo.ows-ring img:hover, .homelogo.ows-ring img:active, .a2bar .brandname:hover .osslogo img, .wsbrand:hover .osslogo img { transform: none; }
   .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
   .owslang-btn:active, .owsbig-btn:active { transform: none; }
 }
@@ -633,12 +646,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </style>
 <div class="a2bar a2bar-home"><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></div>
 <div class="wrap" role="main">
-  <p class="homelogo"><picture><source srcset="./brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark-sm.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
+  <p class="homelogo ows-ring"><picture><source srcset="./brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark-sm.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <h1>Open Scripture Systems</h1>
   <p class="ows-lede">Opening up Scripture, for any language.</p>
   <p class="ows-row"><a class="ows-btn ows-btn-main" href="#glance">Glance: one minute</a><a class="ows-btn" href="./read/">Read: the whole story</a></p>
 
-  <h2 id="glance">Two projects</h2>
+  <h2 id="glance">Products</h2>
   <ul class="ows-duo" id="projects">
     <li class="ows-card"><a class="plogo" href="./learn/" tabindex="-1" aria-hidden="true"><picture><source srcset="./brand/mark-g-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/mark-g.svg" width="128" height="128" alt="" loading="lazy"></picture></a><h3><a href="./learn/">Gospelingo</a></h3>
       <p class="ows-tag">Learn a language with the Gospel.</p>
@@ -649,6 +662,15 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <details class="ows-more"><summary>What is inside</summary>
         <p>For seminaries among unreached people groups whose language has no scholarly study tools yet: seminary-level tools like Logos Bible Software, built on open scholarly resources, and free. It starts with Japan; Urdu or any other language could be next. Today: the Japanese text beside the Greek and Hebrew, word studies, and a guided study of a passage in ten steps. In Japanese it is みんなのみことば.</p></details></li>
   </ul>
+
+  <h2 id="tools">Tools</h2>
+  <ul class="ows-chips">
+    <li><a class="ows-chip" href="./tools/#read">Read and compare</a></li>
+    <li><a class="ows-chip" href="./tools/#word">Study a word</a></li>
+    <li><a class="ows-chip" href="./tools/#share">Share the Gospel</a></li>
+    <li><a class="ows-chip" href="./tools/#check">Check a translation</a></li>
+  </ul>
+  <p class="ows-row"><a class="ows-btn" href="./tools/">All tools</a></p>
 
   <h2 id="path">How they fit</h2>
   <ol class="ows-path">

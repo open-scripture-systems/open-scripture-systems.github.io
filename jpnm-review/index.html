@@ -111,9 +111,10 @@
           state. Slow: a progress bar that grows. Nothing bounces. ---- */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
+  --motion-turn: 4s;  /* one turn of the ring mark (motion.css, "The ring turns"); under five seconds, so it needs no pause control */
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
