@@ -676,6 +676,51 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/projects/"/>
   </url>
   <url>
+    <loc>https://open-scripture-systems.github.io/screen-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/screen-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/screen-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/screen-guide/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/screen-guide/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/screen-guide/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/screen-guide/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/screen-guide/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/screen-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/screen-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/screen-guide/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/screen-guide/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/screen-guide/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/screen-guide/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/screen-guide/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/screen-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/screen-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/screen-guide/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/screen-guide/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/screen-guide/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/screen-guide/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/screen-guide/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/screen-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/screen-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/screen-guide/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/screen-guide/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/screen-guide/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/screen-guide/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/screen-guide/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/screen-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/screen-guide/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/screen-guide/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/screen-guide/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/screen-guide/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/screen-guide/"/>
+  </url>
+  <url>
     <loc>https://open-scripture-systems.github.io/lab/translation-benchmark/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/lab/translation-benchmark/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/lab/translation-benchmark/?lang=ja"/>

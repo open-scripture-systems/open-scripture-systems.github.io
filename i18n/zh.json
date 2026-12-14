@@ -130,7 +130,9 @@
   "2026-12-10 In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.": "<1>2026-12-10</1> 在字词研究和希伯来文字词研究中，“义项”框里的每个义项现在都可以展开经节列表，列出这个词带有该词义的经节，取自 UBS 词典。",
   "2026-12-09 Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0).": "<1>2026-12-09</1> 字词研究和希伯来文字词研究现在有了“义项”框：这个词的每个词义，附语义域、定义、释义和出现次数，取自联合圣经公会的开放词典（CC BY-SA 4.0）。",
   "The type chart comes from the open PokeAPI type table (BSD 3-Clause licence). The multipliers (1.6, 0.625 and 0.39) are the ones the mobile game uses; they are facts about the game, written into our code.": "属性表来自开放的 <1>PokeAPI</1> 属性表（BSD 3-Clause 许可）。倍率（1.6、0.625 和 0.39）是这款手机游戏所用的数值；它们是关于游戏的事实，写在我们的代码里。",
-  "The Bible verses on the card are quoted unaltered: the 口語訳 (Kougo-yaku, 1954/1955) in Japanese and the Berean Standard Bible in English. See sources.": "卡片上的圣经经文都是原样引用，未作改动：日语用口語訳（口语译本，1954/1955），英语用 Berean Standard Bible。见<1>来源</1>。"
+  "The Bible verses on the card are quoted unaltered: the 口語訳 (Kougo-yaku, 1954/1955) in Japanese and the Berean Standard Bible in English. See sources.": "卡片上的圣经经文都是原样引用，未作改动：日语用口語訳（口语译本，1954/1955），英语用 Berean Standard Bible。见<1>来源</1>。",
+  "The code is open source, and every text and data set is listed with its licence on the sources page. Nothing is called checked until a person has checked it.": "代码是开源的，每份文本和数据集都连同许可列在<1>来源页面</1>上。没有人核对过的内容，不会称为已核对。",
+  "Greek and English: the Berean interlinear tables and the Berean Standard Bible, public domain. Read the whole chapter this way.": "希腊文和英文：Berean 逐词对照表和 Berean Standard Bible，属于公有领域。<1>用这种方式阅读整章</1>。"
  },
  "text": {
   "The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).": "首页现在多展示、少说话：两个项目以可以点按的大标志呈现，三个步骤画成一幅图，LinkedIn 和 GitHub 做成带各自标志的按钮，在这里和每一页的页脚都有。没有删去任何内容：细节放在“里面有什么”后面和“细读”页上。Open Logos 的标志现在是里面有一个 O 的圆环（有几个小时曾经是 W）。",
@@ -1147,7 +1149,114 @@
   "Free to print and give away. Please do not sell it.": "可以免费打印和赠送。请不要出售。",
   "Where the facts come from": "这些事实的来源",
   "The card uses no game name, logo, character, official icon or official colors. It is not affiliated with any game company.": "卡片没有使用任何游戏名称、标志、角色、官方图标或官方配色。它与任何游戏公司都没有隶属关系。",
-  "Font: BIZ UDPGothic (SIL Open Font License). Japanese line breaks: BudouX (Google, Apache 2.0).": "字体：BIZ UDPGothic（SIL Open Font License）。日语换行：BudouX（Google，Apache 2.0）。"
+  "Font: BIZ UDPGothic (SIL Open Font License). Japanese line breaks: BudouX (Google, Apache 2.0).": "字体：BIZ UDPGothic（SIL Open Font License）。日语换行：BudouX（Google，Apache 2.0）。",
+  "A digital software and language ministry group, building open source tools to equip the body of Christ to connect across language barriers.": "一个数字化的软件与语言事工团体，开发开源工具，装备基督的身体跨越语言障碍彼此连结。",
+  "We are volunteers who work together online. Everything we make is free and open. We began with Japanese.": "我们是在线上一起同工的志愿者。我们做的一切都免费、开放。我们从日语开始。",
+  "See what we are building": "看看我们在做什么",
+  "Break down the Jericho walls.": "推倒耶利哥的城墙。",
+  "Break down the language barriers.": "推倒语言的隔墙。",
+  "Connect the body of Christ.": "连结基督的身体。",
+  "One verse, word by word": "一节经文，逐词细读",
+  "This is what the tools do. John 1:1 in Greek, with its English under each word. Press a word.": "这些工具做的就是这件事。希腊文的约翰福音 1:1，每个词下面是对应的英文。请按其中一个词。",
+  "Open Gospelingo": "打开 Gospelingo",
+  "Open the study space": "打开研经工作区",
+  "Interlinear Reader, Compare Translations, Passage Companion": "逐词对照阅读器、译本比较、经文伴读",
+  "Word Study, Hebrew Word Study, Word Wheel": "字词研究、希伯来文字词研究、字词轮",
+  "Passage Workbench, Grammar Lens, Verse Finder, People and Places": "经文工作台、语法透镜、经节查找、人物与地点",
+  "Gospel Japanese, a card for a new friend, lessons in your language": "福音日语、送给新朋友的卡片、用你的语言写的课程",
+  "Translation System, Translation Benchmark, Freedom Bible Review": "翻译系统、翻译评测基准、Freedom Bible 校阅",
+  "Local languages and dialects, Japanese Strong's concordance": "本地语言和方言、日语斯特朗经文汇编",
+  "How we work": "我们怎样同工",
+  "Together, online": "一起，在线上",
+  "This is volunteer work, done from home, when you have time. There is no minimum, and you can stop whenever you need to.": "这是志愿服事，在家里、有空的时候做。没有最低要求，需要的时候随时可以停下。",
+  "Volunteers suggest, editors decide": "志愿者提出建议，编辑作决定",
+  "Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation.": "志愿者核对并提出建议，不改动任何译本。最后的决定权在各译本的编辑手中。",
+  "In the open": "公开透明",
+  "Help open up Scripture for a language.": "帮助一种语言的人打开圣经。",
+  "Christians from any denomination who agree with our short statement of faith are welcome.": "欢迎任何宗派中认同我们简短信仰告白的基督徒。",
+  "Check the links from Japanese words to the Greek, one verse at a time.": "核对日语词与希腊文的对应，一次一节。",
+  "Read a draft translation beside the Greek New Testament.": "对照希腊文新约，阅读一份译文草稿。",
+  "Make the tools and these pages easier to read and use.": "让这些工具和网页更容易阅读和使用。",
+  "I write software": "我会写软件",
+  "Own a project and carry it week to week.": "负责一个项目，一周一周地推进。",
+  "I have a project to propose": "我想提议一个项目",
+  "A language, a study tool, lessons, art, a website.": "一种语言、一个研经工具、课程、美术、一个网站。",
+  "A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.": "志愿者团体，不是公司。与任何圣经出版机构或圣经软件公司都没有隶属关系。",
+  "What we make": "我们做的东西",
+  "The group": "这个团体",
+  "Open Scripture Systems on LinkedIn": "Open Scripture Systems 的 LinkedIn 页面",
+  "Open Scripture Systems on GitHub": "Open Scripture Systems 的 GitHub 页面",
+  "More of the site": "网站的更多页面",
+  "Press a Greek word to see what it is and where else it stands in this verse.": "按一个希腊文词，看看它是什么词，以及它在这节经文里还出现在哪里。",
+  "Pause the ring": "暂停圆环",
+  "Turn the ring": "转动圆环",
+  "This word stands once in this verse.": "这个词在这节经文里出现一次。",
+  "Screen Guide": "荧屏指南",
+  "The Chosen and Testament scene by scene: what comes from the Bible, what history supports and what was invented. Not affiliated with the makers of either series.": "逐个场景看 The Chosen 和 Testament：哪些出自圣经，哪些有历史依据，哪些是创作。与两部剧集的制作方均无关联。",
+  "Series about Jesus and the apostles mix what the Bible says with what the makers imagined. This guide goes through The Chosen and Testament scene by scene and says which is which, with the Bible passage for each scene.": "讲述耶稣和使徒的剧集，把圣经所记的内容和制作者的想象混在一起。本指南逐个场景地看 The Chosen 和 Testament，说明各属于哪一类，并列出每个场景对应的经文。",
+  "Use it on your phone while you watch. It is built from published reviews, plot summaries and scripture indexes, not from the episodes themselves, so if the screen differs from this guide, the screen is right.": "观看时可以在手机上对照使用。本指南依据公开发表的评论、剧情摘要和经文索引编写，而不是依据剧集本身，所以如果画面与本指南不同，请以画面为准。",
+  "This guide is not affiliated with, endorsed by or sponsored by The Chosen, 5&2 Studios, the Come and See Foundation, Angel Studios, Roarlight, or anyone else who makes or distributes the series named here. The series names are used only to say which series a scene belongs to.": "本指南与 The Chosen、5&2 Studios、Come and See Foundation、Angel Studios、Roarlight 以及制作或发行本页所列剧集的任何其他机构或个人均无关联，也没有得到它们的认可或赞助。剧集名称仅用于说明某个场景属于哪一部剧集。",
+  "Series": "剧集",
+  "Season": "季",
+  "Episode": "集",
+  "The Chosen": "The Chosen",
+  "Testament": "Testament",
+  "The whole season": "整季",
+  "Made by:": "制作方：",
+  "5&2 Studios (Dallas Jenkins); earlier seasons with VidAngel and Angel Studios": "5&2 Studios（Dallas Jenkins）；早期几季与 VidAngel 和 Angel Studios 合作",
+  "Roarlight (Paul Syrstad, creator and director); distributed by Angel Studios": "Roarlight（Paul Syrstad，主创兼导演）；由 Angel Studios 发行",
+  "What the labels mean": "各标签的含义",
+  "From the Bible": "出自圣经",
+  "From the Bible, new setting": "出自圣经，换了背景",
+  "Supported by history": "有历史依据",
+  "Invented, fits the time": "创作，符合时代",
+  "Invented": "创作",
+  "Differs from the Bible or history": "与圣经或历史不符",
+  "Shows a Bible passage.": "呈现圣经中的一段经文。",
+  "A Bible event moved to another time, language or place.": "把圣经中的事件搬到另一个时代、语言或地点。",
+  "Not in the Bible, but supported by sources of the time or by research.": "圣经中没有，但有当时的文献或研究作依据。",
+  "Invented, but fits the period and the way the Bible tells it.": "属于创作，但符合那个时代，也符合圣经的叙述方式。",
+  "Added by the makers; not in the Bible or in sources of the time.": "制作者添加的内容；圣经和当时的文献中都没有。",
+  "Goes against what the Bible says or what historians hold.": "与圣经的记载或历史学者的共识相左。",
+  "An invented scene is not a mistake. It is where the makers imagined what the Bible does not say.": "创作的场景并不是错误，而是制作者对圣经没有记载之处所作的想象。",
+  "Loading the scenes.": "正在加载场景。",
+  "What to look for while you watch": "观看时可以留意的地方",
+  "How Jesus's words are spoken here:": "这里耶稣的话是怎样说的：",
+  "Close to the text": "贴近经文",
+  "A paraphrase of the text": "对经文的意译",
+  "Loosely told": "大致讲述",
+  "Order or place changed": "顺序或地点有改动",
+  "Confidence: high": "把握程度：高",
+  "Confidence: medium": "把握程度：中",
+  "Confidence: low": "把握程度：低",
+  "Confirmed by a review": "有评论印证",
+  "Told as a flashback": "以回忆的方式讲述",
+  "The series tells it in a different order.": "剧集讲述的顺序有所不同。",
+  "Jesus's words (Gospel text: Berean Standard Bible)": "耶稣的话（福音书经文为英文：Berean Standard Bible）",
+  "As written": "照经文原样",
+  "Paraphrased": "意译",
+  "Combined": "合并而成",
+  "Added line": "添加的台词",
+  "Sources": "来源",
+  "This episode is not ready yet.": "这一集尚未准备好。",
+  "Not one episode: what is true across the season.": "不是某一集，而是贯穿整季的特点。",
+  "Scenes by label": "各标签的场景数",
+  "Scenes": "场景",
+  "The scenes could not be loaded.": "无法加载场景。",
+  "Reload the page": "重新加载页面",
+  "The guide could not be loaded. Reload the page, or try a newer browser.": "无法加载指南。请重新加载页面，或换用较新的浏览器。",
+  "Jesus in this season: how close to the Gospels": "这一季中的耶稣：与福音书有多接近",
+  "Where it follows the Gospels": "与福音书相符之处",
+  "What it adds": "添加的内容",
+  "How this guide was made": "本指南是怎样编写的",
+  "Scenes follow the plot summaries on English Wikipedia, compared with the episode reviews of film critic Peter T. Chattaway, who watched each episode. A scene his review confirms is marked \"Confirmed by a review\".": "场景依据英文维基百科的剧情摘要，并与影评人 Peter T. Chattaway 逐集撰写的评论对照；他看过每一集。他的评论能印证的场景，标为“有评论印证”。",
+  "Which Bible passage a scene shows comes first from Chattaway's scripture index, compared with the text. The order of events is compared with A. T. Robertson's harmony of the Gospels (1922). \"Jesus's words\" lists the Gospel sayings for the scene.": "每个场景呈现哪一段经文，首先依据 Chattaway 的经文索引，并与经文对照。事件的先后顺序与 A. T. Robertson 的《福音书合参》（1922年）作了比较。“耶稣的话”列出该场景对应的福音书中的话。",
+  "Testament (made by Roarlight, distributed by Angel Studios, 2025, Season 1, eight episodes) sets the Book of Acts in Salem, an invented city that looks like modern Britain. The modern clothes and streets are the makers' deliberate choice. Here \"faithful\" means faithful to the events and teaching that Acts records. Scene order and Bible passages come from published reviews (Bible Films Blog by Matt Page, The Bible Artist by Kevin Keating), the Christianity Today review and the distributor's own episode summaries. The labels and the points to look for were added by this guide.": "Testament（由 Roarlight 制作，Angel Studios 发行，2025年，第一季，共八集）把《使徒行传》的故事搬到了 Salem，一座貌似现代英国的虚构城市。现代的服装和街景是制作者有意的选择。这里所说的“忠实”，是指忠实于《使徒行传》所记载的事件和教导。场景顺序和对应经文来自公开发表的评论（Matt Page 的 Bible Films Blog、Kevin Keating 的 The Bible Artist）、Christianity Today 的评论以及发行方自己的分集简介。标签和可以留意的地方由本指南添加。",
+  "\"Confidence\" is how sure the label is. Bible references open this site's Reader (Berean Standard Bible, public domain).": "“把握程度”表示该标签有多确定。经文出处会打开本站的阅读器（Berean Standard Bible，英文，公有领域）。",
+  "The scene descriptions are written in our own words. This page has no dialogue transcripts, images or video from the series. Jesus's words from the Gospels are given in the Berean Standard Bible (public domain), not in the words the series uses. A line Jesus says that the Gospels do not have is summarized in a few words, with the review that reports it in its sources.": "场景描述都是我们用自己的话写的。本页没有剧集的台词抄录、图片或视频。福音书中耶稣的话引自 Berean Standard Bible（英文，公有领域），而不是剧集所用的措辞。福音书中没有而剧中耶稣说的话，只用几个字概括，并在来源中列出记述它的评论。",
+  "If what you see on screen differs from this guide, please tell us with the Feedback button.": "如果你在画面上看到的与本指南不同，请用“反馈”按钮告诉我们。",
+  "Sources and thanks": "来源与致谢",
+  "Each scene's own historical sources (Josephus, the Mishnah, excavation reports and others) are listed under \"Sources\" on the scene.": "每个场景各自的历史资料（约瑟夫、《密西拿》、考古发掘报告等）列在该场景的“来源”之下。"
  },
  "patterns": [
   [
@@ -1341,6 +1450,34 @@
   [
    "^Rings, outside to inside: (.+)\\.$",
    "圆环由外到内：{l:$1}。"
+  ],
+  [
+   "^Strong's (G\\d+)\\.$",
+   "斯特朗编号 $1。"
+  ],
+  [
+   "^This word stands (\\d+) times in this verse\\.$",
+   "这个词在这节经文里出现 $1 次。"
+  ],
+  [
+   "^Scene (\\d+)$",
+   "场景 $1"
+  ],
+  [
+   "^about (\\d+:\\d+)$",
+   "约 $1"
+  ],
+  [
+   "^Season (\\d+), episode (\\d+)$",
+   "第 $1 季，第 $2 集"
+  ],
+  [
+   "^Section (\\d+) of Robertson's harmony of the Gospels$",
+   "Robertson《福音书合参》第 $1 节"
+  ],
+  [
+   "^(\\d+) of (\\d+) scenes of this season match a review by a critic who watched the episode\\.$",
+   "本季 $2 个场景中，有 $1 个与看过该集的影评人的评论相符。"
   ]
  ],
  "books": {
@@ -1673,7 +1810,8 @@
    "word-study": "字词研究",
    "workbench": "经文工作台",
    "workshop": "Open Word",
-   "workspace": "研经工作区"
+   "workspace": "研经工作区",
+   "screen-guide": "荧屏指南"
   },
   "titles": {
    "": "Open Scripture Systems | 为每一种语言打开圣经",
@@ -1697,7 +1835,8 @@
    "tract": "送给新朋友的卡片 | Open Scripture Systems",
    "why": "我们为什么做每个项目 | Open Scripture Systems",
    "workshop": "Open Word | 对照希腊文和希伯来文的免费研经空间",
-   "workspace": "研经工作区 | Open Word"
+   "workspace": "研经工作区 | Open Word",
+   "screen-guide": "荧屏指南：逐个场景看 The Chosen 和 Testament | Open Scripture Systems"
   },
   "descriptions": {
    "": "为每一种语言打开圣经。Open Scripture Systems 是一个数字软件语言事工团体，开发开源工具，装备基督的身体跨越语言的障碍彼此连结。免费、开放。我们从日语开始。",
@@ -1733,7 +1872,8 @@
    "word-study": "希腊文新约的任何一个词：出现在哪里、有哪些词形，以及开放的英文译本怎样翻译。",
    "workbench": "逐词查看新约任何一章：罕见词、重复出现的词，以及希腊文各版本的差异之处。",
    "workshop": "Open Word 是一个免费的研经空间，可以对照希腊文和希伯来文阅读圣经。不需要账号，也不收费。每个来源及其许可都列在来源页面上。",
-   "workspace": "一个免费的新约研经工作区：日语（口语译本、文语译本、现代日语的电网圣经草稿、Freedom Bible 草稿）、带语法的希腊文、英文、词典和字词研究，并排放在可以拖动的面板里。"
+   "workspace": "一个免费的新约研经工作区：日语（口语译本、文语译本、现代日语的电网圣经草稿、Freedom Bible 草稿）、带语法的希腊文、英文、词典和字词研究，并排放在可以拖动的面板里。",
+   "screen-guide": "为观众编写的 The Chosen 和 Testament 逐场景指南：哪些出自圣经，哪些有历史依据，哪些是创作，并附每个场景的经文和来源。与两部剧集的制作方均无关联。"
   },
   "ogAlt": {
    "gospelingo": "Gospelingo：用任何语言做天国的工作",

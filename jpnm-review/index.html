@@ -28,6 +28,12 @@
   --bar: #0069a8;            /* charts: the one-series bar */
   --brand: #1f3a5f;          /* the group's navy: main call-to-action buttons, theme-color */
   --on-brand: #ffffff;
+  /* ---- Bands (2026-12-14 redesign): a page is a stack of full-width bands. Paper and sheet are the two light ones;
+         the deep band and the signal band keep their colors in both themes, like the feature panel. The signal color
+         (amber) is the one accent of the site: one band a page at most (the way in to join), and the mark under a link
+         or a word in view on the deep band. It is never text on paper. ---- */
+  --deep: #13263d; --on-deep: #eef4fb; --deep-muted: #d6e2ef; --deep-rule: #5f88b3;
+  --signal: #ffb800; --on-signal: #1c1917;
 
   /* ---- Meaning: labels on scripture, added words, conflicts, drafts ---- */
   --scripture: #047857;      /* text of the Bible itself */
@@ -91,31 +97,49 @@
   --fs-md: 18px;             /* lede paragraphs */
   --fs-lg: 22px;             /* h2 */
   --fs-xl: 28px;
-  --fs-display: clamp(30px, 5vw, 46px); /* h1 */
-  --lh-body: 1.6; --lh-tight: 1.1;
+  --fs-display: clamp(30px, 5vw, 46px); /* h1 of a tool page */
+  /* Reading and group pages (2026-12-14 redesign): size carries the hierarchy, so the steps are large. Body 18, lede
+     up to 24, section headings up to 44, a page title up to 60, and the one statement on the home page up to 76. */
+  --fs-body: 18px;
+  --fs-lede: clamp(20px, 1.9vw, 24px);
+  --fs-h3: clamp(20px, 1.8vw, 24px);
+  --fs-h2: clamp(28px, 3.6vw, 44px);
+  --fs-h1: clamp(36px, 5vw, 60px);
+  --fs-statement: clamp(32px, 5.4vw, 76px);
+  --lh-body: 1.6; --lh-tight: 1.1; --lh-display: 1.04;
+  --track-display: -0.025em; /* large Archivo is set a little tight */
   --measure: 62ch;           /* longest comfortable line */
 
   /* ---- Space, size, shape ---- */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 56px;
   --page-max: 1180px;        /* tool pages */
-  --col-max: 760px;          /* reading pages: group home, Join us, Lab, sources, updates */
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --grid-max: 1200px;        /* the site grid: header, bands, footer and every group page line up on it */
+  --col-max: 760px;          /* a column of running text inside the grid */
+  --gutter: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px));
+  --band: clamp(56px, 9vw, 128px);   /* space above and below the content of a band */
+  --sp-9: 80px; --sp-10: 120px;
   --tap: 44px;               /* smallest touch target */
   --ctl: 44px;               /* the drawn height of a button in a bar; its touch area is never under --tap (.ows-hit) */
   --ctl-pad: 14px;           /* side padding inside a button */
   --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  /* Shape (2026-12-14 redesign): corners are nearly square. --r-ctl is every button, field, label and menu; --r-md a
+     picture or a panel; --r-round only what is a circle (a step mark, a progress bar). The older names stay so the
+     tools and the Study Workspace follow without edits: --r-pill is no longer a pill. */
+  --r-ctl: 4px; --r-round: 999px;
+  --r-sm: 3px; --r-md: 6px; --r-lg: 6px; --r-xl: 8px; --r-pill: var(--r-ctl);
   --focus-width: 3px; --focus-offset: 2px;
 
   /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
           state. Slow: a progress bar that grows. Nothing bounces. ---- */
   --motion-fast: 150ms;
   --motion-slow: 300ms;
+  --motion-reveal: 500ms; /* a large part of a band arriving as it comes into view */
+  --motion-orbit: 240s;   /* one turn of the horizon ring on the home page; it has a pause button (motion.css) */
   --motion-turn: 4s;  /* one turn of the ring mark (motion.css, "The ring turns"); under five seconds, so it needs no pause control */
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; }
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; --motion-reveal: 0ms; --motion-orbit: 0ms; }
 }
 
 /* Chinese (the site's language script sets the class; a page that sets lang="zh" itself gets the same): the Latin faces
@@ -293,59 +317,51 @@ textarea.jp{font-size:1rem}
 </style>
 
 <style>
-/* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
-.a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-.a2bar-home { grid-template-columns: minmax(0, 1fr); }
+/* Header controls: the language menu and larger text, one row, top right of the site header (design/chrome.css lays
+   the header out). Rectangles with a thin border; the pressed one is filled with ink. */
 .owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
 .owslang { position: relative; }
 /* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
-.owsglobe, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+.owsglobe, .owsbig-btn { font: 600 15px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--field-line); position: relative;
   min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0;
-  border-radius: var(--r-pill); }
+  border-radius: var(--r-ctl); }
 .owsglobe::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .owsglobe-ic { display: block; flex: none; }
-.owsglobe[aria-expanded="true"] { background: var(--ink); color: var(--sheet); }
-/* the language menu: a list of the languages, each in its own language, under the globe; the current one filled with ink */
+.owsglobe[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+/* the language menu: a list of the languages, each in its own language, under the globe; the current one checked */
 .owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 11em;
-  background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 0 6px 20px var(--ows-shadow); }
+  background: var(--sheet); border: 1px solid var(--ink); border-radius: var(--r-ctl); box-shadow: 0 6px 20px var(--ows-shadow); }
 .owslang-menu[hidden] { display: none; }
 .owslang-menu:not([hidden]) { animation: ows-rise var(--motion-fast) ease both; }
 .owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
-  font: 600 15px/1.2 var(--font-ui); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
+  font: 600 15px/1.2 var(--body); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
 .owslang-btn[lang="ja"] { font-family: var(--ja-sans); }
 .owslang-btn[lang="zh"] { font-family: var(--zh-sans); }
 .owslang-btn[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; padding-left: var(--sp-3); }
 @media (prefers-reduced-motion: reduce) { .owslang-menu:not([hidden]) { animation: none; } }
-.owsbig-btn { border-radius: var(--r-pill); }
-.owslang-btn:hover, .owsglobe:hover, .owsbig-btn:hover { background: var(--paper); }
+.owslang-btn:hover, .owsglobe:hover, .owsbig-btn:hover { background: var(--accent-soft); }
 .owsglobe[aria-expanded="true"]:hover { background: var(--ink); }
 .owslang-btn[aria-pressed="true"] { background: var(--paper); }
-.owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 .owslang-btn:focus-visible, .owsglobe:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
 .a2bar .owsctl span { color: inherit; }
 .owsbig-glyph { font-weight: 700; }
 .owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
 .owsbig-btn[aria-pressed="false"] .owsbig-glyph::after { content: "+"; margin-left: 2px; }
-@media (max-width: 599px) {
+@media (max-width: 1023px) {
   .owsbig-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
-  html.owsbig .owsctl { grid-column: 1; }
 }
-@media (max-width: 479px) { .a2bar { grid-template-columns: minmax(0, 1fr); } .owsctl { grid-column: 1; } }
-.a2links { grid-row: 1; }
-@media (max-width: 479px) { .a2links { grid-row: 2; } }
-@media (max-width: 599px) { html.owsbig .a2links { grid-row: 2; } }
 </style>
 <!-- ows-langdraft: design/components.css -->
 <style>
-.ows-label { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px 10px; border-radius: var(--r-pill); border: 1.5px solid currentColor;
-  font: 650 var(--fs-sm)/1.5 var(--font-ui); background: var(--sheet); vertical-align: middle; }
+.ows-label { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 1px 8px; border-radius: var(--r-sm); border: 1px solid currentColor;
+  font: 600 var(--fs-sm)/1.5 var(--body); background: transparent; vertical-align: middle; }
 .ows-label-draft { color: var(--draft-ink); background: var(--draft-bg); border-color: var(--draft-line); }
 /* ---- Draft line of a language (2026-12-14) ---- */
 /* One line under the header of every page read in a language whose speakers have not yet reviewed the site's text
    (site_parts.DRAFT_LANGS): the Draft label, one sentence, and a link that opens the Feedback panel so a reader can
    report a line. The language script adds it; its words are in that language's strings file (ui.draft). */
-.ows-langdraft { box-sizing: border-box; max-width: var(--page-max); margin: var(--sp-2) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter);
+.ows-langdraft { box-sizing: border-box; max-width: var(--bar-max, var(--grid-max)); margin: var(--sp-2) auto 0; padding: 0 var(--bar-gutter, var(--gutter-r)) 0 var(--bar-gutter, var(--gutter));
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font: var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-2); }
 .ows-langdraft .ows-label { flex: none; }
 .ows-langdraft-report { position: relative; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
@@ -355,7 +371,6 @@ textarea.jp{font-size:1rem}
 /* ---- end of the draft line of a language ---- */
 </style>
 <style>
-.a2bar-home { justify-content: flex-end; }
 html.owsbig body { zoom: 1.25; }
 html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
 html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
@@ -393,7 +408,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname">Open Word</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:var(--r-ctl);font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname">Open Word</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <main class="wrap">
   <header class="lede">
     <h1>Freedom Bible review: Mark 1</h1>

@@ -130,7 +130,9 @@
   "2026-12-10 In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.": "<1>2026-12-10</1> Dans l'Étude de mots et l'Étude de mots hébreux, chaque sens de l'encadré Sens ouvre maintenant la liste des versets où le mot porte ce sens, d'après les dictionnaires UBS.",
   "2026-12-09 Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0).": "<1>2026-12-09</1> L'Étude de mots et l'Étude de mots hébreux ont maintenant un encadré Sens : chaque sens du mot avec son domaine, une définition, des gloses et son nombre d'occurrences, d'après les dictionnaires ouverts de l'Alliance biblique universelle (UBS, CC BY-SA 4.0).",
   "The type chart comes from the open PokeAPI type table (BSD 3-Clause licence). The multipliers (1.6, 0.625 and 0.39) are the ones the mobile game uses; they are facts about the game, written into our code.": "Le tableau des types vient de la table des types ouverte de <1>PokeAPI</1> (licence BSD 3-Clause). Les multiplicateurs (1,6, 0,625 et 0,39) sont ceux que le jeu mobile utilise ; ce sont des faits sur le jeu, écrits dans notre code.",
-  "The Bible verses on the card are quoted unaltered: the 口語訳 (Kougo-yaku, 1954/1955) in Japanese and the Berean Standard Bible in English. See sources.": "Les versets bibliques de la carte sont cités sans modification : la 口語訳 (Kougo-yaku, 1954/1955) en japonais et la Berean Standard Bible en anglais. Voir <1>sources</1>."
+  "The Bible verses on the card are quoted unaltered: the 口語訳 (Kougo-yaku, 1954/1955) in Japanese and the Berean Standard Bible in English. See sources.": "Les versets bibliques de la carte sont cités sans modification : la 口語訳 (Kougo-yaku, 1954/1955) en japonais et la Berean Standard Bible en anglais. Voir <1>sources</1>.",
+  "The code is open source, and every text and data set is listed with its licence on the sources page. Nothing is called checked until a person has checked it.": "Le code est open source, et chaque texte et jeu de données est listé avec sa licence sur <1>la page des sources</1>. Rien n'est dit vérifié avant qu'une personne l'ait vérifié.",
+  "Greek and English: the Berean interlinear tables and the Berean Standard Bible, public domain. Read the whole chapter this way.": "Grec et anglais : les tables interlinéaires Berean et la Berean Standard Bible, domaine public. <1>Lire tout le chapitre de cette façon</1>."
  },
  "text": {
   "The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).": "La page d'accueil montre maintenant davantage et en dit moins : nos deux projets sous forme de grands symboles sur lesquels vous pouvez appuyer, une image en trois étapes, et LinkedIn et GitHub en boutons avec leurs propres symboles, ici et au bas de chaque page. Rien n'a été retiré : le détail se trouve derrière « Ce qu'il y a dedans » et sur la page Lire. Le symbole d'Open Logos est maintenant l'anneau avec un O à l'intérieur (ce fut un W pendant quelques heures).",
@@ -1147,7 +1149,114 @@
   "Free to print and give away. Please do not sell it.": "Libre d'impression et de distribution. Merci de ne pas la vendre.",
   "Where the facts come from": "D'où viennent les faits",
   "The card uses no game name, logo, character, official icon or official colors. It is not affiliated with any game company.": "La carte n'utilise aucun nom de jeu, logo, personnage, icône officielle ni couleur officielle. Elle n'a de lien avec aucune société de jeux.",
-  "Font: BIZ UDPGothic (SIL Open Font License). Japanese line breaks: BudouX (Google, Apache 2.0).": "Police : BIZ UDPGothic (SIL Open Font License). Retours à la ligne en japonais : BudouX (Google, Apache 2.0)."
+  "Font: BIZ UDPGothic (SIL Open Font License). Japanese line breaks: BudouX (Google, Apache 2.0).": "Police : BIZ UDPGothic (SIL Open Font License). Retours à la ligne en japonais : BudouX (Google, Apache 2.0).",
+  "A digital software and language ministry group, building open source tools to equip the body of Christ to connect across language barriers.": "Un groupe de ministère numérique, logiciels et langues, qui construit des outils open source pour équiper le corps de Christ afin qu'il se relie par-delà les barrières de la langue.",
+  "We are volunteers who work together online. Everything we make is free and open. We began with Japanese.": "Nous sommes des bénévoles qui travaillons ensemble en ligne. Tout ce que nous faisons est gratuit et ouvert. Nous avons commencé par le japonais.",
+  "See what we are building": "Voir ce que nous construisons",
+  "Break down the Jericho walls.": "Faire tomber les murs de Jéricho.",
+  "Break down the language barriers.": "Faire tomber les barrières de la langue.",
+  "Connect the body of Christ.": "Relier le corps de Christ.",
+  "One verse, word by word": "Un verset, mot à mot",
+  "This is what the tools do. John 1:1 in Greek, with its English under each word. Press a word.": "Voici ce que font les outils. Jean 1:1 en grec, avec l'anglais sous chaque mot. Appuyez sur un mot.",
+  "Open Gospelingo": "Ouvrir Gospelingo",
+  "Open the study space": "Ouvrir l'espace d'étude",
+  "Interlinear Reader, Compare Translations, Passage Companion": "Lecteur interlinéaire, Comparer les traductions, Compagnon de passage",
+  "Word Study, Hebrew Word Study, Word Wheel": "Étude de mots, Étude de mots hébreux, Roue des mots",
+  "Passage Workbench, Grammar Lens, Verse Finder, People and Places": "Atelier de passage, Loupe grammaticale, Recherche de versets, Personnes et lieux",
+  "Gospel Japanese, a card for a new friend, lessons in your language": "Japonais de l'Évangile, une carte pour un nouvel ami, des leçons dans votre langue",
+  "Translation System, Translation Benchmark, Freedom Bible Review": "Système de traduction, Banc d'essai des traductions, Révision de la Freedom Bible",
+  "Local languages and dialects, Japanese Strong's concordance": "Langues locales et dialectes, Concordance Strong japonaise",
+  "How we work": "Comment nous travaillons",
+  "Together, online": "Ensemble, en ligne",
+  "This is volunteer work, done from home, when you have time. There is no minimum, and you can stop whenever you need to.": "C'est un travail bénévole, fait depuis chez vous, quand vous avez le temps. Il n'y a pas de minimum, et vous pouvez arrêter dès que vous en avez besoin.",
+  "Volunteers suggest, editors decide": "Les bénévoles proposent, les éditeurs décident",
+  "Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation.": "Les bénévoles vérifient et proposent. Ils ne modifient aucune traduction. La décision finale revient aux éditeurs de chaque traduction.",
+  "In the open": "En toute transparence",
+  "Help open up Scripture for a language.": "Aidez à ouvrir les Écritures pour une langue.",
+  "Christians from any denomination who agree with our short statement of faith are welcome.": "Les chrétiens de toute dénomination qui adhèrent à notre courte confession de foi sont les bienvenus.",
+  "Check the links from Japanese words to the Greek, one verse at a time.": "Vérifiez les liens entre les mots japonais et le grec, un verset à la fois.",
+  "Read a draft translation beside the Greek New Testament.": "Lisez un brouillon de traduction à côté du Nouveau Testament grec.",
+  "Make the tools and these pages easier to read and use.": "Rendez les outils et ces pages plus faciles à lire et à utiliser.",
+  "I write software": "J'écris des logiciels",
+  "Own a project and carry it week to week.": "Prenez en charge un projet et faites-le avancer semaine après semaine.",
+  "I have a project to propose": "J'ai un projet à proposer",
+  "A language, a study tool, lessons, art, a website.": "Une langue, un outil d'étude, des leçons, de l'art, un site web.",
+  "A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.": "Un groupe de bénévoles, pas une entreprise. Sans lien avec aucun éditeur de Bibles ni aucune entreprise de logiciels bibliques.",
+  "What we make": "Ce que nous faisons",
+  "The group": "Le groupe",
+  "Open Scripture Systems on LinkedIn": "Open Scripture Systems sur LinkedIn",
+  "Open Scripture Systems on GitHub": "Open Scripture Systems sur GitHub",
+  "More of the site": "Autres pages du site",
+  "Press a Greek word to see what it is and where else it stands in this verse.": "Appuyez sur un mot grec pour voir ce qu'il est et où il se trouve ailleurs dans ce verset.",
+  "Pause the ring": "Mettre l'anneau en pause",
+  "Turn the ring": "Faire tourner l'anneau",
+  "This word stands once in this verse.": "Ce mot apparaît une fois dans ce verset.",
+  "Screen Guide": "Guide d'écran",
+  "The Chosen and Testament scene by scene: what comes from the Bible, what history supports and what was invented. Not affiliated with the makers of either series.": "The Chosen et Testament scène par scène : ce qui vient de la Bible, ce que l'histoire confirme et ce qui a été inventé. Sans lien avec les créateurs de ces deux séries.",
+  "Series about Jesus and the apostles mix what the Bible says with what the makers imagined. This guide goes through The Chosen and Testament scene by scene and says which is which, with the Bible passage for each scene.": "Les séries sur Jésus et les apôtres mêlent ce que dit la Bible et ce que leurs créateurs ont imaginé. Ce guide parcourt The Chosen et Testament scène par scène et dit ce qui relève de l'un ou de l'autre, avec le passage biblique de chaque scène.",
+  "Use it on your phone while you watch. It is built from published reviews, plot summaries and scripture indexes, not from the episodes themselves, so if the screen differs from this guide, the screen is right.": "Utilisez-le sur votre téléphone pendant que vous regardez. Il est établi à partir de critiques publiées, de résumés d'intrigue et d'index de passages bibliques, et non à partir des épisodes eux-mêmes : si l'écran diffère de ce guide, c'est l'écran qui a raison.",
+  "This guide is not affiliated with, endorsed by or sponsored by The Chosen, 5&2 Studios, the Come and See Foundation, Angel Studios, Roarlight, or anyone else who makes or distributes the series named here. The series names are used only to say which series a scene belongs to.": "Ce guide n'est affilié ni à The Chosen, ni à 5&2 Studios, ni à la Come and See Foundation, ni à Angel Studios, ni à Roarlight, ni à aucune autre personne ou organisation qui produit ou distribue les séries nommées ici, et aucune d'elles ne l'approuve ni ne le parraine. Les noms des séries servent uniquement à indiquer à quelle série appartient une scène.",
+  "Series": "Série",
+  "Season": "Saison",
+  "Episode": "Épisode",
+  "The Chosen": "The Chosen",
+  "Testament": "Testament",
+  "The whole season": "Toute la saison",
+  "Made by:": "Produite par :",
+  "5&2 Studios (Dallas Jenkins); earlier seasons with VidAngel and Angel Studios": "5&2 Studios (Dallas Jenkins) ; les premières saisons avec VidAngel et Angel Studios",
+  "Roarlight (Paul Syrstad, creator and director); distributed by Angel Studios": "Roarlight (Paul Syrstad, créateur et réalisateur) ; distribuée par Angel Studios",
+  "What the labels mean": "Ce que signifient les étiquettes",
+  "From the Bible": "Tiré de la Bible",
+  "From the Bible, new setting": "Tiré de la Bible, autre cadre",
+  "Supported by history": "Confirmé par l'histoire",
+  "Invented, fits the time": "Inventé, conforme à l'époque",
+  "Invented": "Inventé",
+  "Differs from the Bible or history": "S'écarte de la Bible ou de l'histoire",
+  "Shows a Bible passage.": "Montre un passage de la Bible.",
+  "A Bible event moved to another time, language or place.": "Un événement de la Bible déplacé dans une autre époque, une autre langue ou un autre lieu.",
+  "Not in the Bible, but supported by sources of the time or by research.": "Absent de la Bible, mais confirmé par des sources de l'époque ou par la recherche.",
+  "Invented, but fits the period and the way the Bible tells it.": "Inventé, mais conforme à l'époque et à la manière dont la Bible le raconte.",
+  "Added by the makers; not in the Bible or in sources of the time.": "Ajouté par les créateurs ; absent de la Bible et des sources de l'époque.",
+  "Goes against what the Bible says or what historians hold.": "Contredit ce que dit la Bible ou ce que retiennent les historiens.",
+  "An invented scene is not a mistake. It is where the makers imagined what the Bible does not say.": "Une scène inventée n'est pas une erreur. C'est là que les créateurs ont imaginé ce que la Bible ne dit pas.",
+  "Loading the scenes.": "Chargement des scènes.",
+  "What to look for while you watch": "À observer pendant que vous regardez",
+  "How Jesus's words are spoken here:": "Comment les paroles de Jésus sont dites ici :",
+  "Close to the text": "Proche du texte",
+  "A paraphrase of the text": "Une paraphrase du texte",
+  "Loosely told": "Raconté librement",
+  "Order or place changed": "Ordre ou lieu modifié",
+  "Confidence: high": "Confiance : élevée",
+  "Confidence: medium": "Confiance : moyenne",
+  "Confidence: low": "Confiance : faible",
+  "Confirmed by a review": "Confirmé par une critique",
+  "Told as a flashback": "Raconté en retour en arrière",
+  "The series tells it in a different order.": "La série le raconte dans un autre ordre.",
+  "Jesus's words (Gospel text: Berean Standard Bible)": "Paroles de Jésus (texte de l'Évangile, en anglais : Berean Standard Bible)",
+  "As written": "Tel qu'écrit",
+  "Paraphrased": "Paraphrasé",
+  "Combined": "Combiné",
+  "Added line": "Réplique ajoutée",
+  "Sources": "Sources",
+  "This episode is not ready yet.": "Cet épisode n'est pas encore prêt.",
+  "Not one episode: what is true across the season.": "Pas un épisode en particulier : ce qui vaut pour toute la saison.",
+  "Scenes by label": "Scènes par étiquette",
+  "Scenes": "Scènes",
+  "The scenes could not be loaded.": "Les scènes n'ont pas pu être chargées.",
+  "Reload the page": "Recharger la page",
+  "The guide could not be loaded. Reload the page, or try a newer browser.": "Le guide n'a pas pu être chargé. Rechargez la page ou essayez un navigateur plus récent.",
+  "Jesus in this season: how close to the Gospels": "Jésus dans cette saison : jusqu'où la série suit les Évangiles",
+  "Where it follows the Gospels": "Là où elle suit les Évangiles",
+  "What it adds": "Ce qu'elle ajoute",
+  "How this guide was made": "Comment ce guide a été fait",
+  "Scenes follow the plot summaries on English Wikipedia, compared with the episode reviews of film critic Peter T. Chattaway, who watched each episode. A scene his review confirms is marked \"Confirmed by a review\".": "Les scènes suivent les résumés d'intrigue de Wikipédia en anglais, comparés aux critiques d'épisodes du critique de cinéma Peter T. Chattaway, qui a regardé chaque épisode. Une scène que sa critique confirme porte la mention « Confirmé par une critique ».",
+  "Which Bible passage a scene shows comes first from Chattaway's scripture index, compared with the text. The order of events is compared with A. T. Robertson's harmony of the Gospels (1922). \"Jesus's words\" lists the Gospel sayings for the scene.": "Le passage biblique que montre une scène vient d'abord de l'index des passages de Chattaway, comparé au texte. L'ordre des événements est comparé à l'harmonie des Évangiles de A. T. Robertson (1922). « Paroles de Jésus » énumère les paroles des Évangiles qui correspondent à la scène.",
+  "Testament (made by Roarlight, distributed by Angel Studios, 2025, Season 1, eight episodes) sets the Book of Acts in Salem, an invented city that looks like modern Britain. The modern clothes and streets are the makers' deliberate choice. Here \"faithful\" means faithful to the events and teaching that Acts records. Scene order and Bible passages come from published reviews (Bible Films Blog by Matt Page, The Bible Artist by Kevin Keating), the Christianity Today review and the distributor's own episode summaries. The labels and the points to look for were added by this guide.": "Testament (produite par Roarlight, distribuée par Angel Studios, 2025, saison 1, huit épisodes) transpose le livre des Actes à Salem, une ville inventée qui ressemble à la Grande-Bretagne d'aujourd'hui. Les vêtements et les rues modernes sont un choix délibéré des créateurs. Ici, « fidèle » veut dire fidèle aux événements et à l'enseignement que rapportent les Actes. L'ordre des scènes et les passages bibliques viennent de critiques publiées (Bible Films Blog de Matt Page, The Bible Artist de Kevin Keating), de la critique de Christianity Today et des résumés d'épisodes du distributeur lui-même. Les étiquettes et les points à observer ont été ajoutés par ce guide.",
+  "\"Confidence\" is how sure the label is. Bible references open this site's Reader (Berean Standard Bible, public domain).": "La « confiance » indique à quel point l'étiquette est sûre. Les références bibliques ouvrent le Lecteur de ce site (Berean Standard Bible, en anglais, domaine public).",
+  "The scene descriptions are written in our own words. This page has no dialogue transcripts, images or video from the series. Jesus's words from the Gospels are given in the Berean Standard Bible (public domain), not in the words the series uses. A line Jesus says that the Gospels do not have is summarized in a few words, with the review that reports it in its sources.": "Les descriptions des scènes sont écrites avec nos propres mots. Cette page ne contient ni transcription de dialogues, ni image, ni vidéo des séries. Les paroles de Jésus tirées des Évangiles sont données d'après la Berean Standard Bible (en anglais, domaine public), et non dans les mots de la série. Une réplique de Jésus que les Évangiles n'ont pas est résumée en quelques mots, avec, parmi ses sources, la critique qui la rapporte.",
+  "If what you see on screen differs from this guide, please tell us with the Feedback button.": "Si ce que vous voyez à l'écran diffère de ce guide, dites-le-nous avec le bouton Commentaires.",
+  "Sources and thanks": "Sources et remerciements",
+  "Each scene's own historical sources (Josephus, the Mishnah, excavation reports and others) are listed under \"Sources\" on the scene.": "Les sources historiques propres à chaque scène (Josèphe, la Mishna, des rapports de fouilles et d'autres) figurent sous « Sources » dans la scène."
  },
  "patterns": [
   [
@@ -1341,6 +1450,34 @@
   [
    "^Rings, outside to inside: (.+)\\.$",
    "Anneaux, de l'extérieur vers l'intérieur : {l:$1}."
+  ],
+  [
+   "^Strong's (G\\d+)\\.$",
+   "Numéro Strong $1."
+  ],
+  [
+   "^This word stands (\\d+) times in this verse\\.$",
+   "Ce mot apparaît $1 fois dans ce verset."
+  ],
+  [
+   "^Scene (\\d+)$",
+   "Scène $1"
+  ],
+  [
+   "^about (\\d+:\\d+)$",
+   "vers $1"
+  ],
+  [
+   "^Season (\\d+), episode (\\d+)$",
+   "Saison $1, épisode $2"
+  ],
+  [
+   "^Section (\\d+) of Robertson's harmony of the Gospels$",
+   "Section $1 de l'harmonie des Évangiles de Robertson"
+  ],
+  [
+   "^(\\d+) of (\\d+) scenes of this season match a review by a critic who watched the episode\\.$",
+   "$1 des $2 scènes de cette saison concordent avec la critique d'un critique qui a regardé l'épisode."
   ]
  ],
  "books": {
@@ -1668,7 +1805,8 @@
    "word-study": "Étude de mots",
    "workbench": "Atelier de passage",
    "workshop": "Open Word",
-   "workspace": "Espace d'étude"
+   "workspace": "Espace d'étude",
+   "screen-guide": "Guide d'écran"
   },
   "titles": {
    "": "Open Scripture Systems | Ouvrir les Écritures, pour toutes les langues",
@@ -1692,7 +1830,8 @@
    "tract": "Une carte pour un nouvel ami | Open Scripture Systems",
    "why": "Pourquoi nous construisons chaque projet | Open Scripture Systems",
    "workshop": "Open Word | Un espace d'étude gratuit pour la Bible en grec et en hébreu",
-   "workspace": "Espace d'étude | Open Word"
+   "workspace": "Espace d'étude | Open Word",
+   "screen-guide": "Guide d'écran : The Chosen et Testament, scène par scène | Open Scripture Systems"
   },
   "descriptions": {
    "": "Ouvrir les Écritures, pour toutes les langues. Open Scripture Systems est un groupe de ministère numérique, logiciel et linguistique, qui construit des outils open source pour équiper le corps du Christ afin qu'il se rejoigne par-delà les barrières de langue. Gratuit et libre. Nous avons commencé par le japonais.",
@@ -1728,7 +1867,8 @@
    "word-study": "N'importe quel mot du Nouveau Testament grec : où il apparaît, ses formes, et comment les traductions anglaises libres le rendent.",
    "workbench": "N'importe quel chapitre du Nouveau Testament mot à mot : mots rares, mots répétés, et endroits où les éditions grecques diffèrent.",
    "workshop": "Open Word est un espace d'étude gratuit pour la Bible à côté de son grec et de son hébreu. Sans compte, sans frais. Toutes les sources et leurs licences sont listées sur la page des sources.",
-   "workspace": "Un espace d'étude gratuit pour le Nouveau Testament : le japonais (Kougo-yaku, Bungo-yaku, le brouillon de la Denmo Bible en japonais moderne, le brouillon de la Freedom Bible), le grec avec la grammaire, l'anglais, un lexique et l'étude de mots, côte à côte dans des tuiles que vous pouvez déplacer."
+   "workspace": "Un espace d'étude gratuit pour le Nouveau Testament : le japonais (Kougo-yaku, Bungo-yaku, le brouillon de la Denmo Bible en japonais moderne, le brouillon de la Freedom Bible), le grec avec la grammaire, l'anglais, un lexique et l'étude de mots, côte à côte dans des tuiles que vous pouvez déplacer.",
+   "screen-guide": "Un guide scène par scène de The Chosen et de Testament pour ceux qui les regardent : ce qui vient de la Bible, ce que l'histoire confirme et ce qui a été inventé, avec le passage biblique et les sources de chaque scène. Sans lien avec les créateurs de ces deux séries."
   },
   "ogAlt": {
    "gospelingo": "Gospelingo : l'œuvre du Royaume dans toutes les langues",
