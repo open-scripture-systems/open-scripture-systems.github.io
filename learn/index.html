@@ -1536,7 +1536,7 @@ window.owsLearn = (function () {
       '<ul class="ows-cards">' +
       (UR ? '' : '<li class="ows-card"><h3>' + T('extra') + ' ' + C.stateLabel('draft') + '</h3><p>' + T('extraD') + '</p>' +
       '<p class="ows-card-src"><a href="../languages/nagoya/">' + T('nagoya') + '</a></p><p class="ows-card-src"><a href="../languages/mikawa/">' + T('mikawa') + '</a></p></li>') +
-      '<li class="ows-card"><h3>' + T('next') + '</h3><p>' + T('nextD') + '</p><p class="ows-card-src"><a href="../workshop/">' + T('workshop') + '</a></p></li></ul>' +
+      '<li class="ows-card"><h3>' + T('next') + '</h3><p>' + T('nextD') + '</p><p class="ows-card-src"><a href="../workspace/">' + T('workshop') + '</a></p></li></ul>' +
       '<h2>' + T('keep') + '</h2><p class="lr-muted">' + T('keepD') + '</p><p id="lr-keep-last" class="lr-small">' + (P.saved ? T('keepLast') + esc(P.saved) : T('keepNever')) + '</p>' +
       '<div class="lr-say lr-act"><button type="button" class="ows-btn" id="lr-keep-save">' + T('keepSave') + '</button><button type="button" class="ows-btn" id="lr-keep-load">' + T('keepLoad') + '</button>' +
       '<input type="file" id="lr-keep-file" accept="application/json,.json" hidden></div>' +
@@ -1926,7 +1926,7 @@ window.owsLearn = (function () {
         return '<li><button type="button" class="lr-piece" data-say="' + esc(it.x.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(it.x, 'md') + '<span lang="' + ML + '">' + esc(it.en) + '</span></button></li>'; }).join('') + '</ul>';
       else h = '<h2>' + T('youCanRead') + '</h2>' + urFlag() + '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + '<p class="lr-en" lang="' + ML + '">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p></div>';
       el.innerHTML = h + (st.asked ? '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' : '') +
-        (last ? '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(last)) + '</p></div>' + (CODE === 'ur' ? '<p><a class="lr-link" href="../workspace/">' + T('studyUrdu') + '</a></p>' : '') + '<p><a class="lr-link" href="../workshop/">' + T('workshop') + '</a></p>' : '') +
+        (last ? '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(last)) + '</p></div>' + (CODE === 'ur' ? '<p><a class="lr-link" href="../workspace/">' + T('studyUrdu') + '</a></p>' : '') + '<p><a class="lr-link" href="../workspace/">' + T('workshop') + '</a></p>' : '') +
         creditFull() + endButtons('#reading', true) + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
     } });
   }
