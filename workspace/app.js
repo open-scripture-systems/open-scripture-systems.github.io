@@ -84,7 +84,7 @@ window.WS = (function () {
     pdSince: { en: 'Public domain since {d}', ja: '{d} からパブリックドメイン' },
     noData: { en: 'Data not found. Run: python3 scripts/build_workspace.py', ja: 'データが見つかりません。実行: python3 scripts/build_workspace.py' },
     /* the interface in Spanish, Chinese and French is a draft until speakers of each have reviewed it */
-    uiDraft: { en: 'Draft', ja: '草稿' }, uiReport: { en: 'Report a wrong line', ja: '訳の誤りを知らせる' },
+    uiDraft: { en: 'Draft', ja: '下書き' }, uiReport: { en: 'Report a wrong line', ja: '訳の誤りを知らせる' },
     uiReportHint: { en: 'The screen text in this language is a draft. Tell us which line is wrong and what you would say.', ja: 'この言語の画面の文言は草稿です。おかしい行と、あなたならどう言うかを教えてください。' },
     uiReportText: { en: 'Interface language: {l}\nPlace: {r}\nPanel: {p}\nThe line that is wrong: \nWhat I would say: ', ja: '画面の言語：{l}\n箇所：{r}\nパネル：{p}\nおかしい行：\n私ならこう言う：' },
     dataEn: { en: 'Glosses, lexicon entries and source notes are in English.', ja: '語釈、辞書の項目、出典の注記は英語です。' }
