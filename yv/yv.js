@@ -17,6 +17,7 @@
 (function (root) {
   'use strict';
   var API = 'https://api.youversion.com/v1';
+  var PUBLISHER_LINKS = { 'Lockman': ['https://www.lockman.org/', 'Lockman.org'], 'Biblica': ['https://www.biblica.com/', 'Biblica'] };
   var YV = {
     /* async () => ({ base: 'https://api.youversion.com/v1' or a proxy, key: '<app key>' or null when the proxy adds it }) */
     provider: null,
@@ -83,6 +84,14 @@
       var ref = document.createElement('p'); ref.className = 'yv-ref'; ref.textContent = p.reference || usfm; el.appendChild(ref);
       var body = document.createElement('div'); body.className = 'yv-passage'; body.lang = meta.language_tag || ''; body.innerHTML = clean(p.content || ''); el.appendChild(body);
       var foot = document.createElement('p'); foot.className = 'yv-attribution'; foot.textContent = att; el.appendChild(foot);
+      // A publisher whose licence asks for a clickable link to its site every time its text is shown (Lockman: "a
+      // clickable link to LOCKMAN's web site home page" with the copyright notice; Biblica, once approved: a link with
+      // the word "Biblica").
+      var row = (YV.versions || []).filter(function (v) { return String(v.id) === String(id); })[0], pub = row && PUBLISHER_LINKS[row.licence];
+      if (pub) {
+        var pl = document.createElement('a'); pl.className = 'yv-publisher'; pl.href = pub[0]; pl.textContent = pub[1]; pl.rel = 'noopener';
+        foot.appendChild(document.createTextNode(' ')); foot.appendChild(pl);
+      }
       if (meta.youversion_deep_link) {
         var a = document.createElement('a'); a.className = 'yv-link'; a.href = meta.youversion_deep_link; a.textContent = 'Read the full chapter'; a.rel = 'noopener';  // never the YouVersion or Bible App name (Platform terms); Japanese: 章全体を読む
         foot.appendChild(document.createTextNode(' ')); foot.appendChild(a);
