@@ -1395,4 +1395,139 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/updates/?lang=fr"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/updates/"/>
   </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/design/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/design/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/design/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/design/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/design/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/design/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/design/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/design/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/design/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/design/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/design/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/design/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/design/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/design/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/design/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/design/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/design/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/design/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/design/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/design/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/design/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/design/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/design/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/design/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/design/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/design/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/design/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/design/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/design/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/design/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/design/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/design/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/design/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/design/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/design/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/jpnm-review/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/jpnm-review/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/jpnm-review/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/jpnm-review/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/jpnm-review/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/jpnm-review/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/jpnm-review/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/jpnm-review/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/jpnm-review/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/jpnm-review/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/jpnm-review/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/jpnm-review/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/jpnm-review/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/jpnm-review/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/jpnm-review/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/jpnm-review/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/jpnm-review/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/jpnm-review/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/jpnm-review/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/jpnm-review/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/jpnm-review/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/jpnm-review/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/jpnm-review/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/jpnm-review/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/jpnm-review/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/jpnm-review/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/check/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/check/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/check/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/check/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/check/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/check/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/check/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/check/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/check/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/check/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/check/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/check/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/check/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/check/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/check/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/check/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/check/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/check/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/check/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/check/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/check/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/check/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/check/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/check/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/learn/check/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/learn/check/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/learn/check/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/learn/check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/learn/check/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/learn/check/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/learn/check/"/>
+  </url>
 </urlset>

@@ -107,7 +107,10 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
 .detail .yved { margin: 10px 0 0; font-size: 14px; }
 .detail .yved button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
 .detail .yved .yv-ref { font: 600 12px var(--mono); color: var(--ink-2); margin: 10px 0 2px; }
-.detail .yved .yv-passage { font-family: var(--greek); font-size: 17px; line-height: 1.6; }
+.detail .yved .yv-passage { font-size: 17px; line-height: 1.6; }
+.detail .yved .yvpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.detail .yved label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-2); }
+.detail .yved select { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper, #fff); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 8px; min-height: 44px; max-width: 100%; }
 .detail .yved .yv-attribution { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; }
 .detail .yved .yv-link { color: var(--accent); }
 .detail .cite button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
@@ -656,27 +659,55 @@ function showWord(btn) {
     lexAt.insertAdjacentHTML('beforebegin', '<p class="lexline" id="lexline" lang="en"></p>');
     lexBrief(w[4], he).then(x => { const el = $('lexline'); if (x && el && last === btn) el.innerHTML = `<span class="lab">${esc(x.src)}</span>${esc(x.sense)}`; });
   }
-  // Other Greek editions of this verse (run-time text from the YouVersion Platform, shown unaltered with its
-  // attribution), only behind ?yv=1 while the key wiring is new and only when the deploy filled the key
-  if (!he && YVON && window.YV && YV.provider) {
-    d.insertAdjacentHTML('beforeend', `<div class="yved"><button type="button" id="yvbtn">Show this verse in other Greek editions</button><div id="yvout" aria-live="polite"></div></div>`);
-    $('yvbtn').onclick = () => {
-      const out = $('yvout'), usfm = `${cur.b.toUpperCase()}.${cur.c}.${btn.dataset.v}`;
-      $('yvbtn').hidden = true; out.innerHTML = '';
-      (YV.versions || []).forEach(v => { const box = document.createElement('div'); out.appendChild(box);
-        YV.render(box, v.id, usfm).catch(() => { box.textContent = 'This edition could not be loaded.'; }); });
-    };
+  // This verse in another translation (run-time text from the YouVersion Platform, one translation at a time, shown
+  // unaltered with its attribution). Nothing is fetched until the reader asks; the open texts on this page stay the default.
+  if (window.YV && YV.provider) {
+    d.insertAdjacentHTML('beforeend', `<div class="yved"><button type="button" id="yvbtn">Read this verse in another translation</button><div id="yvpick" class="yvpick" hidden></div><div id="yvout" aria-live="polite"></div></div>`);
+    $('yvbtn').onclick = () => yvPicker(`${cur.b.toUpperCase()}.${cur.c}.${btn.dataset.v}`);
   }
   d.insertAdjacentHTML('beforeend', `<p class="cite"><button type="button" id="copyv" data-v="${btn.dataset.v}">Copy this verse (BSB) with its reference and link</button><span role="status" id="copied"></span></p>`);
   $('copyv').onclick = () => copyVerse(+$('copyv').dataset.v);
   $('close').onclick = closeDetail;
 }
 
-// YouVersion Platform scripts (../yv/yv.js, its approved versions and the deploy-filled config), loaded only with ?yv=1
-const YVON = /[?&]yv=1\b/.test(location.search);
-if (YVON) {
+// YouVersion Platform scripts (../yv/yv.js and the config the deploy fills with the app key). The list of licensed
+// translations (../yv/versions.json, metadata only) is fetched the first time a reader opens the picker.
+(function () {
   const add = src => new Promise(ok => { const sc = document.createElement('script'); sc.src = src; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
-  add('../yv/yv.js').then(() => add('../yv/config.js')).then(() => window.YV && fetch('../yv/versions.json').then(r => r.json()).then(c => { YV.versions = c.versions; }).catch(() => {}));
+  add('../yv/yv.js').then(() => window.YV && add('../yv/config.js'));
+})();
+let YVLIST = null;
+function yvVersions() {
+  if (!YVLIST) YVLIST = fetch('../yv/versions.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(c => { YV.versions = c.versions; return c.versions; }).catch(e => { YVLIST = null; throw e; });
+  return YVLIST;
+}
+const YVSEEN = { lang: null, id: null };  // the last choice, kept while the page is open
+function yvPicker(usfm) {
+  const pick = $('yvpick'), out = $('yvout');
+  $('yvbtn').hidden = true; out.textContent = 'Loading…';
+  yvVersions().then(list => {
+    out.textContent = '';
+    const ui = document.documentElement.lang === 'ja' ? 'ja' : 'en';
+    let names; try { names = new Intl.DisplayNames([ui], { type: 'language' }); } catch (e) { names = null; }
+    const nameOf = t => { try { return (names && names.of(t)) || t; } catch (e) { return t; } };
+    const langs = [...new Set(list.map(v => v.language))].map(t => [t, nameOf(t)]).sort((x, y) => x[1].localeCompare(y[1], ui));
+    const want = YVSEEN.lang || (langs.some(l => l[0] === ui) ? ui : 'en');
+    pick.innerHTML = `<label>Language<select id="yvlang">${langs.map(([t, n]) => `<option value="${esc(t)}"${t === want ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label><label>Translation<select id="yvver"></select></label>`;
+    pick.hidden = false;
+    const fill = () => {
+      const vs = list.filter(v => v.language === $('yvlang').value);
+      $('yvver').innerHTML = vs.map(v => `<option value="${v.id}"${String(v.id) === String(YVSEEN.id) ? ' selected' : ''}>${esc(v.title)} (${esc(v.abbreviation)})</option>`).join('');
+    };
+    const show = () => {
+      const id = $('yvver').value; YVSEEN.lang = $('yvlang').value; YVSEEN.id = id;
+      out.innerHTML = ''; const box = document.createElement('div'); out.appendChild(box); box.textContent = 'Loading…';
+      YV.styles().catch(() => {});
+      YV.render(box, id, usfm).catch(() => { if ($('yvver') && $('yvver').value === id) box.textContent = 'This translation could not be loaded, or it does not have this verse.'; });
+    };
+    $('yvlang').onchange = () => { fill(); show(); };
+    $('yvver').onchange = show;
+    fill(); show();
+  }).catch(() => { out.textContent = 'The list of translations could not be loaded.'; $('yvbtn').hidden = false; });
 }
 // The first sense in an Abbott-Smith entry is its second bold phrase (the first is the headword). None when it is Greek.
 const LEXB = {};
@@ -1023,9 +1054,9 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
     function sweep(top) {
       if (top.nodeType === 3) { text(top); return; }
       if (top.nodeType !== 1) return;
-      var up = top.closest('p,li');
+      var up = top.closest('p,li,figcaption');
       if (up) block(up);
-      [].forEach.call(top.querySelectorAll('p,li'), block);
+      [].forEach.call(top.querySelectorAll('p,li,figcaption'), block);
       attrs(top);
       [].forEach.call(top.querySelectorAll('[placeholder],[aria-label],[title],[alt]'), attrs);
       var w = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), n, all = [];

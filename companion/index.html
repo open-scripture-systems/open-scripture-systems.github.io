@@ -866,9 +866,9 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
     function sweep(top) {
       if (top.nodeType === 3) { text(top); return; }
       if (top.nodeType !== 1) return;
-      var up = top.closest('p,li');
+      var up = top.closest('p,li,figcaption');
       if (up) block(up);
-      [].forEach.call(top.querySelectorAll('p,li'), block);
+      [].forEach.call(top.querySelectorAll('p,li,figcaption'), block);
       attrs(top);
       [].forEach.call(top.querySelectorAll('[placeholder],[aria-label],[title],[alt]'), attrs);
       var w = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), n, all = [];
