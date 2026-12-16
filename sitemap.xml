@@ -271,6 +271,51 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/"/>
   </url>
   <url>
+    <loc>https://open-scripture-systems.github.io/join/apply/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/join/apply/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/join/apply/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/join/apply/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/join/apply/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/join/apply/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/apply/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/join/apply/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/join/apply/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/join/apply/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/join/apply/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/join/apply/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/join/apply/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/apply/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/join/apply/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/join/apply/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/join/apply/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/join/apply/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/join/apply/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/join/apply/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/apply/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/join/apply/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/join/apply/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/join/apply/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/join/apply/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/join/apply/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/join/apply/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/apply/"/>
+  </url>
+  <url>
+    <loc>https://open-scripture-systems.github.io/join/apply/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/join/apply/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/join/apply/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://open-scripture-systems.github.io/join/apply/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://open-scripture-systems.github.io/join/apply/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://open-scripture-systems.github.io/join/apply/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://open-scripture-systems.github.io/join/apply/"/>
+  </url>
+  <url>
     <loc>https://open-scripture-systems.github.io/read/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://open-scripture-systems.github.io/read/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://open-scripture-systems.github.io/read/?lang=ja"/>

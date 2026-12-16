@@ -42,9 +42,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join us | Open Scripture Systems</title>
 <style>
-/* Layout: a page a volunteer can read on a phone, on the site grid. A 30-second summary as a ruled list, what the
-   work is as ruled rows, who decides, what we believe, then the form on a sheet panel with the one main button.
-   Every part comes from design/ (reading page, .ows-defs, .ows-cards-split, .ows-panel). */
+/* Layout: a page a volunteer can read on a phone, on the site grid. First the goal in one sentence (.ows-statement),
+   then the two doors side by side (.ows-split of two .ows-track, one above the other on a phone), each with its one
+   button to the application. Then a 30-second summary as a ruled list, what the work is as ruled rows, who decides,
+   what we believe, then the form on a sheet panel with the one main button. Every part comes from design/ (reading
+   page, .ows-statement, .ows-split, .ows-track, .ows-defs, .ows-cards-split, .ows-panel). The minimum time of each
+   role (a short list on each door) and the name of the student door are filled in by the build
+   (site_parts.JOIN_TERMS). The short form at the bottom is for general questions and contact. */
 * { box-sizing: border-box; }
 .soon { font-weight: 650; }
 html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }
@@ -458,6 +462,7 @@ html:lang(ja) .ows-defs dt, html.owsja .ows-defs dt { font-family: var(--display
 a.ows-chip:hover { border-color: var(--accent); }
 .ows-chip .w { font: 600 var(--fs-md) var(--greek); }
 .ows-chip .w:lang(he), .ows-chip .w:lang(hbo) { font-family: var(--hebrew); font-size: 1.2em; }
+.ows-chip .w:lang(ja) { font-family: var(--ja-serif); }
 .ows-chip .g { font-size: var(--fs-sm); color: var(--ink-2); }
 .ows-chip .n { font: 500 var(--fs-sm) var(--mono); color: var(--ink-2); }
 
@@ -511,6 +516,29 @@ button.ows-label { cursor: pointer; font-size: var(--fs-sm); flex: none; white-s
   background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .ows-select:hover { border-color: var(--accent); }
 .ows-select:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ---- Form: a page of questions a person answers and sends (the volunteer application). A question is .ows-field:
+        its label (or the legend of a group of choices), an optional .ows-hint under it, then the control. A text field
+        or a text box is .ows-input, as wide as the measure and --tap high; one choice from a long list is .ows-select;
+        choices to tick are .ows-check rows in .ows-checks, each a whole row to press. A question left wrong gets
+        aria-invalid and an .ows-error line in words under it, never the color alone. ---- */
+.ows-form { margin: 0; }
+.ows-field { min-width: 0; max-width: var(--measure); margin: var(--sp-5) 0 0; padding: 0; border: 0; }
+.ows-field > label, .ows-field > legend { display: block; padding: 0; font: inherit; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.ows-page .ows-field .ows-hint, .ows-field .ows-hint { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); }
+.ows-input { display: block; box-sizing: border-box; width: 100%; min-height: var(--tap); margin: var(--sp-2) 0 0; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--field-line); border-radius: var(--r-ctl); background: var(--ows-field-bg); color: var(--ink); font: inherit; font-size: var(--fs-base); line-height: 1.4; }
+textarea.ows-input { min-height: calc(var(--tap) * 3); resize: vertical; }
+.ows-field > .ows-select { display: block; margin: var(--sp-2) 0 0; font-weight: 400; }
+.ows-input:hover { border-color: var(--accent); }
+.ows-input:focus-visible, .ows-check input:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.ows-input[aria-invalid="true"], .ows-select[aria-invalid="true"] { border: 2px solid var(--conflict); }
+.ows-page .ows-field .ows-error, .ows-field .ows-error { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); font-weight: 600; color: var(--conflict); }
+.ows-checks { display: grid; margin: var(--sp-1) 0 0; }
+.ows-check { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: var(--tap); padding: var(--sp-2) 0; line-height: 1.5; cursor: pointer; }
+.ows-checks + label { margin-top: var(--sp-3); }
+.ows-check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+/* ---- end of the form ---- */
 
 /* ---- Menu that opens in place (native details and summary): a named group of choices, closed until asked for.
         The summary says what is inside, and how many when that helps (.ows-count). One level only. ---- */
@@ -677,6 +705,17 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 .ows-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) clamp(32px, 6vw, 96px); align-items: start; }
 .ows-split-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 @media (max-width: 900px) { .ows-split, .ows-split-wide { grid-template-columns: minmax(0, 1fr); } }
+/* two doors under a heading of a reading page (Join us): two .ows-track in one .ows-split, set off from the heading; one above the other on a phone */
+.ows-page h2 + .ows-split { margin-top: var(--sp-5); }
+.ows-split > .ows-track { align-self: stretch; }
+@media (max-width: 900px) { .ows-split:has(> .ows-track) { gap: var(--sp-5); } }
+/* inside a door: a short list of plain lines, and short answers (each role and its minimum time) in the door's small type with tight rows */
+.ows-page .ows-track ul, .ows-track ul { margin: 0; padding-left: 1.2em; }
+.ows-page .ows-track li, .ows-track li { margin: 0; font-size: 15px; color: var(--ink-2); }
+.ows-track .ows-defs { margin: 0; gap: 0 var(--sp-4); border-top-color: var(--rule); }
+.ows-track .ows-defs dt, .ows-track .ows-defs dd { padding: var(--sp-2) 0; font-size: 15px; line-height: 1.4; }
+.ows-track .ows-defs dt { font: 650 15px/1.4 var(--font-ui), var(--ja-sans); color: var(--ink); }
+@media (max-width: 700px) { .ows-track .ows-defs dt { padding-bottom: 0; } .ows-track .ows-defs dd, .ows-track .ows-defs > dd:nth-child(2) { padding-top: 0; } }
 
 /* ---- The statement: the one sentence that says what the group is, as the title of the home page. ---- */
 .ows-hero { padding-block: clamp(32px, 6vw, 88px) var(--band); }
@@ -1032,8 +1071,41 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <nav class="a2bar" aria-label="Site"><a class="brandname" href="../"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="30" height="30" alt="" style="display:block"></picture><span>Open Scripture Systems</span></a><div class="a2links"><a href="../#glance">Beta products</a><a href="../tools/">Tools</a><a href="../projects/">Projects</a><a href="../join/" aria-current="page">Join us</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <div class="wrap" role="main">
   <h1>Join us</h1>
+  <div class="ows-statement">
+    <p class="ows-statement-main">Our goal is revival in Japan.</p>
+    <p>To equip the churches in Japan, we have Open Word. To equip people to be missionaries in Japan, we have Gospelingo.</p>
+  </div>
+
+  <h2 id="paths">Two ways to join</h2>
+  <div class="ows-split">
+    <section class="ows-track" id="between-jobs" aria-labelledby="door-between"><h3 id="door-between">Between jobs</h3>
+      <p>For people who are laid off or between jobs, do not need to earn as much right now, and want to do something else for Jesus.</p>
+      <p>You take one of <a href="#roles">the roles below</a>: Japanese word link reviewer, Greek reviewer, designer, engineer or project owner.</p>
+      <p>The timeframe is open. We agree on it together by talking it through.</p>
+      <p>The minimum depends on the role.</p>
+      <dl class="ows-defs"><dt>Japanese word link reviewer</dt><dd>4 weeks, at 2 hours a week</dd><dt>Greek reviewer</dt><dd>8 weeks, at 2 to 3 hours a week</dd><dt>Designer</dt><dd>8 weeks, at 5 hours a week</dd><dt>Engineer</dt><dd>8 to 12 weeks, at 8 to 10 hours a week</dd><dt>Project owner</dt><dd>Agreed by talking it through</dd></dl>
+      <p>What you get: real work that serves the churches of Japan and the people sent there.</p>
+      <p>This is unpaid volunteer work.</p>
+      <a class="ows-btn" href="./apply/?path=between-jobs">Apply between jobs</a></section>
+    <section class="ows-track" id="student" aria-labelledby="door-student"><h3 id="door-student">Volunteer internship</h3>
+      <ul>
+        <li>This is unpaid volunteer work.</li>
+        <li>Open Scripture Systems is a volunteer group, not a company.</li>
+        <li>You can stop at any time.</li>
+        <li>No job is offered at the end.</li>
+      </ul>
+      <p>For college students, master's students and other students who want internship experience.</p>
+      <p>You take one of <a href="#roles">the roles below</a>: Japanese word link reviewer, Greek reviewer, designer, engineer or project owner.</p>
+      <p>The term is fixed. We agree on it together at the start.</p>
+      <p>The minimum depends on the role.</p>
+      <dl class="ows-defs"><dt>Japanese word link reviewer</dt><dd>4 weeks, at 2 hours a week</dd><dt>Greek reviewer</dt><dd>8 weeks, at 2 to 3 hours a week</dd><dt>Designer</dt><dd>8 weeks, at 5 hours a week</dd><dt>Engineer</dt><dd>8 to 12 weeks, at 8 to 10 hours a week</dd><dt>Project owner</dt><dd>Agreed by talking it through</dd></dl>
+      <p>What you can list on your resume: an internship with Open Scripture Systems, your role by name and the agreed period.</p>
+      <p>When you finish the agreed term, the project lead gives you a word of recommendation.</p>
+      <a class="ows-btn" href="./apply/?path=student">Apply as a student</a></section>
+  </div>
+
   <p class="ows-lede">We are looking for people who read Japanese, people who read Greek, and designers, to help make open Bible translations and study tools trustworthy and easy to use.</p>
-  <p>This is volunteer work. There is no minimum amount of time, and you can stop whenever you need to.</p>
+  <p>This is unpaid volunteer work, and you can stop whenever you need to. Outside the two ways above, there is no minimum amount of time.</p>
   <p id="start">New here? Start with the short walk, or read the whole story first.</p>
   <p class="ows-row"><a class="ows-go" href="../#glance">See what we are building</a><a class="ows-go" href="../read/">Read the whole story</a></p>
 
@@ -1050,32 +1122,38 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <dt>What you do</dt>
     <dd>You check drafts and suggest changes, from home, when you have time. You never change a translation yourself; its editors decide.</dd>
     <dt>How to start</dt>
-    <dd>Fill in the short form at the bottom of this page. If none of the roles below fits you, choose Something else on the form and tell us what you would like to do.</dd>
+    <dd>Choose one of the two ways to join at the top of this page. For a general question, use the short form at the bottom.</dd>
   </dl>
-  <p class="ows-row"><a class="ows-btn ows-btn-main" href="#form">Go to the form</a></p>
+  <p class="ows-row"><a class="ows-btn ows-btn-main" href="#paths">See the two ways to join</a></p>
 
   <h2 id="roles">Where we need help first</h2>
   <ul class="ows-cards ows-cards-split">
     <li class="ows-card"><h3>If you read Japanese</h3>
       <p>Each Japanese word of the Kougo-yaku New Testament is linked to the Greek word behind it. You look at the links one verse at a time and mark each one right, wrong or not sure.</p>
-      <p class="ows-need">You do not need Greek. Some Greek helps.</p></li>
+      <p class="ows-need">You do not need Greek. Some Greek helps.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=japanese-reviewer">Apply as a Japanese reviewer</a></div></li>
     <li class="ows-card"><h3>If you read Greek</h3>
       <p>The Japanese Freedom Bible is a public domain translation that is still a draft. You read a passage beside the Greek New Testament and write down places where the Japanese could follow the Greek more closely.</p>
-      <p class="ows-need">You need New Testament Greek and Japanese.</p></li>
+      <p class="ows-need">You need New Testament Greek and Japanese.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=greek-reviewer">Apply as a Greek reviewer</a></div></li>
     <li class="ows-card"><h3>If you are a designer</h3>
       <p>Help make the study tools and these pages easier to read and use, on a phone and on a computer, in Japanese and in English.</p>
-      <p class="ows-need">You do not need Greek or Japanese.</p></li>
+      <p class="ows-need">You do not need Greek or Japanese.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=designer">Apply as a designer</a></div></li>
   </ul>
 
   <h2 id="ways">Other ways to help</h2>
   <ul class="ows-cards ows-cards-split">
     <li class="ows-card"><h3>Own a project</h3>
       <p>Each of these projects needs an owner, a person who carries it week to week: the multilingual study tools, the Japanese Strong's concordance, the Translation Benchmark, and the Translation System.</p>
-      <p class="ows-need">For the study tools we are looking for a full stack engineer who would lead the engineering, and a designer who works with AI coding tools.</p></li>
+      <p class="ows-need">For the study tools we are looking for a full stack engineer who would lead the engineering, and a designer who works with AI coding tools.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=project-owner">Apply as a project owner</a><a class="ows-btn" href="./apply/?role=engineer">Apply as an engineer</a></div></li>
     <li class="ows-card"><h3>Advise or partner</h3>
-      <p>If you have built Bible software, led a translation project, or serve a church in Japan or a Japanese church in the U.S., your advice would help us build the right things.</p></li>
+      <p>If you have built Bible software, led a translation project, or serve a church in Japan or a Japanese church in the U.S., your advice would help us build the right things.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=other">Apply to advise or partner</a></div></li>
     <li class="ows-card"><h3>Connect us</h3>
-      <p>Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.</p></li>
+      <p>Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.</p>
+      <div class="ows-row"><a class="ows-btn" href="./apply/?role=other">Apply to connect us</a></div></li>
   </ul>
   <p>For any of these, choose Something else when the form asks how you would like to help. The next questions ask which project and about how much time you can give. If no project fits, choose Not sure yet and tell us more in the last question.</p>
 
@@ -1107,6 +1185,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2 id="form">How to join</h2>
   <div class="ows-panel">
+    <p>This short form is for general questions and contact. To apply for a role, use one of <a href="#paths">the two ways to join</a> at the top of this page.</p>
     <p>Fill in a short form. It asks for:</p>
     <ul>
       <li>your name and email</li>
