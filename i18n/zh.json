@@ -139,9 +139,27 @@
   "Made from the Bibles above: Palabra de Dios para ti (CC BY 4.0), Open Chinese Contemporary Bible and Open Urdu Contemporary Version of Biblica, Inc. (CC BY-SA 4.0), Freedom Bible and Berean Standard Bible with the Berean interlinear tables (public domain). The concordance and how it was made.": "由上面的圣经制成：Palabra de Dios para ti（<1>CC BY 4.0</1>），Biblica, Inc. 的 Open Chinese Contemporary Bible 和 Open Urdu Contemporary Version（<2>CC BY-SA 4.0</2>），Freedom Bible，以及 Berean Standard Bible 和 Berean 逐词对照表（公有领域）。<3>这份经文汇编及其制作方法</3>。",
   "The learning app can teach any of its languages to a speaker of any other. For a pair with no course of its own, it shows the verses of its five units in the language being learned, with the learner's own Bible beside each verse, each credited on every screen. The wording is not changed; the verse being learned is cut into pieces. Where both languages have words in the partial Strong's concordance, the words of a verse are taught with the learner's own Bible's word for the same number. English comes from the Berean interlinear tables and Spanish from the Strong's numbers in the Palabra de Dios para ti file. Japanese, Chinese and Urdu come from a word alignment of the whole New Testament of each Bible to the Greek of STEPBible TAGNT (CC BY 4.0), made with eflomal (Östling and Tiedemann, 2016; GPL-3.0), the aligner SIL's tools use. A word is kept only where the aligner is sure enough, by a threshold measured against our Kougo-yaku alignment (95% agreement on content words), and it is checked against CC-CEDICT (CC BY-SA 4.0), the Chinese glosses of MACULA Greek (Cherith Glosses by Andi Wu, CC BY 4.0) and English Wiktionary (CC BY-SA 4.0). For the two Biblica texts the changes are ours: single words of each verse are listed against Strong's numbers; no word is changed, and Biblica does not necessarily endorse this. The method and its measured accuracy. The concordance file is shared under CC BY-SA 4.0, because it holds words of these Bibles.": "学习应用可以把它的任何一种语言教给说其他任何一种语言的人。对于没有专属课程的语言组合，它用所学的语言显示五个单元的经节，每节经文旁边是学习者自己的圣经，每个屏幕上都注明各自的出处。用词未作改动；所学的经节被切成小段。如果两种语言在部分斯特朗经文汇编中都有词语，经节里的词就与学习者自己的圣经中同一编号的词一起教。英语来自 Berean 逐词对照表，西班牙语来自 Palabra de Dios para ti 文件中的斯特朗编号。日语、中文和乌尔都语来自每本圣经的整部新约与 <1>STEPBible TAGNT</1>（<2>CC BY 4.0</2>）希腊文的词对齐，用 <3>eflomal</3>（Östling 和 Tiedemann，2016；GPL-3.0）做成，SIL 的工具用的也是这个对齐工具。只有在对齐工具足够确定的地方才保留一个词，阈值是对照我们的口语译本对齐测定的（实词上 95% 一致），并且用 <4>CC-CEDICT</4>（<5>CC BY-SA 4.0</5>）、<6>MACULA Greek</6> 的中文释义（Cherith Glosses，作者 Andi Wu，<7>CC BY 4.0</7>）和英语 Wiktionary（<8>CC BY-SA 4.0</8>）核对。对于 Biblica 的两份文本，改动是我们做的：每节经文中的单个词按斯特朗编号列出；没有改动任何一个词，Biblica 不一定为此背书。<9>方法及其测得的准确度</9>。经文汇编文件以 CC BY-SA 4.0 共享，因为它包含这些圣经中的词语。",
   "One example of what this can look like is the Acts2 Network Way of Life, which some of us live by. Yours does not need to match it exactly.": "一个例子是 <1>Acts2 Network 的 Way of Life</1>，我们当中有些人就是照着它生活的。你的生活方式不必与它完全一样。",
-  "About 5 minutes. The person who builds it walks through the Study Workspace: John 3 in Japanese with the Greek and English beside it, and tapping a word to see where it is used. English captions are in the video; nothing plays until you press play. 日本語版 (Japanese version)": "约 5 分钟。制作者本人演示研经工作区：日文的约翰福音第 3 章，旁边是希腊文和英文，点一个词就能看到它在哪里出现。视频带英文字幕；在你按下播放之前，什么都不会播放。<1>日本語版（日文版）</1>"
+  "About 5 minutes. The person who builds it walks through the Study Workspace: John 3 in Japanese with the Greek and English beside it, and tapping a word to see where it is used. English captions are in the video; nothing plays until you press play. 日本語版 (Japanese version)": "约 5 分钟。制作者本人演示研经工作区：日文的约翰福音第 3 章，旁边是希腊文和英文，点一个词就能看到它在哪里出现。视频带英文字幕；在你按下播放之前，什么都不会播放。<1>日本語版（日文版）</1>",
+  "Suggested corrections to the Japanese Freedom Bible (jpnm), measured against the Robinson-Pierpont Byzantine Greek that eBible.org names as its master text. These are the Mark 1 rows sent to eBible so far. Each card shows the Japanese, the steps behind the suggestion, and the Greek word by word, so anyone can check it.": "这是对日语 Freedom Bible（<1>jpnm</1>）的修改建议，对照的是 eBible.org 称为其底本的 Robinson-Pierpont 拜占庭希腊文本。这些是目前已发给 eBible 的马可福音第1章各行。每张卡片都列出日文、建议背后的步骤和逐字的希腊文，任何人都可以核对。",
+  "I reviewed, edited and finalized every row shown here, and I take responsibility for it. They are offered as suggestions for the editor to weigh. Greek data: STEPBible TAGNT (CC BY 4.0).": "这里显示的每一行都由我审阅、编辑并定稿，我对此负责。这些只是供编者斟酌的建议。希腊文数据：<1>STEPBible TAGNT</1>（CC BY 4.0）。",
+  "This is not an eBible.org page. Built from open data; see sources and licences.": "这不是 eBible.org 的页面。用开放数据制作；请参阅<1>来源与许可</1>。",
+  "Greek New Testament manuscripts differ by a few words in many verses. The Byzantine text follows the majority of later manuscripts; eBible.org says the Freedom Bible follows it. The critical text (Nestle-Aland, NA28) follows a smaller group of older manuscripts; 口語訳, 新改訳 and most modern Bibles follow it. Many rows here are places where the Japanese reads like the critical text instead of the Byzantine. The cards mark words found only in one text: a dashed green box is Byzantine only, a struck-through red box is critical text only. That marking comes from STEPBible's tagged Greek (TAGNT), not from the AI.": "新约希腊文抄本在许多经节中有几个词的差异。<1>拜占庭文本</1>依循多数较晚的抄本；eBible.org 说 Freedom Bible 依循它。<2>校勘文本</2>（Nestle-Aland，NA28）依循较少但较古老的抄本；口語訳、新改訳和大多数现代圣经依循它。这里很多行是日文读起来像校勘文本而不是拜占庭文本的地方。卡片会标出只在一种文本中出现的词：绿色虚线框表示只在拜占庭文本中，带删除线的红框表示只在校勘文本中。这些标记来自 STEPBible 标注的希腊文（TAGNT），而不是来自 AI。"
  },
  "text": {
+  "Where a Greek word appears, the forms it takes, and how open translations carry it.": "一个希腊文词出现在哪里、有哪些形式、各公开译本如何翻译它。",
+  "Where a Hebrew word appears, the forms it takes, and how open translations carry it.": "一个希伯来文词出现在哪里、有哪些形式、各公开译本如何翻译它。",
+  "Tap a verse for cross references, translation notes, and the people and places it names.": "点一节经文，查看串珠经文、翻译注释，以及其中提到的人物和地点。",
+  "Rare words, repeated words and edition differences first, then every word with its parse.": "先看罕见词、重复的词和版本差异，再看每个词及其语法分析。",
+  "Turn on a lens to color every word that fits it. Tap a word for its parse.": "打开一个透镜，给所有符合的词上色。点一个词查看其语法分析。",
+  "Three open English translations of each verse side by side, traced back to the Greek.": "每节经文的三个公开英文译本并列，并追溯到希腊文。",
+  "The passage at a glance": "经文一览",
+  "One column for each verse, one square for each word in order. A square takes the color of the first lens that fits it; grey squares fit none. Click a column to go to its verse.": "每一列是一节经文，每个方块是一个词，按顺序排列。方块显示第一个符合它的透镜的颜色；灰色表示都不符合。点一列可跳到该节。",
+  "Each bar is a verse; the taller it is, the more the translations differ in wording. Click a bar to go to that verse.": "每根柱子是一节经文；越高表示各译本措辞差异越大。点一根柱子可跳到该节。",
+  "No English word for this one": "这个词没有对应的英文",
+  "Word by word": "逐词",
+  "Press a Hebrew word to see what it is and where else it stands in this verse.": "按一个希伯来文词，看看它是什么词，以及它在这节经文里还出现在哪里。",
+  "Marked in 1 place below.": "已在下面 1 处标出。",
+  "Verse": "经节",
   "The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).": "首页现在多展示、少说话：两个项目以可以点按的大标志呈现，三个步骤画成一幅图，LinkedIn 和 GitHub 做成带各自标志的按钮，在这里和每一页的页脚都有。没有删去任何内容：细节放在“里面有什么”后面和“细读”页上。Open Logos 的标志现在是里面有一个 O 的圆环（有几个小时曾经是 W）。",
   "Two projects": "两个项目",
   "Gospelingo": "Gospelingo",
@@ -354,8 +372,6 @@
   "Finds the words that differ between translations. Used in Compare Translations.": "找出各译本之间不同的词。用于译本比较。",
   "Greek counts use the words STEPBible's TAGNT marks as NA28 readings. The Nestle-Aland edition's publisher did not provide or review this data. Mistakes in how the data is combined here are this site's own.": "希腊文的次数统计采用 STEPBible 的 TAGNT 标为 NA28 读法的词。Nestle-Aland 版本的出版方没有提供或审阅这些数据。本网站在整合数据时出现的错误，由本网站自己负责。",
   "Copyrighted translations such as the ESV and NIV are not used. No data, text or interface from any commercial Bible software is used. These tools are a study aid, not a replacement for a full Bible software library.": "没有使用 ESV、NIV 等受版权保护的译本。没有使用任何商业圣经软件的数据、文本或界面。这些工具是研经的辅助，不能代替完整的圣经软件资料库。",
-  "Every word of the Greek New Testament: where it appears, the forms it takes, how open English translations carry it, and other Greek words they translate the same way.": "希腊文新约的每一个词：出现在哪里、有哪些词形、开放的英文译本怎样翻译，以及译法相同的其他希腊文词。",
-  "Every word of the Hebrew Old Testament: where it appears, the forms it takes, how open English renderings carry it, and other Hebrew words they translate the same way.": "希伯来文旧约的每一个词：出现在哪里、有哪些词形、开放的英文译法怎样翻译，以及译法相同的其他希伯来文词。",
   "Find a word: Greek, English gloss, or Strong's number": "查找一个词：希腊文、英文释义或斯特朗编号",
   "Find a word: Hebrew, English gloss, or Strong's number": "查找一个词：希伯来文、英文释义或斯特朗编号",
   "Examples": "示例",
@@ -428,7 +444,6 @@
   "(Public domain);": "（公有领域）；",
   "(CC BY-SA 4.0, unfoldingWord);": "（CC BY-SA 4.0，unfoldingWord）；",
   "(CC BY 4.0, Tyndale House Cambridge). Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "（CC BY 4.0，Tyndale House Cambridge）。扇区按主要的英文词把译法归组，所以“he will dwell”和“dwelling”放在一起。译本中没有一对一对齐的词显示为虚线空隙，不会被隐藏。它没有使用任何受版权保护的译本，与任何圣经软件公司都没有隶属关系。",
-  "See how three open English translations of the New Testament say the same verse, and trace any difference back to the Greek word behind it.": "看看新约的三个开放英文译本怎样翻译同一节经文，并把每一处差异追溯到背后的希腊文词。",
   "Compare against": "比较的基准",
   "Most different verses first": "差异最大的经节排在前面",
   "Greek list: only words translated differently": "希腊文列表：只显示译法不同的词",
@@ -436,7 +451,6 @@
   "Not in this translation's text.": "这个译本的文本中没有。",
   "That reference was not found, so this is Matthew 5.": "没有找到那处经文，所以显示的是马太福音 5 章。",
   "A free study aid from open data and a work in progress. New Testament only for now, because that is where these translations are aligned to the Greek here. BSB: Berean Standard Bible (public domain). ULT and UST: unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0); their curly braces mark words the translators supplied. Greek: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). Differences are found with the open-source jsdiff library (BSD 3-Clause). For more translations side by side, STEPBible's compare view at stepbible.org covers many more versions. Underlined words are ones not found, in order, in the translation you compare against. The percentage is a rough measure of wording, not of meaning: a simplified translation will score high on purpose, and a high score does not mean a translation is wrong. Not affiliated with any Bible software company.": "用开放数据做成的免费研经辅助工具，仍在完善中。目前只有新约，因为这些译本在这里只有新约与希腊文对齐。BSB：Berean Standard Bible（公有领域）。ULT 和 UST：unfoldingWord Literal Text 和 Simplified Text（CC BY-SA 4.0）；其中的花括号标出译者补上的词。希腊文：STEPBible TAGNT（CC BY 4.0，Tyndale House Cambridge）。差异用开源的 jsdiff 库（BSD 3-Clause）找出。如果想并排看更多译本，stepbible.org 上 STEPBible 的比较视图涵盖的版本多得多。带下划线的词，是在你所比较的译本中按顺序找不到的词。百分比只是粗略衡量用词，而不是衡量意思：简明的译本本来就会得分高，得分高并不表示译本有错。与任何圣经软件公司都没有隶属关系。",
-  "Start a passage with what is worth slowing down for: rare words, words the author repeats, and places where Greek editions read differently. Then every word, in order, with its parse and three open translations.": "读一段经文，先看值得放慢脚步的地方：罕见词、作者重复使用的词，以及希腊文各版本读法不同之处。然后按顺序看每一个词，附词形分析和三个开放译本。",
   "Passage": "经文",
   "Or any chapter": "或任何一章",
   "The Lord’s Prayer, Matthew 6:9 to 13": "主祷文，马太福音 6:9 至 13",
@@ -455,7 +469,6 @@
   "All eight editions agree here.": "八个版本在这里都一致。",
   "Every word, scrollable": "每一个词，可滚动",
   "A free study aid from open data and a work in progress. Greek text, lemmas, morphology and edition data: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Counts are NA28 words as tagged by STEPBible. Edition abbreviations: NA28 and NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott and Hort, Treg Tregelles, TR Textus Receptus, Byz Byzantine. It does not include commentary, and it is not affiliated with any Bible software company.": "用开放数据做成的免费研经辅助工具，仍在完善中。希腊文文本、原形、形态和版本数据：STEPBible TAGNT（CC BY 4.0，Tyndale House Cambridge）。英文：Berean Standard Bible（公有领域）、unfoldingWord Literal Text 和 Simplified Text（CC BY-SA 4.0）。次数按 STEPBible 标注的 NA28 词统计。版本缩写：NA28 和 NA27 为 Nestle-Aland，Tyn 为 Tyndale House GNT，SBL 为 SBL GNT，WH 为 Westcott 和 Hort，Treg 为 Tregelles，TR 为公认文本（Textus Receptus），Byz 为拜占庭文本。它不包含注释书的内容，与任何圣经软件公司都没有隶属关系。",
-  "Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.": "打开页边栏阅读一段经文。点按一节经文，可以看到圣经其他地方怎样与它呼应、难译短语的注释，以及其中提到的人物和地点。",
   "Old Testament echo": "旧约的回响",
   "translation note": "翻译注释",
   "Psalm": "诗篇",
@@ -470,7 +483,6 @@
   "People and places are tagged for the New Testament only.": "人物和地点只在新约中有标注。",
   "No people or places named in this verse.": "这节经文没有提到人物或地点。",
   "A free study aid from open material only, and a work in progress. Text: Berean Standard Bible (public domain). Cross references: OpenBible.info (CC BY 4.0), ranked by readers' votes, so they are suggestions to weigh, not a commentary. Notes: unfoldingWord Translation Notes (CC BY-SA 4.0), written to help translators, lightly cleaned of formatting. People and places: STEPBible TIPNR (CC BY 4.0). It does not include commentary, and it is not affiliated with any Bible software company.": "完全用开放资料做成的免费研经辅助工具，仍在完善中。经文：Berean Standard Bible（公有领域）。串珠经文：OpenBible.info（CC BY 4.0），按读者投票排序，所以只是供你斟酌的建议，不是注释书。注释：unfoldingWord Translation Notes（CC BY-SA 4.0），为帮助译者而写，格式略作清理。人物和地点：STEPBible TIPNR（CC BY 4.0）。它不包含注释书的内容，与任何圣经软件公司都没有隶属关系。",
-  "Turn on a lens to color every word that fits it. Commands, aorist verbs, a single word: see the shape of a passage at a glance. Tap any word for its parse. Works for Greek and, on any Old Testament chapter, Hebrew.": "打开一个透镜，给每个符合条件的词上色。命令语气、不定过去时动词、某一个词：一眼看出一段经文的结构。点按任何一个词，查看它的词形分析。适用于希腊文，在旧约的任何一章也适用于希伯来文。",
   "English under each word": "每个词下面显示英文",
   "Commands": "命令语气",
   "Aorist indicative": "不定过去时直说语气",
@@ -541,7 +553,6 @@
   "Every mention, scrollable": "每一处提及，可滚动",
   "Directory": "名录",
   "Show": "显示",
-  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place plot shows relative positions from TIPNR's coordinates; it is not a map. Not affiliated with any Bible software company.": "用开放数据做成的免费研经辅助工具。人物、地点、介绍和关系：STEPBible TIPNR（CC BY 4.0，Tyndale House Cambridge）。“提及”指 NA28 希腊文文本中在 STEPBible TAGNT 里标注为该人物的词，所以“he”和“him”不计算在内；一个名字用于不止一个人时，只要 STEPBible 已经区分，就计入正确的那一位。地点图根据 TIPNR 的坐标显示相对位置，它不是地图。与任何圣经软件公司都没有隶属关系。",
   "We are always open to correction and feedback on everything here.": "对这里的一切内容，我们随时欢迎指正和反馈。",
   "No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.": "没有账号，没有广告，没有 Cookie。我们用 Cloudflare Web Analytics 统计页面访问次数，它不会跨网站跟踪你；显示授权圣经的页面不计入统计。",
   "This tool needs JavaScript turned on. このツールには JavaScript が必要です。": "这个工具需要开启 JavaScript。",
@@ -1348,9 +1359,111 @@
   "We seek to live the life Christ has given us as faithfully to Scripture as we can.": "我们努力尽可能忠于圣经，活出基督赐给我们的生命。",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament.": "各种文本并排显示在可以拖动的卡片里：日文（带注音的口语译本和文语译本、电网圣经（13 卷书的现代日文草稿），以及 Freedom Bible（来自 eBible.org 的公有领域草稿）），每个词下方附语法的希腊文、英文译本、词典和字词研究。新约。",
   "Reina-Valera 1909 (Spanish)": "雷纳-瓦莱拉译本 1909（西班牙语）",
-  "Chinese Union Version of 1919 (和合本)": "1919 年和合本"
+  "Chinese Union Version of 1919 (和合本)": "1919 年和合本",
+  "Arrow keys move from word to word.": "用方向键在词与词之间移动。",
+  "Also in this chapter": "本章其他出现之处",
+  "Only here in this chapter.": "本章只在此处出现。",
+  "Results": "结果",
+  "Show every book": "显示所有书卷",
+  "No verse meets every condition. Remove a condition, or pick an example above.": "没有经文符合所有条件。请删除一个条件，或选择上面的示例。",
+  "Interaction kit": "交互组件",
+  "Parts a page turns on with one data attribute, run by one shared script on every page (design/kit.js). Without the script each part is still whole and readable.": "页面只需一个 data 属性就能启用的部件，由每个页面共用的一个脚本（design/kit.js）驱动。没有脚本时，每个部件仍然完整可读。",
+  "Tabs": "标签页",
+  "Example tabs": "标签页示例",
+  "The New Testament was written in Greek.": "新约是用希腊文写成的。",
+  "Most of the Old Testament was written in Hebrew.": "旧约大部分是用希伯来文写成的。",
+  "A few chapters of Daniel and Ezra were written in Aramaic.": "但以理书和以斯拉记中有几章是用亚兰文写成的。",
+  "Filter": "筛选",
+  "Find a book": "查找书卷",
+  "Progress": "进度",
+  "The bar fills as it scrolls up the screen.": "这条进度条随着它在屏幕上向上移动而逐渐填满。",
+  "Tool head": "工具标题区",
+  "Study tool": "学习工具",
+  "Every place a Greek word appears, its forms and how English carries it.": "一个希腊文词出现的每一处、它的各种形式，以及英文如何翻译它。",
+  "Verse peek": "经节预览",
+  "Point at, focus or tap a verse link to see the verse word by word.": "指向、聚焦或轻点经节链接，就能逐词查看那节经文。",
+  "Filter by other spellings": "按其他拼写筛选",
+  "Find a name": "查找名字",
+  "Family": "家人",
+  "Named in the same verses": "在同一节经文中出现",
+  "Places named in the same verses": "在同一节经文中出现的地方",
+  "No places are named in the same verses.": "同一节经文中没有出现地方。",
+  "Press a book to list only its mentions.": "点按一卷书，只列出该书中的提及。",
+  "Show all books": "显示所有书卷",
+  "mentions in the NT": "次出现在新约中",
+  "mention in the NT": "次出现在新约中",
+  "Gospels": "福音书",
+  "Acts": "使徒行传",
+  "Paul's letters": "保罗书信",
+  "Other letters": "其他书信",
+  "Rev": "启示录",
+  "English words each translation uses": "每个译本所用的英文词数",
+  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place map sets each place at TIPNR's coordinates; the land, lakes and rivers are Natural Earth (public domain). Not affiliated with any Bible software company.": "用开放数据做成的免费研经辅助工具。人物、地点、介绍和关系：STEPBible TIPNR（CC BY 4.0，Tyndale House Cambridge）。“提及”指 NA28 希腊文文本中在 STEPBible TAGNT 里标注为该人物的词，所以“he”和“him”不计算在内；一个名字用于不止一个人时，只要 STEPBible 已经区分，就计入正确的那一位。地点地图按照 TIPNR 的坐标放置每个地点；陆地、湖泊和河流来自 Natural Earth（公有领域）。与任何圣经软件公司都没有隶属关系。",
+  "Larger dots share more verses. Point at a dot for its name, press it to open it.": "点越大，共同出现的经节越多。指向一个点可看到名字，按下即可打开。",
+  "Map view": "地图视图",
+  "These places": "这些地点",
+  "Galilee and Judea": "加利利和犹太",
+  "Whole region": "整个地区",
+  "Map key": "地图图例",
+  "Named in the same verses: size is the verses shared": "在同一经节中被提到：大小表示共同的经节数",
+  "Other New Testament places": "新约中的其他地点",
+  "Italy": "意大利",
+  "Macedonia": "马其顿",
+  "Achaia": "亚该亚",
+  "Asia": "亚细亚",
+  "Galatia": "加拉太",
+  "Cappadocia": "加帕多家",
+  "Syria": "叙利亚",
+  "Egypt": "埃及",
+  "Arabia": "阿拉伯",
+  "Mesopotamia": "美索不达米亚",
+  "Cyprus": "塞浦路斯",
+  "Crete": "克里特",
+  "Galilee": "加利利",
+  "Samaria": "撒玛利亚",
+  "Judea": "犹太",
+  "Perea": "比利亚",
+  "Mediterranean Sea": "地中海",
+  "Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "扇区按主要的英文词把译法归组，所以“he will dwell”和“dwelling”放在一起。译本中没有一对一对齐的词显示为虚线空隙，不会被隐藏。它没有使用任何受版权保护的译本，与任何圣经软件公司都没有隶属关系。",
+  "A script lines up each verse of jpnm with the Robinson-Pierpont Greek, the World English Bible (WEB) and 口語訳 (1955).": "脚本把 jpnm 的每一节与 Robinson-Pierpont 希腊文、World English Bible（WEB）和口語訳（1955）对齐。",
+  "Each verse gets a suggested correction, with a reason that cites Strong's numbers.": "每一节都附上一条修改建议，以及引用 Strong 编号的理由。",
+  "A script checks each claim against STEPBible's tagged Greek (TAGNT): are the cited words in the Byzantine verse, and do the two Greek texts differ there?": "脚本用 STEPBible 标注的希腊文（TAGNT）核对每项说法：所引的词在拜占庭文本的这一节中吗？两种希腊文本在这里有差异吗？",
+  "Japanese is my native language, so I go through each row myself and keep, change or drop it. Only rows I've reviewed are shown, with my note at the bottom of each card.": "日语是我的母语，所以我亲自逐行查看，决定保留、修改或删除。这里只显示我审阅过的行，每张卡片底部附有我的说明。",
+  "Greek marks a noun's role with its ending, the way Japanese adds a particle after it. Word order is free, so the ending is what matters.": "希腊文用词尾表示名词的作用，就像日语在名词后加助词一样。词序是自由的，所以关键在词尾。",
+  "Verb, Present, Active, Indicative, 1st person Singular: \"I send\". Tap any word on a card and the code is spelled out.": "动词，现在时，主动，直陈语气，第一人称单数：“我差遣”。点按卡片上的任何词，代码就会被展开说明。",
+  "This row does not depend on a difference between Greek texts. It is about meaning, grammar or a typo, so check it with the word details in step 3.": "这一行不依赖希腊文本之间的差异。它涉及意思、语法或错字，请用第3步中的词语详情来核对。",
+  "Edition data agrees: STEPBible marks a cited word as different between the Byzantine and the critical text in this verse.": "版本数据一致：STEPBible 标出在这一节中，所引的一个词在拜占庭文本和校勘文本之间不同。",
+  "Edition data shows a difference in this verse, but not at the cited word. Check whether the reason points at the right word.": "版本数据显示这一节有差异，但不在所引的词上。请核对理由是否指向正确的词。",
+  "Edition data shows no word difference here. Word order and some spellings are not tracked, so no edition data backs this claim. Treat it as unconfirmed.": "版本数据显示这里没有词的差异。词序和部分拼写没有记录，所以没有版本数据支持这项说法。请视为未经证实。",
+  ": only in the critical text (NA28)": "：只在校勘文本（NA28）中",
+  "(every verse, how English Bibles render it).": "（每一节，以及英文圣经如何翻译它）。",
+  "WEB (eBible's English, mostly Byzantine):": "WEB（eBible 的英文译本，主要依循拜占庭文本）：",
+  "口語訳 (critical text):": "口語訳（校勘文本）：",
+  "Robinson-Pierpont line (the master text, with Strong's and codes)": "Robinson-Pierpont 行（底本，附 Strong 编号和代码）",
+  "All of Mark": "马可福音全书",
+  "Dictionary form": "词典形式",
+  "Meaning": "意思",
+  "In this verse": "在本节中",
+  "Strong's": "Strong 编号",
+  "How common": "出现次数",
+  "In which text": "在哪种文本中",
+  "Part of speech": "词性",
+  "Number, gender": "数、性",
+  "Other reading": "其他读法",
+  "both texts": "两种文本",
+  "Byzantine only": "仅拜占庭文本",
+  "critical text only": "仅校勘文本",
+  "New Testament people and places": "新约人物与地点"
  },
  "patterns": [
+  [
+   "^Strong's ([GH]\\d+[A-Za-z]?)\\.$",
+   "斯特朗编号 $1。"
+  ],
+  [
+   "^Marked in (\\d+) places below\\.$",
+   "已在下面 $1 处标出。"
+  ],
   [
    "^Could not load the list of books\\. Check your connection and$",
    "无法加载书卷列表。请检查网络连接，然后"
@@ -1570,6 +1683,42 @@
   [
    "^(\\d+) of (\\d+) scenes of this season match a review by a critic who watched the episode\\.$",
    "本季 $2 个场景中，有 $1 个与看过该集的影评人的评论相符。"
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\. Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "在拜占庭文本的这一节中：$1。不在其中：$2。如果理由说这个词不存在，或为了比较而提到另一个词，这是正常的。"
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\.$",
+   "在拜占庭文本的这一节中：$1。"
+  ],
+  [
+   "^Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "不在拜占庭文本这一节中：$1。如果理由说这个词不存在，或为了比较而提到另一个词，这是正常的。"
+  ],
+  [
+   "^‘(.+)’, used (\\d+) times in the New Testament$",
+   "‘$1’，在新约中出现 $2 次"
+  ],
+  [
+   "^used (\\d+) times in the New Testament$",
+   "新约中出现 $1 次"
+  ],
+  [
+   "^Open the full Word Study entry for (G\\d+)$",
+   "打开 $1 的完整 Word Study 条目"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided in Mark (\\d+)$",
+   "马可福音第$3章：$2 行中已决定 $1 行"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided$",
+   "$2 行中已决定 $1 行"
+  ],
+  [
+   "^Mark (\\d+) \\((\\d+)\\)$",
+   "马可福音第$1章（$2）"
   ]
  ],
  "books": {
@@ -1816,7 +1965,8 @@
   "select option"
  ],
  "abbrIn": [
-  "svg text"
+  "svg text",
+  ".bars .code"
  ],
  "oneWordIn": "b, label, .label, th, dt, button, option, h1, h2, h3, a, summary, legend, .refs, .tag, .lens, .kind, .a2bar *, .ows-label, .ows-table td",
  "grammarPhrases": [

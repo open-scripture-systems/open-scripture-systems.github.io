@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ows-tier-tool">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -191,29 +191,97 @@ html.ows-lang-zh, html:lang(zh) {
   color-scheme: dark;
 }
 </style>
+<!-- ows-chrome: design/chrome.css -->
+<style>
+/* Open Scripture Systems chrome: the site header and the site footer, the same on every page (design/components.md,
+   "Site header" and "Site footer"). scripts/build_site.py puts this file inline on every page after the tokens.
+   Uses only the tokens in design/tokens.css.
+
+   Width: the header and footer sit on the site grid (--grid-max, --gutter). A tool page is a little narrower and has
+   16 pixel gutters, so the build sets --bar-max and --bar-gutter there and the bar lines up with the tool under it. */
+
+/* ---- Site header: the ring and the group's name (the way home), the four places of the site, then the language
+        menu and larger text at the top right. Under 860 pixels the places move to a second row. ---- */
+.a2bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-6); align-items: center; box-sizing: border-box;
+  max-width: var(--bar-max, var(--grid-max)); margin: 0 auto; padding-block: var(--sp-3);
+  padding-left: var(--bar-gutter, var(--gutter)); padding-right: var(--bar-gutter, var(--gutter-r)); font: 500 15px/1.2 var(--body); }
+.a2bar a { color: var(--ink); text-decoration: none; }
+.a2bar a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.a2bar .brandname { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); min-width: 0; font: 650 17px/1.1 var(--display); letter-spacing: -0.01em; }
+.a2bar .brandname span { color: var(--ink); }
+.osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
+.a2links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--sp-5); min-width: 0; }
+.a2links a { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap;
+  background: linear-gradient(var(--mark-hit), var(--mark-hit)) no-repeat 0 72% / 0% 38%; }
+.a2links a:hover { background-size: 100% 38%; }
+.a2links a[aria-current="page"] { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+html.owsja .a2bar { font-family: var(--body), var(--ja-sans); }
+@media (max-width: 860px) {
+  .a2bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .a2links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 0 var(--sp-4); border-top: 1px solid var(--rule); }
+}
+@media (max-width: 599px) {
+  .a2bar { padding-block: var(--sp-2); gap: 0 var(--sp-3); }
+  .a2bar .brandname { font-size: 15px; gap: 8px; }
+  html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
+  html.owsbig .a2bar .owsctl { grid-row: 1; justify-self: end; }
+}
+
+/* ---- The working header: every page that is not a landing page (the group's owner, 2026-12-15: "make it a normal size
+        for the rest of the pages, like the tools. I get that the landing page is huge, and that's fine"). Measured on
+        real tools on 2026-12-15 (design/README.md, "What real tools measure"): GitHub's header is 52 to 68 pixels with
+        14 pixel links and 30 to 32 pixel buttons, Biblia's 53 pixels. So: about 52 pixels, 14 pixel links, 32 pixel
+        language and larger-text buttons, and the places stay on one row down to 720 pixels. The touch area of every
+        control stays 44 pixels where the pointer is a finger (the ::after of the buttons, --tap). ---- */
+html:not(.ows-tier-landing) .a2bar { padding-block: 6px; gap: 0 var(--sp-5); font: 500 14px/1.2 var(--body); }
+html:not(.ows-tier-landing) .a2bar .brandname { min-height: 32px; font-size: 15px; gap: 8px; }
+html:not(.ows-tier-landing) .a2links { gap: 0 var(--sp-4); }
+html:not(.ows-tier-landing) .a2links a { min-height: 32px; position: relative; }
+html:not(.ows-tier-landing) .a2links a[aria-current="page"] { text-underline-offset: 5px; }
+html:not(.ows-tier-landing) .a2bar .owsglobe, html:not(.ows-tier-landing) .a2bar .owsbig-btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
+@media (pointer: coarse) { html:not(.ows-tier-landing) .a2links a::after { content: ""; position: absolute; inset: -6px 0; } }
+@media (min-width: 721px) and (max-width: 860px) {
+  html:not(.ows-tier-landing) .a2bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-4); }
+  html:not(.ows-tier-landing) .a2links { grid-column: auto; grid-row: auto; justify-content: flex-end; gap: 0 var(--sp-3); border-top: 0; }
+}
+
+/* ---- Site footer: who signs the page and where else to find the group on the left, three short lists of places on
+        the right, then the lines every page owes its sources and its readers. One column on phones. ---- */
+body > footer { margin-top: var(--sp-8); border-top: 1px solid var(--ink); background: var(--paper); color: var(--ink-2); font: 15px/1.6 var(--body); }
+.ows-bands > footer { margin-top: 0; }
+.ows-foot { box-sizing: border-box; max-width: var(--bar-max, var(--grid-max)); margin: 0 auto; padding-block: var(--sp-8) var(--sp-7);
+  padding-left: var(--bar-gutter, var(--gutter)); padding-right: var(--bar-gutter, var(--gutter-r));
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-7) var(--sp-8); }
+.ows-foot a { color: var(--ink); text-underline-offset: 3px; }
+.ows-foot a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.ows-foot p, .ows-page .ows-foot p { margin: 0; max-width: 46ch; }
+.a2foot { font: inherit; color: inherit; }
+.a2by { display: flex; align-items: center; gap: 12px; font: 650 17px/1.2 var(--display); color: var(--ink); }
+.ows-foot-who { display: grid; gap: var(--sp-4); align-content: start; }
+.ows-foot-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-5); align-content: start; }
+.ows-foot-nav ul { list-style: none; margin: 0; padding: 0; }
+.ows-foot-h { font-weight: 650; color: var(--ink); padding-bottom: var(--sp-2); }
+.ows-foot-nav a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+.ows-foot-nav a:hover { text-decoration: underline; }
+.ows-foot-legal { grid-column: 1 / -1; display: grid; gap: var(--sp-2); padding-top: var(--sp-5); border-top: 1px solid var(--rule); font-size: var(--fs-sm); }
+.ows-foot-legal p, .ows-page .ows-foot-legal p { max-width: 96ch; }
+.ows-foot .ows-social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ows-foot .ows-social a { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border: 1px solid var(--field-line); border-radius: var(--r-ctl);
+  color: var(--ink); font-weight: 600; text-decoration: none; }
+.ows-foot .ows-social a:hover { background: var(--accent-soft); }
+.ows-ic { display: block; flex: none; color: var(--other-mark); }
+/* a tool page may size every svg of its own (the Factbook: svg { width: 100% }); the chrome's icons keep their size */
+footer svg.ows-ic { width: 22px !important; height: 22px !important; }
+html.owsja body > footer { font-family: var(--body), var(--ja-sans); }
+@media (max-width: 800px) { .ows-foot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .ows-foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: the four places stay on one row where they can */
+@media (max-width: 420px) { .a2links { gap: 0 var(--sp-2); font-size: var(--fs-sm); } }
+</style>
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
 <title>Freedom Bible Review | Open Scripture Systems</title>
 <style>
 /* Layout: one reading column of verse cards; each card goes Japanese, then the reasoning steps, then the Greek word by word, then the decision. Indigo (藍) accent. */
-:root{
-  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eceff4; --fg:#1d2330; --muted:#5d6678; --line:#d7dce5;
-  --accent:#28407a; --accent-soft:#e3e9f6;
-  --ok:#1f7a4a; --ok-soft:#e1f2e8; --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a3322b; --bad-soft:#f8e3e1;
-  --byz:#1f7a4a; --na:#a3322b; --cite:#fff1b8; --cite-fg:#3d3200;
-  --f-ui:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;
-  --f-jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
-  --f-gr:"Noto Serif","Times New Roman",serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#12151c; --surface:#1a1f29; --sunk:#222835; --fg:#e6e9ef; --muted:#9aa3b5; --line:#2f3646;
-  --accent:#9db4f0; --accent-soft:#25304a;
-  --ok:#6fd19c; --ok-soft:#173327; --warn:#f0b75e; --warn-soft:#3a2c14; --bad:#f08b84; --bad-soft:#3d1d1b;
-  --byz:#6fd19c; --na:#f08b84; --cite:#5a4b12; --cite-fg:#fff3c4; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12151c; --surface:#1a1f29; --sunk:#222835; --fg:#e6e9ef; --muted:#9aa3b5; --line:#2f3646;
-  --accent:#9db4f0; --accent-soft:#25304a;
-  --ok:#6fd19c; --ok-soft:#173327; --warn:#f0b75e; --warn-soft:#3a2c14; --bad:#f08b84; --bad-soft:#3d1d1b;
-  --byz:#6fd19c; --na:#f08b84; --cite:#5a4b12; --cite-fg:#fff3c4; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
@@ -308,14 +376,130 @@ textarea.jp{font-size:1rem}
 [hidden]{display:none!important}
 .how{margin:0;padding-left:1.4em;display:grid;gap:4px;max-width:65ch}
 .lede a{color:var(--accent)}
-.a2bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;max-width:var(--page-max);margin:0 auto 12px;font-size:14px}  /* the shared header width, so the controls sit where they sit on every page */
-.a2bar a{color:var(--fg);text-decoration:none;font-weight:700}
-.a2bar span{color:var(--muted)}
-.a2foot{max-width:860px;margin:32px auto 0;font-size:13px;color:var(--muted)}
-.a2foot a{color:var(--accent)}
+.notebay{font-size:var(--fs-sm);color:var(--muted)}
 .rnote{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 
+<style>
+:root{--bg:var(--paper);--surface:var(--sheet);--sunk:var(--mark-verse);--fg:var(--ink);--muted:var(--ink-2);--line:var(--rule);
+  --ok-soft:color-mix(in srgb,var(--ok) 14%,var(--sheet));--warn:var(--added);--warn-soft:var(--draft-bg);--bad:var(--conflict);--bad-soft:var(--mark-diff);
+  --byz:var(--ok);--na:var(--conflict);--cite:var(--mark-same);--cite-fg:var(--ink);
+  --f-ui:var(--body),var(--ja-sans);--f-jp:var(--ja-serif);--f-gr:var(--greek)}
+body{padding:0;font-size:var(--fs-base)}
+main.wrap{max-width:var(--grid-max);margin:0 auto;padding-block:var(--sp-7) var(--sp-8);padding-left:var(--gutter);padding-right:var(--gutter-r);gap:var(--sp-6)}
+main.wrap>*{max-width:860px;min-width:0}
+.lede{gap:var(--sp-4)}
+.lede h1{font:650 var(--fs-h1)/var(--lh-display) var(--display);letter-spacing:var(--track-display);max-width:16ch}
+.lede>p:first-of-type{font-size:var(--fs-md);color:var(--ink-2)}
+.lede h2{font:650 var(--fs-h3)/1.2 var(--display);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:2px solid var(--ink)}
+.warnbox{border-radius:var(--r-md);border-left-color:var(--draft-line)}
+nav.tabs{border-bottom:2px solid var(--ink);gap:var(--sp-4)}
+nav.tabs button{min-height:var(--ctl);padding:0;display:inline-flex;align-items:center;position:relative;font-weight:600;color:var(--ink-2);border-bottom-width:4px;margin-bottom:-2px;transition:border-color var(--motion-fast) ease,color var(--motion-fast) ease}
+nav.tabs button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+nav.tabs button:hover{border-bottom-color:var(--mark-hit)}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.card{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:var(--sp-4) 0 0;gap:var(--sp-5)}
+.ref{font:650 var(--fs-lg)/1.2 var(--display)}
+.chip{border-radius:var(--r-sm);font-size:var(--fs-sm)}
+.steps>li::before{background:var(--ink);color:var(--paper)}
+.w{min-height:var(--tap);border-radius:var(--r-ctl);transition:transform var(--motion-fast) ease,background-color var(--motion-fast) ease}
+.w:hover{background:var(--accent-soft)}
+.w:active{transform:scale(.97)}
+.w[aria-pressed="true"]{outline:var(--focus-width) solid var(--ink);background:var(--mark-hit);color:var(--ink)}
+.w .t,.w .e,.legend,.pair dt,.chip,.saved,.tbl th{font-size:var(--fs-sm)}
+.jp{font-size:var(--fs-md)}textarea.jp{font-size:var(--fs-base)}
+.detail{border-radius:var(--r-md);animation:ows-rise var(--motion-slow) ease both}
+.alpha div{border-radius:var(--r-md)}
+.ows-foot-note{font-size:var(--fs-sm);color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.detail{animation:none}.w:active{transform:none}}
+</style>
+<!-- ows-motion: design/motion.css -->
+<style>
+/* Open Scripture Systems motion (design/components.md, "Motion"). Small and purposeful, so the site feels like an app
+   while it stays a static site: a page change cross-fades under a header that stays put, a section rises once as it
+   comes into view, a pressed control gives a little, a step of a lesson rises in, a right answer grows once.
+
+   Rules: durations come only from --motion-fast and --motion-slow (tokens.css), which are 0 when the reader asks for less
+   motion; nothing loops, nothing plays by itself, nothing bounces; nothing is hidden until a script shows it (a section
+   that has not risen yet is fully visible), so a page without scripts, a screenshot and a screen reader see everything;
+   only transform and opacity move, so nothing shifts the layout. scripts/build_site.py puts this file inline on every
+   page (with the tokens) and in the Study Workspace; design/kit.js (KIT_JS in scripts/site_parts.py) runs the reveals. */
+
+/* Page to page: the browser's own cross-document View Transitions (Chrome and Edge 126+, Safari 18.2+). A browser without
+   them simply opens the next page, as before. The header bar keeps its place while the page under it changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: var(--motion-slow); }
+  .a2bar { view-transition-name: ows-bar; }
+}
+
+/* A section rises once as it comes into view (design/kit.js adds .ows-rise-in to data-ows-rise and the shared parts; the first screen is never animated). */
+.ows-rise-in { animation: ows-rise var(--motion-slow) ease both; }
+/* The larger parts of a band (a product with its picture, the verse to try) come a little further and slower. */
+.ows-product.ows-rise-in, .ows-cols > li.ows-rise-in { animation: ows-lift var(--motion-reveal) cubic-bezier(.2, .7, .2, 1) both; }
+/* The verse to try: its words arrive one after another, in the order they are read. */
+.ows-il.ows-rise-in { animation: none; }
+.ows-il.ows-rise-in .ows-il-w { animation: ows-lift var(--motion-reveal) cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
+
+/* The marker: the stroke behind a way on, a row's name or a place in the header grows from the left under a pointer
+   or the keyboard (design/components.css, .ows-go). Only the background's size moves. */
+.ows-go, a.ows-card b, .ows-index b, .ows-product h3 a, .a2links a { transition: background-size var(--motion-fast) ease; }
+
+/* The horizon of the home page (design/components.css, "Horizon"): the ring turns slowly, one turn in --motion-orbit
+   (four minutes), for as long as it is on screen. It moves for longer than five seconds, so it has a pause button
+   beside it (WCAG 2.2.2), it stops while it is off screen, and with less motion asked for it does not turn at all. */
+.ows-orbit-turn { animation: ows-turn var(--motion-orbit) linear infinite; will-change: transform; }
+.ows-orbit.is-paused .ows-orbit-turn, .ows-orbit.is-away .ows-orbit-turn { animation-play-state: paused; }
+/* Any loop of the interaction kit (data-ows-loop, design/kit.js) stops while its pause button is pressed or while it is off
+   screen. A page's own loop needs this pause button: motion longer than five seconds must be pausable (WCAG 2.2.2). */
+[data-ows-loop].is-paused, [data-ows-loop].is-paused *, [data-ows-loop].is-away, [data-ows-loop].is-away * { animation-play-state: paused !important; }
+
+/* Pressed: a control gives a little under the finger or the mouse, and comes back. */
+.ows-btn, .ows-choice, .ows-tile, .ows-step, .ows-card, .owslang-btn, .owsbig-btn {
+  transition-property: transform, border-color, background-color, color, box-shadow;
+  transition-duration: var(--motion-fast); transition-timing-function: ease; }
+.ows-btn:active, .ows-choice:not([disabled]):active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+.owslang-btn:active, .owsbig-btn:active { transform: scale(0.97); }
+
+/* Learning app (Gospelingo): each step of a lesson rises in; a tile rises where it lands; the right answer grows once. */
+#lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
+.ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
+.ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+/* The ring turns (2026-12-14, the group's owner: "animate the Open Scripture Systems wheel, make it turn", and the same
+   day: "make all the rings rotate on hover too ... all of them everywhere wherever they are"). The ring mark is a wheel
+   of the word "word" in six scripts, so it may turn. One class does it everywhere: .ows-ring on the element that wraps
+   the ring image (the header mark, the footer mark, the Study Workspace mark, the large marks on the home pages, the
+   marks of the two beta products). The ring makes one turn while a pointer is on it or while it is pressed, while a
+   link or a button that holds it is under a pointer or has keyboard focus, while the name beside it in the header
+   (.brandname, not a link on every page) or the title link of its card is under a pointer, while that title link has
+   keyboard focus, and while the ring itself has keyboard focus where it can take it; it turns back after. On a touch
+   screen a tap counts as a pointer on it and a press, so one tap turns it once. On the home page the large ring is the
+   horizon above (.ows-orbit-turn); .ows-ring-open stays for a page that wants one slow turn when it opens. A mark with a letter (the G of
+   Gospelingo, the O of Open Word) is two layers (.ows-ringmark in components.css): only the ring layer carries
+   .ows-ring, so the ring turns and the letter stays upright. One turn takes --motion-turn (4 s, under the five seconds
+   after which WCAG 2.2.2 asks for a pause control), it never loops, and only transform moves, so nothing shifts. */
+.ows-ring img { transition: transform var(--motion-turn) ease-in-out; }
+.ows-ring.ows-ring-open img { animation: ows-turn var(--motion-turn) ease-in-out 1; }
+.ows-ring:hover img, .ows-ring:active img, .ows-ring:focus-visible img,
+a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img, button:focus-visible .ows-ring img,
+.brandname:hover .ows-ring img, .ows-card:has(h3 a:hover) .ows-ring img, .ows-card:has(h3 a:focus-visible) .ows-ring img { transform: rotate(360deg); }
+@keyframes ows-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
+@keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes ows-lift { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ows-orbit-turn, .ows-product.ows-rise-in, .ows-cols > li.ows-rise-in, .ows-il.ows-rise-in .ows-il-w { animation: none; }
+  .ows-go, a.ows-card b, .ows-index b, .ows-product h3 a, .a2links a, .ows-shot img { transition: none; }
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-ring img, .ows-ring.ows-ring-open img { animation: none; transition: none; }
+  .ows-ring:hover img, .ows-ring:active img, .ows-ring:focus-visible img,
+  a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img, button:focus-visible .ows-ring img,
+  .brandname:hover .ows-ring img, .ows-card:has(h3 a:hover) .ows-ring img, .ows-card:has(h3 a:focus-visible) .ows-ring img { transform: none; }
+  .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+  .owslang-btn:active, .owsbig-btn:active { transform: none; }
+}
+</style>
 <style>
 /* Header controls: the language menu and larger text, one row, top right of the site header (design/chrome.css lays
    the header out). Rectangles with a thin border; the pressed one is filled with ink. */
@@ -326,7 +510,7 @@ textarea.jp{font-size:1rem}
   min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0;
   border-radius: var(--r-ctl); }
 .owsglobe::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
-.owsglobe-ic { display: block; flex: none; }
+.owsglobe-ic { display: block; flex: none; width: 18px !important; height: 18px !important; }  /* a page's own svg { width: 100% } must not reach it (the Factbook) */
 .owsglobe[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
 /* the language menu: a list of the languages, each in its own language, under the globe; the current one checked */
 .owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 11em;
@@ -364,14 +548,14 @@ textarea.jp{font-size:1rem}
 .ows-langdraft { box-sizing: border-box; max-width: var(--bar-max, var(--grid-max)); margin: var(--sp-2) auto 0; padding: 0 var(--bar-gutter, var(--gutter-r)) 0 var(--bar-gutter, var(--gutter));
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font: var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-2); }
 .ows-langdraft .ows-label { flex: none; }
-.ows-langdraft-report { position: relative; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
+.ows-langdraft-report { position: relative; display: inline-flex; align-items: center; min-height: 24px; vertical-align: middle; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .ows-langdraft-report::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .ows-langdraft-report:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 /* ---- end of the draft line of a language ---- */
 </style>
 <style>
-html.owsbig body { zoom: 1.25; }
+html.owsbig body { zoom: var(--ows-big-zoom, 1.25); }  /* a tool or a product grows less (design/tiers/) */
 html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
 html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
 html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -406,9 +590,39 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://open-scripture-systems.github.io/jpnm-review/">
 <meta name="twitter:card" content="summary_large_image">
+<!-- ows-tier: design/tiers/tool.css -->
+<style>
+/* Tier: tool (design/README.md, "The tree"). Working screens: Word Study, the Reader, the Factbook, the Wheel, the
+   Finder, the Passage Companion and the other tools. Dense: a 15 pixel body, compact 34 pixel controls with a mouse,
+   panes side by side. Larger text is the reader's choice (the button top right), never the default, and it grows a
+   tool less than a reading page, so the panes still fit. Touch targets stay 44 pixels where the pointer is a finger. */
+html.ows-tier-tool {
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-body: 15px;
+  --fs-lede: 15px;
+  --fs-display: clamp(20px, 1.8vw, 24px);
+  --fs-h1: clamp(20px, 1.8vw, 24px);
+  --fs-h2: 18px;
+  --fs-h3: 16px;
+  --fs-statement: clamp(20px, 1.8vw, 24px);
+  --ctl: 34px;
+  --ctl-pad: 10px;
+  --gap-ctl: 6px;
+  --lh-body: 1.5;
+  --ows-big-zoom: 1.15;
+}
+@media (pointer: fine) { html.ows-tier-tool { --tap: 34px; } }
+@media (max-width: 600px) { html.ows-tier-tool { --ctl: 34px; --ctl-pad: 8px; --gap-ctl: 4px; } }
+/* Labels in a tool are plain words in sentence case: no capitals, no letter spacing (2026-12-15). */
+html.ows-tier-tool .label, html.ows-tier-tool .eyebrow, html.ows-tier-tool .kicker, html.ows-tier-tool th,
+html.ows-tier-product .label, html.ows-tier-product .eyebrow, html.ows-tier-product .kicker { text-transform: none !important; letter-spacing: 0 !important; }
+</style>
 </head>
 <body>
-<nav class="a2bar" aria-label="Site"><div class="a2links"><style>.a2home{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:var(--r-ctl);font-weight:600;text-decoration:none}.a2home .a2ico{flex:none}.brandname{font-weight:600}</style><a class="a2home" href="../"><svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Home</span></a><span class="brandname">Open Word</span><span>Free Bible study tools from open data</span></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
+<nav class="a2bar" aria-label="Site"><a class="brandname" href="../"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="30" height="30" alt="" style="display:block"></picture><span>Open Scripture Systems</span></a><div class="a2links"><a href="../#glance">Beta products</a><a href="../tools/">Tools</a><a href="../projects/">Projects</a><a href="../join/">Join us</a></div><div class="owsctl" data-ows-controls role="group" aria-label="Language and text size"><div class="owslang" data-ows-control="lang" translate="no"><button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語"><svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg><span class="owsglobe-cur">EN</span></button><ul class="owslang-menu" id="owslang-menu" hidden><li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li><li><button type="button" class="owslang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button></li><li><button type="button" class="owslang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button></li><li><button type="button" class="owslang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></div><button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false"><span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div></nav>
 <main class="wrap">
   <header class="lede">
     <h1>Freedom Bible review: Mark 1</h1>
@@ -448,9 +662,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <div class="tbl" tabindex="0"><table>
         <tr><th>Part</th><th>Example</th><th>What it tells you</th></tr>
         <tr><td>The word</td><td class="gr">ἀποστέλλω</td><td>As written in the Greek text.</td></tr>
-        <tr><td>Sound</td><td><i>apostellō</i></td><td>How to say it. ō is a long o.</td></tr>
+        <tr><td class="label">Sound</td><td><i lang="grc-Latn">apostellō</i></td><td>How to say it. ō is a long o.</td></tr>
         <tr><td>Strong's number</td><td>G649</td><td>A dictionary number. The same number means the same dictionary word, whatever ending it has.</td></tr>
-        <tr><td>Grammar code</td><td>V-PAI-1S</td><td>Verb, Present, Active, Indicative, 1st person Singular: "I send". Tap any word on a card and the code is spelled out.</td></tr>
+        <tr><td>Grammar code</td><td translate="no">V-PAI-1S</td><td>Verb, Present, Active, Indicative, 1st person Singular: "I send". Tap any word on a card and the code is spelled out.</td></tr>
       </table></div>
     </section>
     <section>
@@ -502,8 +716,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <div class="alpha" id="alpha"></div>
     </section>
   </div>
+<p class="notebay">This is not an eBible.org page. Built from open data; see <a href="../sources/">sources and licences</a>.</p>
 </main>
-<footer><p class="a2foot">This is not an eBible.org page. Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>
+<footer><div class="ows-foot"><div class="ows-foot-who"><p class="a2foot a2by"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Scripture Systems</span></p><p class="a2foot">A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.</p><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li" style="display:block;flex:none"><source srcset="../brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)"><img src="../brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><nav class="ows-foot-nav" aria-label="More of the site"><div><p class="ows-foot-h">What we make</p><ul><li><a href="../learn/">Gospelingo</a></li><li><a href="../workspace/">Open Word</a></li><li><a href="../tools/">Tools</a></li><li><a href="../projects/">Projects</a></li></ul></div><div><p class="ows-foot-h">The group</p><ul><li><a href="../join/">Join us</a></li><li><a href="../read/">Read the whole story</a></li><li><a href="../why/">Why we build each project</a></li></ul></div><div><p class="ows-foot-h">In the open</p><ul><li><a href="../sources/">Sources and licences</a></li><li><a href="../updates/">Updates</a></li><li><a href="../design/">Design system</a></li></ul></div></nav><div class="ows-foot-legal"><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.unfoldingword.org/">unfoldingWord</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.</p></div></div></footer>
 
 <script>
 (function(){
@@ -569,7 +784,7 @@ function glossed(text,map){
     out.push(text.slice(last,m.index));
     out.push(el("span",{cls:"gr",text:m[0]}));
     var g=map&&map[m[0]];
-    if(g&&g.en) out.push(el("span",{cls:"en",text:" ‘"+g.en+"’"}));
+    if(g&&g.en) out.push(el("span",{cls:"en",lang:"en",text:" ‘"+g.en+"’"}));
     last=re.lastIndex;
   }
   out.push(text.slice(last));
@@ -609,7 +824,7 @@ function steps(r){
     el("p",{text:"Tap a yellow word below. Its meaning and grammar are spelled out, with the closest Japanese form. Ask: does the Japanese say what this word says?"})])]));
   // 4. other translations
   ol.appendChild(el("li",null,[el("div",null,[el("h3",{text:"Compare with other translations"}),
-    el("p",null,[el("span",{cls:"muted",text:"WEB (eBible's English, mostly Byzantine): "}),r.web||"none"]),
+    el("p",null,[el("span",{cls:"muted",text:"WEB (eBible's English, mostly Byzantine): "}),el("span",{lang:"en",text:r.web||"none"})]),
     el("p",{cls:"jp"},[el("span",{cls:"muted",text:"口語訳 (critical text): "}),r.kougo||"none"]),
     el("p",{cls:"muted",text:"If the WEB reads like the current Japanese, send the row as a question instead of a correction."})])]));
   // 5. your call
@@ -626,7 +841,7 @@ function interlinear(r){
     if(!w.byz&&!w.na) return;
     var cls="w"+(cited.indexOf(w.s)>=0?" cite":"")+(w.byz&&!w.na?" byz":"")+(w.na&&!w.byz?" na":"");
     var b=el("button",{cls:cls,type:"button","aria-pressed":"false",title:w.na&&!w.byz?"Only in the critical text, not in the Byzantine":w.byz&&!w.na?"Only in the Byzantine":""},[
-      el("span",{cls:"g",text:w.g.replace(/¶/g,"")}),el("span",{cls:"t",text:w.tr||""}),el("span",{cls:"e",text:(w.gl||"").replace(/[<>]/g,"")}),(w.na&&!w.byz)?el("span",{cls:"sr",text:", only in the critical text"}):(w.byz&&!w.na)?el("span",{cls:"sr",text:", only in the Byzantine"}):null]);
+      el("span",{cls:"g",text:w.g.replace(/¶/g,"")}),el("span",{cls:"t",lang:"grc-Latn",text:w.tr||""}),el("span",{cls:"e",lang:"en",text:(w.gl||"").replace(/[<>]/g,"")}),(w.na&&!w.byz)?el("span",{cls:"sr",text:", only in the critical text"}):(w.byz&&!w.na)?el("span",{cls:"sr",text:", only in the Byzantine"}):null]);
     b.addEventListener("click",function(){
       if(current) current.setAttribute("aria-pressed","false");
       if(current===b){current=null;detail.hidden=true;return}
@@ -635,7 +850,8 @@ function interlinear(r){
       var t=el("table");
       [["Dictionary form",w.lem],["Meaning",w.lg],["In this verse",enOf(w)],["Strong's","G"+w.s],["How common",w.n?"used "+w.n+" times in the New Testament":""],["Grammar code",w.m]].concat(decode(w.m))
         .concat([["In which text",w.byz&&w.na?"both texts":w.byz?"Byzantine only":"critical text only"]])
-        .concat(w.var?[["Other reading",w.var]]:[]).forEach(function(p){if(p[1])t.appendChild(el("tr",null,[el("td",{text:p[0]}),el("td",{text:p[1]})]))});
+        .concat(w.var?[["Other reading",w.var]]:[])/* the labels and the which-text and how-common values are interface words; the rest is English data */
+        .forEach(function(p){if(p[1])t.appendChild(el("tr",null,[el("td",{cls:"label",text:p[0]}),/^(In which text|How common)$/.test(p[0])?el("td",{text:p[1]}):el("td",{lang:"en",text:p[1]})]))});
       detail.appendChild(el("div",{cls:"big",text:w.g.replace(/¶/g,"")}));
       detail.appendChild(t);
       detail.appendChild(el("p",null,[el("a",{href:wsLink(w.s),target:"_blank",rel:"noopener",text:"Open the full Word Study entry for G"+w.s}),
@@ -650,7 +866,7 @@ function interlinear(r){
     el("div",{cls:"legend"},[el("span",{cls:"lc",text:"named in the reason"}),el("span",{cls:"lb",text:"only in the Byzantine (the Freedom Bible's master text)"}),el("span",{cls:"ln"},[el("s",{text:"crossed out"}),": only in the critical text (NA28)"])]),
     (r.words.some(function(w){return w.na&&!w.byz})?el("p",{cls:"muted",text:"A crossed-out word is not in the Byzantine Greek the Freedom Bible follows. It appears only in the critical text that 口語訳 and most modern Bibles use. It is shown so you can see the difference, and the Japanese should not include it."}):null),
     box,detail,
-    el("details",null,[el("summary",{text:"Robinson-Pierpont line (the master text, with Strong's and codes)"}),el("p",{cls:"gr",text:r.rp||""})])]);
+    el("details",null,[el("summary",{text:"Robinson-Pierpont line (the master text, with Strong's and codes)"}),el("p",{cls:"gr",lang:"grc",text:r.rp||""})])]);
 }
 
 /* ---------- decision ---------- */
@@ -695,20 +911,20 @@ function card(r){
   var c=el("article",{cls:"card",id:"row-"+r.id});
   var st=status(r.id);
   c.appendChild(el("div",{cls:"head"},[el("span",{cls:"ref",text:"Mark "+r.ch+":"+r.v}),
-    el("span",{cls:"chip",text:catLabel(r.cat)}),el("span",{cls:"chip "+confCls(r.conf),text:confLabel(r.conf)}),
+    el("span",{cls:"chip",lang:"en",text:catLabel(r.cat)}),el("span",{cls:"chip "+confCls(r.conf),lang:"en",text:confLabel(r.conf)}),
     st!=="open"?el("span",{cls:"chip st-"+st,text:st}):null]));
   var dl=el("dl",{cls:"pair"},[
     el("dt",{text:"Verse now"}),el("dd",{cls:"jp"},markIn(r.jpnm.split("\n")[0],r.current,"cur")),
     el("dt",{text:"Current"}),el("dd",{cls:"jp"},[el("mark",{cls:"cur",text:r.current})]),
     el("dt",{text:"Better"}),el("dd",{cls:"jp"},[el("mark",{cls:"new",text:r.better})]),
     r.alt?el("dt",{text:"Or"}):null,
-    r.alt?el("dd",null,[el("mark",{cls:"new jp",text:r.alt}),el("span",{cls:"muted"},[" ("].concat(glossed(r.alt_when,r.gloss)).concat([")"]))]):null,
-    el("dt",{text:"Reason"}),el("dd",null,glossed(r.reason,r.gloss))]);
+    r.alt?el("dd",null,[el("mark",{cls:"new jp",text:r.alt}),el("span",{cls:"muted",lang:"en"},[" ("].concat(glossed(r.alt_when,r.gloss)).concat([")"]))]):null,
+    el("dt",{text:"Reason"}),el("dd",{lang:"en"},glossed(r.reason,r.gloss))]);
   c.appendChild(dl);
   if(r.notes&&r.notes.length) c.appendChild(el("details",null,[el("summary",{text:"Footnotes in the Freedom Bible for this verse"})].concat(r.notes.map(function(n){return el("p",{cls:"jp",text:n})}))));
   c.appendChild(el("div",{cls:"wrap",style:"gap:10px"},[el("h3",{text:"How this was reached"}),steps(r)]));
   c.appendChild(interlinear(r));
-  if(r.review_note) c.appendChild(el("div",{cls:"rnote"},[el("h3",{text:"My note"}),el("p",{text:r.review_note})]));
+  if(r.review_note) c.appendChild(el("div",{cls:"rnote"},[el("h3",{text:"My note"}),el("p",{lang:"en",text:r.review_note})]));
   return c;
 }
 var F={ch:"1",conf:"",st:""};
@@ -725,7 +941,7 @@ function render(){
 /* ---------- alphabet ---------- */
 var AL=[["Α α","alpha","a","ア"],["Β β","beta","b","バ"],["Γ γ","gamma","g","ガ"],["Δ δ","delta","d","ダ"],["Ε ε","epsilon","e (short)","エ"],["Ζ ζ","zeta","z (dz)","ズ"],["Η η","eta","ē (long e)","エー"],["Θ θ","theta","th","ス (th)"],["Ι ι","iota","i","イ"],["Κ κ","kappa","k","カ"],["Λ λ","lambda","l","ラ (l)"],["Μ μ","mu","m","マ"],["Ν ν","nu","n","ナ"],["Ξ ξ","xi","x (ks)","クス"],["Ο ο","omicron","o (short)","オ"],["Π π","pi","p","パ"],["Ρ ρ","rho","r","ラ (r)"],["Σ σ ς","sigma","s","サ"],["Τ τ","tau","t","タ"],["Υ υ","upsilon","u / y","ユ"],["Φ φ","phi","ph (f)","ファ"],["Χ χ","chi","ch (kh)","カ (kh)"],["Ψ ψ","psi","ps","プス"],["Ω ω","omega","ō (long o)","オー"]];
 var ab=document.getElementById("alpha");
-AL.forEach(function(a){ab.appendChild(el("div",null,[el("span",{cls:"gl",text:a[0]}),el("span",{text:a[1]}),el("small",{text:a[2]+" ・ "+a[3]})]))});
+AL.forEach(function(a){ab.appendChild(el("div",null,[el("span",{cls:"gl",text:a[0]}),el("span",{lang:"grc-Latn",text:a[1]}),el("small",{lang:"grc-Latn",text:a[2]+" ・ "+a[3]})]))});
 
 /* ---------- tabs and filters ---------- */
 function show(which){
@@ -821,6 +1037,264 @@ if(window.claude&&window.claude.use){
     show();
   });
   show();
+})();
+</script>
+<script>
+/* Open Scripture Systems interaction kit (design/components.md, "Interaction kit"). One small script, put inline on every
+   built page by scripts/site_parts.py (KIT_JS), so that every page can have parts that answer the reader without writing
+   its own script for the common ones. A page opts in with a data attribute; nothing happens to a page that has none.
+
+   Rules, the same as design/motion.css: the page is whole without this script (nothing is hidden until a script shows it,
+   except the panels of tabs, which this script hides itself); with less motion asked for, nothing moves; only transform
+   and opacity animate; no label is written here (labels are in the page, in each language, so the language layer
+   translates them like any other text).
+
+   Built on the platform and published patterns, not a library: IntersectionObserver, the WAI-ARIA Authoring Practices
+   tabs pattern (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), View Transitions and requestAnimationFrame. The verse
+   peek and the tool head come from the study pages (2026-12-15). */
+(function () {
+  var doc = document, root = doc.documentElement;
+  var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var each = function (sel, fn, top) { [].forEach.call((top || doc).querySelectorAll(sel), fn); };
+  var OWS = window.OWS = window.OWS || {};
+  /* The page's language: en, ja, es, zh or fr (the language script sets html.owsja and the lang attribute). */
+  OWS.lang = function () { return root.classList.contains('owsja') ? 'ja' : ((root.getAttribute('lang') || 'en').slice(0, 2)); };
+  OWS.calm = calm;
+  /* One call per frame for scroll and resize work. */
+  OWS.onScroll = function (fn) {
+    var tick = false, run = function () { tick = false; fn(); };
+    var ask = function () { if (!tick) { tick = true; requestAnimationFrame(run); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run();
+  };
+
+  /* Rise: a part below the first screen rises once as it comes into view (motion.css, .ows-rise-in). Opt in with
+     data-ows-rise; the parts listed in RISE are the ones the shared components always had. */
+  var RISE = '[data-ows-rise], .ows-page .wrap > section:not(.ows-band), .ows-page .wrap > h2, .ows-cards > li, .ows-product, .ows-cols > li, .ows-index > li, .ows-il, .ows-tracks > li, .ows-feature, .tool, .lc-list > li';
+  var seen = null;
+  function watch(el) { if (seen && el.getBoundingClientRect().top > window.innerHeight) seen.observe(el); }
+  /* OWS.rise(el): a part a page adds after it opens rises too (the parts marked data-ows-rise that are added later are
+     picked up on their own). */
+  OWS.rise = function (el) { if (el && el.nodeType === 1) watch(el); };
+  function rise() {
+    if (calm || !('IntersectionObserver' in window)) return;
+    seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ows-rise-in'); seen.unobserve(e.target); } });
+    }, { threshold: 0 });
+    each(RISE, watch);
+    if ('MutationObserver' in window) new MutationObserver(function (ms) {
+      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.hasAttribute('data-ows-rise')) watch(n);
+        each('[data-ows-rise]', watch, n);
+      }); });
+    }).observe(doc.body, { childList: true, subtree: true });
+  }
+
+  /* Progress: --ows-progress goes from 0 as the element's top enters the bottom of the screen to 1 as its top reaches
+     the top third. A page styles anything from it. With less motion asked for it stays at 1 (the finished state). */
+  function progress() {
+    var els = doc.querySelectorAll('[data-ows-progress]');
+    if (!els.length) return;
+    if (calm) { each('[data-ows-progress]', function (el) { el.style.setProperty('--ows-progress', '1'); }); return; }
+    OWS.onScroll(function () {
+      var h = window.innerHeight;
+      [].forEach.call(els, function (el) {
+        var t = el.getBoundingClientRect().top, p = Math.max(0, Math.min(1, (h - t) / (h * 0.7)));
+        el.style.setProperty('--ows-progress', p.toFixed(3));
+      });
+    });
+  }
+
+  /* Loop with pause: motion longer than five seconds has a pause button (WCAG 2.2.2). The button names the loop it
+     controls (data-ows-pause="#id"); it shows only when the loop can move. The loop gets .is-paused while the button is
+     pressed and .is-away while it is off screen; motion.css pauses it in both. The button holds both labels as
+     .ows-on (shown while it moves) and .ows-off (shown while paused). */
+  function loops() {
+    each('[data-ows-pause]', function (btn) {
+      var loop = doc.querySelector(btn.getAttribute('data-ows-pause'));
+      if (!loop || calm) return;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(on)); loop.classList.toggle('is-paused', on);
+      });
+    });
+    if ('IntersectionObserver' in window) each('[data-ows-loop]', function (loop) {
+      new IntersectionObserver(function (es) { loop.classList.toggle('is-away', !es[0].isIntersecting); }).observe(loop);
+    });
+  }
+
+  /* Pick and explain: press one item of a group; it is marked, the items with the same key are marked .is-same, and the
+     group fires "ows-pick" ({item, key, count, out}) for the page to write the explanation in its [data-ows-out] region.
+     One listener on the document, so a group a page builds later works the same. */
+  function prepare(group) {
+    if (group.__owsPick) return;
+    group.__owsPick = true;
+    var out = group.querySelector('[data-ows-out]');
+    if (out) { out.setAttribute('aria-live', 'polite'); if (!out.getAttribute('role')) out.setAttribute('role', 'status'); }
+    each('[data-ows-key]', function (b) { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); }, group);
+  }
+  function picks() {
+    each('[data-ows-pick]', prepare);
+    doc.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-ows-pick] [data-ows-key]');
+      if (!b) return;
+      var group = b.closest('[data-ows-pick]'), key = b.getAttribute('data-ows-key'), n = 0;
+      prepare(group);
+      each('[data-ows-key]', function (w) {
+        if (w.closest('[data-ows-pick]') !== group) return;
+        var same = w.getAttribute('data-ows-key') === key;
+        if (same) n++;
+        w.setAttribute('aria-pressed', String(w === b)); w.classList.toggle('is-same', same && w !== b);
+      }, group);
+      group.dispatchEvent(new CustomEvent('ows-pick', { detail: { item: b, key: key, count: n, out: group.querySelector('[data-ows-out]') } }));
+    });
+  }
+
+  /* Tabs (WAI-ARIA APG, automatic activation): arrows, Home and End move between tabs; one panel shows; an address that
+     ends in a panel's #id opens its tab. Without this script every panel shows, one after another. */
+  function tabs() {
+    each('[data-ows-tabs]', function (box) {
+      var list = box.querySelector('[role="tablist"]'), ts = list ? [].slice.call(list.querySelectorAll('[role="tab"]')) : [];
+      if (!ts.length) return;
+      function show(t, focus) {
+        ts.forEach(function (x) {
+          var on = x === t, p = doc.getElementById(x.getAttribute('aria-controls'));
+          x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+          if (p) p.hidden = !on;
+        });
+        if (focus) t.focus();
+      }
+      list.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) show(t); });
+      list.addEventListener('keydown', function (e) {
+        var i = ts.indexOf(doc.activeElement), j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: ts.length - 1 }[e.key];
+        if (i < 0 || j === undefined) return;
+        e.preventDefault(); show(ts[(j + ts.length) % ts.length], true);
+      });
+      var hash = location.hash.slice(1), first = ts.filter(function (t) { return t.getAttribute('aria-controls') === hash; })[0];
+      show(first || ts.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || ts[0]);
+    });
+  }
+
+  /* Filter: a search box hides the children of the list it names whose text does not hold every typed word. A child's
+     data-ows-text is matched too (a page puts other spellings there, such as a name without its accents). A
+     [data-ows-count] in the same form or label says how many show. */
+  function filter(box) {
+    var list = doc.querySelector(box.getAttribute('data-ows-filter'));
+    if (!list) return;
+    var scope = box.closest('form, label, [data-ows-filter-box]') || box.parentNode, count = scope.querySelector('[data-ows-count]');
+    var words = box.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+    [].forEach.call(list.children, function (li) {
+      var t = ((li.getAttribute('data-ows-text') || '') + ' ' + li.textContent).toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) >= 0; });
+      li.hidden = !ok; if (ok) n++;
+    });
+    if (count) count.textContent = String(n);
+  }
+  /* One listener on the document, so a search box a page adds later works the same; OWS.filter(box) runs one again
+     after the page changes its list. */
+  OWS.filter = function (box) { if (box) filter(box); };
+  function filters() {
+    each('[data-ows-filter]', filter);
+    doc.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-ows-filter]')) filter(e.target); });
+    doc.addEventListener('submit', function (e) { if (e.target.querySelector && e.target.querySelector('[data-ows-filter]')) e.preventDefault(); });
+  }
+
+  /* Swap: a change of state in a tool (a new word, chapter or order) cross-fades through the browser's own View
+     Transitions. Without them, or with less motion asked for, it just changes. */
+  OWS.swap = function (f) {
+    if (doc.startViewTransition && !calm) { try { return doc.startViewTransition(f); } catch (e) { /* one is running */ } }
+    f();
+  };
+
+  /* Peek: inside a [data-ows-peek] part, a link to a verse in the Interlinear Reader (reader/#Book.C.V) shows that verse,
+     word by word, from the Reader's own data (reader/data/Book.C.json beside the link's target). A mouse shows it after a
+     short wait, the keyboard while the link has focus, a finger on the first tap (a second tap follows the link). Escape,
+     scrolling or a press outside closes it. OWS.peekMark names a Strong's number to mark in it. The card's words, the
+     link's name and "Interlinear Reader", are translated by the language layer like any other text. */
+  function peeks() {
+    if (!doc.querySelector('[data-ows-peek]')) return;
+    var cache = {}, card = null, at = null, hideT = 0, showT = 0, touch = false;
+    function z() { return parseFloat(getComputedStyle(doc.body).zoom) || 1; }
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function parse(a) {
+      var h = a.getAttribute('href') || '', m = h.match(/(?:^|\/)reader\/(?:\?[^#]*)?#([1-3]?[A-Za-z]{2,3})\.(\d+)\.(\d+)$/);
+      if (!m) return null;
+      var u = new URL(a.href, location.href);
+      return { key: m[1] + '.' + m[2], v: +m[3], href: h, data: u.origin + u.pathname.replace(/[^/]*$/, '') + 'data/' + m[1] + '.' + m[2] + '.json' };
+    }
+    function make() {
+      card = doc.createElement('div'); card.className = 'ows-peek'; card.hidden = true;
+      card.setAttribute('role', 'region'); card.setAttribute('aria-live', 'polite'); card.setAttribute('aria-label', 'Verse');
+      card.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+      card.addEventListener('mouseleave', function () { hide(200); });
+      doc.body.appendChild(card);
+    }
+    function place(a) {
+      if (matchMedia('(max-width: 700px)').matches) return;
+      var k = z(), r = a.getBoundingClientRect(), w = card.offsetWidth * k, h = card.offsetHeight * k;
+      var below = innerHeight - r.bottom - 20, above = r.top - 20, left = Math.min(Math.max(12, r.left), innerWidth - w - 12), top = r.bottom + 8;
+      card.style.maxHeight = '';
+      if (h > below) {
+        if (h <= above) top = r.top - h - 8;
+        else if (above > below) { card.style.maxHeight = (above / k) + 'px'; top = 12; }
+        else card.style.maxHeight = (below / k) + 'px';
+      }
+      card.style.left = (left / k) + 'px'; card.style.top = (top / k) + 'px';
+    }
+    function verse(d, v) { for (var i = 0; i < d.v.length; i++) if (d.v[i][0] === v) return d.v[i]; return null; }
+    /* The Reader's verse: [number, words in English order ([English, original, reading, parse, Strong's]), and, when the
+       original runs in another order, that order (an index into the words, or [original, reading, parse, Strong's]). */
+    function original(row) {
+      if (!row[2]) return row[1].map(function (w) { return [w[1], w[0], w[4]]; });
+      return row[2].map(function (x) { return typeof x === 'number' ? [row[1][x][1], row[1][x][0], row[1][x][4]] : [x[0], '', x[3]]; });
+    }
+    function go(t) { return '<p class="ows-peek-go" dir="ltr"><a href="' + esc(t.href) + '">Interlinear Reader</a></p>'; }
+    function show(a, t) {
+      if (!card) make();
+      at = a; clearTimeout(hideT);
+      var name = (a.textContent || '').trim();
+      card.innerHTML = '<p class="ows-peek-ref">' + esc(name) + '</p>';
+      card.hidden = false; place(a);
+      if (!cache[t.key]) cache[t.key] = fetch(t.data).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { delete cache[t.key]; return null; });
+      cache[t.key].then(function (d) {
+        if (at !== a) return;
+        var row = d && verse(d, t.v), ws = row && row[1];
+        if (!ws) { card.innerHTML = '<p class="ows-peek-ref">' + esc(name) + '</p>' + go(t); place(a); return; }
+        var heb = ws.some(function (w) { return /[֐-׿]/.test(w[1]); }), lang = heb ? 'hbo' : 'grc';
+        var en = ws.map(function (w) { return w[0]; }).filter(Boolean).join(' ').replace(/\s+([,.;:!?])/g, '$1');
+        var mark = String(OWS.peekMark || window.owsPeekMark || '').slice(0, 5), orig = original(row).filter(function (w) { return w[0]; });
+        card.dir = heb ? 'rtl' : 'ltr';
+        card.innerHTML = '<p class="ows-peek-ref" dir="ltr">' + esc(name) + '</p><p class="ows-peek-en" dir="ltr" lang="en" translate="no">' + esc(en) + '</p>' +
+          '<ol class="ows-il-words" translate="no">' + orig.map(function (w) {
+            return '<li><span class="ows-il-w' + (mark && String(w[2] || '').slice(0, 5) === mark ? ' is-hit' : '') + '"><span class="g" lang="' + lang + '">' + esc(w[0]) + '</span><span class="e" lang="en" dir="ltr">' + esc(w[1] || ' ') + '</span></span></li>';
+          }).join('') + '</ol>' + go(t);
+        place(a);
+      });
+    }
+    function hide(ms) { clearTimeout(showT); clearTimeout(hideT); hideT = setTimeout(function () { if (card) card.hidden = true; at = null; }, ms || 0); }
+    function link(e) {
+      var a = e.target.closest && e.target.closest('[data-ows-peek] a[href*="reader/"]');
+      return a && !(card && card.contains(a)) ? a : null;
+    }
+    doc.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; if (card && !card.hidden && !card.contains(e.target) && !link(e)) hide(); }, true);
+    doc.addEventListener('mouseover', function (e) {
+      var a = link(e), t = a && parse(a); if (!t || touch) return;
+      clearTimeout(hideT); clearTimeout(showT); showT = setTimeout(function () { show(a, t); }, 250);
+    });
+    doc.addEventListener('mouseout', function (e) { var a = link(e); if (a && (!e.relatedTarget || !card || !card.contains(e.relatedTarget))) hide(250); });
+    doc.addEventListener('focusin', function (e) { var a = link(e), t = a && parse(a); if (t && a.matches(':focus-visible')) show(a, t); });
+    doc.addEventListener('focusout', function (e) { if (link(e)) hide(150); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card && !card.hidden) hide(); });
+    doc.addEventListener('click', function (e) {
+      var a = link(e), t = a && parse(a); if (!t || !touch) return;
+      if (at === a && card && !card.hidden) return;  // a second tap opens the Reader
+      e.preventDefault(); show(a, t);
+    }, true);
+    addEventListener('scroll', function () { if (card && !card.hidden && !touch) hide(); }, { passive: true });
+  }
+
+  function start() { rise(); progress(); loops(); picks(); tabs(); filters(); peeks(); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <script data-home="../">

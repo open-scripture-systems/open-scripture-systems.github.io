@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="ows-tier-product">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -655,7 +655,23 @@ html:lang(ja) .ows-index b, html.owsja .ows-index b { font-family: var(--display
 .ows-il-w .e { font: 500 var(--fs-base)/1.3 var(--body); color: var(--on-deep); }
 .ows-il-w:hover { background: var(--feature-tile); }
 .ows-il-w.is-same { border-bottom-color: var(--deep-rule); }
+/* On a tool or product page the interlinear sits on the paper, at the tier's sizes (the study pages, 2026-12-15): the word
+   at the tier's large size, the gloss in ink, the accent line for the chosen word and the same word elsewhere. */
+html.ows-tier-tool .ows-il-w .g, html.ows-tier-product .ows-il-w .g { font-size: var(--fs-lg); color: var(--ink); }
+html.ows-tier-tool .ows-il-w .t, html.ows-tier-product .ows-il-w .t { color: var(--muted); }
+html.ows-tier-tool .ows-il-w .e, html.ows-tier-product .ows-il-w .e { font-size: var(--fs-sm); color: var(--ink); }
+html.ows-tier-tool .ows-il-w { min-height: var(--ctl); padding: var(--sp-1) var(--sp-2); }
+html.ows-tier-tool .ows-il-w:hover, html.ows-tier-product .ows-il-w:hover { background: var(--accent-soft); }
+html.ows-tier-tool .ows-il-w.is-same, html.ows-tier-product .ows-il-w.is-same { border-bottom-color: var(--rule); }
 .ows-il-w[aria-pressed="true"] { background: var(--feature-tile); border-bottom-color: var(--signal); }
+/* On a tool or product page the chips are light, so the picked chip takes the light tint, not the landing band's dark
+   tile (axe color-contrast: ink on --feature-tile was 1.91, M1's staging check, 2026-12-15). A chip box on a dark surface
+   (.ows-on-deep, the Passage Companion's) keeps the dark band's colours (ink on --deep was 1.14). */
+html.ows-tier-tool .ows-il-w[aria-pressed="true"], html.ows-tier-product .ows-il-w[aria-pressed="true"] { background: var(--accent-soft); }
+html .ows-on-deep .ows-il-w .g, html .ows-on-deep .ows-il-w .e { color: var(--on-deep); }
+html .ows-on-deep .ows-il-w .t { color: var(--deep-muted); }
+html .ows-on-deep .ows-il-w:hover, html .ows-on-deep .ows-il-w[aria-pressed="true"] { background: var(--feature-tile); }
+html .ows-on-deep .ows-il-w.is-same { border-bottom-color: var(--deep-rule); }
 .ows-il-out { margin: var(--sp-5) 0 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--deep-rule); min-height: 7.5em; }
 .ows-page .ows-il-out p { margin: 0; max-width: none; color: var(--deep-muted); }
 .ows-page .ows-il-out p + p { margin-top: var(--sp-2); }
@@ -696,11 +712,60 @@ html.owsja .ows-il-w .e, html.owsja .ows-il-out { font-family: var(--body), var(
 .ows-langdraft { box-sizing: border-box; max-width: var(--bar-max, var(--grid-max)); margin: var(--sp-2) auto 0; padding: 0 var(--bar-gutter, var(--gutter-r)) 0 var(--bar-gutter, var(--gutter));
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font: var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-2); }
 .ows-langdraft .ows-label { flex: none; }
-.ows-langdraft-report { position: relative; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
+.ows-langdraft-report { position: relative; display: inline-flex; align-items: center; min-height: 24px; vertical-align: middle; font: inherit; font-weight: 650; color: var(--accent); background: none; border: 0; padding: 0; margin: 0;
   cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .ows-langdraft-report::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .ows-langdraft-report:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 /* ---- end of the draft line of a language ---- */
+
+/* ---- Interaction kit (design/kit.js, design/components.md "Interaction kit"): the shared look of the parts a page opts
+        into with a data attribute. A page styles its own items; these are the parts every page shares. ---- */
+/* A pause button holds both of its labels; the one that fits shows. */
+[data-ows-pause][aria-pressed="true"] .ows-on, [data-ows-pause]:not([aria-pressed="true"]) .ows-off { display: none; }
+/* Pick and explain: the pressed item and the items with the same key. */
+[data-ows-pick] [data-ows-key] { cursor: pointer; }
+[data-ows-pick] [data-ows-key][aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--accent); }
+[data-ows-pick] [data-ows-key].is-same { box-shadow: inset 0 -3px 0 var(--accent-soft); }
+/* Tabs: a row of plain words with a rule under the chosen one; it scrolls sideways on a narrow screen. */
+[data-ows-tabs] [role="tablist"] { display: flex; gap: var(--sp-5); overflow-x: auto; border-bottom: 1px solid var(--rule); margin: 0 0 var(--sp-5); scrollbar-width: none; }
+[data-ows-tabs] [role="tab"] { flex: none; min-height: var(--tap); padding: 0; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-2); font: 600 var(--fs-base)/1.2 var(--body); cursor: pointer; }
+[data-ows-tabs] [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+[data-ows-tabs] [role="tab"]:hover { color: var(--ink); }
+html.owsja [data-ows-tabs] [role="tab"] { font-family: var(--body), var(--ja-sans); }
+/* Filter: the search box over a list, with its count. */
+[data-ows-filter] { width: 100%; max-width: 32rem; min-height: var(--ctl); padding: 0 var(--sp-3); border: 1px solid var(--field-line); border-radius: var(--r-ctl);
+  background: var(--ows-field-bg); color: var(--ink); font: 400 var(--fs-base)/1.2 var(--body); }
+[data-ows-count] { font-variant-numeric: tabular-nums; }
+/* Tool head: a tool starts with the tool (the group's owner, 2026-12-15, on a tool page that opened with a dark card and a
+   45 pixel title: "text is way too big ... It's way too confusing"). One compact row: the tool's name at the tier's h1
+   size, one short line of help, then the controls, on the page itself with a rule under it; no card, no capitals.
+   Inside it: .kicker (optional, plain small text), h1, .lede, then the controls. */
+.ows-tool-head { margin: 0 0 var(--sp-4); padding: var(--sp-3) 0 var(--sp-4); border-bottom: 1px solid var(--rule); background: none; color: var(--ink); }
+.ows-tool-head .kicker { margin: 0 0 var(--sp-1); font: 500 var(--fs-sm)/1.3 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.ows-tool-head h1 { margin: 0; max-width: none; font: 650 var(--fs-h1)/1.2 var(--display); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.ows-tool-head .lede { margin: var(--sp-1) 0 0; max-width: 72ch; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.ows-tool-head .label, .ows-tool-head label { color: var(--muted); text-transform: none; letter-spacing: 0; }
+.ows-tool-head a { color: var(--accent); text-underline-offset: 3px; }
+html.owsja .ows-tool-head h1 { font-family: var(--display), var(--ja-sans); line-height: 1.3; }
+/* Verse peek (design/kit.js, data-ows-peek): a card by the link on a wide screen, a sheet at the bottom on a narrow one. */
+.ows-peek { position: fixed; z-index: 40; width: min(30rem, calc(100vw - 24px)); max-height: min(60vh, 26rem); overflow: auto; padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg); background: var(--deep); color: var(--on-deep); box-shadow: 0 12px 32px var(--ows-shadow-strong); }
+.ows-peek[hidden] { display: none; }
+.ows-peek .ows-peek-ref { margin: 0; font: 600 var(--fs-sm)/1.4 var(--font-ui, var(--body)); color: var(--deep-muted); }
+.ows-peek .ows-peek-en { margin: var(--sp-2) 0 0; font: var(--fs-base)/1.5 var(--body); color: var(--on-deep); }
+.ows-peek .ows-il-words { margin-top: var(--sp-3); }
+.ows-peek .ows-il-w { cursor: default; min-height: 0; padding: var(--sp-1) var(--sp-2); }
+.ows-peek .ows-il-w .g { font-size: var(--fs-md); }
+.ows-peek .ows-il-w .e { font-size: var(--fs-sm); color: var(--deep-muted); }
+.ows-peek .ows-il-w.is-hit { background: var(--feature-tile); border-bottom-color: var(--signal); }
+.ows-peek .ows-peek-go { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); }
+.ows-peek .ows-peek-go a { display: inline-block; padding: var(--sp-2) 0; color: var(--on-deep); font-weight: 600; text-underline-offset: 4px; }
+.ows-peek .ows-peek-go a:focus-visible { outline: var(--focus-width, 2px) solid var(--signal); outline-offset: 2px; }
+.ows-peek[dir="rtl"] .ows-il-words { direction: rtl; }
+@media (max-width: 700px) { .ows-peek { left: 12px !important; right: 12px; top: auto !important; bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: auto; } }
+@media print { .ows-peek { display: none !important; } .ows-tool-head { background: none; color: var(--ink); padding: 0; border-radius: 0; } .ows-tool-head h1 { color: var(--ink); } }
+/* ---- end of the interaction kit ---- */
 </style>
 <!-- ows-motion: design/motion.css -->
 <style>
@@ -712,7 +777,7 @@ html.owsja .ows-il-w .e, html.owsja .ows-il-out { font-family: var(--body), var(
    motion; nothing loops, nothing plays by itself, nothing bounces; nothing is hidden until a script shows it (a section
    that has not risen yet is fully visible), so a page without scripts, a screenshot and a screen reader see everything;
    only transform and opacity move, so nothing shifts the layout. scripts/build_site.py puts this file inline on every
-   page (with the tokens) and in the Study Workspace; MOTION_JS in scripts/site_parts.py runs the reveals. */
+   page (with the tokens) and in the Study Workspace; design/kit.js (KIT_JS in scripts/site_parts.py) runs the reveals. */
 
 /* Page to page: the browser's own cross-document View Transitions (Chrome and Edge 126+, Safari 18.2+). A browser without
    them simply opens the next page, as before. The header bar keeps its place while the page under it changes. */
@@ -722,7 +787,7 @@ html.owsja .ows-il-w .e, html.owsja .ows-il-out { font-family: var(--body), var(
   .a2bar { view-transition-name: ows-bar; }
 }
 
-/* A section rises once as it comes into view (MOTION_JS adds .ows-rise-in; the first screen is never animated). */
+/* A section rises once as it comes into view (design/kit.js adds .ows-rise-in to data-ows-rise and the shared parts; the first screen is never animated). */
 .ows-rise-in { animation: ows-rise var(--motion-slow) ease both; }
 /* The larger parts of a band (a product with its picture, the verse to try) come a little further and slower. */
 .ows-product.ows-rise-in, .ows-cols > li.ows-rise-in { animation: ows-lift var(--motion-reveal) cubic-bezier(.2, .7, .2, 1) both; }
@@ -739,6 +804,9 @@ html.owsja .ows-il-w .e, html.owsja .ows-il-out { font-family: var(--body), var(
    beside it (WCAG 2.2.2), it stops while it is off screen, and with less motion asked for it does not turn at all. */
 .ows-orbit-turn { animation: ows-turn var(--motion-orbit) linear infinite; will-change: transform; }
 .ows-orbit.is-paused .ows-orbit-turn, .ows-orbit.is-away .ows-orbit-turn { animation-play-state: paused; }
+/* Any loop of the interaction kit (data-ows-loop, design/kit.js) stops while its pause button is pressed or while it is off
+   screen. A page's own loop needs this pause button: motion longer than five seconds must be pausable (WCAG 2.2.2). */
+[data-ows-loop].is-paused, [data-ows-loop].is-paused *, [data-ows-loop].is-away, [data-ows-loop].is-away * { animation-play-state: paused !important; }
 
 /* Pressed: a control gives a little under the finger or the mouse, and comes back. */
 .ows-btn, .ows-choice, .ows-tile, .ows-step, .ows-card, .owslang-btn, .owsbig-btn {
@@ -789,6 +857,32 @@ a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="../fonts/urdu.css">
 <script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
+<!-- ows-tier: design/tiers/product.css -->
+<style>
+/* Tier: product (design/README.md, "The tree"). The two beta products and their own pages: the Study Workspace and the
+   Open Word page, Gospelingo and its lessons. App chrome and medium type: a person works here for a while, so controls
+   are smaller than on the landing pages but still roomy for a finger. */
+html.ows-tier-product {
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-body: 16px;
+  --fs-lede: 16px;
+  --fs-display: clamp(22px, 2.2vw, 28px);
+  --fs-h1: clamp(22px, 2.2vw, 28px);
+  --fs-h2: 20px;
+  --fs-h3: 18px;
+  --ctl: 40px;
+  --ctl-pad: 10px;
+  --lh-body: 1.55;
+  --ows-big-zoom: 1.15;
+}
+@media (max-width: 600px) { html.ows-tier-product { --ctl-pad: 8px; } }  /* 40 px controls on a phone too: a product is used there like an app */
+html.ows-tier-product .label, html.ows-tier-product .eyebrow, html.ows-tier-product .kicker { text-transform: none !important; letter-spacing: 0 !important; }
+/* With a mouse a product's targets are its controls' own size, as a tool's are; a finger keeps 44 pixels. */
+@media (pointer: fine) { html.ows-tier-product { --tap: 40px; } }
+</style>
 </head>
 <body>
 <header class="top">
@@ -876,7 +970,12 @@ a:hover .ows-ring img, a:focus-visible .ows-ring img, button:hover .ows-ring img
 <style>
 .owsfb-btn { position: fixed; z-index: 50; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   font: 600 14px system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: var(--ows-fab-ink); background: var(--ows-fab-bg); border: 1px solid var(--ows-fab-ink);
-  border-radius: var(--r-ctl, 4px); padding: 8px 14px; min-height: 40px; cursor: pointer; box-shadow: 0 2px 10px var(--ows-shadow); }
+  border-radius: var(--r-ctl, 4px); padding: 0 14px; min-height: var(--ctl, 40px); cursor: pointer; box-shadow: 0 2px 10px var(--ows-shadow); }
+/* On a working page the button is quiet, sits in the corner and leaves room under the last line, so it covers as
+   little text as it can (review of 2026-12-15: it covered verses and entries on the Reader, Lens and Factbook). */
+html:not(.ows-tier-landing) .owsfb-btn { right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  min-height: 32px; padding: 0 10px; font-size: 13px; color: var(--ink); background: var(--sheet); border-color: var(--field-line); box-shadow: 0 1px 4px var(--ows-shadow); }
+html:not(.ows-tier-landing) body { padding-bottom: 48px; }
 .owsfb-btn:focus-visible, .owsfb button:focus-visible, .owsfb textarea:focus-visible, .owsfb input:focus-visible { outline: 3px solid var(--ows-fab-focus); outline-offset: 2px; }
 .owsfb { position: fixed; z-index: 51; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 16px;

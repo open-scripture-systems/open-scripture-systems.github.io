@@ -139,9 +139,27 @@
   "Made from the Bibles above: Palabra de Dios para ti (CC BY 4.0), Open Chinese Contemporary Bible and Open Urdu Contemporary Version of Biblica, Inc. (CC BY-SA 4.0), Freedom Bible and Berean Standard Bible with the Berean interlinear tables (public domain). The concordance and how it was made.": "Hecho a partir de las Biblias de arriba: Palabra de Dios para ti (<1>CC BY 4.0</1>), Open Chinese Contemporary Bible y Open Urdu Contemporary Version de Biblica, Inc. (<2>CC BY-SA 4.0</2>), Freedom Bible y Berean Standard Bible con las tablas interlineales Berean (dominio público). <3>La concordancia y cómo se hizo</3>.",
   "The learning app can teach any of its languages to a speaker of any other. For a pair with no course of its own, it shows the verses of its five units in the language being learned, with the learner's own Bible beside each verse, each credited on every screen. The wording is not changed; the verse being learned is cut into pieces. Where both languages have words in the partial Strong's concordance, the words of a verse are taught with the learner's own Bible's word for the same number. English comes from the Berean interlinear tables and Spanish from the Strong's numbers in the Palabra de Dios para ti file. Japanese, Chinese and Urdu come from a word alignment of the whole New Testament of each Bible to the Greek of STEPBible TAGNT (CC BY 4.0), made with eflomal (Östling and Tiedemann, 2016; GPL-3.0), the aligner SIL's tools use. A word is kept only where the aligner is sure enough, by a threshold measured against our Kougo-yaku alignment (95% agreement on content words), and it is checked against CC-CEDICT (CC BY-SA 4.0), the Chinese glosses of MACULA Greek (Cherith Glosses by Andi Wu, CC BY 4.0) and English Wiktionary (CC BY-SA 4.0). For the two Biblica texts the changes are ours: single words of each verse are listed against Strong's numbers; no word is changed, and Biblica does not necessarily endorse this. The method and its measured accuracy. The concordance file is shared under CC BY-SA 4.0, because it holds words of these Bibles.": "La aplicación de aprendizaje puede enseñar cualquiera de sus idiomas a un hablante de cualquier otro. Para un par que no tiene un curso propio, muestra los versículos de sus cinco unidades en el idioma que se aprende, con la Biblia propia del estudiante junto a cada versículo, y cada una con su crédito en todas las pantallas. El texto no se cambió; el versículo que se aprende se divide en partes. Donde ambos idiomas tienen palabras en la concordancia parcial de Strong, las palabras de un versículo se enseñan con la palabra de la Biblia propia del estudiante para el mismo número. El inglés viene de las tablas interlineales Berean y el español de los números de Strong del archivo de la Palabra de Dios para ti. El japonés, el chino y el urdu vienen de una alineación de palabras de todo el Nuevo Testamento de cada Biblia con el griego de <1>STEPBible TAGNT</1> (<2>CC BY 4.0</2>), hecha con <3>eflomal</3> (Östling y Tiedemann, 2016; GPL-3.0), el alineador que usan las herramientas de SIL. Una palabra se conserva solo donde el alineador está lo bastante seguro, según un umbral medido frente a nuestra alineación de la Kougo-yaku (95% de coincidencia en palabras de contenido), y se revisa frente a <4>CC-CEDICT</4> (<5>CC BY-SA 4.0</5>), las glosas en chino de <6>MACULA Greek</6> (Cherith Glosses de Andi Wu, <7>CC BY 4.0</7>) y el Wiktionary en inglés (<8>CC BY-SA 4.0</8>). En los dos textos de Biblica, los cambios son nuestros: se enumeran palabras sueltas de cada versículo frente a los números de Strong; no se cambió ninguna palabra, y Biblica no necesariamente respalda esto. <9>El método y su exactitud medida</9>. El archivo de la concordancia se comparte bajo CC BY-SA 4.0, porque contiene palabras de estas Biblias.",
   "One example of what this can look like is the Acts2 Network Way of Life, which some of us live by. Yours does not need to match it exactly.": "Un ejemplo de cómo puede verse esto es el <1>Way of Life de Acts2 Network</1>, que algunos de nosotros seguimos. El tuyo no tiene que coincidir exactamente.",
-  "About 5 minutes. The person who builds it walks through the Study Workspace: John 3 in Japanese with the Greek and English beside it, and tapping a word to see where it is used. English captions are in the video; nothing plays until you press play. 日本語版 (Japanese version)": "Unos 5 minutos. La persona que lo construye recorre el espacio de estudio: Juan 3 en japonés con el griego y el inglés al lado, y toca una palabra para ver dónde se usa. El video tiene subtítulos en inglés; nada se reproduce hasta que pulsas reproducir. <1>日本語版 (versión en japonés)</1>"
+  "About 5 minutes. The person who builds it walks through the Study Workspace: John 3 in Japanese with the Greek and English beside it, and tapping a word to see where it is used. English captions are in the video; nothing plays until you press play. 日本語版 (Japanese version)": "Unos 5 minutos. La persona que lo construye recorre el espacio de estudio: Juan 3 en japonés con el griego y el inglés al lado, y toca una palabra para ver dónde se usa. El video tiene subtítulos en inglés; nada se reproduce hasta que pulsas reproducir. <1>日本語版 (versión en japonés)</1>",
+  "Suggested corrections to the Japanese Freedom Bible (jpnm), measured against the Robinson-Pierpont Byzantine Greek that eBible.org names as its master text. These are the Mark 1 rows sent to eBible so far. Each card shows the Japanese, the steps behind the suggestion, and the Greek word by word, so anyone can check it.": "Correcciones sugeridas a la Freedom Bible japonesa (<1>jpnm</1>), medidas con el griego bizantino de Robinson-Pierpont, que eBible.org señala como su texto base. Son las filas de Marcos 1 enviadas a eBible hasta ahora. Cada tarjeta muestra el japonés, los pasos detrás de la sugerencia y el griego palabra por palabra, para que cualquiera pueda comprobarlo.",
+  "I reviewed, edited and finalized every row shown here, and I take responsibility for it. They are offered as suggestions for the editor to weigh. Greek data: STEPBible TAGNT (CC BY 4.0).": "Revisé, edité y terminé cada fila que se muestra aquí, y me hago responsable de ello. Se ofrecen como sugerencias para que el editor las valore. Datos griegos: <1>STEPBible TAGNT</1> (CC BY 4.0).",
+  "This is not an eBible.org page. Built from open data; see sources and licences.": "Esta no es una página de eBible.org. Hecha con datos abiertos; vea <1>fuentes y licencias</1>.",
+  "Greek New Testament manuscripts differ by a few words in many verses. The Byzantine text follows the majority of later manuscripts; eBible.org says the Freedom Bible follows it. The critical text (Nestle-Aland, NA28) follows a smaller group of older manuscripts; 口語訳, 新改訳 and most modern Bibles follow it. Many rows here are places where the Japanese reads like the critical text instead of the Byzantine. The cards mark words found only in one text: a dashed green box is Byzantine only, a struck-through red box is critical text only. That marking comes from STEPBible's tagged Greek (TAGNT), not from the AI.": "Los manuscritos griegos del Nuevo Testamento difieren en unas pocas palabras en muchos versículos. El <1>texto bizantino</1> sigue a la mayoría de los manuscritos posteriores; eBible.org dice que la Freedom Bible lo sigue. El <2>texto crítico</2> (Nestle-Aland, NA28) sigue a un grupo más pequeño de manuscritos más antiguos; la 口語訳, la 新改訳 y la mayoría de las Biblias modernas lo siguen. Muchas filas aquí son lugares donde el japonés se lee como el texto crítico en vez del bizantino. Las tarjetas marcan las palabras que solo están en un texto: un recuadro verde discontinuo es solo bizantino; un recuadro rojo tachado es solo del texto crítico. Esa marca viene del griego etiquetado de STEPBible (TAGNT), no de la IA."
  },
  "text": {
+  "Where a Greek word appears, the forms it takes, and how open translations carry it.": "Dónde aparece una palabra griega, las formas que toma y cómo la vierten las traducciones abiertas.",
+  "Where a Hebrew word appears, the forms it takes, and how open translations carry it.": "Dónde aparece una palabra hebrea, las formas que toma y cómo la vierten las traducciones abiertas.",
+  "Tap a verse for cross references, translation notes, and the people and places it names.": "Toca un versículo para ver referencias cruzadas, notas de traducción y las personas y lugares que nombra.",
+  "Rare words, repeated words and edition differences first, then every word with its parse.": "Primero las palabras raras, las repetidas y las diferencias entre ediciones; después cada palabra con su análisis.",
+  "Turn on a lens to color every word that fits it. Tap a word for its parse.": "Activa una lente para colorear cada palabra que encaje. Toca una palabra para ver su análisis.",
+  "Three open English translations of each verse side by side, traced back to the Greek.": "Tres traducciones abiertas al inglés de cada versículo, lado a lado y remontadas al griego.",
+  "The passage at a glance": "El pasaje de un vistazo",
+  "One column for each verse, one square for each word in order. A square takes the color of the first lens that fits it; grey squares fit none. Click a column to go to its verse.": "Una columna por versículo y un cuadro por palabra, en orden. Un cuadro toma el color de la primera lente que encaja; los grises no encajan en ninguna. Haz clic en una columna para ir a su versículo.",
+  "Each bar is a verse; the taller it is, the more the translations differ in wording. Click a bar to go to that verse.": "Cada barra es un versículo; cuanto más alta, más difieren las traducciones en la redacción. Haz clic en una barra para ir a ese versículo.",
+  "No English word for this one": "Esta palabra no tiene equivalente en inglés",
+  "Word by word": "Palabra por palabra",
+  "Press a Hebrew word to see what it is and where else it stands in this verse.": "Presiona una palabra hebrea para ver qué es y en qué otro lugar de este versículo aparece.",
+  "Marked in 1 place below.": "Marcada en 1 lugar abajo.",
+  "Verse": "Versículo",
   "The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).": "La página de inicio ahora muestra más y dice menos: nuestros dos proyectos como símbolos grandes que se pueden presionar, una imagen de tres pasos, y LinkedIn y GitHub como botones con sus propios símbolos, aquí y al pie de cada página. No se quitó nada: los detalles están en “Qué hay dentro” y en la página Leer. El símbolo de Open Logos ahora es el anillo con una O adentro (fue una W durante unas horas).",
   "Two projects": "Dos proyectos",
   "Gospelingo": "Gospelingo",
@@ -354,8 +372,6 @@
   "Finds the words that differ between translations. Used in Compare Translations.": "Encuentra las palabras que difieren entre traducciones. Se usa en Comparar traducciones.",
   "Greek counts use the words STEPBible's TAGNT marks as NA28 readings. The Nestle-Aland edition's publisher did not provide or review this data. Mistakes in how the data is combined here are this site's own.": "Los conteos del griego usan las palabras que el TAGNT de STEPBible marca como lecturas de NA28. La editorial de la edición Nestle-Aland no proporcionó ni revisó estos datos. Los errores en la manera de combinar los datos aquí son de este sitio.",
   "Copyrighted translations such as the ESV and NIV are not used. No data, text or interface from any commercial Bible software is used. These tools are a study aid, not a replacement for a full Bible software library.": "No se usan traducciones con derechos de autor, como la ESV y la NIV. No se usan datos, textos ni interfaces de ningún software bíblico comercial. Estas herramientas son una ayuda para el estudio, no un reemplazo de una biblioteca completa de software bíblico.",
-  "Every word of the Greek New Testament: where it appears, the forms it takes, how open English translations carry it, and other Greek words they translate the same way.": "Cada palabra del Nuevo Testamento griego: dónde aparece, las formas que toma, cómo la expresan las traducciones abiertas al inglés, y otras palabras griegas que ellas traducen de la misma manera.",
-  "Every word of the Hebrew Old Testament: where it appears, the forms it takes, how open English renderings carry it, and other Hebrew words they translate the same way.": "Cada palabra del Antiguo Testamento hebreo: dónde aparece, las formas que toma, cómo la expresan los equivalentes abiertos en inglés, y otras palabras hebreas que ellos traducen de la misma manera.",
   "Find a word: Greek, English gloss, or Strong's number": "Busca una palabra: griego, glosa en inglés o número de Strong",
   "Find a word: Hebrew, English gloss, or Strong's number": "Busca una palabra: hebreo, glosa en inglés o número de Strong",
   "Examples": "Ejemplos",
@@ -428,7 +444,6 @@
   "(Public domain);": "(Dominio público);",
   "(CC BY-SA 4.0, unfoldingWord);": "(CC BY-SA 4.0, unfoldingWord);",
   "(CC BY 4.0, Tyndale House Cambridge). Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "(CC BY 4.0, Tyndale House Cambridge). Los segmentos agrupan los equivalentes por su palabra principal en inglés, así que “he will dwell” y “dwelling” quedan juntos. Las palabras que una traducción no alinea una a una se muestran como un espacio punteado, no se ocultan. No usa ninguna traducción con derechos de autor y no está afiliado a ninguna empresa de software bíblico.",
-  "See how three open English translations of the New Testament say the same verse, and trace any difference back to the Greek word behind it.": "Mira cómo tres traducciones abiertas al inglés del Nuevo Testamento dicen el mismo versículo, y rastrea cualquier diferencia hasta la palabra griega que hay detrás.",
   "Compare against": "Comparar con",
   "Most different verses first": "Primero los versículos más diferentes",
   "Greek list: only words translated differently": "Lista griega: solo las palabras traducidas de forma diferente",
@@ -436,7 +451,6 @@
   "Not in this translation's text.": "No está en el texto de esta traducción.",
   "That reference was not found, so this is Matthew 5.": "No se encontró esa referencia, así que este es Mateo 5.",
   "A free study aid from open data and a work in progress. New Testament only for now, because that is where these translations are aligned to the Greek here. BSB: Berean Standard Bible (public domain). ULT and UST: unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0); their curly braces mark words the translators supplied. Greek: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). Differences are found with the open-source jsdiff library (BSD 3-Clause). For more translations side by side, STEPBible's compare view at stepbible.org covers many more versions. Underlined words are ones not found, in order, in the translation you compare against. The percentage is a rough measure of wording, not of meaning: a simplified translation will score high on purpose, and a high score does not mean a translation is wrong. Not affiliated with any Bible software company.": "Una ayuda de estudio gratuita hecha con datos abiertos, todavía en desarrollo. Por ahora solo el Nuevo Testamento, porque es allí donde estas traducciones están alineadas con el griego aquí. BSB: Berean Standard Bible (dominio público). ULT y UST: unfoldingWord Literal Text y Simplified Text (CC BY-SA 4.0); sus llaves marcan las palabras que los traductores añadieron. Griego: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). Las diferencias se encuentran con la biblioteca de código abierto jsdiff (BSD 3-Clause). Para ver más traducciones lado a lado, la vista de comparación de STEPBible en stepbible.org abarca muchas más versiones. Las palabras subrayadas son las que no se encuentran, en orden, en la traducción con la que comparas. El porcentaje es una medida aproximada de las palabras usadas, no del significado: una traducción simplificada tendrá un valor alto a propósito, y un valor alto no significa que una traducción esté equivocada. No está afiliado a ninguna empresa de software bíblico.",
-  "Start a passage with what is worth slowing down for: rare words, words the author repeats, and places where Greek editions read differently. Then every word, in order, with its parse and three open translations.": "Comienza un pasaje con aquello por lo que vale la pena ir más despacio: palabras poco frecuentes, palabras que el autor repite, y lugares donde las ediciones griegas leen distinto. Luego, cada palabra, en orden, con su análisis y tres traducciones abiertas.",
   "Passage": "Pasaje",
   "Or any chapter": "O cualquier capítulo",
   "The Lord’s Prayer, Matthew 6:9 to 13": "El Padre Nuestro, Mateo 6:9 a 13",
@@ -455,7 +469,6 @@
   "All eight editions agree here.": "Las ocho ediciones coinciden aquí.",
   "Every word, scrollable": "Cada palabra, desplazable",
   "A free study aid from open data and a work in progress. Greek text, lemmas, morphology and edition data: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Counts are NA28 words as tagged by STEPBible. Edition abbreviations: NA28 and NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott and Hort, Treg Tregelles, TR Textus Receptus, Byz Byzantine. It does not include commentary, and it is not affiliated with any Bible software company.": "Una ayuda de estudio gratuita hecha con datos abiertos, todavía en desarrollo. Texto griego, lemas, morfología y datos de ediciones: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). Inglés: Berean Standard Bible (dominio público), unfoldingWord Literal Text y Simplified Text (CC BY-SA 4.0). Los conteos son de palabras de NA28 según las etiqueta STEPBible. Abreviaturas de las ediciones: NA28 y NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott y Hort, Treg Tregelles, TR Textus Receptus, Byz bizantino. No incluye comentario, y no está afiliado a ninguna empresa de software bíblico.",
-  "Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.": "Lee un pasaje con el margen abierto. Toca un versículo para ver en qué otros lugares las Escrituras hablan de él, notas sobre frases difíciles de traducir, y las personas y los lugares que nombra.",
   "Old Testament echo": "Eco del Antiguo Testamento",
   "translation note": "nota de traducción",
   "Psalm": "Salmo",
@@ -470,7 +483,6 @@
   "People and places are tagged for the New Testament only.": "Las personas y los lugares están etiquetados solo para el Nuevo Testamento.",
   "No people or places named in this verse.": "Este versículo no nombra personas ni lugares.",
   "A free study aid from open material only, and a work in progress. Text: Berean Standard Bible (public domain). Cross references: OpenBible.info (CC BY 4.0), ranked by readers' votes, so they are suggestions to weigh, not a commentary. Notes: unfoldingWord Translation Notes (CC BY-SA 4.0), written to help translators, lightly cleaned of formatting. People and places: STEPBible TIPNR (CC BY 4.0). It does not include commentary, and it is not affiliated with any Bible software company.": "Una ayuda de estudio gratuita hecha solo con material abierto, todavía en desarrollo. Texto: Berean Standard Bible (dominio público). Referencias cruzadas: OpenBible.info (CC BY 4.0), ordenadas por los votos de los lectores, así que son sugerencias para considerar, no un comentario. Notas: unfoldingWord Translation Notes (CC BY-SA 4.0), escritas para ayudar a los traductores, con el formato ligeramente limpiado. Personas y lugares: STEPBible TIPNR (CC BY 4.0). No incluye comentario, y no está afiliado a ninguna empresa de software bíblico.",
-  "Turn on a lens to color every word that fits it. Commands, aorist verbs, a single word: see the shape of a passage at a glance. Tap any word for its parse. Works for Greek and, on any Old Testament chapter, Hebrew.": "Activa un lente para colorear cada palabra que coincide con él. Mandatos, verbos en aoristo, una sola palabra: mira la forma de un pasaje de un vistazo. Toca cualquier palabra para ver su análisis. Funciona con el griego y, en cualquier capítulo del Antiguo Testamento, con el hebreo.",
   "English under each word": "Inglés debajo de cada palabra",
   "Commands": "Mandatos",
   "Aorist indicative": "Aoristo indicativo",
@@ -541,7 +553,6 @@
   "Every mention, scrollable": "Cada mención, desplazable",
   "Directory": "Directorio",
   "Show": "Mostrar",
-  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place plot shows relative positions from TIPNR's coordinates; it is not a map. Not affiliated with any Bible software company.": "Una ayuda de estudio gratuita hecha con datos abiertos. Personas, lugares, descripciones y relaciones: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Las menciones son palabras del texto griego NA28 etiquetadas con ese individuo en STEPBible TAGNT, así que “he” y “him” no se cuentan, y un nombre que se usa para más de una persona se cuenta para la persona correcta donde STEPBible las ha distinguido. El gráfico de lugares muestra posiciones relativas a partir de las coordenadas de TIPNR; no es un mapa. No está afiliado a ninguna empresa de software bíblico.",
   "We are always open to correction and feedback on everything here.": "Siempre estamos abiertos a correcciones y comentarios sobre todo lo que hay aquí.",
   "No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.": "Sin cuentas, sin anuncios, sin cookies. Contamos las visitas a las páginas con Cloudflare Web Analytics, que no te sigue de un sitio a otro; las páginas que muestran Biblias con licencia no se cuentan.",
   "This tool needs JavaScript turned on. このツールには JavaScript が必要です。": "Esta herramienta necesita JavaScript activado.",
@@ -1348,9 +1359,111 @@
   "We seek to live the life Christ has given us as faithfully to Scripture as we can.": "Procuramos vivir la vida que Cristo nos ha dado, tan fieles a las Escrituras como podamos.",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament.": "Los textos lado a lado en mosaicos que puedes arrastrar: japonés (Kougo-yaku y Bungo-yaku con furigana, la Biblia Denmo, un borrador en japonés moderno de 13 libros, y la Freedom Bible, un borrador de dominio público de eBible.org), el griego con la gramática bajo cada palabra, traducciones al inglés, un léxico y el estudio de palabras. Nuevo Testamento.",
   "Reina-Valera 1909 (Spanish)": "Reina-Valera 1909 (español)",
-  "Chinese Union Version of 1919 (和合本)": "Versión de la Unión China de 1919 (和合本)"
+  "Chinese Union Version of 1919 (和合本)": "Versión de la Unión China de 1919 (和合本)",
+  "Arrow keys move from word to word.": "Las flechas del teclado pasan de una palabra a otra.",
+  "Also in this chapter": "También en este capítulo",
+  "Only here in this chapter.": "Solo aparece aquí en este capítulo.",
+  "Results": "Resultados",
+  "Show every book": "Mostrar todos los libros",
+  "No verse meets every condition. Remove a condition, or pick an example above.": "Ningún versículo cumple todas las condiciones. Quite una condición o elija un ejemplo de arriba.",
+  "Interaction kit": "Kit de interacción",
+  "Parts a page turns on with one data attribute, run by one shared script on every page (design/kit.js). Without the script each part is still whole and readable.": "Partes que una página activa con un solo atributo data, movidas por un único script compartido en todas las páginas (design/kit.js). Sin el script, cada parte sigue completa y legible.",
+  "Tabs": "Pestañas",
+  "Example tabs": "Pestañas de ejemplo",
+  "The New Testament was written in Greek.": "El Nuevo Testamento se escribió en griego.",
+  "Most of the Old Testament was written in Hebrew.": "La mayor parte del Antiguo Testamento se escribió en hebreo.",
+  "A few chapters of Daniel and Ezra were written in Aramaic.": "Algunos capítulos de Daniel y Esdras se escribieron en arameo.",
+  "Filter": "Filtro",
+  "Find a book": "Buscar un libro",
+  "Progress": "Progreso",
+  "The bar fills as it scrolls up the screen.": "La barra se llena a medida que sube por la pantalla.",
+  "Tool head": "Encabezado de herramienta",
+  "Study tool": "Herramienta de estudio",
+  "Every place a Greek word appears, its forms and how English carries it.": "Cada lugar donde aparece una palabra griega, sus formas y cómo la traduce el inglés.",
+  "Verse peek": "Vista rápida del versículo",
+  "Point at, focus or tap a verse link to see the verse word by word.": "Apunta, enfoca o toca un enlace a un versículo para ver el versículo palabra por palabra.",
+  "Filter by other spellings": "Filtrar por otras grafías",
+  "Find a name": "Buscar un nombre",
+  "Family": "Familia",
+  "Named in the same verses": "Nombrados en los mismos versículos",
+  "Places named in the same verses": "Lugares nombrados en los mismos versículos",
+  "No places are named in the same verses.": "Ningún lugar se nombra en los mismos versículos.",
+  "Press a book to list only its mentions.": "Pulsa un libro para ver solo sus menciones.",
+  "Show all books": "Mostrar todos los libros",
+  "mentions in the NT": "menciones en el NT",
+  "mention in the NT": "mención en el NT",
+  "Gospels": "Evangelios",
+  "Acts": "Hechos",
+  "Paul's letters": "Cartas de Pablo",
+  "Other letters": "Otras cartas",
+  "Rev": "Ap",
+  "English words each translation uses": "Palabras inglesas que usa cada traducción",
+  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place map sets each place at TIPNR's coordinates; the land, lakes and rivers are Natural Earth (public domain). Not affiliated with any Bible software company.": "Una ayuda de estudio gratuita hecha con datos abiertos. Personas, lugares, descripciones y relaciones: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Las menciones son palabras del texto griego NA28 etiquetadas con ese individuo en STEPBible TAGNT, así que “he” y “him” no se cuentan, y un nombre que se usa para más de una persona se cuenta para la persona correcta donde STEPBible las ha distinguido. El mapa de lugares sitúa cada lugar en las coordenadas de TIPNR; la tierra, los lagos y los ríos son de Natural Earth (dominio público). No está afiliado a ninguna empresa de software bíblico.",
+  "Larger dots share more verses. Point at a dot for its name, press it to open it.": "Los puntos más grandes comparten más versículos. Señale un punto para ver su nombre y púlselo para abrirlo.",
+  "Map view": "Vista del mapa",
+  "These places": "Estos lugares",
+  "Galilee and Judea": "Galilea y Judea",
+  "Whole region": "Toda la región",
+  "Map key": "Leyenda del mapa",
+  "Named in the same verses: size is the verses shared": "Nombrados en los mismos versículos: el tamaño es el número de versículos compartidos",
+  "Other New Testament places": "Otros lugares del Nuevo Testamento",
+  "Italy": "Italia",
+  "Macedonia": "Macedonia",
+  "Achaia": "Acaya",
+  "Asia": "Asia",
+  "Galatia": "Galacia",
+  "Cappadocia": "Capadocia",
+  "Syria": "Siria",
+  "Egypt": "Egipto",
+  "Arabia": "Arabia",
+  "Mesopotamia": "Mesopotamia",
+  "Cyprus": "Chipre",
+  "Crete": "Creta",
+  "Galilee": "Galilea",
+  "Samaria": "Samaria",
+  "Judea": "Judea",
+  "Perea": "Perea",
+  "Mediterranean Sea": "Mar Mediterráneo",
+  "Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "Los segmentos agrupan los equivalentes por su palabra principal en inglés, así que “he will dwell” y “dwelling” quedan juntos. Las palabras que una traducción no alinea una a una se muestran como un espacio punteado, no se ocultan. No usa ninguna traducción con derechos de autor y no está afiliado a ninguna empresa de software bíblico.",
+  "A script lines up each verse of jpnm with the Robinson-Pierpont Greek, the World English Bible (WEB) and 口語訳 (1955).": "Un script alinea cada versículo de jpnm con el griego de Robinson-Pierpont, la World English Bible (WEB) y la 口語訳 (1955).",
+  "Each verse gets a suggested correction, with a reason that cites Strong's numbers.": "Cada versículo recibe una corrección sugerida, con un motivo que cita números de Strong.",
+  "A script checks each claim against STEPBible's tagged Greek (TAGNT): are the cited words in the Byzantine verse, and do the two Greek texts differ there?": "Un script comprueba cada afirmación con el griego etiquetado de STEPBible (TAGNT): ¿están las palabras citadas en el versículo bizantino, y difieren ahí los dos textos griegos?",
+  "Japanese is my native language, so I go through each row myself and keep, change or drop it. Only rows I've reviewed are shown, with my note at the bottom of each card.": "El japonés es mi lengua materna, así que reviso cada fila yo mismo y la mantengo, la cambio o la descarto. Solo se muestran las filas que he revisado, con mi nota al pie de cada tarjeta.",
+  "Greek marks a noun's role with its ending, the way Japanese adds a particle after it. Word order is free, so the ending is what matters.": "El griego marca la función de un sustantivo con su terminación, como el japonés añade una partícula después. El orden de las palabras es libre, así que lo que importa es la terminación.",
+  "Verb, Present, Active, Indicative, 1st person Singular: \"I send\". Tap any word on a card and the code is spelled out.": "Verbo, presente, activo, indicativo, primera persona del singular: \"yo envío\". Toque cualquier palabra de una tarjeta y el código se explica.",
+  "This row does not depend on a difference between Greek texts. It is about meaning, grammar or a typo, so check it with the word details in step 3.": "Esta fila no depende de una diferencia entre textos griegos. Trata de significado, gramática o una errata, así que compruébela con los detalles de las palabras del paso 3.",
+  "Edition data agrees: STEPBible marks a cited word as different between the Byzantine and the critical text in this verse.": "Los datos de ediciones coinciden: STEPBible marca una palabra citada como distinta entre el texto bizantino y el crítico en este versículo.",
+  "Edition data shows a difference in this verse, but not at the cited word. Check whether the reason points at the right word.": "Los datos de ediciones muestran una diferencia en este versículo, pero no en la palabra citada. Compruebe si el motivo señala la palabra correcta.",
+  "Edition data shows no word difference here. Word order and some spellings are not tracked, so no edition data backs this claim. Treat it as unconfirmed.": "Los datos de ediciones no muestran aquí ninguna diferencia de palabras. El orden de las palabras y algunas grafías no se registran, así que ningún dato de ediciones respalda esta afirmación. Trátela como no confirmada.",
+  ": only in the critical text (NA28)": ": solo en el texto crítico (NA28)",
+  "(every verse, how English Bibles render it).": "(cada versículo y cómo lo traducen las Biblias inglesas).",
+  "WEB (eBible's English, mostly Byzantine):": "WEB (el inglés de eBible, sobre todo bizantino):",
+  "口語訳 (critical text):": "口語訳 (texto crítico):",
+  "Robinson-Pierpont line (the master text, with Strong's and codes)": "Línea de Robinson-Pierpont (el texto base, con números de Strong y códigos)",
+  "All of Mark": "Todo Marcos",
+  "Dictionary form": "Forma de diccionario",
+  "Meaning": "Significado",
+  "In this verse": "En este versículo",
+  "Strong's": "Strong",
+  "How common": "Frecuencia",
+  "In which text": "En qué texto",
+  "Part of speech": "Categoría gramatical",
+  "Number, gender": "Número, género",
+  "Other reading": "Otra lectura",
+  "both texts": "ambos textos",
+  "Byzantine only": "solo bizantino",
+  "critical text only": "solo texto crítico",
+  "New Testament people and places": "Personas y lugares del Nuevo Testamento"
  },
  "patterns": [
+  [
+   "^Strong's ([GH]\\d+[A-Za-z]?)\\.$",
+   "Número de Strong $1."
+  ],
+  [
+   "^Marked in (\\d+) places below\\.$",
+   "Marcada en $1 lugares abajo."
+  ],
   [
    "^Could not load the list of books\\. Check your connection and$",
    "No se pudo cargar la lista de libros. Revisa tu conexión y"
@@ -1570,6 +1683,42 @@
   [
    "^(\\d+) of (\\d+) scenes of this season match a review by a critic who watched the episode\\.$",
    "$1 de las $2 escenas de esta temporada coinciden con la reseña de un crítico que vio el episodio."
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\. Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "En el versículo bizantino: $1. No están en el versículo bizantino: $2. Es lo esperado cuando el motivo dice que la palabra falta, o cuando nombra otra palabra para comparar."
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\.$",
+   "En el versículo bizantino: $1."
+  ],
+  [
+   "^Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "No están en el versículo bizantino: $1. Es lo esperado cuando el motivo dice que la palabra falta, o cuando nombra otra palabra para comparar."
+  ],
+  [
+   "^‘(.+)’, used (\\d+) times in the New Testament$",
+   "‘$1’, usada $2 veces en el Nuevo Testamento"
+  ],
+  [
+   "^used (\\d+) times in the New Testament$",
+   "$1 veces en el Nuevo Testamento"
+  ],
+  [
+   "^Open the full Word Study entry for (G\\d+)$",
+   "Abrir la entrada completa de Word Study de $1"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided in Mark (\\d+)$",
+   "$1 de $2 decididas en Marcos $3"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided$",
+   "$1 de $2 decididas"
+  ],
+  [
+   "^Mark (\\d+) \\((\\d+)\\)$",
+   "Marcos $1 ($2)"
   ]
  ],
  "books": {
@@ -1816,7 +1965,8 @@
   "select option"
  ],
  "abbrIn": [
-  "svg text"
+  "svg text",
+  ".bars .code"
  ],
  "oneWordIn": "b, label, .label, th, dt, button, option, h1, h2, h3, a, summary, legend, .refs, .tag, .lens, .kind, .a2bar *, .ows-label, .ows-table td",
  "grammarPhrases": [

@@ -849,7 +849,7 @@ window.WS = (function () {
     var el = $('selbar');
     if (!el || !manifest || !manifest.texts) return;
     var keep = el.contains(document.activeElement) && document.activeElement.id ? document.activeElement.id : '';
-    var wasOpen = el.dataset.ready ? el.open : !narrow();
+    var wasOpen = el.dataset.ready ? el.open : false;  /* opens closed: its summary line says what is showing */
     function sel(id, label, opts, cur, extra) {
       return '<span class="sb-item"><label for="' + id + '">' + esc(label) + '</label> <select id="' + id + '" class="ows-select">' +
         opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + (extra || '') + '</span>';

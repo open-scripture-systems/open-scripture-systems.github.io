@@ -120,7 +120,7 @@
             var l = state.align && !w.x ? WS.linkFor(v, w.i) : null;
             return '<button class="iw" data-v="' + v + '" data-i="' + w.i + '" data-s="' + esc(w.s) + '" data-g="' + v + ':' + w.i + '">' +
               '<span class="s" lang="grc">' + esc(w.t) + '</span>' + (kn ? (function (r) { return '<span class="k" lang="ja">' + esc(r.ja) + ' <span lang="en">(' + esc(r.en) + ')</span></span>'; })(WS.kana(w.t)) : '') +
-              '<span class="g">' + esc(w.g) + '</span>' +
+              '<span class="g" lang="en">' + esc(w.g) + '</span>' +
               '<span class="m">' + esc(w.s) + ' ' + esc(w.m) + '</span>' +
               (parts && parts[v] && parts[v][w.i] ? '<span class="pt pt-' + parts[v][w.i] + '">' + esc(PL(PART[parts[v][w.i]])) + '</span>' : '') +
               (!state.align ? '' : !l ? '<span class="j">&nbsp;</span>' :

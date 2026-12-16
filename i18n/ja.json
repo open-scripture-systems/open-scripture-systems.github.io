@@ -109,9 +109,29 @@
   "A mark with a letter is two layers, ows-ringmark: the ring turns and the letter stays upright.": "文字の入った印は二つの層（<1>ows-ringmark</1>）でできています。輪は回り、文字はまっすぐのままです。",
   "Made from the Bibles above: Palabra de Dios para ti (CC BY 4.0), Open Chinese Contemporary Bible and Open Urdu Contemporary Version of Biblica, Inc. (CC BY-SA 4.0), Freedom Bible and Berean Standard Bible with the Berean interlinear tables (public domain). The concordance and how it was made.": "上の聖書から作りました：Palabra de Dios para ti（<1>CC BY 4.0</1>）、Biblica, Inc. の Open Chinese Contemporary Bible と Open Urdu Contemporary Version（<2>CC BY-SA 4.0</2>）、Freedom Bible、Berean Standard Bible と Berean の逐語対訳表（パブリックドメイン）。<3>コンコルダンスとその作り方</3>。",
   "The learning app can teach any of its languages to a speaker of any other. For a pair with no course of its own, it shows the verses of its five units in the language being learned, with the learner's own Bible beside each verse, each credited on every screen. The wording is not changed; the verse being learned is cut into pieces. Where both languages have words in the partial Strong's concordance, the words of a verse are taught with the learner's own Bible's word for the same number. English comes from the Berean interlinear tables and Spanish from the Strong's numbers in the Palabra de Dios para ti file. Japanese, Chinese and Urdu come from a word alignment of the whole New Testament of each Bible to the Greek of STEPBible TAGNT (CC BY 4.0), made with eflomal (Östling and Tiedemann, 2016; GPL-3.0), the aligner SIL's tools use. A word is kept only where the aligner is sure enough, by a threshold measured against our Kougo-yaku alignment (95% agreement on content words), and it is checked against CC-CEDICT (CC BY-SA 4.0), the Chinese glosses of MACULA Greek (Cherith Glosses by Andi Wu, CC BY 4.0) and English Wiktionary (CC BY-SA 4.0). For the two Biblica texts the changes are ours: single words of each verse are listed against Strong's numbers; no word is changed, and Biblica does not necessarily endorse this. The method and its measured accuracy. The concordance file is shared under CC BY-SA 4.0, because it holds words of these Bibles.": "学習アプリは、収録しているどの言語も、ほかのどの言語を話す人にも教えられます。専用のコースがない組み合わせでは、五つの単元の聖句を学ぶ言語で示し、それぞれの節の横に学ぶ人自身の聖書を並べます。どの画面にも出典を記しています。ことばは変えていません。学ぶ節は区切って示します。両方の言語に部分的なストロング番号コンコルダンスの語がある場合、節の語は、同じ番号に当たる学ぶ人自身の聖書の語とともに教えます。英語は Berean の逐語対訳表から、スペイン語は Palabra de Dios para ti のファイルにあるストロング番号から取っています。日本語、中国語、ウルドゥー語は、それぞれの聖書の新約全体を <1>STEPBible TAGNT</1>（<2>CC BY 4.0</2>）のギリシア語に語単位で対応づけたものです。対応づけには、SIL のツールも使っている <3>eflomal</3>（Östling and Tiedemann, 2016; GPL-3.0）を使いました。語は、対応づけの確かさが十分な場合だけ残しています。その基準は、私たちの口語訳の対応づけと比べて測ったもので（内容語で95%一致）、<4>CC-CEDICT</4>（<5>CC BY-SA 4.0</5>）、<6>MACULA Greek</6> の中国語の語釈（Cherith Glosses、Andi Wu、<7>CC BY 4.0</7>）、英語版ウィクショナリー（<8>CC BY-SA 4.0</8>）と照らし合わせています。Biblica の二つの本文について、変更は私たちによるものです。各節の一語一語をストロング番号と並べただけで、ことばは変えていません。Biblica がこれを支持しているとは限りません。<9>方法と、測った正確さ</9>。コンコルダンスのファイルは、これらの聖書の語を含むため、CC BY-SA 4.0 で公開しています。",
-  "One example of what this can look like is the Acts2 Network Way of Life, which some of us live by. Yours does not need to match it exactly.": "その一つの例が <1>Acts2 Network の Way of Life</1> で、私たちの中にはこれに沿って生きている人もいます。あなたの歩みがこれとまったく同じである必要はありません。"
+  "One example of what this can look like is the Acts2 Network Way of Life, which some of us live by. Yours does not need to match it exactly.": "その一つの例が <1>Acts2 Network の Way of Life</1> で、私たちの中にはこれに沿って生きている人もいます。あなたの歩みがこれとまったく同じである必要はありません。",
+  "Suggested corrections to the Japanese Freedom Bible (jpnm), measured against the Robinson-Pierpont Byzantine Greek that eBible.org names as its master text. These are the Mark 1 rows sent to eBible so far. Each card shows the Japanese, the steps behind the suggestion, and the Greek word by word, so anyone can check it.": "日本語フリーダム・バイブル（<1>jpnm</1>）への訂正案です。eBible.org が底本としている Robinson-Pierpont のビザンチン本文のギリシア語と照らし合わせています。これまでに eBible に送ったマルコ1章の行です。各カードには日本語、提案の根拠となる手順、ギリシア語の逐語を載せているので、だれでも確かめられます。",
+  "I reviewed, edited and finalized every row shown here, and I take responsibility for it. They are offered as suggestions for the editor to weigh. Greek data: STEPBible TAGNT (CC BY 4.0).": "ここに表示している行は、すべて私が確認し、手を入れ、仕上げました。その責任は私にあります。編集者に判断していただくための提案です。ギリシア語データ：<1>STEPBible TAGNT</1>（CC BY 4.0）。",
+  "This is not an eBible.org page. Built from open data; see sources and licences.": "このページは eBible.org のページではありません。オープンデータで作っています。<1>出典とライセンス</1>をご覧ください。",
+  "Greek New Testament manuscripts differ by a few words in many verses. The Byzantine text follows the majority of later manuscripts; eBible.org says the Freedom Bible follows it. The critical text (Nestle-Aland, NA28) follows a smaller group of older manuscripts; 口語訳, 新改訳 and most modern Bibles follow it. Many rows here are places where the Japanese reads like the critical text instead of the Byzantine. The cards mark words found only in one text: a dashed green box is Byzantine only, a struck-through red box is critical text only. That marking comes from STEPBible's tagged Greek (TAGNT), not from the AI.": "新約聖書のギリシア語写本は、多くの節で数語ずつ違います。<1>ビザンチン本文</1>は後の時代の多数の写本に従うもので、eBible.org によるとフリーダム・バイブルはこれに従っています。<2>批評本文</2>（Nestle-Aland、NA28）は、より古い少数の写本に従うもので、口語訳、新改訳、多くの現代の聖書がこれに従っています。ここにある行の多くは、日本語がビザンチン本文ではなく批評本文のように読める箇所です。カードでは、一方の本文にしかない語に印を付けています。緑の破線の枠はビザンチン本文だけ、取り消し線のある赤い枠は批評本文だけにある語です。この印は AI ではなく、STEPBible のタグ付きギリシア語（TAGNT）によるものです。"
  },
  "text": {
+  "Where a Greek word appears, the forms it takes, and how open translations carry it.": "ギリシャ語の単語が出てくる箇所、その形、そして公開されている訳での訳し方。",
+  "Where a Hebrew word appears, the forms it takes, and how open translations carry it.": "ヘブライ語の単語が出てくる箇所、その形、そして公開されている訳での訳し方。",
+  "Tap a verse for cross references, translation notes, and the people and places it names.": "節をタップすると、関連する箇所、翻訳ノート、出てくる人や場所が出ます。",
+  "Rare words, repeated words and edition differences first, then every word with its parse.": "まれな語、くり返される語、写本による違いを先に、そのあと全部の語を品詞の分析つきで。",
+  "Turn on a lens to color every word that fits it. Tap a word for its parse.": "レンズをオンにすると、それに当てはまる語すべてに色が付きます。語をタップすると品詞の分析が出ます。",
+  "Three open English translations of each verse side by side, traced back to the Greek.": "新約聖書の各節を、公開されている3つの英訳で並べて比べ、ギリシャ語までさかのぼります。",
+  "The passage at a glance": "箇所を一目で",
+  "One column for each verse, one square for each word in order. A square takes the color of the first lens that fits it; grey squares fit none. Click a column to go to its verse.": "1列が1節、1つの四角が1語で、順番どおりに並んでいます。四角は当てはまる最初のレンズの色になり、灰色はどれにも当てはまりません。列をクリックすると、その節に移ります。",
+  "Each bar is a verse; the taller it is, the more the translations differ in wording. Click a bar to go to that verse.": "1本の棒が1節です。高いほど、訳ごとの言い回しの違いが大きいことを示します。棒をクリックすると、その節に移ります。",
+  "No English word for this one": "この語に当たる英語はありません",
+  "Word by word": "1語ずつ",
+  "Press a Greek word to see what it is and where else it stands in this verse.": "ギリシア語の語を押すと、その語の説明と、この節のほかの箇所が分かります。",
+  "Press a Hebrew word to see what it is and where else it stands in this verse.": "ヘブライ語の語を押すと、その語の説明と、この節のほかの箇所が分かります。",
+  "This word stands once in this verse.": "この語は、この節に 1 回だけ出てきます。",
+  "Marked in 1 place below.": "下の表の 1 か所に印をつけました。",
+  "Verse": "節",
   "The home page now shows more and says less: our two projects as large marks you can press, a three-step picture, and LinkedIn and GitHub as buttons with their own marks, here and at the foot of every page. Nothing was removed: the detail is behind “What is inside” and on the Read page. The mark of Open Logos is now the ring with an O in it (it was a W for a few hours).": "ホームを、読むより見るページにしました。二つの取り組みを押せる大きな印で示し、三つの段階を絵にし、LinkedIn と GitHub はそれぞれの印のボタンにしました。このボタンは、どのページの下にもあります。消したものはありません。詳しい説明は「中身を見る」と「じっくり読む」のページにあります。Open Logos の印は、輪の中に O になりました（数時間だけ W でした）。",
   "Two projects": "二つの取り組み",
   "Gospelingo": "ゴスペリンゴ",
@@ -324,8 +344,6 @@
   "Finds the words that differ between translations. Used in Compare Translations.": "翻訳どうしで違っている語を見つけます。翻訳の比較で使っています。",
   "Greek counts use the words STEPBible's TAGNT marks as NA28 readings. The Nestle-Aland edition's publisher did not provide or review this data. Mistakes in how the data is combined here are this site's own.": "ギリシア語の回数は、STEPBible の TAGNT が NA28 の読みとして印を付けた語で数えています。Nestle-Aland 版の出版社は、このデータを提供も確認もしていません。データの組み合わせ方に誤りがあれば、それはこのサイトの責任です。",
   "Copyrighted translations such as the ESV and NIV are not used. No data, text or interface from any commercial Bible software is used. These tools are a study aid, not a replacement for a full Bible software library.": "ESV や NIV のような著作権のある翻訳は使っていません。市販の聖書ソフトのデータ、本文、画面も使っていません。これらのツールは学びの助けであり、本格的な聖書ソフトの代わりではありません。",
-  "Every word of the Greek New Testament: where it appears, the forms it takes, how open English translations carry it, and other Greek words they translate the same way.": "ギリシア語新約聖書のすべての語について、出てくる箇所、語形、自由に使える英語訳での訳語、同じ訳語が当てられているほかのギリシア語が分かります。",
-  "Every word of the Hebrew Old Testament: where it appears, the forms it takes, how open English renderings carry it, and other Hebrew words they translate the same way.": "ヘブライ語旧約聖書のすべての語について、出てくる箇所、語形、自由に使える英語訳での訳語、同じ訳語が当てられているほかのヘブライ語が分かります。",
   "Find a word: Greek, English gloss, or Strong's number": "語を探す：ギリシア語、英語の語釈、またはストロング番号",
   "Find a word: Hebrew, English gloss, or Strong's number": "語を探す：ヘブライ語、英語の語釈、またはストロング番号",
   "Examples": "例",
@@ -398,7 +416,6 @@
   "(Public domain);": "（パブリックドメイン）、",
   "(CC BY-SA 4.0, unfoldingWord);": "（CC BY-SA 4.0、unfoldingWord）、",
   "(CC BY 4.0, Tyndale House Cambridge). Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "（CC BY 4.0、Tyndale House Cambridge）。輪の一部分は、訳語を中心になる英単語ごとにまとめたものです。たとえば he will dwell と dwelling は同じ部分に入ります。翻訳が1対1で対応づけていない語は、隠さずに破線のすき間として表示しています。著作権のある翻訳は使っていません。どの聖書ソフト会社とも関係ありません。",
-  "See how three open English translations of the New Testament say the same verse, and trace any difference back to the Greek word behind it.": "新約聖書の同じ節を、自由に使える3つの英語訳がどう言っているかを見て、違いをその背後のギリシア語までたどります。",
   "Compare against": "比べる基準",
   "Most different verses first": "違いの大きい節から表示",
   "Greek list: only words translated differently": "ギリシア語の一覧：訳が違う語だけ",
@@ -406,7 +423,6 @@
   "Not in this translation's text.": "この翻訳の本文にはありません。",
   "That reference was not found, so this is Matthew 5.": "その箇所は見つからなかったので、マタイ 5章を表示しています。",
   "A free study aid from open data and a work in progress. New Testament only for now, because that is where these translations are aligned to the Greek here. BSB: Berean Standard Bible (public domain). ULT and UST: unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0); their curly braces mark words the translators supplied. Greek: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). Differences are found with the open-source jsdiff library (BSD 3-Clause). For more translations side by side, STEPBible's compare view at stepbible.org covers many more versions. Underlined words are ones not found, in order, in the translation you compare against. The percentage is a rough measure of wording, not of meaning: a simplified translation will score high on purpose, and a high score does not mean a translation is wrong. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。いまは新約聖書だけです。ここでこれらの翻訳をギリシア語と対応づけているのは、新約聖書だけだからです。BSB：Berean Standard Bible（パブリックドメイン）。ULT と UST：unfoldingWord Literal Text と Simplified Text（CC BY-SA 4.0）。波かっこは翻訳者が補った語です。ギリシア語：STEPBible TAGNT（CC BY 4.0、Tyndale House Cambridge）。違いはオープンソースの jsdiff ライブラリ（BSD 3-Clause）で見つけています。もっと多くの翻訳を並べたいときは、stepbible.org の比較表示が多くの訳に対応しています。下線の語は、比べる基準の翻訳に同じ順番では出てこない語です。パーセントは言い回しのおおまかな目安で、意味の違いを測るものではありません。平易な訳はわざと高い数字になりますし、数字が高いからといって翻訳が間違っているわけではありません。どの聖書ソフト会社とも関係ありません。",
-  "Start a passage with what is worth slowing down for: rare words, words the author repeats, and places where Greek editions read differently. Then every word, in order, with its parse and three open translations.": "まず、立ち止まって読みたいところから始めます。まれな語、著者が繰り返す語、ギリシア語本文の版によって読みが違う箇所です。そのあと、すべての語を順番に、解析と3つの翻訳と一緒に見ます。",
   "Passage": "聖書箇所",
   "Or any chapter": "または好きな章",
   "The Lord’s Prayer, Matthew 6:9 to 13": "主の祈り（マタイ 6:9〜13）",
@@ -425,7 +441,6 @@
   "All eight editions agree here.": "ここでは8つの版がすべて一致しています。",
   "Every word, scrollable": "すべての語（スクロールできます）",
   "A free study aid from open data and a work in progress. Greek text, lemmas, morphology and edition data: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Counts are NA28 words as tagged by STEPBible. Edition abbreviations: NA28 and NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott and Hort, Treg Tregelles, TR Textus Receptus, Byz Byzantine. It does not include commentary, and it is not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールで、まだ作りかけです。ギリシア語の本文、見出し語、形態情報、版のデータ：STEPBible TAGNT（CC BY 4.0、Tyndale House Cambridge）。英語：Berean Standard Bible（パブリックドメイン）、unfoldingWord Literal Text と Simplified Text（CC BY-SA 4.0）。回数は、STEPBible がタグを付けた NA28 の語で数えています。版の略号：NA28 と NA27 は Nestle-Aland、Tyn は Tyndale House GNT、SBL は SBL GNT、WH は Westcott and Hort、Treg は Tregelles、TR は Textus Receptus、Byz はビザンチン型本文。注解は含みません。どの聖書ソフト会社とも関係ありません。",
-  "Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.": "欄外の注や相互参照と一緒に聖書箇所を読みます。節をタップすると、聖書のほかの箇所でそれに触れているところ、訳しにくい言い回しについてのノート、そこに出てくる人物と場所が見られます。",
   "Old Testament echo": "旧約聖書の引用・暗示",
   "translation note": "翻訳ノート",
   "Psalm": "詩篇",
@@ -440,7 +455,6 @@
   "People and places are tagged for the New Testament only.": "人物と場所のタグは新約聖書だけです。",
   "No people or places named in this verse.": "この節に名前が出てくる人物や場所はありません。",
   "A free study aid from open material only, and a work in progress. Text: Berean Standard Bible (public domain). Cross references: OpenBible.info (CC BY 4.0), ranked by readers' votes, so they are suggestions to weigh, not a commentary. Notes: unfoldingWord Translation Notes (CC BY-SA 4.0), written to help translators, lightly cleaned of formatting. People and places: STEPBible TIPNR (CC BY 4.0). It does not include commentary, and it is not affiliated with any Bible software company.": "自由に使える資料だけで作った無料の学習用ツールで、まだ作りかけです。本文：Berean Standard Bible（パブリックドメイン）。相互参照：OpenBible.info（CC BY 4.0）。読者の投票順なので、注解ではなく、考える材料としての提案です。ノート：unfoldingWord Translation Notes（CC BY-SA 4.0）。翻訳者を助けるために書かれたもので、書式を軽く整理しています（ノートは英語です）。人物と場所：STEPBible TIPNR（CC BY 4.0）。注解は含みません。どの聖書ソフト会社とも関係ありません。",
-  "Turn on a lens to color every word that fits it. Commands, aorist verbs, a single word: see the shape of a passage at a glance. Tap any word for its parse. Works for Greek and, on any Old Testament chapter, Hebrew.": "レンズをオンにすると、当てはまる語すべてに色が付きます。命令形、アオリストの動詞、1つの語など、聖書箇所の形がひと目で分かります。単語をタップすると解析が見られます。ギリシア語と、旧約聖書の章ではヘブライ語に対応しています。",
   "English under each word": "単語の下に英語を表示",
   "Commands": "命令形",
   "Aorist indicative": "アオリスト直説法",
@@ -511,7 +525,6 @@
   "Every mention, scrollable": "すべての言及箇所（スクロールできます）",
   "Directory": "一覧",
   "Show": "表示",
-  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place plot shows relative positions from TIPNR's coordinates; it is not a map. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールです。人物、場所、説明、関係：STEPBible TIPNR（CC BY 4.0、Tyndale House Cambridge）。説明は英語です。言及箇所は、NA28 ギリシア語本文の語のうち、STEPBible TAGNT でその人物や場所のタグが付いたものです。そのため he や him は数えません。同じ名前の人が複数いる場合は、STEPBible が区別しているかぎり、正しい人に数えています。場所の図は TIPNR の座標による相対的な位置で、地図ではありません。どの聖書ソフト会社とも関係ありません。",
   "We are always open to correction and feedback on everything here.": "ここにあるすべてについて、いつでも訂正とご意見を歓迎します。",
   "No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.": "アカウントも広告もクッキーもありません。ページの閲覧数は Cloudflare Web Analytics で数えています。サイトをまたいで利用者を追跡することはありません。許諾を受けた聖書を表示するページは数えていません。",
   "This tool needs JavaScript turned on. このツールには JavaScript が必要です。": "このツールには JavaScript が必要です。",
@@ -1207,9 +1220,116 @@
   "Signal": "シグナル色",
   "Product": "製品",
   "We seek to live the life Christ has given us as faithfully to Scripture as we can.": "私たちは、キリストが与えてくださったいのちを、できるかぎり聖書に忠実に生きようとしています。",
+  "Arrow keys move from word to word.": "矢印キーで語から語へ移ります。",
+  "Also in this chapter": "この章のほかの箇所",
+  "Only here in this chapter.": "この章ではここだけです。",
+  "Results": "結果",
+  "Show every book": "すべての書を表示",
+  "No verse meets every condition. Remove a condition, or pick an example above.": "すべての条件を満たす節はありません。条件を一つ外すか、上の例を選んでください。",
+  "Turn the ring": "輪を回す",
+  "Interaction kit": "インタラクション・キット",
+  "Parts a page turns on with one data attribute, run by one shared script on every page (design/kit.js). Without the script each part is still whole and readable.": "ページが data 属性ひとつで使える部品です。すべてのページにある共通のスクリプト（design/kit.js）が動かします。スクリプトがなくても、どの部品もそのまま読めます。",
+  "Tabs": "タブ",
+  "Example tabs": "タブの例",
+  "The New Testament was written in Greek.": "新約聖書はギリシア語で書かれました。",
+  "Most of the Old Testament was written in Hebrew.": "旧約聖書の大部分はヘブライ語で書かれました。",
+  "A few chapters of Daniel and Ezra were written in Aramaic.": "ダニエル書とエズラ記の数章は、アラム語で書かれました。",
+  "Filter": "絞り込み",
+  "Find a book": "書名を探す",
+  "Progress": "進み具合",
+  "The bar fills as it scrolls up the screen.": "画面を上に進むにつれて、バーが満ちていきます。",
+  "Tool head": "ツールの見出し",
+  "Study tool": "学習ツール",
+  "Every place a Greek word appears, its forms and how English carries it.": "ギリシア語の語が出てくるすべての箇所、その語形、英語での訳し方。",
+  "Verse peek": "節のプレビュー",
+  "Point at, focus or tap a verse link to see the verse word by word.": "節へのリンクにポインターを置くか、フォーカスするか、タップすると、その節を一語ずつ見られます。",
+  "Filter by other spellings": "別のつづりで絞り込む",
+  "Find a name": "名前を探す",
+  "Family": "家族",
+  "Named in the same verses": "同じ節に名前が出てくる",
+  "Places named in the same verses": "同じ節に出てくる場所",
+  "No places are named in the same verses.": "同じ節に出てくる場所はありません。",
+  "Press a book to list only its mentions.": "書を押すと、その書の箇所だけを表示します。",
+  "Show all books": "すべての書を表示",
+  "mentions in the NT": "回、新約聖書に出てきます",
+  "mention in the NT": "回、新約聖書に出てきます",
+  "Gospels": "福音書",
+  "Acts": "使徒",
+  "Paul's letters": "パウロの手紙",
+  "Other letters": "ほかの手紙",
+  "Rev": "黙示録",
+  "English words each translation uses": "それぞれの訳が使う英語の語の数",
+  "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place map sets each place at TIPNR's coordinates; the land, lakes and rivers are Natural Earth (public domain). Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールです。人物、場所、説明、関係：STEPBible TIPNR（CC BY 4.0、Tyndale House Cambridge）。説明は英語です。言及箇所は、NA28 ギリシア語本文の語のうち、STEPBible TAGNT でその人物や場所のタグが付いたものです。そのため he や him は数えません。同じ名前の人が複数いる場合は、STEPBible が区別しているかぎり、正しい人に数えています。場所の地図は TIPNR の座標に各地点を置いたもので、陸地・湖・川は Natural Earth（パブリックドメイン）です。どの聖書ソフト会社とも関係ありません。",
+  "Larger dots share more verses. Point at a dot for its name, press it to open it.": "大きい点ほど、同じ節に多く出てきます。点に触れると名前が出て、押すとその項目が開きます。",
+  "Map view": "地図の表示",
+  "These places": "これらの場所",
+  "Galilee and Judea": "ガリラヤとユダヤ",
+  "Whole region": "地域全体",
+  "Map key": "地図の凡例",
+  "Named in the same verses: size is the verses shared": "同じ節に名前が出てくる場所：大きさは共通の節の数",
+  "Other New Testament places": "新約聖書のほかの場所",
+  "Italy": "イタリア",
+  "Macedonia": "マケドニア",
+  "Achaia": "アカイア",
+  "Asia": "アジア",
+  "Galatia": "ガラテヤ",
+  "Cappadocia": "カパドキア",
+  "Syria": "シリア",
+  "Egypt": "エジプト",
+  "Arabia": "アラビア",
+  "Mesopotamia": "メソポタミア",
+  "Cyprus": "キプロス",
+  "Crete": "クレタ",
+  "Galilee": "ガリラヤ",
+  "Samaria": "サマリア",
+  "Judea": "ユダヤ",
+  "Perea": "ペレア",
+  "Mediterranean Sea": "地中海",
+  "Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.": "輪の一部分は、訳語を中心になる英単語ごとにまとめたものです。たとえば he will dwell と dwelling は同じ部分に入ります。翻訳が1対1で対応づけていない語は、隠さずに破線のすき間として表示しています。著作権のある翻訳は使っていません。どの聖書ソフト会社とも関係ありません。",
+  "A script lines up each verse of jpnm with the Robinson-Pierpont Greek, the World English Bible (WEB) and 口語訳 (1955).": "スクリプトが jpnm の各節を、Robinson-Pierpont のギリシア語、World English Bible（WEB）、口語訳（1955年）と並べます。",
+  "Each verse gets a suggested correction, with a reason that cites Strong's numbers.": "各節に訂正案を一つ付け、ストロング番号を挙げた理由を添えます。",
+  "A script checks each claim against STEPBible's tagged Greek (TAGNT): are the cited words in the Byzantine verse, and do the two Greek texts differ there?": "スクリプトが各主張を STEPBible のタグ付きギリシア語（TAGNT）で確かめます。挙げた語はビザンチン本文のその節にあるか、二つのギリシア語本文はそこで違っているか、です。",
+  "Japanese is my native language, so I go through each row myself and keep, change or drop it. Only rows I've reviewed are shown, with my note at the bottom of each card.": "日本語は私の母語なので、各行を自分で読み、残すか、直すか、外すかを決めます。表示しているのは私が確認した行だけで、各カードの下に私のメモがあります。",
+  "Greek marks a noun's role with its ending, the way Japanese adds a particle after it. Word order is free, so the ending is what matters.": "ギリシア語は名詞の役割を語尾で表します。日本語が名詞の後に助詞を付けるのと同じです。語順は自由なので、大事なのは語尾です。",
+  "Verb, Present, Active, Indicative, 1st person Singular: \"I send\". Tap any word on a card and the code is spelled out.": "動詞、現在、能動、直説法、一人称単数：「私は遣わす」。カードの語を押すと、コードの意味が書き出されます。",
+  "This row does not depend on a difference between Greek texts. It is about meaning, grammar or a typo, so check it with the word details in step 3.": "この行はギリシア語本文の違いに基づくものではありません。意味、文法、誤字についての行なので、ステップ3の語の詳しい説明で確かめてください。",
+  "Edition data agrees: STEPBible marks a cited word as different between the Byzantine and the critical text in this verse.": "版のデータと一致します。STEPBible は、この節で挙げた語がビザンチン本文と批評本文の間で違うと示しています。",
+  "Edition data shows a difference in this verse, but not at the cited word. Check whether the reason points at the right word.": "版のデータでは、この節に違いがありますが、挙げた語のところではありません。理由が正しい語を指しているか確かめてください。",
+  "Edition data shows no word difference here. Word order and some spellings are not tracked, so no edition data backs this claim. Treat it as unconfirmed.": "版のデータでは、ここに語の違いはありません。語順や一部のつづりは記録されていないため、この主張を裏付ける版のデータはありません。未確認として扱ってください。",
+  ": only in the critical text (NA28)": "：批評本文（NA28）だけにある語",
+  "(every verse, how English Bibles render it).": "（すべての節と、英語の聖書での訳し方）。",
+  "WEB (eBible's English, mostly Byzantine):": "WEB（eBible の英語訳、主にビザンチン本文）：",
+  "口語訳 (critical text):": "口語訳（批評本文）：",
+  "Robinson-Pierpont line (the master text, with Strong's and codes)": "Robinson-Pierpont の行（底本。ストロング番号とコード付き）",
+  "All of Mark": "マルコ全体",
+  "Dictionary form": "辞書形",
+  "Meaning": "意味",
+  "In this verse": "この節では",
+  "Strong's": "ストロング番号",
+  "How common": "出現数",
+  "In which text": "どの本文か",
+  "Part of speech": "品詞",
+  "Number, gender": "数、性",
+  "Other reading": "別の読み",
+  "both texts": "両方の本文",
+  "Byzantine only": "ビザンチン本文だけ",
+  "critical text only": "批評本文だけ",
+  "New Testament people and places": "新約聖書 人名・地名事典",
   "The texts side by side in tiles you can drag: Japanese (Kougo-yaku and Bungo-yaku with furigana, the Denmo Bible, a modern Japanese draft of 13 books, and the Freedom Bible, a public domain draft from eBible.org), the Greek with grammar under each word, English translations, a lexicon and Word Study. New Testament.": "本文を並べて読める作業画面です。タイルはドラッグで動かせます。口語訳と文語訳（ふりがな付き）、現代語の電網聖書（13書の草稿）、eBible.org のフリーダム・バイブル（パブリックドメインの草案）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。"
  },
  "patterns": [
+  [
+   "^This word stands (\\d+) times in this verse\\.$",
+   "この語は、この節に $1 回出てきます。"
+  ],
+  [
+   "^Strong's ([GH]\\d+[A-Za-z]?)\\.$",
+   "ストロング番号 $1。"
+  ],
+  [
+   "^Marked in (\\d+) places below\\.$",
+   "下の表の $1 か所に印をつけました。"
+  ],
   [
    "^Could not load the list of books\\. Check your connection and$",
    "書の一覧を読み込めませんでした。接続を確認して、"
@@ -1421,6 +1541,42 @@
   [
    "^(\\d+) of (\\d+) scenes of this season match a review by a critic who watched the episode\\.$",
    "このシーズンの $2 場面のうち $1 場面は、番組を見た評論家のレビューと一致します。"
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\. Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "ビザンチン本文のこの節にある語：$1。ない語：$2。理由がその語はないと述べている場合や、比べるために別の語を挙げている場合は、これで正しいです。"
+  ],
+  [
+   "^In the Byzantine verse: ([^.]+)\\.$",
+   "ビザンチン本文のこの節にある語：$1。"
+  ],
+  [
+   "^Not in the Byzantine verse: ([^.]+)\\. That is expected when the reason says the word is absent, or when it names a different word for comparison\\.$",
+   "ビザンチン本文のこの節にない語：$1。理由がその語はないと述べている場合や、比べるために別の語を挙げている場合は、これで正しいです。"
+  ],
+  [
+   "^‘(.+)’, used (\\d+) times in the New Testament$",
+   "‘$1’、新約聖書で $2 回使われています"
+  ],
+  [
+   "^used (\\d+) times in the New Testament$",
+   "新約聖書で $1 回"
+  ],
+  [
+   "^Open the full Word Study entry for (G\\d+)$",
+   "$1 のワードスタディの項目をすべて開く"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided in Mark (\\d+)$",
+   "マルコ$3章：$2 行のうち $1 行を判断済み"
+  ],
+  [
+   "^(\\d+) of (\\d+) decided$",
+   "$2 行のうち $1 行を判断済み"
+  ],
+  [
+   "^Mark (\\d+) \\((\\d+)\\)$",
+   "マルコ$1章（$2）"
   ]
  ],
  "books": {
@@ -1667,7 +1823,8 @@
   "select option"
  ],
  "abbrIn": [
-  "svg text"
+  "svg text",
+  ".bars .code"
  ],
  "oneWordIn": "b, label, .label, th, dt, button, option, h1, h2, h3, a, summary, legend, .refs, .tag, .lens, .kind, .a2bar *, .ows-label, .ows-table td",
  "grammarPhrases": [
