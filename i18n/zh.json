@@ -2053,7 +2053,8 @@
    "workbench": "经文工作台",
    "workshop": "Open Word",
    "workspace": "研经工作区",
-   "screen-guide": "荧屏指南"
+   "screen-guide": "荧屏指南",
+   "auth": "正在登录"
   },
   "titles": {
    "": "Open Scripture Systems | 为每一种语言打开圣经",
@@ -2078,7 +2079,8 @@
    "why": "我们为什么做每个项目 | Open Scripture Systems",
    "workshop": "Open Word | 对照希腊文和希伯来文的免费研经空间",
    "workspace": "研经工作区 | Open Word",
-   "screen-guide": "荧屏指南：逐个场景看 The Chosen 和 Testament | Open Scripture Systems"
+   "screen-guide": "荧屏指南：逐个场景看 The Chosen 和 Testament | Open Scripture Systems",
+   "auth": "正在登录 | Open Scripture Systems"
   },
   "descriptions": {
    "": "为每一种语言打开圣经。Open Scripture Systems 是一个数字软件语言事工团体，开发开源工具，装备基督的身体跨越语言的障碍彼此连结。免费、开放。我们从日语开始。",
@@ -2115,7 +2117,8 @@
    "workbench": "逐词查看新约任何一章：罕见词、重复出现的词，以及希腊文各版本的差异之处。",
    "workshop": "Open Word 是一个免费的研经空间，可以对照希腊文和希伯来文阅读圣经。不需要账号，也不收费。每个来源及其许可都列在来源页面上。",
    "workspace": "一个免费的新约研经工作区：日语（口语译本、文语译本、现代日语的电网圣经草稿、Freedom Bible 草稿）、带语法的希腊文、英文、词典和字词研究，并排放在可以拖动的面板里。",
-   "screen-guide": "为观众编写的 The Chosen 和 Testament 逐场景指南：哪些出自圣经，哪些有历史依据，哪些是创作，并附每个场景的经文和来源。与两部剧集的制作方均无关联。"
+   "screen-guide": "为观众编写的 The Chosen 和 Testament 逐场景指南：哪些出自圣经，哪些有历史依据，哪些是创作，并附每个场景的经文和来源。与两部剧集的制作方均无关联。",
+   "auth": "正在完成可选的 YouVersion 登录。"
   },
   "ogAlt": {
    "gospelingo": "Gospelingo：用任何语言做天国的工作",

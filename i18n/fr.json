@@ -2048,7 +2048,8 @@
    "workbench": "Atelier de passage",
    "workshop": "Open Word",
    "workspace": "Espace d'étude",
-   "screen-guide": "Guide d'écran"
+   "screen-guide": "Guide d'écran",
+   "auth": "Connexion"
   },
   "titles": {
    "": "Open Scripture Systems | Ouvrir les Écritures, pour toutes les langues",
@@ -2073,7 +2074,8 @@
    "why": "Pourquoi nous construisons chaque projet | Open Scripture Systems",
    "workshop": "Open Word | Un espace d'étude gratuit pour la Bible en grec et en hébreu",
    "workspace": "Espace d'étude | Open Word",
-   "screen-guide": "Guide d'écran : The Chosen et Testament, scène par scène | Open Scripture Systems"
+   "screen-guide": "Guide d'écran : The Chosen et Testament, scène par scène | Open Scripture Systems",
+   "auth": "Connexion | Open Scripture Systems"
   },
   "descriptions": {
    "": "Ouvrir les Écritures, pour toutes les langues. Open Scripture Systems est un groupe de ministère numérique, logiciel et linguistique, qui construit des outils open source pour équiper le corps du Christ afin qu'il se rejoigne par-delà les barrières de langue. Gratuit et libre. Nous avons commencé par le japonais.",
@@ -2110,7 +2112,8 @@
    "workbench": "N'importe quel chapitre du Nouveau Testament mot à mot : mots rares, mots répétés, et endroits où les éditions grecques diffèrent.",
    "workshop": "Open Word est un espace d'étude gratuit pour la Bible à côté de son grec et de son hébreu. Sans compte, sans frais. Toutes les sources et leurs licences sont listées sur la page des sources.",
    "workspace": "Un espace d'étude gratuit pour le Nouveau Testament : le japonais (Kougo-yaku, Bungo-yaku, le brouillon de la Denmo Bible en japonais moderne, le brouillon de la Freedom Bible), le grec avec la grammaire, l'anglais, un lexique et l'étude de mots, côte à côte dans des tuiles que vous pouvez déplacer.",
-   "screen-guide": "Un guide scène par scène de The Chosen et de Testament pour ceux qui les regardent : ce qui vient de la Bible, ce que l'histoire confirme et ce qui a été inventé, avec le passage biblique et les sources de chaque scène. Sans lien avec les créateurs de ces deux séries."
+   "screen-guide": "Un guide scène par scène de The Chosen et de Testament pour ceux qui les regardent : ce qui vient de la Bible, ce que l'histoire confirme et ce qui a été inventé, avec le passage biblique et les sources de chaque scène. Sans lien avec les créateurs de ces deux séries.",
+   "auth": "Fin de la connexion facultative avec YouVersion."
   },
   "ogAlt": {
    "gospelingo": "Gospelingo : l'œuvre du Royaume dans toutes les langues",

@@ -1,23 +1,242 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="ows-tier-tool">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>回答の送信 | みことば工房</title>
 <style>
-:root { --bg: #f6f5f1; --sheet: #fff; --ink: #1c1917; --ink2: #57534e; --rule: #d6d3d1; --accent: #24614a; --on: #fff; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1c1917; --sheet: #292524; --ink: #f5f5f4; --ink2: #d6d3d1; --rule: #57534e; --accent: #6fbf9a; --on: #0c0a09; color-scheme: dark; } }
+/* On the design tree as a tool page (design/README.md, "The tree"): the build puts design/tokens.css and the tool tier
+   inline, so the colours, dark mode, type and control sizes are the site's own. No header or footer: the page only
+   relays answers from the claude.ai review page. */
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; }
-.wrap { max-width: 640px; margin: 0 auto; padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; }
-h1 { font-size: 1.5em; margin: 0 0 12px; }
-p { margin: 0 0 12px; }
-.small { font-size: .88em; color: var(--ink2); }
-button { font: 600 17px inherit; font-family: inherit; min-height: 48px; padding: 10px 20px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on); cursor: pointer; }
-pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; font-size: 14px; max-height: 240px; overflow: auto; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: var(--fs-body)/var(--lh-body) var(--body), var(--ja-sans, sans-serif); }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: var(--sp-6) var(--sp-7); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px)); }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--sp-5); }
+h1 { font: 650 var(--fs-h1)/1.25 var(--display), var(--ja-sans, sans-serif); margin: 0 0 var(--sp-3); }
+p { margin: 0 0 var(--sp-3); }
+.small { font-size: var(--fs-sm); color: var(--ink-2); }
+button { font: 600 var(--fs-base) var(--body), var(--ja-sans, sans-serif); min-height: max(var(--ctl), var(--tap)); margin: var(--sp-1) 0 var(--sp-4); padding: 0 var(--sp-4); border-radius: var(--r-ctl); border: 0; background: var(--ink); color: var(--sheet); cursor: pointer; }
+button:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-ctl); padding: var(--sp-3); font: var(--fs-sm)/1.5 var(--mono); max-height: 240px; overflow: auto; }
 a { color: var(--accent); }
+</style>
+<!-- ows-tokens: design/tokens.css -->
+<style>
+/* Open Scripture Systems design tokens. The one source of truth for color, type, spacing, radius and focus.
+
+   scripts/build_site.py puts this file inline in the head of every generated page (the tools, the group pages, the Lab,
+   sources, updates, the gallery) and before app.css in the Study Workspace. Pages use var(--name); a color written as a
+   literal anywhere else fails scripts/check_design.py (make check), unless it is one of the values defined here.
+
+   The values are the ones the site already rendered on 2026-11-25 (extracted, not invented). Names the tool templates
+   already use (--paper, --ink, --accent, --s1 ...) keep their names so nothing changes on screen.
+   Contrast: every text pair listed in design/README.md meets WCAG AA in both themes (tests/test_design.py computes it). */
+
+:root {
+  /* ---- Surfaces and text ---- */
+  --paper: #f3f1f1;          /* page background */
+  --sheet: #ffffff;          /* cards, panels, inputs */
+  --ink: #1c1917;            /* body text */
+  --ink-2: #473c39;          /* secondary text (AA on paper and sheet) */
+  --rule: rgba(71, 60, 57, 0.18); /* hairlines and card borders (decoration, not text) */
+  --accent: #0069a8;         /* links, the main interactive color */
+  --focus: #0069a8;          /* focus ring */
+  --bar: #0069a8;            /* charts: the one-series bar */
+  --brand: #1f3a5f;          /* the group's navy: main call-to-action buttons, theme-color */
+  --on-brand: #ffffff;
+  /* ---- Bands (2026-12-14 redesign): a page is a stack of full-width bands. Paper and sheet are the two light ones;
+         the deep band and the signal band keep their colors in both themes, like the feature panel. The signal color
+         (amber) is the one accent of the site: one band a page at most (the way in to join), and the mark under a link
+         or a word in view on the deep band. It is never text on paper. ---- */
+  --deep: #13263d; --on-deep: #eef4fb; --deep-muted: #d6e2ef; --deep-rule: #5f88b3;
+  --signal: #ffb800; --on-signal: #1c1917;
+
+  /* ---- Meaning: labels on scripture, added words, conflicts, drafts ---- */
+  --scripture: #047857;      /* text of the Bible itself */
+  --added: #8a4b00;          /* words a translation added, machine work, anything not in the source */
+  --conflict: #9f1239;       /* sources disagree, a variant, a warning */
+  --draft-bg: #fff0d6;       /* draft and "under construction" banners */
+  --draft-ink: #8a4b00;
+  --draft-line: #e0a84f;
+
+  /* ---- Study marks: what the reader picked or is looking at, and the note highlights (the Study Workspace and any
+         reading tool). A mark is always a tint behind full-ink text, never the only sign: the current verse also has
+         its number, a difference is also a <mark>, a review state is also an underline style and a word. ---- */
+  --accent-soft: #dce9f8;    /* hover and pressed tint of the accent */
+  --on-accent: #ffffff;      /* text on an accent-filled control */
+  --ok: #047857;             /* checked by a person */
+  --field-line: #78716c;     /* the border of an input, select or button (3 to 1 on paper and sheet) */
+  --mark-verse: #eaf1f6;     /* the verse in view */
+  --mark-same: #fff1b8;      /* other places of the word in view */
+  --mark-hit: #ffd24a;       /* the word picked, a search hit */
+  --mark-diff: #ffe1ea; --mark-diff-line: #d9778f; /* where two versions differ */
+  --hl-yellow: rgba(255, 214, 64, 0.32); --hl-green: rgba(80, 200, 120, 0.26); --hl-blue: rgba(80, 150, 240, 0.24);
+  --hl-pink: rgba(240, 110, 170, 0.24); --hl-orange: rgba(255, 150, 60, 0.28);
+
+  /* ---- Data colors the tools already use (kept by name) ---- */
+  --person: #0069a8; --place: #047857; --other: #a35f00;
+  --s1: #0069a8; --s2: #009966; --s3: #d48c00; --s4: #1d1816; --s5: #7a4f9e; --s6: #c2410c; --s7: #0e7490; --s8: #65a30d; --s9: #9f1239; --s0: #a89e93;
+  --l1: #b45309; --l2: #0069a8; --l3: #047857; --l4: #9f1239; --l5: #4d7c0f; --l6: #6d28d9;
+  --rare: #9f1239; --rep: #047857; --var: #a35f00; --c1: #0069a8; --c2: #a35f00; --c3: #047857; --c4: #9f1239;
+  --ot: #8a4b00; --nt: #0069a8; --note: #047857; --name: #9f1239;
+
+  /* ---- The feature panel (the Study Workspace card on the tool shelf): dark in both themes ---- */
+  --feature-bg: #13263d; --feature-ink: #eef4fb; --feature-muted: #d6e2ef; --feature-kicker: #a9c7e8;
+  --feature-cta: #ffd166; --feature-cta-hover: #ffe08f; --feature-cta-ink: #13263d;
+  --feature-tile: #2a4a6e; --feature-tile-2: #34597f; --feature-tile-line: #4a7099;
+
+  /* ---- Shared chrome injected on every page (feedback button, updates notice). Own names so a page's palette
+         (the Study Workspace redefines --ink and --accent) never changes them. ---- */
+  --ows-fab-bg: #1c1917; --ows-fab-ink: #ffffff; --ows-fab-focus: #ffb800;
+  --ows-panel-bg: #ffffff; --ows-panel-ink: #1c1917; --ows-panel-muted: #44403c; --ows-panel-line: #a8a29e;
+  --ows-field-bg: #ffffff; --ows-field-line: #78716c;
+  --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
+  --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
+  --ows-video-bg: #000000;
+  --other-mark: #000000;    /* another organisation's drawn mark (GitHub): black on light, white on dark, never tinted; LinkedIn's is its own file */
+
+  /* ---- Type ---- */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Archivo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Archivo", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --greek: "Gentium Book Plus", "Gentium Plus", "SBL Greek", "Times New Roman", serif;
+  --hebrew: "SBL Hebrew", "Ezra SIL", "Noto Serif Hebrew", "Times New Roman", serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;  /* Noto Nastaliq Urdu: SIL Open Font License */
+  --urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;  /* the flatter Naskh style, for the "clearer letters" switch of the Urdu lessons. Noto Naskh Arabic: SIL Open Font License */
+  --ja-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --ja-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --zh-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;  /* Chinese interface, Simplified script: the faces each system ships, so nothing is downloaded and Chinese is never drawn with Japanese letter shapes */
+  --a2-ui: var(--font-ui);   /* older name, still used by tool pages */
+  --fs-sm: 14px;             /* the floor: nothing on the site is drawn smaller (the text-size script raises it) */
+  --fs-base: 16px;
+  --fs-md: 18px;             /* lede paragraphs */
+  --fs-lg: 22px;             /* h2 */
+  --fs-xl: 28px;
+  --fs-display: clamp(30px, 5vw, 46px); /* h1 of a tool page */
+  /* Reading and group pages (2026-12-14 redesign): size carries the hierarchy, so the steps are large. Body 18, lede
+     up to 24, section headings up to 44, a page title up to 60, and the one statement on the home page up to 76. */
+  --fs-body: 18px;
+  --fs-lede: clamp(20px, 1.9vw, 24px);
+  --fs-h3: clamp(20px, 1.8vw, 24px);
+  --fs-h2: clamp(28px, 3.6vw, 44px);
+  --fs-h1: clamp(36px, 5vw, 60px);
+  --fs-statement: clamp(32px, 5.4vw, 76px);
+  --lh-body: 1.6; --lh-tight: 1.1; --lh-display: 1.04;
+  --track-display: -0.025em; /* large Archivo is set a little tight */
+  --measure: 62ch;           /* longest comfortable line */
+
+  /* ---- Space, size, shape ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 56px;
+  --page-max: 1180px;        /* tool pages */
+  --grid-max: 1200px;        /* the site grid: header, bands, footer and every group page line up on it */
+  --col-max: 760px;          /* a column of running text inside the grid */
+  --gutter: max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px));
+  --band: clamp(56px, 9vw, 128px);   /* space above and below the content of a band */
+  --sp-9: 80px; --sp-10: 120px;
+  --tap: 44px;               /* smallest touch target */
+  --ctl: 44px;               /* the drawn height of a button in a bar; its touch area is never under --tap (.ows-hit) */
+  --ctl-pad: 14px;           /* side padding inside a button */
+  --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
+  /* Shape (2026-12-14 redesign): corners are nearly square. --r-ctl is every button, field, label and menu; --r-md a
+     picture or a panel; --r-round only what is a circle (a step mark, a progress bar). The older names stay so the
+     tools and the Study Workspace follow without edits: --r-pill is no longer a pill. */
+  --r-ctl: 4px; --r-round: 999px;
+  --r-sm: 3px; --r-md: 6px; --r-lg: 6px; --r-xl: 8px; --r-pill: var(--r-ctl);
+  --focus-width: 3px; --focus-offset: 2px;
+
+  /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
+          state. Slow: a progress bar that grows. Nothing bounces. ---- */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+  --motion-reveal: 500ms; /* a large part of a band arriving as it comes into view */
+  --motion-orbit: 240s;   /* one turn of the horizon ring on the home page; it has a pause button (motion.css) */
+  --motion-turn: 4s;  /* one turn of the ring mark (motion.css, "The ring turns"); under five seconds, so it needs no pause control */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; --motion-turn: 0ms; --motion-reveal: 0ms; --motion-orbit: 0ms; }
+}
+
+/* Chinese (the site's language script sets the class; a page that sets lang="zh" itself gets the same): the Latin faces
+   stay first for names and numbers, then the Simplified Chinese faces, before any system fallback that could pick a
+   Japanese face for the same characters. Spanish and French need nothing: Archivo and Inter hold their letters. */
+html.ows-lang-zh, html:lang(zh) {
+  --font-ui: "Inter", var(--zh-sans);
+  --body: "Archivo", "Inter", var(--zh-sans);
+  --display: "Archivo", var(--zh-sans);
+}
+
+/* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space
+   around it; .ows-hit (components.css) gives back the missing pixels as an invisible edge, so every target stays 44 by
+   44. Fields and selects keep --tap, because a native control cannot take that edge. */
+@media (max-width: 600px) {
+  :root { --ctl: 36px; --ctl-pad: 8px; --gap-ctl: 4px; }
+}
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
+  --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
+  --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
+  --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
+  --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
+  --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
+  --rare: #f27a9a; --rep: #34c38f; --var: #ffb800; --c1: #6cb6ea; --c2: #ffb800; --c3: #34c38f; --c4: #f27a9a;
+  --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
+  --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
+  --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
+  color-scheme: dark; } }
+
+:root[data-theme="dark"] {
+  --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14);
+  --accent: #6cb6ea; --focus: #ffb800; --bar: #6cb6ea; --brand: #1f3a5f; --on-brand: #ffffff;
+  --scripture: #34c38f; --added: #ffb800; --conflict: #f27a9a; --draft-bg: #3a2a10; --draft-ink: #ffc56e; --draft-line: #7a5a20;
+  --accent-soft: #1f3550; --on-accent: #10151c; --ok: #34c38f; --field-line: #a8a29e;
+  --mark-verse: #2a333b; --mark-same: #4a4217; --mark-hit: #7a6000; --mark-diff: #4a2733; --mark-diff-line: #a8566b;
+  --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
+  --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
+  --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
+  --rare: #f27a9a; --rep: #34c38f; --var: #ffb800; --c1: #6cb6ea; --c2: #ffb800; --c3: #34c38f; --c4: #f27a9a;
+  --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a;
+  --ows-panel-bg: #292524; --ows-panel-ink: #e7e5e4; --ows-panel-muted: #d6d3d1; --ows-panel-line: #57534e;
+  --ows-field-bg: #1c1917; --ows-field-line: #a8a29e;
+  --ows-notice-bg: #12324a; --ows-notice-ink: #e3f0fa; --ows-notice-line: #2b5677; --ows-notice-focus: #ffb800; --other-mark: #ffffff;
+  color-scheme: dark;
+}
+</style>
+<!-- ows-tier: design/tiers/tool.css -->
+<style>
+/* Tier: tool (design/README.md, "The tree"). Working screens: Word Study, the Reader, the Factbook, the Wheel, the
+   Finder, the Passage Companion and the other tools. Dense: a 15 pixel body, compact 34 pixel controls with a mouse,
+   panes side by side. Larger text is the reader's choice (the button top right), never the default, and it grows a
+   tool less than a reading page, so the panes still fit. Touch targets stay 44 pixels where the pointer is a finger. */
+html.ows-tier-tool {
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-body: 15px;
+  --fs-lede: 15px;
+  --fs-display: clamp(20px, 1.8vw, 24px);
+  --fs-h1: clamp(20px, 1.8vw, 24px);
+  --fs-h2: 18px;
+  --fs-h3: 16px;
+  --fs-statement: clamp(20px, 1.8vw, 24px);
+  --ctl: 34px;
+  --ctl-pad: 10px;
+  --gap-ctl: 6px;
+  --lh-body: 1.5;
+  --ows-big-zoom: 1.15;
+}
+@media (pointer: fine) { html.ows-tier-tool { --tap: 34px; } }
+@media (max-width: 600px) { html.ows-tier-tool { --ctl: 34px; --ctl-pad: 8px; --gap-ctl: 4px; } }
+/* Labels in a tool are plain words in sentence case: no capitals, no letter spacing (2026-12-15). */
+html.ows-tier-tool .label, html.ows-tier-tool .eyebrow, html.ows-tier-tool .kicker, html.ows-tier-tool th,
+html.ows-tier-product .label, html.ows-tier-product .eyebrow, html.ows-tier-product .kicker { text-transform: none !important; letter-spacing: 0 !important; }
 </style>
 </head>
 <body>
@@ -38,7 +257,7 @@ a { color: var(--accent); }
   } catch (e) { data = null; }
   if (!data || !data.text) {
     show('<h1>回答の送信</h1><p>送る回答がありません。確認ページの最後にある「回答を送る」から開いてください。</p>' +
-      '<p class="small">This page sends answers from the review page. Open it from the "回答を送る" button there.</p>');
+      '<p class="small" lang="en">This page sends answers from the review page. Open it from the "回答を送る" button there.</p>');
     return;
   }
   try { history.replaceState(null, '', location.pathname); } catch (e) { /* the address keeps the answers; nothing is sent from it */ }
