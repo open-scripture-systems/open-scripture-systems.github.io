@@ -148,10 +148,20 @@
     function legendHTML(kind, c, ix, names) {
       var vs = names.filter(function (v) { return (v === JA) === (kind === 'ja'); }).reverse();
       if (!c.order.length) return '';
+      /* The label of a group is a stem made for grouping ("belov" for beloved). Where no rendering has it as a whole
+       * word, the legend shows the group's most frequent rendering instead; the group itself is unchanged. */
+      var shown = function (l) {
+        if (kind === 'ja') return l;
+        var n = {}, whole = new RegExp('(^|[^a-z])' + l.replace(/[^a-z ]/gi, '').split(' ').pop() + '([^a-z]|$)', 'i'), ok = false;
+        vs.forEach(function (v) { ix.forEach(function (i) { if (labelOf(v, i) !== l) return; var x = (textOf(v, i) || '').toLowerCase().replace(/[^a-z' -]/g, '').trim(); if (!x) return; if (whole.test(x)) ok = true; n[x] = (n[x] || 0) + 1; }); });
+        if (ok) return l;
+        var best = Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0];
+        return best || l;
+      };
       var rows = c.order.slice(0, 9).map(function (l) {
         var per = vs.map(function (v) { return (kind === 'ja' ? '' : v + ' ') + ix.filter(function (i) { return labelOf(v, i) === l; }).length; }).join(' · ');
         return '<button class="lgrow' + (isSel(kind, l) ? ' on' : '') + '" data-kind="' + kind + '" data-label="' + esc(l) + '" aria-pressed="' + isSel(kind, l) + '">' +
-          '<span class="sw" style="background:' + c.m[l] + '"></span><span' + (kind === 'ja' ? ' lang="ja" class="t-ja"' : '') + '>' + esc(l) + '</span><span class="num">' + esc(per) + '</span></button>';
+          '<span class="sw" style="background:' + c.m[l] + '"></span><span' + (kind === 'ja' ? ' lang="ja" class="t-ja"' : ' lang="en"') + '>' + esc(shown(l)) + '</span><span class="num">' + esc(per) + '</span></button>';
       }).join('');
       var extra = c.order.length > 9 ? '<div class="lgrow more"><span class="sw" style="background:var(--s0)"></span><span>' + (c.order.length - 9) + ' ' + esc(t('other')) + '</span></div>' : '';
       return '<div class="wlg" role="group" aria-label="' + esc(t(kind === 'ja' ? 'ringJa' : 'ringEn')) + '">' + rows + extra + '</div>';
@@ -190,7 +200,7 @@
             var kind = v === JA ? 'ja' : 'en', l = labelOf(v, i), txt = textOf(v, i);
             if (l === '\0') return '<td class="na">' + esc(t('heldSlice')) + '</td>';
             if (!l) return '<td class="na">' + esc(t('notAligned')) + '</td>';
-            return '<td' + (v === JA ? ' lang="ja" class="t-ja"' : '') + '>' + (isSel(kind, l) ? '<span class="hl" style="--hl:' + cm[kind].m[l] + '">' + esc(txt) + '</span>' : esc(txt)) + '</td>';
+            return '<td' + (v === JA ? ' lang="ja" class="t-ja"' : ' lang="en"') + '>' + (isSel(kind, l) ? '<span class="hl" style="--hl:' + cm[kind].m[l] + '">' + esc(txt) + '</span>' : esc(txt)) + '</td>';
           }).join('') + '</tr>';
       }).join('');
       return '<h3>' + esc(t('every')) + ' (' + rows.length + (sel ? ' · “' + esc(sel.label) + '”' : '') + ')</h3>' +

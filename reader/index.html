@@ -86,11 +86,21 @@ html:lang(ja) h1, html.owsja h1 { font-family: var(--display), var(--ja-sans); l
 .opts label:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .opts label:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .opts input { width: 18px; height: 18px; margin: 0; accent-color: var(--signal); }
-/* on phones the three choices stay on one line that scrolls sideways inside itself, so the chapter starts higher */
+/* the three choices sit in a disclosure: always open on wide screens (its summary is hidden there), and on phones
+   one closed "Display options" control, so no choice is cut off at the edge and the chapter starts higher */
+.optbox { margin-top: var(--sp-4); }
+.optbox > summary { display: none; }
+.optbox .opts { margin-top: 0; }
 @media (max-width: 600px) {
-  .opts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r)); padding: 2px var(--gutter-r) 2px var(--gutter); }
-  .opts label { flex: none; }
+  .optbox > summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border: 1px solid var(--field-line); border-radius: var(--r-pill); background: var(--sheet); font: 500 var(--fs-sm) var(--font-ui); cursor: pointer; list-style: none; }
+  .optbox > summary::-webkit-details-marker { display: none; }
+  .optbox > summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+  .optbox[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .optbox[open] > summary { margin-bottom: var(--sp-2); }
+  .optbox .opts { flex-direction: column; align-items: stretch; }
 }
+/* first visit: the words of verse 1 carry a dotted underline until one word has been tapped */
+.page.cue #v1 .w .e { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--ink-2); }
 .status { margin: var(--sp-3) 0 0; font: var(--fs-sm) var(--font-ui); color: var(--ink-2); }
 /* the status line keeps its height and the chapter its room while it loads, so nothing below jumps when the text arrives */
 .status { min-height: 1.6em; }
@@ -1204,11 +1214,14 @@ addEventListener('error', function (e) {
     </div>
     <div class="rail" aria-hidden="true"><span id="rail"></span></div>
   </div>
-  <div class="opts">
-    <label><input type="checkbox" id="showO" checked> Greek or Hebrew under each word</label>
-    <label><input type="checkbox" id="showT"> Pronunciation letters</label>
-    <label><input type="checkbox" id="showOrd"> Original word order</label>
-  </div>
+  <details class="optbox" id="optbox" open>
+    <summary>Display options</summary>
+    <div class="opts">
+      <label><input type="checkbox" id="showO" checked> Greek or Hebrew under each word</label>
+      <label><input type="checkbox" id="showT"> Pronunciation letters</label>
+      <label><input type="checkbox" id="showOrd"> Original word order</label>
+    </div>
+  </details>
   <p class="status" id="status" role="status"></p>
   <div class="layout" id="layout" data-ows-pick>
     <section class="page" id="text" aria-label="Chapter text"></section>
@@ -1312,11 +1325,12 @@ function showWord(btn) {
   const w = shown[+btn.dataset.v][+btn.dataset.i], b = book(cur.b), he = b.lang === 'he';
   const page = he ? 'hebrew' : 'word-study', d = $('detail');
   d.hidden = false;
+  if ($('text').classList.contains('cue')) { $('text').classList.remove('cue'); try { localStorage.setItem('reader-tapped', '1'); } catch (e) {} }
   $('layout').classList.toggle('has-sheet', PHONE());
   d.innerHTML = `<div class="dhead"><button class="close" type="button" id="close">Close</button><p class="eng">${w[0] ? esc(w[0]) : 'No English word of its own'}</p>` +
     `<p class="big" lang="${he ? 'he' : 'grc'}"${he ? ' dir="rtl"' : ''}>${esc(w[1])}</p><p class="tr">${esc(w[2])}</p></div><p class="parse">${esc(data.p[w[3]])}${w[4] ? ` · Strong's ${esc(w[4])}` : ''}</p>` +
     (w[4] ? `<a class="study" href="../${page}/#${esc(w[4])}">Study this word: every place it appears</a>` : `<p class="parse">No word study entry for this word yet.</p>`) +
-    (he ? `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a></p>` : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a></p>`);
+    (he ? `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a></p>` : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a>${/^G\d{1,4}$/.test(w[4] || '') ? ` · <a href="../workspace/?word=${esc(w[4])}">open this word in Open Word</a>` : ''}</p>`);
   // Greek: the first sense of the word in Abbott-Smith, read from the Word Study page's own data files (cached by the browser)
   const lexAt = d.querySelector('a[href^="../word-study/"], a[href^="../hebrew/"]');
   if (w[4] && lexAt) {
@@ -1511,6 +1525,8 @@ addEventListener('hashchange', () => { const r = parseRef(location.hash.slice(1)
 (async function boot() {
   try { const o = JSON.parse(localStorage.getItem('reader-opts') || 'null'); if (o) { $('showO').checked = o[0]; $('showT').checked = o[1]; $('showOrd').checked = !!o[2]; } } catch (e) {}
   prefs();
+  { const ob = $('optbox'), mq = matchMedia('(max-width: 600px)'), sync = () => { ob.open = !mq.matches; }; sync(); mq.addEventListener('change', sync); }
+  try { if (!localStorage.getItem('reader-tapped')) $('text').classList.add('cue'); } catch (e) {}
   if (matchMedia('(max-width: 900px)').matches) $('detail').hidden = true;
   try {
     const res = await fetch('data/index.json');

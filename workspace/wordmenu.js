@@ -45,12 +45,19 @@
       '<button class="btn" data-m="use">' + esc(L('use')) + '</button>' + (set === 'A' ? '<button class="btn" data-m="note">' + esc(L('note')) + '</button>' : '') + '<button class="btn" data-m="copy">' + esc(L('copy')) + '</button></div>' +
       '<p class="small wm-msg" role="status"></p>';
     document.body.appendChild(card);
+    if (WS.phone()) {
+      /* phone: the card is a sheet at the bottom (app.css), and the tapped word is brought above it if it would hide */
+      card.classList.add('wm-sheet');
+      var pr = el.getBoundingClientRect(), over = pr.bottom - (window.innerHeight - card.offsetHeight - 12), sc = el.closest('.pane');
+      if (over > 0 && sc) sc.scrollTop += over;
+    } else {
     var r = el.getBoundingClientRect(), cw = Math.min(320, window.innerWidth - 16);
     card.style.width = cw + 'px';
     card.style.left = Math.max(8, Math.min(window.innerWidth - cw - 8, r.left)) + 'px';
     var top = r.bottom + 6;
     if (top + card.offsetHeight > window.innerHeight - 8) top = Math.max(8, r.top - card.offsetHeight - 6);
     card.style.top = top + 'px';
+    }
     card.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-m]'); if (!b) return;
       var k = b.dataset.m;

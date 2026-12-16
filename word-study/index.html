@@ -1199,7 +1199,7 @@ addEventListener('error', function (e) {
       </section>
     </div>
     <div class="stack">
-      <section class="box" id="sensebox" aria-labelledby="h-sense" hidden><h2 id="h-sense">Senses</h2><div class="label" id="sensesub">by meaning, with how often each occurs</div>
+      <section class="box" id="sensebox" aria-labelledby="h-sense" hidden><h2 id="h-sense">Senses</h2><div class="label" id="sensesub">by meaning, with the number of verses for each. A verse counts once, so these can add up to less than the word's total.</div>
         <ul class="senses" id="senses" lang="en"></ul>
         <p class="lexcredit" id="sensecredit-g" lang="en">UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic Dictionary of Biblical Greek: © United Bible Societies 2018-2023, which is adapted from Greek-English Lexicon of the New Testament: Based on Semantic Domains, Eds. J P Louw, Eugene Albert Nida © United Bible Societies 1988, 1989. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://github.com/ubsicap/ubs-open-license">ubs-open-license</a>. Shown here: domain, definition, glosses and the number of references; the comments are left out.</p>
         <p class="lexcredit" id="sensecredit-h" lang="en" hidden>UBS Dictionary of Biblical Hebrew © United Bible Societies, 2026. Adapted from Semantic Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, from <a href="https://github.com/ubsicap/ubs-open-license">ubs-open-license</a>. Shown here: domain, definition, glosses and the number of references; the comments are left out.</p>
@@ -1443,7 +1443,7 @@ function senseBox(k) {
     if (!ss || !ss.length || cur !== k) return;
     $('sensecredit-h').hidden = !HE; $('sensecredit-g').hidden = HE;
     $('senses').innerHTML = ss.map(([dom, def, gl, n, code, vs], i) =>
-      `<li><span class="dom">${esc(dom)}</span> <span class="num">${code ? esc(code) + ' · ' : ''}${n}×</span><br><span class="gl">${esc(gl.join(', '))}</span><span class="def">${esc(def)}</span>` +
+      `<li><span class="dom">${esc(dom)}</span> <span class="num">${code ? esc(code) + ' · ' : ''}${n} ${n === 1 ? 'verse' : 'verses'}</span><br><span class="gl">${esc(gl.join(', '))}</span><span class="def">${esc(def)}</span>` +
       (vs ? `<button type="button" class="svbtn" data-i="${i}" aria-expanded="false">Show the verses with this meaning</button><div class="sv" hidden></div>` : '') + '</li>').join('');
     $('senses').querySelectorAll('.svbtn').forEach(btn => btn.onclick = () => {
       const box = btn.nextElementSibling, open = box.hidden;

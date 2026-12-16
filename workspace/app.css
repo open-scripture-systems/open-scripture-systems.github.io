@@ -244,6 +244,15 @@ a { color: var(--accent); }
   --dv-tabs-and-actions-container-height: var(--ctl); --dv-tabs-and-actions-container-font-size: var(--fs-sm);
 }
 .dv-tab.dv-active-tab .tab { box-shadow: inset 0 -3px 0 var(--accent); }
+/* The tabs of a tile fit its width where they can: the tab in front keeps its whole name and its close button, a tab
+   behind it shows the close button only under the pointer or with keyboard focus, and gives way with an ellipsis
+   (never a hard cut) down to 4.5em. More tabs than that still scroll, with the fade and the count button below. */
+.dv-tabs-container .dv-tab { flex: 0 1 auto; min-width: 4.5em; padding: 0; }
+@media (pointer: fine) { .dv-tabs-container .tab { padding: 0 var(--sp-2); } .dv-tabs-container .tabx { min-width: 28px; } }
+.dv-tabs-container .dv-tab.dv-active-tab { flex-shrink: 0; }
+.dv-tabs-container .dv-tab .tab { min-width: 0; }
+.dv-tabs-container .dv-tab .tab > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dv-tab.dv-inactive-tab:not(:hover):not(:focus-visible) .tabx { display: none; }
 /* Tab strips scroll sideways by touch, wheel or keyboard (dockview's native scrollbars option); the scrollbar itself is
    hidden and a fade at an edge (.more-l, .more-r, set by app.js) shows that more tabs are there. The count button at
    the right end (dockview's overflow list) still lists the tabs that are out of view. The chapter's counts row uses
@@ -270,6 +279,9 @@ a { color: var(--accent); }
   .tab { min-width: 0; }
   .tab > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
+/* One tile on a phone holds every tab: only the tab in front keeps its close button, so three names fit unclipped */
+@media (max-width: 767px) { .dv-tab.dv-inactive-tab .tabx { display: none; } .dv-tab.dv-inactive-tab .tab { padding-right: var(--sp-2); }
+  .dv-tabs-container .dv-tab.dv-active-tab { flex: 0 0 auto; max-width: 62%; } }
 /* Phone: the rail is a drawer over the workspace, the top bar is two rows:
    menu, layout, language and text size; then the chapter arrows and the search box. */
 @media (max-width: 900px) {
@@ -329,7 +341,7 @@ svg.rings { display: block; width: 100%; max-width: 400px; height: auto; margin:
 .ringcol h4 { margin: 0 0 2px; font-size: 14px; color: var(--ink); }
 .ringcol .tag { font-weight: 600; color: var(--warn); font-size: var(--fs-sm); }
 .ringcol.off .small { color: var(--warn); }
-.ringcol.off .btn { min-height: 44px; }
+.ringcol.off .btn { min-height: var(--tap); }
 .wlg { display: grid; gap: 2px; margin: 6px 0; }
 .lgrow { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; background: transparent; padding: 3px 4px; border-radius: 5px; font-size: 13px; }
 button.lgrow:hover, .lgrow.on { background: var(--accent-soft); }
@@ -344,7 +356,7 @@ table.occ td.t-ja { font-size: 14px; line-height: 1.5; }
 table.occ small { display: block; font: var(--fs-sm) var(--mono); color: var(--mute); }
 table.occ .na { color: var(--mute); font-size: var(--fs-sm); }
 table.occ tr.here td { background: var(--verse); }
-.reflink { border: 0; background: transparent; color: var(--accent); padding: 0; text-align: left; white-space: nowrap; text-decoration: underline; }
+.reflink { border: 0; background: transparent; color: var(--accent); padding: 0; min-height: 24px; text-align: left; white-space: nowrap; text-decoration: underline; }
 .hl { background: color-mix(in srgb, var(--hl) 28%, transparent); border-radius: 3px; padding: 0 2px; }
 @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
 /* Lexicon and commentary */
@@ -434,6 +446,9 @@ html.owsbig.romaji .rm { font-size: 12px; }
 /* Word menu card */
 .wmenu { position: fixed; z-index: 60; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md);
   box-shadow: 0 6px 24px var(--ows-shadow); padding: 10px 12px; font-size: 14px; box-sizing: border-box; }
+/* phone: the word card is a sheet across the bottom, at most half the screen, so the text stays in view above it */
+.wmenu.wm-sheet { left: 0; right: 0; bottom: 0; width: auto; max-height: 50vh; overflow: auto; overscroll-behavior: contain; border-width: 1px 0 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px var(--ows-shadow); }
 .wmenu .wm-h { display: flex; align-items: baseline; gap: 8px; }
 .wmenu .wm-h b { font-size: 20px; }
 .wmenu .wm-x { margin-left: auto; min-width: 36px; min-height: 36px; border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; cursor: pointer; }

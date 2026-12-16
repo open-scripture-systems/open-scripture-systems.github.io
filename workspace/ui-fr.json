@@ -468,6 +468,7 @@
   "Most often its object": "Son complément le plus fréquent",
   "uses as a verb with its parts marked": "emplois comme verbe avec ses parties marquées",
   "From MACULA Greek Linguistic Datasets (CC BY 4.0), counted over the New Testament. Pronouns are counted too.": "D'après MACULA Greek Linguistic Datasets (CC BY 4.0), compté sur tout le Nouveau Testament. Les pronoms sont comptés aussi.",
+  "Where the subject or object is not written out, the data points to who is meant and that person is counted: \"you love\" said to the disciples counts each disciple named before it.": "Là où le sujet ou l'objet n'est pas écrit, les données indiquent de qui il s'agit et cette personne est comptée : « vous aimez », dit aux disciples, compte chaque disciple nommé auparavant.",
   "This build has no MACULA data.": "Cette version du site n'a pas de données MACULA.",
   "Verse card": "Carte de verset",
   "One verse, piece by piece. Read each piece aloud, then the whole verse.": "Un verset, morceau par morceau. Lisez chaque morceau à voix haute, puis le verset entier.",

@@ -468,6 +468,7 @@
   "Most often its object": "最常见的宾语",
   "uses as a verb with its parts marked": "次作动词使用并标有成分",
   "From MACULA Greek Linguistic Datasets (CC BY 4.0), counted over the New Testament. Pronouns are counted too.": "来自 MACULA Greek Linguistic Datasets（CC BY 4.0），统计范围为整部新约。代词也计算在内。",
+  "Where the subject or object is not written out, the data points to who is meant and that person is counted: \"you love\" said to the disciples counts each disciple named before it.": "主语或宾语没有写出来的地方，数据会指向所指的人并计入：对门徒说的“你们爱”，会把前面提到名字的每个门徒各算一次。",
   "This build has no MACULA data.": "这个版本的网站没有 MACULA 数据。",
   "Verse card": "经节卡片",
   "One verse, piece by piece. Read each piece aloud, then the whole verse.": "一节经文，一段一段地读。先把每一段读出声，再读整节。",

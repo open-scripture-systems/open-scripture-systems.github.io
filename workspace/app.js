@@ -21,6 +21,9 @@ window.WS = (function () {
   };
   var narrowQ = window.matchMedia('(max-width: 900px)');
   function narrow() { return narrowQ.matches; }
+  /* a phone (under 768px) shows one tile: every panel is a tab of it, and a tapped word's card is a sheet at the bottom */
+  var phoneQ = window.matchMedia('(max-width: 767px)');
+  function phone() { return phoneQ.matches; }
 
   /* ---------- words on the page, in both languages ---------- */
   var T = {
@@ -335,9 +338,10 @@ window.WS = (function () {
   function selectVerse() { return route(selectVerseIn, arguments); }
   function selectVerseIn(v, origin) { if (state.v !== v) { state.v = v; if (view === 'A') store.set('ws.at', [state.book, state.ch, v]); else setAt(); emit('verse', origin); } }
   function selectWord() { return route(selectWordIn, arguments); }
-  function selectWordIn(v, i, strong, origin) {
+  function selectWordIn(v, i, strong, origin, quiet) {
     state.v = v; state.word = i ? v + ':' + i : null; state.strong = strong;
-    ensurePanel('word');
+    /* quiet: a tap in a text on a phone keeps the text in front (the word's card opens as a sheet and leads on) */
+    if (!(quiet && phone())) ensurePanel('word');
     emit('word', origin);
     findEnglish();
   }
@@ -488,7 +492,7 @@ window.WS = (function () {
   function wireClicks(root, self) {
     root.addEventListener('click', function (ev) {
       var w = ev.target.closest('[data-i][data-v]');  /* a word carries its verse; other buttons with data-i (the guide's step numbers) are not words */
-      if (w) { selectWord(+w.dataset.v, +w.dataset.i, w.dataset.s, self); return; }
+      if (w) { selectWord(+w.dataset.v, +w.dataset.i, w.dataset.s, self, true); return; }
       var v = ev.target.closest('[data-verse]');
       if (v) selectVerse(+v.dataset.verse, self);
     });
@@ -631,6 +635,12 @@ window.WS = (function () {
   function title(id) {
     var d = ITEM[id], one = narrow() && state.lang === 'both';  /* a phone tab has room for one language */
     var name = !one ? itemName(id) : d.text ? textInfo(d.text).ja : typeof d.title === 'string' ? T[d.title].ja : d.title.ja;
+    /* A text's tab carries a short name so the tabs of a tile fit its width: the bracket at the end goes, and a year in
+     * it stays ("Kougo-yaku (1954)" is "Kougo-yaku 1954", "BSB (English)" is "BSB"). The full name is the tab's tooltip
+     * and stands in the tile's own version picker. */
+    if (d.text) name = name.split(' · ').map(function (n) {
+      return n.replace(/\s*[（(]([^（()）]*)[)）]\s*$/, function (m, inner) { var y = /(1[5-9]\d\d|20\d\d)/.exec(inner); return y ? ' ' + y[1] : ''; });
+    }).join(' · ');
     return name;  /* a tile that follows link set B or C shows the letter on its tab (.tabset) */
   }
 
@@ -645,6 +655,8 @@ window.WS = (function () {
         el.dataset.panel = p.api.id;
         var name = document.createElement('span'), x = document.createElement('span');
         name.textContent = p.title || p.api.title || '';
+        var full = function () { if (ITEM[p.api.id]) el.title = itemName(p.api.id); };
+        full();
         x.className = 'tabx'; x.textContent = '×'; x.setAttribute('aria-hidden', 'true');
         x.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
         x.addEventListener('click', function (ev) { ev.stopPropagation(); p.api.close(); });
@@ -663,7 +675,7 @@ window.WS = (function () {
           el.appendChild(b);
         }
         el.appendChild(x);
-        off = p.api.onDidTitleChange(function (e) { name.textContent = e.title; });
+        off = p.api.onDidTitleChange(function (e) { name.textContent = e.title; full(); });
       },
       dispose: function () { if (off) off.dispose(); }
     };
@@ -789,9 +801,15 @@ window.WS = (function () {
       return row;
     });
   }
-  function layoutKey(name) { return 'ws.layout.' + name + (narrow() ? '.phone' : ''); }
+  function layoutKey(name) { return 'ws.layout.' + name + (phone() ? '.one' : narrow() ? '.phone' : ''); }
   function phoneLayout(name) {
     PHONE[name] = phoneRows(name);
+    if (phone()) {
+      var all = [].concat.apply([], PHONE[name]);
+      all.forEach(function (id, n) { add(id, n ? { referencePanel: all[0], direction: 'within' } : undefined); });
+      dock.getPanel(all[0]).api.setActive();
+      return;
+    }
     PHONE[name].forEach(function (ids, row) {
       ids.forEach(function (id, n) {
         add(id, n ? { referencePanel: ids[0], direction: 'within' } : (row ? { referencePanel: PHONE[name][0][0], direction: 'below' } : undefined));
@@ -818,6 +836,9 @@ window.WS = (function () {
     redrawMax();
     retitle();
     if (!ok) store.set(layoutKey(name), dock.toJSON());
+    /* the new tiles get their size after this call: bring the verse in view back once they have it (a layout switch
+     * used to leave every text at verse 1 while the bar still named the verse) */
+    [80, 500].forEach(function (ms) { setTimeout(function () { document.querySelectorAll('#dock .pane').forEach(reveal); }, ms); });
   }
   function retitle() { dock.panels.forEach(function (p) { if (ITEM[p.id]) p.api.setTitle(title(p.id)); }); }
 
@@ -1185,6 +1206,7 @@ window.WS = (function () {
     var setRail = function () { $('rail').hidden = narrow(); $('railToggle').setAttribute('aria-expanded', String(!narrow())); };
     setRail();
     narrowQ.addEventListener('change', function () { setRail(); applyLayout(currentLayout); syncChrome(); });
+    phoneQ.addEventListener('change', function () { applyLayout(currentLayout); syncChrome(); });
     dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); cueAll(); redrawMax(); selBar(); });
     $('selbar').addEventListener('change', selChange);
     /* a strip that scrolls sideways fades at the edge where more is hidden (.more-l, .more-r) */
@@ -1236,10 +1258,22 @@ window.WS = (function () {
     on(function (kind, o, from) { if ((kind === 'chapter' && (from || 'A') === 'A') || kind === 'lang') use('A', function () { load([]).then(legend).catch(fail); }); });
     on(function (kind, o, from) { if ((kind === 'verse' || kind === 'word') && (from || 'A') === active) syncChrome(); });
     if (state.align) load([]).then(legend).catch(fail);
+    firstWord();
     openFromAddress();
   }
   /* A link from another page can open one word: workspace/?word=G746 opens Word Study on it, and #kougo-draft then
    * brings the Kougo-yaku renderings (a draft, labelled) into view once they are drawn. Nothing is saved. */
+  /* The workspace opens with a word already chosen, so Word Study is never an empty tile: the Word (G3056) in
+   * John 1:1, and in any other New Testament verse its first noun. The chapter's Greek is read first; nothing is saved. */
+  function firstWord() {
+    if (state.strong || !dock.getPanel('word')) return;   /* a reader who closed Word Study does not get it back */
+    load(['grc']).then(function () {
+      if (state.strong) return;
+      var gv = verse('grc', state.v), ws = gv && gv.w ? gv.w.filter(function (w) { return w.s && w.i; }) : [];
+      var pickW = ws.filter(function (w) { return w.s === 'G3056'; })[0] || ws.filter(function (w) { return (morph[w.m] || {}).pos === 'noun'; })[0] || ws[0];
+      if (pickW) selectWord(state.v, pickW.i, pickW.s, undefined, true);
+    }).catch(function () {});
+  }
   function openFromAddress() {
     var m = /[?&]word=([Gg]\d{1,4}[A-Za-z]?)(?:&|$)/.exec(location.search);
     if (!m) return;
@@ -1271,7 +1305,7 @@ window.WS = (function () {
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textShort: textShort, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
-    go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
+    go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, phone: phone, setAlign: setAlign, command: command, parseRef: parseRef,
     panel: panel, ensurePanel: ensurePanel, noteHTML: noteHTML, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
   };
   window.workspace = api;  /* for tests and the console */
