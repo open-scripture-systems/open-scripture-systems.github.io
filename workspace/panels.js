@@ -22,8 +22,8 @@
     occ: { en: 'Where it occurs in', ja: '出現箇所：' },
     rend: { en: 'How the Kougo-yaku renders it', ja: '口語訳での訳語' },
     rendOff: {
-      en: 'Hidden. The Japanese renderings come from a machine alignment that no person has checked. Switch on "Unverified alignment" to see the draft.',
-      ja: '非表示です。訳語は人が確認していない機械による対応づけです。「未検証の対応づけ」をオンにすると下書きを表示します。'
+      en: 'Hidden. The Japanese renderings come from a machine alignment that no person has checked. Switch on "Japanese word links" to see the draft.',
+      ja: '非表示です。訳語は人が確認していない機械による対応づけです。「日本語の語の対応」をオンにすると下書きを表示します。'
     },
     draftTag: { en: 'DRAFT, unverified', ja: '下書き・未検証' },
     linkedN: { en: 'links shown', ja: '表示中のリンク' }, heldN: { en: 'shown unlinked', ja: 'リンクなしで表示' },

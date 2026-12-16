@@ -212,9 +212,11 @@
     }).then(function () { signOut(); });
   }
 
-  // The footer line: the button for a reader who is signed out, the state and two plain choices for one who is in.
+  // The sign-in line: the button for a reader who is signed out, the state and two plain choices for one who is in.
   function draw() {
-    var foot = document.querySelector('.ows-foot-legal');
+    // Under the site header, so a reader who turned the trial on finds it at once (Kentaro, 2026-12-16: "I dont see the
+    // sign in button", it was the last line of a long page); a page without the header keeps it in the footer.
+    var bar = document.querySelector('.a2bar'), foot = bar || document.querySelector('.ows-foot-legal');
     if (!foot || !enabled() || /\/auth\/$/.test(location.pathname)) return;
     var box = document.createElement('div'); box.className = 'ows-signin';
     function paint(note) {
@@ -233,7 +235,8 @@
       }
     }
     paint();
-    foot.appendChild(box);
+    if (bar) { box.style.cssText = 'max-width:46rem;margin:12px auto;padding:0 16px'; bar.parentNode.insertBefore(box, bar.nextSibling); }
+    else foot.appendChild(box);
     if (read(SESSION)) {
       sync().catch(function () { /* stays local */ });
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') sync().catch(function () { /* next time */ }); });

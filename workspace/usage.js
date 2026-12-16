@@ -11,8 +11,8 @@
     uses: { en: 'uses as a verb with its parts marked', ja: '回（文の成分が付いた動詞としての用例）' },
     src: { en: 'From MACULA Greek Linguistic Datasets (CC BY 4.0), counted over the New Testament. Pronouns are counted too.',
       ja: 'MACULA Greek（CC BY 4.0）の構文データを、新約全体で数えたものです。代名詞も数えています。' },
-    implied: { en: 'Where the subject or object is not written out, the data points to who is meant and that person is counted: "you love" said to the disciples counts each disciple named before it.',
-      ja: '主語や目的語が書かれていない箇所では、データが指している人を数えます。弟子たちに言われた「あなたがたは愛する」は、その前に名前の出た弟子を一人ずつ数えます。' },
+    implied: { en: 'An unwritten subject or object is counted by who it means: "you love" said to the disciples counts each disciple named before it.',
+      ja: '書かれていない主語や目的語は、指している人で数えます。弟子たちへの「あなたがたは愛する」は、前に名前の出た弟子を一人ずつ数えます。' },
     off: { en: 'This build has no MACULA data.', ja: 'このサイトには MACULA のデータがまだ入っていません。' }
   };
   function L(k) { return WS.pick(U[k]); }

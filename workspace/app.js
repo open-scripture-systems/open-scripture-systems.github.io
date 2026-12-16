@@ -487,7 +487,11 @@ window.WS = (function () {
   }
   function reveal(root) {
     var n = root.querySelector('[data-verse="' + state.v + '"]') || root.querySelector('.cur');
-    if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' });
+    if (!n || !n.scrollIntoView) return;
+    /* a verse already in view stays where it is; one out of view comes to the middle of its tile, not to its last line */
+    var a = n.getBoundingClientRect(), r = root.getBoundingClientRect();
+    if (a.top >= r.top && a.bottom <= r.bottom) return;
+    n.scrollIntoView({ block: a.height > r.height ? 'start' : 'center' });
   }
   function wireClicks(root, self) {
     root.addEventListener('click', function (ev) {
@@ -560,6 +564,8 @@ window.WS = (function () {
             else if (n.matches('[data-version]')) { if (!swapText(pid, n.value)) n.value = pid; }
           });
           refresh(null, true);
+          /* a tile behind another tab has no size, so it could not bring the verse in view: it does when it comes forward */
+          if (p.api.onDidVisibilityChange) p.api.onDidVisibilityChange(function (e) { if (e.isVisible) setTimeout(function () { use(mine(), function () { reveal(el); }); }, 0); });
           off = on(function (kind, origin, from) {
             var s = mine();
             if (kind === 'set') { if (origin === pid) refresh(null, true); return; }
@@ -1084,6 +1090,8 @@ window.WS = (function () {
   function legend() {
     var box = $('alignLegend'), a = state.align && cache['align/' + here() + '.json'];
     legendShown = !!a; syncNotices();
+    /* the counts row takes a line from the left menu: the switch the reader just used stays in view */
+    var fw = $('flagWrap'); if (fw && fw.contains(document.activeElement)) fw.scrollIntoView({ block: 'nearest' });
     if (!a) return;
     var c = a.count || {}, held = (c.a || 0) + (c.p || 0) + (c.w || 0);
     var part = function (cls, key, n) { return '<span class="lg ' + cls + '"><span class="jl st-' + cls + '">' + esc(t(key)) + '</span> ' + n + '</span>'; };
