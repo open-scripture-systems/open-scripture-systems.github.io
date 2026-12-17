@@ -2262,7 +2262,8 @@
    "workspace": "Espace d'étude",
    "screen-guide": "Guide d'écran",
    "auth": "Connexion",
-   "join/apply": "Candidature de bénévole"
+   "join/apply": "Candidature de bénévole",
+   "signin": "Connexion"
   },
   "titles": {
    "": "Open Scripture Systems | Ouvrir les Écritures, pour toutes les langues",
@@ -2289,7 +2290,8 @@
    "workspace": "Espace d'étude | Open Word",
    "screen-guide": "Guide d'écran : The Chosen et Testament, scène par scène | Open Scripture Systems",
    "auth": "Connexion | Open Scripture Systems",
-   "join/apply": "Candidature de bénévole | Open Scripture Systems"
+   "join/apply": "Candidature de bénévole | Open Scripture Systems",
+   "signin": "Connectez-vous pour garder votre progression | Open Scripture Systems"
   },
   "descriptions": {
    "": "Ouvrir les Écritures, pour toutes les langues. Open Scripture Systems est un groupe de ministère numérique, logiciel et linguistique, qui construit des outils open source pour équiper le corps du Christ afin qu'il se rejoigne par-delà les barrières de langue. Gratuit et libre. Nous avons commencé par le japonais.",
@@ -2328,7 +2330,8 @@
    "workspace": "Un espace d'étude gratuit pour le Nouveau Testament : le japonais (Kougo-yaku, Bungo-yaku, le brouillon de la Denmo Bible en japonais moderne, le brouillon de la Freedom Bible), le grec avec la grammaire, l'anglais, un lexique et l'étude de mots, côte à côte dans des tuiles que vous pouvez déplacer.",
    "screen-guide": "Un guide scène par scène de The Chosen et de Testament pour ceux qui les regardent : ce qui vient de la Bible, ce que l'histoire confirme et ce qui a été inventé, avec le passage biblique et les sources de chaque scène. Sans lien avec les créateurs de ces deux séries.",
    "auth": "Fin de la connexion facultative avec YouVersion.",
-   "join/apply": "La candidature complète pour devenir bénévole d'Open Scripture Systems, pour les relecteurs de japonais, les relecteurs de grec, les designers, les ingénieurs et les responsables de projet : votre église et la confession de foi, les langues que vous lisez, votre expérience et un court exercice pour votre rôle."
+   "join/apply": "La candidature complète pour devenir bénévole d'Open Scripture Systems, pour les relecteurs de japonais, les relecteurs de grec, les designers, les ingénieurs et les responsables de projet : votre église et la confession de foi, les langues que vous lisez, votre expérience et un court exercice pour votre rôle.",
+   "signin": "Ce que la connexion facultative avec YouVersion enregistre, ce qu’elle n’enregistre pas, et comment le supprimer."
   },
   "ogAlt": {
    "gospelingo": "Gospelingo : l'œuvre du Royaume dans toutes les langues",

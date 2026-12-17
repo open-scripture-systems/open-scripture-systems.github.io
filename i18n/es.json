@@ -2270,7 +2270,8 @@
    "workspace": "Espacio de estudio",
    "screen-guide": "Guía de pantalla",
    "auth": "Iniciando sesión",
-   "join/apply": "Solicitud para ser voluntario"
+   "join/apply": "Solicitud para ser voluntario",
+   "signin": "Iniciar sesión"
   },
   "titles": {
    "": "Open Scripture Systems | Abrir las Escrituras, para cualquier idioma",
@@ -2297,7 +2298,8 @@
    "workspace": "Espacio de estudio | Open Word",
    "screen-guide": "Guía de pantalla: The Chosen y Testament, escena por escena | Open Scripture Systems",
    "auth": "Iniciando sesión | Open Scripture Systems",
-   "join/apply": "Solicitud para ser voluntario | Open Scripture Systems"
+   "join/apply": "Solicitud para ser voluntario | Open Scripture Systems",
+   "signin": "Inicia sesión para conservar tu progreso | Open Scripture Systems"
   },
   "descriptions": {
    "": "Abrir las Escrituras, para cualquier idioma. Open Scripture Systems es un grupo de ministerio digital de software e idiomas que construye herramientas de código abierto para equipar al cuerpo de Cristo a conectarse por encima de las barreras del idioma. Gratuito y abierto. Comenzamos con el japonés.",
@@ -2336,7 +2338,8 @@
    "workspace": "Un espacio de estudio gratuito para el Nuevo Testamento: japonés (Kougo-yaku, Bungo-yaku, el borrador de la Biblia Denmo en japonés moderno, el borrador de la Freedom Bible), griego con gramática, inglés, un léxico y estudio de palabras, lado a lado en mosaicos que puedes arrastrar.",
    "screen-guide": "Una guía escena por escena de The Chosen y Testament para quienes las ven: qué viene de la Biblia, qué respalda la historia y qué fue inventado, con el pasaje bíblico y las fuentes de cada escena. Sin afiliación con los creadores de ninguna de las dos series.",
    "auth": "Terminando el inicio de sesión opcional con YouVersion.",
-   "join/apply": "La solicitud completa para ser voluntario de Open Scripture Systems, para revisores de japonés, revisores de griego, diseñadores, ingenieros y responsables de proyecto: tu iglesia y la declaración de fe, los idiomas que lees, tu experiencia y una tarea de muestra breve para tu función."
+   "join/apply": "La solicitud completa para ser voluntario de Open Scripture Systems, para revisores de japonés, revisores de griego, diseñadores, ingenieros y responsables de proyecto: tu iglesia y la declaración de fe, los idiomas que lees, tu experiencia y una tarea de muestra breve para tu función.",
+   "signin": "Qué guarda el inicio de sesión opcional con YouVersion, qué no guarda y cómo borrarlo."
   },
   "ogAlt": {
    "gospelingo": "Gospelingo: la obra del Reino en cualquier idioma",
