@@ -45,13 +45,11 @@
 /* Layout: a page a volunteer can read on a phone, on the site grid. First the goal in one sentence (.ows-statement),
    then the two doors side by side (.ows-split of two .ows-track, one above the other on a phone), each with its one
    button to the application. Then a 30-second summary as a ruled list, what the work is as ruled rows, who decides,
-   what we believe, then the form on a sheet panel with the one main button. Every part comes from design/ (reading
-   page, .ows-statement, .ows-split, .ows-track, .ows-defs, .ows-cards-split, .ows-panel). The minimum time of each
-   role (a short list on each door) and the name of the student door are filled in by the build
-   (site_parts.JOIN_TERMS). The short form at the bottom is for general questions and contact. */
+   what we believe, then How to join on a sheet panel with the one main button, to the application (/join/apply/).
+   Every part comes from design/ (reading page, .ows-statement, .ows-split, .ows-track, .ows-defs, .ows-cards-split,
+   .ows-panel). The minimum time of each role (a short list on each door) and the name of the student door are filled
+   in by the build (site_parts.JOIN_TERMS). */
 * { box-sizing: border-box; }
-.soon { font-weight: 650; }
-html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }
 </style>
 
 <body class="ows-page">
@@ -1122,7 +1120,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     <dt>What you do</dt>
     <dd>You check drafts and suggest changes, from home, when you have time. You never change a translation yourself; its editors decide.</dd>
     <dt>How to start</dt>
-    <dd>Choose one of the two ways to join at the top of this page. For a general question, use the short form at the bottom.</dd>
+    <dd>Choose one of the two ways to join at the top of this page. Each one opens the application. For a general question, use the Feedback button in the corner of the page.</dd>
   </dl>
   <p class="ows-row"><a class="ows-btn ows-btn-main" href="#paths">See the two ways to join</a></p>
 
@@ -1155,12 +1153,12 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
       <p>Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.</p>
       <div class="ows-row"><a class="ows-btn" href="./apply/?role=other">Apply to connect us</a></div></li>
   </ul>
-  <p>For any of these, choose Something else when the form asks how you would like to help. The next questions ask which project and about how much time you can give. If no project fits, choose Not sure yet and tell us more in the last question.</p>
+  <p>To advise, partner or connect us, the application opens with Something else chosen as the role. Under What would you like to do, tell us how you would like to help. If you are not sure yet, say so there.</p>
 
   <h2 id="propose">Propose a project or ask for help</h2>
   <p>Do you have an idea for a project, or a church or ministry that needs something built? It can be a language or dialect, a study tool, lessons, art or media, a website, or something else.</p>
   <div class="ows-note"><p><strong>If being known for this could put you or anyone else in danger, please do not use the form or the feedback button.</strong> <span>This includes family or friends in another country. We do not have a safe way to receive such a message yet. Please do not send names, places or churches by email either.</span></p></div>
-  <p>On the form below, choose Propose a project or ask for help. In the last question, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.</p>
+  <p>To propose a project or ask for help, <a href="./apply/?path=other&amp;role=other">send the application</a> with Something else as the role. Under What would you like to do, write what kind of project it is, which language or place it is for, and what would help most. Please do not write other people's names.</p>
   <p>We are volunteers and do this on the side.</p>
   <p>For a language or a dialect, first read <a href="../languages/">how a text is made and checked</a>.</p>
 
@@ -1185,19 +1183,20 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <h2 id="form">How to join</h2>
   <div class="ows-panel">
-    <p>This short form is for general questions and contact. To apply for a role, use one of <a href="#paths">the two ways to join</a> at the top of this page.</p>
-    <p>Fill in a short form. It asks for:</p>
+    <p>To join, send the application. You can start from <a href="#paths">one of the two ways to join</a> at the top of this page, or here.</p>
+    <p>The application asks for:</p>
     <ul>
-      <li>your name and email</li>
-      <li>the church you attend</li>
-      <li>what you would like to help with</li>
-      <li>which project, and about how much time you can give</li>
-      <li>the languages you read, or your design work</li>
-      <li>links to your work, such as LinkedIn, GitHub or a portfolio</li>
-      <li>whether you agree with the statement of faith above</li>
+      <li>whether you are between jobs, a student, or neither</li>
+      <li>your name, email, country and one link that shows who you are</li>
+      <li>the role you would like</li>
+      <li>the church you attend, and whether you agree with the statement of faith above</li>
+      <li>your experience and links to your work</li>
+      <li>the languages you read</li>
+      <li>a short sample task for your role</li>
+      <li>the time you can give, and two people who know you</li>
     </ul>
-    <a class="ows-btn ows-btn-main form-en" href="https://docs.google.com/forms/d/e/1FAIpQLSf52r7citdtoPoRtBs5vKU_OrZ7XtJNQDcZ__LCuvwaN5WnxQ/viewform">Open the form</a><a class="ows-btn ows-btn-main form-ja" lang="ja" href="https://docs.google.com/forms/d/e/1FAIpQLSe2xhFhxT2UH-jmv3sgpMRBjdDpCCQ-AxhNBhPPzuQfW03WDA/viewform">フォームを開く</a>
-    <p class="note">The form is a Google Form, so Google receives your answers. They are read privately and are not published.</p>
+    <p class="ows-row"><a class="ows-btn ows-btn-main" href="./apply/">Start the application</a></p>
+    <p class="note">Your answers go to a Google Form, so Google receives them. They are read privately by the project lead and are not published.</p>
   </div>
 </div>
 <footer><div class="ows-foot"><div class="ows-foot-who"><p class="a2foot a2by"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Scripture Systems</span></p><p class="a2foot">A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.</p><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li" style="display:block;flex:none"><source srcset="../brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)"><img src="../brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><nav class="ows-foot-nav" aria-label="More of the site"><div><p class="ows-foot-h">What we make</p><ul><li><a href="../learn/">Gospelingo</a></li><li><a href="../workspace/">Open Word</a></li><li><a href="../tools/">Tools</a></li><li><a href="../projects/">Projects</a></li></ul></div><div><p class="ows-foot-h">The group</p><ul><li><a href="../join/">Join us</a></li><li><a href="../read/">Read the whole story</a></li><li><a href="../why/">Why we build each project</a></li></ul></div><div><p class="ows-foot-h">In the open</p><ul><li><a href="../sources/">Sources and licences</a></li><li><a href="../updates/">Updates</a></li><li><a href="../design/">Design system</a></li></ul></div></nav><div class="ows-foot-legal"><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.</p></div></div></footer>

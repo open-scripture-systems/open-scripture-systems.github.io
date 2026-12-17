@@ -45,8 +45,8 @@
 /* Layout: the full volunteer application, one page, eight numbered parts on the site grid. Every question is a part of
    design/ (Form: .ows-field, .ows-input, .ows-select, .ows-checks), the sample task uses the verse block and the word
    chip, and the one button is on the sheet panel at the end. The build fills in the statement of faith and the safety
-   note from join.html, the sample task from frontends/apply-samples.json and the address of the store from
-   frontends/apply.json (site_parts.apply_page), and the minimum time of each role and the name of the student door
+   note from join.html, the sample task from frontends/apply-samples.json and the store from frontends/apply.json
+   (site_parts.apply_page: the store of the Feedback button), and the minimum time of each role and the name of the student door
    from site_parts.JOIN_TERMS. The page script shows the parts that fit the path, the role and the languages. */
 * { box-sizing: border-box; }
 .soon { font-weight: 650; }
@@ -1417,8 +1417,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 
   <div class="ows-panel" id="send">
     <p>Your answers go to a Google Form, so Google receives them. They are read privately by the project lead and are not published.</p>
-    <p class="soon" id="ap-closed">Applications are not open yet. Nothing is sent from this page.</p>
-    <p class="ows-row"><button type="submit" class="ows-btn ows-btn-main" id="ap-send" disabled aria-describedby="ap-closed">Send my application</button></p>
+    <p class="ows-row"><button type="submit" class="ows-btn ows-btn-main" id="ap-send">Send my application</button></p>
     <p id="ap-status" role="status" aria-live="polite"></p>
     <noscript><p class="soon">This form needs JavaScript to send your answers.</p></noscript>
   </div>
@@ -1426,8 +1425,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
 </div>
 <script>
 (function () {
-  /* Where the answers go: frontends/apply.json. Empty until the Google Form exists; then nothing is sent from here. */
-  var CFG = {"endpoint": "", "fields": {}};
+  /* Where the answers go: the store of the Feedback button (frontends/apply.json, site_parts.apply_store), each
+     application packed into one note. CFG.order is site_parts.APPLY_FIELDS, the order of the lines of the note. */
+  var CFG = {"endpoint": "https://docs.google.com/forms/d/e/1FAIpQLScbdIFMa6fK2oNm-3XzsN3w24x-2OJOV3LlElWYLEPMZq3wag/formResponse", "fields": {"message": "entry.1109621352", "page": "entry.1392149875", "lang": "entry.1696363649", "contact": "entry.720795985"}, "page": "join/apply", "order": ["path", "student_school", "student_weeks", "student_hours", "student_written", "between_length", "between_hours", "name", "email", "country", "profile", "role", "role_other", "heard", "church", "faith", "faith_question", "experience", "work_links", "portfolio", "code", "languages", "ja_native", "ja_years", "ja_cefr", "ja_jlpt", "en_native", "en_years", "en_cefr", "grc_years", "grc_level", "hbo_years", "hbo_level", "languages_other", "link1", "link2", "link3", "link4", "link5", "greek_suggestion", "design_screen", "design_changes", "led_link", "first_step", "time", "start", "ref1", "ref2", "agreements", "anything_else", "page_lang"]};
   var form = document.getElementById('ap-form'), status = document.getElementById('ap-status'), send = document.getElementById('ap-send');
   var ROLES = ['japanese-reviewer', 'greek-reviewer', 'designer', 'engineer', 'project-owner', 'other'];
   function all(sel, top) { return [].slice.call((top || form).querySelectorAll(sel)); }
@@ -1538,12 +1538,16 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!CFG.endpoint) return;  /* not open: nothing leaves this page */
+    if (!CFG.endpoint) return;  /* no store: nothing leaves this page */
     var bad = check();
     if (bad.length) { status.textContent = 'Some questions still need an answer. The first one is marked.'; bad[0].focus(); return; }
     if (form.elements.website.value) { done(); return; }  /* a field people never see was filled in: nothing is sent */
-    var a = answers(), body = new URLSearchParams();
-    Object.keys(CFG.fields).forEach(function (k) { if (a[k]) body.set(CFG.fields[k], a[k]); });
+    var a = answers(), body = new URLSearchParams(), lines = ['Volunteer application'];
+    CFG.order.forEach(function (k) { if (a[k]) lines.push(k + ': ' + a[k]); });
+    body.set(CFG.fields.message, lines.join('\n'));
+    body.set(CFG.fields.page, CFG.page);
+    body.set(CFG.fields.lang, a.page_lang);
+    body.set(CFG.fields.contact, a.email);
     status.textContent = 'Sending your application.';
     send.disabled = true;
     /* no-cors: the browser sends the answers and tells the page nothing back, so "Sent" means the request left without a network error */
