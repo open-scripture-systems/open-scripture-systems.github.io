@@ -521,7 +521,9 @@
   "Cross references are on the website only.": "Les références croisées ne sont disponibles que sur le site web.",
   "Click a verse to see its cross references.": "Cliquez sur un verset pour voir ses références croisées.",
   "Open in the Interlinear Reader": "Ouvrir dans le Lecteur interlinéaire",
-  "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "Références croisées : OpenBible.info (CC BY 4.0). Texte : Berean Standard Bible (domaine public), en anglais."
+  "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "Références croisées : OpenBible.info (CC BY 4.0). Texte : Berean Standard Bible (domaine public), en anglais.",
+  "Chinese": "Chinois",
+  "French": "Français"
  },
  "grammar": {
   "noun": "nom",
@@ -865,6 +867,10 @@
   "Verse Finder": "Recherche de versets",
   "People and Places": "Personnes et lieux",
   "Sources and licences": "Sources et licences",
-  "Updates": "Nouveautés"
+  "Updates": "Nouveautés",
+  "Chinese Union Version (simplified)": "Version Union chinoise (simplifiée)",
+  "Louis Segond 1910 (French)": "Louis Segond 1910 (français)",
+  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "La Bible Union chinoise (新标点和合本) en caractères simplifiés, d'eBible.org (domaine public). Les notes de bas de page et les titres ne sont pas affichés. Ses mots n'ont pas de liens vers le grec ni vers l'hébreu.",
+  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "La Bible Louis Segond de 1910, d'eBible.org (domaine public). Les notes de bas de page et les titres ne sont pas affichés. Ses mots n'ont pas de liens vers le grec ni vers l'hébreu."
  }
 }

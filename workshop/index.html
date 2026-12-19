@@ -181,7 +181,7 @@ html:not([lang="ja"]) .demo-ja { display: none; }
   --ows-notice-bg: #e8f1f8; --ows-notice-ink: #12324a; --ows-notice-line: #b9d3e6; --ows-notice-focus: #0069a8;
   --ows-shadow: rgba(0, 0, 0, 0.25); --ows-shadow-strong: rgba(0, 0, 0, 0.3);
   --ows-video-bg: #000000;
-  --other-mark: #000000;    /* another organisation's drawn mark (GitHub): black on light, white on dark, never tinted; LinkedIn's is its own file */
+  --other-mark: #000000;    /* another organisation's drawn mark (GitHub): black on light, white on dark, never tinted */
 
   /* ---- Type ---- */
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -810,6 +810,68 @@ html:lang(ja) .ows-page h2.ows-call, html.owsja .ows-page h2.ows-call { font-siz
 .ows-orbit-pause[hidden] { display: none; }
 html.owsja .ows-orbit-pause { font-family: var(--body), var(--ja-sans); }
 
+/* The ring thread (2026-12-17; design/components.md, "The ring thread"). One word ring, faint behind the big statement of
+   the landing page only (the owner, 2026-12-17: "put it in pages where there is just big marketing words ... detail pages
+   have none"): the ancient words for "word" and the page's own (--ring-day, the ring of the page's language,
+   scripts/build_rings.py). The build sets --ring-day on the landing page (scripts/build_site.py, RING_PAGES); without it
+   nothing is drawn (the mask falls back to an empty one). It is a mask over one colour, never a picture, so it is never
+   the page's largest paint, and the colour follows the theme: the group's navy on paper, the ink on the dark paper. It
+   stays where it is while the page moves, and turns with the scroll where the browser can tie a turn to the scroll; it
+   never moves on its own, so it needs no pause button, and with less motion asked for it stands still. Only the
+   statement's band is clear (.ows-hero-ring); every band below it, and the wall, lies on a solid colour over the ring,
+   so the ring never sits behind reading text. At 0.11 the ring's darkest letter mixes with the paper to a tone the ink
+   still reads on at more than 12 to 1. */
+.ows-home { isolation: isolate; --thread: clamp(620px, 120vw, 1500px); }
+.ows-home::before { content: ""; position: fixed; z-index: -1; left: 50%; top: calc(48px + clamp(12px, 4vw, 56px));
+  width: var(--thread); height: var(--thread); margin-left: calc(var(--thread) / -2); pointer-events: none; opacity: 0.11; background: var(--brand);
+  -webkit-mask: var(--ring-day, linear-gradient(transparent, transparent)) center / contain no-repeat; mask: var(--ring-day, linear-gradient(transparent, transparent)) center / contain no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ows-home::before { background: var(--ink); } }
+:root[data-theme="dark"] .ows-home::before { background: var(--ink); }
+@keyframes ows-thread-turn { from { transform: rotate(0deg); } to { transform: rotate(180deg); } }
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+  .ows-home::before { animation: ows-thread-turn linear both; animation-timeline: scroll(root block); } } }
+.ows-hero-ring { background: transparent; }
+
+/* The wall (the home page, 2026-12-16; design/components.md, "The wall"). A wall of the word "language" in many
+   languages, and the ring thread above it pouring a stream of its own words down through it: the wall breaks open from the
+   middle, its words fly apart and take colours, and the paper turns to the deep navy, which shows the call. One number
+   drives it all, --p (0 to 1, how far the wall's track has scrolled), written by the page with OWS.onScroll; each brick
+   carries its side (--s), its own turn (--r) and fall (--f), baked by scripts/home_wall.py. Only transform, opacity and
+   colour move, and the stage keeps its size, so nothing below shifts. Without scripts, or with less motion asked for, the
+   wall stands at one still moment: broken open in the middle, on the deep navy, with the call in the gap. */
+.ows-wall { --p: 0.56; --track: 280vh; --mortar: clamp(3px, 0.4vw, 6px); position: relative; color: var(--on-deep);
+  --w1: #ffb800; --w2: #6cb6ea; --w3: #34c38f; --w4: #f27a9a; }
+/* The track's height and the sticky stage come from CSS, not from the script, so the page never grows after it opens. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .ows-wall { height: var(--track); } .ows-wall .ows-wall-stage { position: sticky; top: 0; } }
+.ows-wall-stage { --dawn: clamp(0, (var(--p) - 0.2) / 0.38, 1); --c: clamp(0, (var(--p) - 0.55) / 0.06, 1); position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+  display: grid; place-items: center; background: color-mix(in oklab, var(--deep) calc(var(--dawn) * 100%), var(--paper)); }
+.ows-wall.ows-rise-in { animation: none; }
+.ows-wall:not(.is-live) .ows-wall-stage { --dawn: 1; --c: 1; }
+/* The bricks' ink flips in one step once the paper is past its middle tone (as the old horizon did at 0.55), so it never
+   fades to grey on grey. */
+.ows-wall-bricks { --night: clamp(0, (var(--dawn) - 0.5) * 1000, 1); --brick-ink: color-mix(in srgb, var(--on-deep) calc(var(--night) * 100%), var(--ink)); position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: var(--mortar); overflow: hidden; }
+.ows-wall-row { flex: 1 1 0; display: flex; justify-content: center; gap: var(--mortar); min-height: 0; }
+.ows-wall-row:nth-child(even) { transform: translateX(2.6em); }
+.ows-brick { --t: clamp(0, (var(--p) - 0.28 - var(--a) * 0.26) / 0.26, 1); --e: calc(var(--t) * var(--t));
+  flex: none; display: flex; align-items: center; justify-content: center; min-width: 5.2em; padding: 0 0.7em;
+  font: 600 clamp(15px, 2.1vw, 34px)/1 var(--display); white-space: nowrap; color: color-mix(in srgb, var(--hue, var(--w1)) calc(var(--t) * 100%), var(--brick-ink));
+  background: color-mix(in srgb, var(--brick-ink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--brick-ink) 22%, transparent); border-radius: 2px;
+  transform: translate(calc(var(--s) * var(--e) * 62vw + var(--r) * var(--e) * 8vw), calc(var(--e) * var(--f) * 55vh)) rotate(calc(var(--r) * var(--e) * 80deg));
+  opacity: calc(1 - var(--t) * 1.25); will-change: transform; }
+.ows-wall-row .ows-brick:nth-child(4n+1) { --hue: var(--w1); } .ows-wall-row .ows-brick:nth-child(4n+2) { --hue: var(--w2); }
+.ows-wall-row .ows-brick:nth-child(4n+3) { --hue: var(--w3); } .ows-wall-row .ows-brick:nth-child(4n) { --hue: var(--w4); }
+.ows-brick:lang(ja), .ows-brick:lang(zh) { font-family: var(--display), var(--ja-sans); }
+.ows-brick:lang(grc) { font-family: "Gentium Book Plus", var(--display); }
+.ows-wall-stream { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.ows-drop { --t: clamp(0, (var(--p) - 0.02 - var(--i) * 0.018) / 0.24, 1); position: absolute; left: calc(50% + var(--x) * 5vw); top: 16%;
+  font: 700 clamp(18px, 2.6vw, 38px)/1 var(--display); color: color-mix(in srgb, var(--w1) calc(var(--dawn) * 100%), #c2410c); white-space: nowrap;
+  transform: translate(-50%, calc(var(--t) * 46vh)); opacity: calc(min(var(--t) * 8, 1) * (1 - var(--t))); }
+.ows-drop:lang(grc) { font-family: "Gentium Book Plus", var(--display); }
+.ows-own > span { display: none; }
+.ows-wall-call { position: relative; z-index: 2; opacity: var(--c); transform: translateY(calc((1 - var(--c)) * 4vh)); }
+.ows-wall .ows-call { color: var(--on-deep); text-align: center; }
+
 /* ---- A product: a real picture of its screen, its name, one line, what is inside, one way in. Two in a list; the
         second is mirrored on wide screens. The picture is a link to the same place as the name. ---- */
 .ows-products { list-style: none; padding: 0; margin: var(--sp-8) 0 0; display: grid; gap: var(--band); }
@@ -902,15 +964,11 @@ html.owsja .ows-il-w .e, html.owsja .ows-il-out { font-family: var(--body), var(
 
 /* ---- Find us: the other site's own mark and its name. Each mark is black on the light theme and white on the dark
         one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
-        GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is LinkedIn's own file from its download
-        page (frontends/brand/linkedin, terms accepted by the group's owner 2026-12-10), black or white by theme, never
-        redrawn: 21 pixels tall, the minimum LinkedIn names, with one [in] width of clear space before its name. ---- */
+        GitHub's is the current mark (Octicons mark-github-24). ---- */
 .ows-social { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
 .ows-social .ows-btn:hover, .ows-page .wrap .ows-social a.ows-btn:hover { background: var(--accent-soft); color: var(--ink); }
 .ows-ic { display: block; flex: none; color: var(--other-mark); }
-.ows-li { display: block; flex: none; margin-inline-end: calc(23px - var(--sp-2)); }
-.ows-li img { display: block; height: 21px; width: auto; }
 /* ---- Draft line of a language (2026-12-14) ---- */
 /* One line under the header of every page read in a language whose speakers have not yet reviewed the site's text
    (site_parts.DRAFT_LANGS): the Draft label, one sentence, and a link that opens the Feedback panel so a reader can
@@ -1220,7 +1278,7 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
   window.owsGoWhere = where;  // for the page test
 })();
 </script>
-<footer><div class="ows-foot"><div class="ows-foot-who"><p class="a2foot a2by"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Word, by Open Scripture Systems</span></p><p class="a2foot">A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.</p><ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li" style="display:block;flex:none"><source srcset="../brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)"><img src="../brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><nav class="ows-foot-nav" aria-label="More of the site"><div><p class="ows-foot-h">What we make</p><ul><li><a href="../learn/">Gospelingo</a></li><li><a href="../workspace/">Open Word</a></li><li><a href="../tools/">Tools</a></li><li><a href="../projects/">Projects</a></li></ul></div><div><p class="ows-foot-h">The group</p><ul><li><a href="../join/">Join us</a></li><li><a href="../read/">Read the whole story</a></li><li><a href="../why/">Why we build each project</a></li></ul></div><div><p class="ows-foot-h">In the open</p><ul><li><a href="../sources/">Sources and licences</a></li><li><a href="../updates/">Updates</a></li><li><a href="../design/">Design system</a></li></ul></div></nav><div class="ows-foot-legal"><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.</p></div></div></footer>
+<footer><div class="ows-foot"><div class="ows-foot-who"><p class="a2foot a2by"><picture class="osslogo ows-ring" style="display:inline-flex;flex:none;vertical-align:middle"><source srcset="../brand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)"><img src="../brand/oss-mark-sm.svg" width="40" height="40" alt="" style="display:block"></picture><span>Open Word, by Open Scripture Systems</span></p><p class="a2foot">A volunteer group, not a company. Not affiliated with any Bible publisher or Bible software company.</p><ul class="ows-social"><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul></div><nav class="ows-foot-nav" aria-label="More of the site"><div><p class="ows-foot-h">What we make</p><ul><li><a href="../learn/">Gospelingo</a></li><li><a href="../workspace/">Open Word</a></li><li><a href="../tools/">Tools</a></li><li><a href="../projects/">Projects</a></li></ul></div><div><p class="ows-foot-h">The group</p><ul><li><a href="../join/">Join us</a></li><li><a href="../read/">Read the whole story</a></li><li><a href="../why/">Why we build each project</a></li></ul></div><div><p class="ows-foot-h">In the open</p><ul><li><a href="../sources/">Sources and licences</a></li><li><a href="../updates/">Updates</a></li><li><a href="../design/">Design system</a></li></ul></div></nav><div class="ows-foot-legal"><p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. Built using openly licensed Scripture resources from <a href="https://www.biblica.com/">Biblica, Inc.</a> None of them made or endorse this site. <a href="../sources/">Every source and its licence</a>.</p><p class="a2foot">We are always open to correction and feedback on everything here.</p><p class="a2foot ows-nodata">No accounts, no ads, no cookies. We count page visits with Cloudflare Web Analytics, which does not track you across sites; pages that show licensed Bibles are not counted.</p></div></div></footer>
 <script src="../yv/sync.js"></script>
 <script>
 (function () {

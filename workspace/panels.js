@@ -136,7 +136,7 @@
    * Differences are marked inside one language only, against the first version of that language in view:
    * English word by word (case and punctuation ignored), Japanese character by character (punctuation ignored;
    * an old character form counts as a different character). Greek is never marked. */
-  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv', 'urd'];
+  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv', 'urd', 'cmn', 'fra'];
   var PUNCT = /[\s、。，．・「」『』（）()\[\]―…！？!?,.;:'"“”‘’\-]/;
   /* which items of b are not part of the longest common subsequence with a */
   function differs(a, b) {
@@ -195,7 +195,7 @@
   function parallel(el) {
     function cols() {
       var saved = WS.store.get('ws.par.cols', null);
-      var c = saved || (WS.enLike() ? ['grc', 'bsb', 'web', 'kjv'] : state.lang === 'ja' ? [WS.ja(), 'kougo', 'bungo', 'grc'] : [WS.ja(), 'kougo', 'bungo', 'bsb', 'web', 'kjv']);
+      var c = saved || (WS.enLike() ? (WS.own() ? [WS.own()] : []).concat(['grc', 'bsb', 'web', 'kjv']) : state.lang === 'ja' ? [WS.ja(), 'kougo', 'bungo', 'grc'] : [WS.ja(), 'kougo', 'bungo', 'bsb', 'web', 'kjv']);
       c = ORDER.filter(function (id) { return c.indexOf(id) >= 0 && WS.textInfo(id); });
       return c.length ? c : [WS.ja()];
     }
@@ -377,6 +377,8 @@
   WS.panel({ id: 'web', component: 'bible', params: { text: 'web' }, text: 'web', group: 'texts' });
   WS.panel({ id: 'kjv', component: 'bible', params: { text: 'kjv' }, text: 'kjv', group: 'texts' });
   WS.panel({ id: 'urd', component: 'bible', params: { text: 'urd' }, text: 'urd', group: 'texts' });  // CC BY-SA 4.0, right to left
+  WS.panel({ id: 'cmn', component: 'bible', params: { text: 'cmn' }, text: 'cmn', group: 'texts' });  // public domain
+  WS.panel({ id: 'fra', component: 'bible', params: { text: 'fra' }, text: 'fra', group: 'texts' });  // public domain
   WS.panel({ id: 'sblgnt', component: 'bible', params: { text: 'grc' }, text: 'grc', group: 'original' });
   WS.panel({ id: 'greek', component: 'greek', title: 'greek', group: 'original', build: greek });
   WS.panel({ id: 'parallel', component: 'parallel', title: 'parallel', group: 'study', build: parallel });

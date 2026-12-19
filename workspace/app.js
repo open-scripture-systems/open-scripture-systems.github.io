@@ -45,7 +45,7 @@ window.WS = (function () {
     goTo: { en: 'Go to', ja: '読む箇所' }, openHead: { en: 'Open', ja: '開く' },
     M_study: { en: 'Study tools', ja: '学びの道具' }, M_texts: { en: 'Bible texts', ja: '聖書本文' },
     M_original: { en: 'Greek and Hebrew', ja: 'ギリシア語・ヘブライ語' }, M_more: { en: 'More tools', ja: 'その他の道具' },
-    lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' }, lang_ur: { en: 'Urdu', ja: 'ウルドゥー語' },
+    lang_ja: { en: 'Japanese', ja: '日本語' }, lang_en: { en: 'English', ja: '英語' }, lang_grc: { en: 'Greek', ja: 'ギリシア語' }, lang_hbo: { en: 'Hebrew', ja: 'ヘブライ語' }, lang_ur: { en: 'Urdu', ja: 'ウルドゥー語' }, lang_zh: { en: 'Chinese', ja: '中国語' }, lang_fr: { en: 'French', ja: 'フランス語' },
     version: { en: 'Bible version', ja: '聖書の訳' },
     alreadyOpen: { en: '{p} is already open: it is now in front.', ja: '{p}はすでに開いています。前に出しました。' },
     close: { en: 'Close', ja: '閉じる' }, draftChip: { en: '', ja: '' }, draftChipHint: { en: '', ja: '' },
@@ -225,10 +225,16 @@ window.WS = (function () {
   /* The Japanese text a new layout opens with: the Freedom Bible when the build has it (Kentaro, 2026-11-25:
    * "フリーダム訳を最初に"), else J(). J() stays one tab behind it and keeps the draft alignment and search.
    * A layout the reader already has (saved in this browser) is kept as it is. */
-  function JD() { return manifest && manifest.texts && manifest.texts.jpnm ? 'jpnm' : J(); }
+  function JD() { return own() || (manifest && manifest.texts && manifest.texts.jpnm ? 'jpnm' : J()); }
+  /* With the interface in Chinese or French the first text is that language's own public domain Bible, when the build
+   * has it (Kentaro, 2026-12-17: do not open on Japanese); no Japanese tab goes with it. */
+  function own() {
+    var x = manifest && manifest.texts, id = state.lang === 'zh' ? 'cmn' : state.lang === 'fr' ? 'fra' : '';
+    return id && x && x[id] ? id : '';
+  }
   function addJa(position) {
     add(JD(), position);
-    if (JD() !== J()) add(J(), { referencePanel: JD(), direction: 'within' });
+    if (JD() !== J() && !own()) add(J(), { referencePanel: JD(), direction: 'within' });
     dock.getPanel(JD()).api.setActive();
   }
   function textPath(id, key) { return 't/' + id + '/' + (key || here()) + '.json'; }
@@ -434,7 +440,7 @@ window.WS = (function () {
   /* The short name of a text (its tab in a list, the label of a column). The data's short names are Japanese; an
    * overlay language has its own ("short" in its file), or the full name. */
   function textShort(id) { var i = textInfo(id), o = overlaid() && ovPart('short')[id]; return o || i.short || pair(i); }
-  function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : i.lang === 'ur' ? 't-ur' : 't-en'; }
+  function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : i.lang === 'ur' ? 't-ur' : i.lang === 'zh' ? 't-zh' : 't-en'; }
 
   /* The BSB words that render the Greek word in view, from the Berean translation tables (the Word Study data).
    * Marked in the BSB verse only when the phrase stands there exactly once and inside one run of text; otherwise
@@ -602,7 +608,7 @@ window.WS = (function () {
       if (!by[l]) { by[l] = []; langs.push(l); }
       by[l].push(i.id);
     });
-    var order = ['ja', 'en', 'grc', 'hbo', 'ur'];
+    var order = ['ja', 'en', 'grc', 'hbo', 'ur', 'zh', 'fr'];
     langs.sort(function (a, b) { return (order.indexOf(a) + 9) % 9 - (order.indexOf(b) + 9) % 9; });
     return '<select class="ows-select" data-version aria-label="' + esc(t('version')) + '">' + langs.map(function (l) {
       return '<optgroup label="' + esc(T['lang_' + l] ? t('lang_' + l) : l) + '">' + by[l].map(function (x) {
@@ -803,7 +809,7 @@ window.WS = (function () {
   function phoneRows(name) {
     return PHONE_[name].map(function (ids) {
       var row = [];
-      ids.forEach(function (id) { if (id === '@jd') row.push(JD()); else if (id !== '@ja') row.push(id); else { row.push(JD()); if (JD() !== J()) row.push(J()); } });
+      ids.forEach(function (id) { if (id === '@jd') row.push(JD()); else if (id !== '@ja') row.push(id); else { row.push(JD()); if (JD() !== J() && !own()) row.push(J()); } });
       return row;
     });
   }
@@ -882,7 +888,7 @@ window.WS = (function () {
         opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + (extra || '') + '</span>';
     }
     var onoff = [['1', t('sel_on')], ['0', t('sel_off')]], parts = [], summary = [];
-    ['ja', 'en'].forEach(function (l) {
+    (state.lang === 'zh' || state.lang === 'fr' ? [state.lang] : []).concat(['ja', 'en']).forEach(function (l) {
       var all = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && manifest.texts[i.text].lang === l; });
       if (!all.length) return;
       var open = openTexts(l), cur = open[0] || '';
@@ -909,7 +915,7 @@ window.WS = (function () {
   }
   function selChange(ev) {
     var n = ev.target, v = n.value;
-    if (n.id === 'sb-ja' || n.id === 'sb-en') {
+    if (/^sb-(ja|en|zh|fr)$/.test(n.id)) {
       var open = openTexts(n.id.slice(3));
       if (!v) open.forEach(function (id) { var p = dock.getPanel(id); if (p) p.api.close(); });
       else if (open.length) { if (open.indexOf(v) < 0) swapText(open[0], v); }
@@ -1309,7 +1315,7 @@ window.WS = (function () {
   }
 
   var api = {
-    ja: J, state: state, store: store, T: T, t: t, pick: pick, pair: pair, tr: tr, enLike: enLike, siteLang: siteLang, setLang: setLang, colon: colon, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
+    ja: J, own: own, state: state, store: store, T: T, t: t, pick: pick, pair: pair, tr: tr, enLike: enLike, siteLang: siteLang, setLang: setLang, colon: colon, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textShort: textShort, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,

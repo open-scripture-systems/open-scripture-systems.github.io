@@ -521,7 +521,9 @@
   "Cross references are on the website only.": "串珠经文只在网站上提供。",
   "Click a verse to see its cross references.": "点击一节经文，查看它的串珠经文。",
   "Open in the Interlinear Reader": "在逐词对照阅读器中打开",
-  "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "串珠经文：OpenBible.info（CC BY 4.0）。文本：Berean Standard Bible（公有领域），英文。"
+  "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "串珠经文：OpenBible.info（CC BY 4.0）。文本：Berean Standard Bible（公有领域），英文。",
+  "Chinese": "中文",
+  "French": "法语"
  },
  "grammar": {
   "noun": "名词",
@@ -865,6 +867,10 @@
   "Verse Finder": "经节查找",
   "People and Places": "人物与地点",
   "Sources and licences": "来源与许可",
-  "Updates": "更新"
+  "Updates": "更新",
+  "Chinese Union Version (simplified)": "新标点和合本（简体）",
+  "Louis Segond 1910 (French)": "Louis Segond 1910（法语）",
+  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "来自 eBible.org 的新标点和合本（简体字，公有领域）。不显示脚注和小标题。其中的词语没有与希腊文或希伯来文建立对应。",
+  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "来自 eBible.org 的 1910 年 Louis Segond 译本（公有领域）。不显示脚注和小标题。其中的词语没有与希腊文或希伯来文建立对应。"
  }
 }
