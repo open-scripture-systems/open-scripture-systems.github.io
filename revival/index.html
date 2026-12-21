@@ -363,7 +363,7 @@ h1 { font-size: var(--fs-h1) !important; line-height: 1.1 !important; }  /* from
 .ows-page .note { margin-top: var(--sp-8); }
 html:lang(ja) .ows-page, html.owsja .ows-page { font-family: var(--body), var(--ja-sans); line-break: strict; }
 html:lang(zh) .ows-page, html.ows-lang-zh .ows-page { line-break: strict; }  /* its faces: tokens.css, --zh-sans */
-html:lang(ja) .ows-page :is(h1, h2, h3), html.owsja .ows-page :is(h1, h2, h3) { font-family: var(--display), var(--ja-sans) !important; letter-spacing: 0; line-height: 1.3 !important; word-break: auto-phrase; }
+html:lang(ja) .ows-page :is(h1, h2, h3), html.owsja .ows-page :is(h1, h2, h3) { font-family: var(--display), var(--ja-sans) !important; letter-spacing: 0; line-height: 1.3 !important; word-break: auto-phrase; overflow-wrap: anywhere; }  /* a phrase wider than a phone's line breaks inside rather than push the page sideways (home ja at 320 and 375, 2026-12-18) */
 html:lang(ja) .ows-page h1, html.owsja .ows-page h1 { max-width: 16em; }
 
 /* ---- Both languages written in the page (for a page written first in Japanese, or text the strings file cannot hold):
