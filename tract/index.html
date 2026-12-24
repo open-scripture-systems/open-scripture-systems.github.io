@@ -1582,7 +1582,9 @@ html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk,
     function panel() { if (!window.owsFeedback) go.remove(); }
     if (document.readyState === 'complete') panel(); else addEventListener('load', panel);
   }
-  fetch(home + 'i18n/' + cur + '.json').then(function (r) { return r.json(); }).then(start).catch(function (e) { window.owsLangError = String(e && e.stack || e); draftLine(null); ready(); });
+  /* one more try after a second: a connection that drops once would leave the whole page in English */
+  function strings() { return fetch(home + 'i18n/' + cur + '.json').then(function (r) { if (!r.ok) throw new Error('i18n ' + r.status); return r.json(); }); }
+  strings().catch(function () { return new Promise(function (go) { setTimeout(go, 1000); }).then(strings); }).then(start).catch(function (e) { window.owsLangError = String(e && e.stack || e); draftLine(null); ready(); });
   function start(D) {
     ['text', 'blocks', 'books', 'bookAbbr', 'grammar'].forEach(function (k) { D[k] = D[k] || {}; });
     ['patterns', 'grammarIn', 'abbrIn'].forEach(function (k) { D[k] = D[k] || []; });

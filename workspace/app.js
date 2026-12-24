@@ -54,6 +54,7 @@ window.WS = (function () {
     setHelp: { en: 'Tiles with the same letter move together. Choose B or C to keep a second passage open.', ja: '同じ文字のタイルは一緒に動きます。BかCを選ぶと、別の箇所を開いたままにできます。' },
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語句研究' },
     L_nichiei: { en: 'Japanese and English', ja: '日英対照' }, L_guided: { en: 'Guided study', ja: '学びの手引き' }, reset: { en: 'Reset this layout', ja: 'このレイアウトを初期化' },
+    copyRef: { en: 'Copy a link to this verse', ja: 'この節へのリンクをコピー' }, copiedRef: { en: 'Link copied. It opens this verse, in this language.', ja: 'リンクをコピーしました。この節が、この言語で開きます。' },
     notFound: { en: 'Nothing found for', ja: '見つかりません：' },
     notBuilt: { en: 'This build does not hold', ja: 'このサイトにはまだない書です：' },
     found: { en: 'matches; showing', ja: '件。表示中：' },
@@ -1010,6 +1011,7 @@ window.WS = (function () {
     rail.innerHTML = homeBtn + '<h2>' + esc(t('goTo')) + '</h2><div class="goto"><label><span>' + esc(t('book')) + '</span><select id="bookPick" class="ows-select">' + manifest.order.map(function (code) {
         return '<option value="' + code + '"' + (code === state.book ? ' selected' : '') + '>' + esc(bookName(code)) + '</option>';
       }).join('') + '</select></label><label><span>' + esc(t('chapters')) + '</span><select id="chPick" class="ows-select">' + chs + '</select></label></div>' +
+      '<button class="item" data-copyref="1">' + esc(t('copyRef')) + '</button>' +
       '<h2>' + esc(t('openHead')) + '</h2>' + lib +
       '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!rubyOn() + '">' +
         esc(t('ruby') + colon() + t(rubyOn() ? 'rubyOn' : 'rubyOff')) + '</button>' +
@@ -1137,6 +1139,7 @@ window.WS = (function () {
   }
   function setAlign(onNow) {
     state.align = onNow;
+    if (!onNow) dropParam('links');
     syncChrome(); emit('align');
     load([]).then(legend).catch(fail);
   }
@@ -1207,6 +1210,54 @@ window.WS = (function () {
     if (hits.length > 1) say(hits.length + ' ' + t('found') + ' ' + lex[hits[0]].l + ' (' + hits.slice(0, 8).join(', ') + ')');
   }
 
+  /* ---------- a link to a passage ----------
+   * workspace/?ref=Jhn.3.16&lang=es opens that verse in that language. ref is a code of this page (Jhn.3.16, Jhn.3) or a reference
+   * as people type it (John 3:16-18, Juan 3:16). Anything else, or a chapter this build lacks, opens the page as without it.
+   * links=1 shows the word links from the start; the choice is not saved.
+   * What the link says is only looked up, never shown. The reader's own place stays saved until they move, and then the
+   * address drops its ref, so that it never names a passage they have left. */
+  var linked0 = null;
+  function refFromAddress() {
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('ref') || '').normalize('NFKC').trim(); } catch (e) { /* an old browser */ }
+    if (!q || q.length > 60) return Promise.resolve(null);
+    var m = /^([1-3]?[A-Za-z]{2,3})\.(\d{1,3})(?:\.(\d{1,3}))?$/.exec(q);
+    if (m && Object.prototype.hasOwnProperty.call(manifest.books, m[1])) return Promise.resolve(inBuild({ book: m[1], ch: +m[2], v: +m[3] || 1 }));
+    var name = bookNames(), key = nameKey(q);
+    if (Object.prototype.hasOwnProperty.call(name, key)) return Promise.resolve(inBuild({ book: name[key], ch: 1, v: 1 }));
+    if (/^[\d\s:.,;-]*$/.test(q)) return Promise.resolve(null);   /* numbers without a book */
+    return readRef(q).then(function (r) { return r && r.book ? r : null; }).catch(function () { return null; });
+  }
+  function inBuild(r) {
+    var b = manifest.books[r.book];
+    return b && r.ch >= 1 && r.ch <= b.chapters ? { book: r.book, ch: r.ch, v: Math.max(1, Math.min(r.v, b.verses[r.ch])) } : null;
+  }
+  function dropRef() {
+    if (!linked0 || (state.book === linked0.book && state.ch === linked0.ch && state.v === linked0.v)) return;
+    linked0 = null;
+    dropParam('ref');
+  }
+  function dropParam(name) {
+    try {
+      var u = new URL(location.href); if (!u.searchParams.has(name)) return;
+      u.searchParams.delete(name);
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* file: page */ }
+  }
+  /* The word links asked for by the address. The Japanese page opens on a text without links: the linked one comes forward. */
+  function linksAsked() { return /[?&]links=1(?:&|$)/.test(location.search) && hasLinks(); }
+  function linksInFront() {
+    if (openIds().some(function (id) { var o = dock.getPanel(id); return linked(id) && o && o.api.isVisible; })) return;
+    var id = [own(), J()].filter(function (x) { return x && manifest.texts[x] && linked(x); })[0], p = id && ensurePanel(id);
+    if (p) p.api.setActive();
+  }
+  function copyRef() {
+    var url = location.origin + location.pathname + '?ref=' + state.book + '.' + state.ch + '.' + state.v + '&lang=' + siteLang() + (state.align ? '&links=1' : '');
+    var shown = function () { window.prompt(t('copyRef'), url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say(t('copiedRef')); }, shown);
+    else shown();
+  }
+
   /* ---------- start ---------- */
   function begin() {
     if (store.get('ws.v', 0) !== LAYOUT_VERSION) {
@@ -1217,6 +1268,7 @@ window.WS = (function () {
     if (!DEFAULTS[currentLayout]) currentLayout = 'start';        /* a name this build does not know */
     var at = store.get('ws.at', null);
     if (at && manifest.books[at[0]] && at[1] <= manifest.books[at[0]].chapters) { state.book = at[0]; state.ch = at[1]; state.v = at[2] || 1; }
+    if (linked0) { state.book = linked0.book; state.ch = linked0.ch; state.v = linked0.v; }   /* the passage of the link */
     ['B', 'C'].forEach(function (k) {
       var o = store.get('ws.set.' + k, null);
       if (o && manifest.books[o.book] && o.ch <= manifest.books[o.book].chapters) SETS[k] = { book: o.book, ch: o.ch, v: o.v || 1, word: null };
@@ -1239,6 +1291,7 @@ window.WS = (function () {
     /* A build may ask for the draft to be showing from the start (a private preview for its reviewers). The banner,
      * the legend and the review state of every link still show; the choice is never saved. */
     if (manifest.alignment.present && manifest.alignment.default === 'on') state.align = true;   /* a build without the draft has no switch for it (the rail) */
+    if (linksAsked()) state.align = true;
     var theme = document.documentElement.getAttribute('data-theme');   /* a host may set the theme itself */
     var dark = theme ? theme === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     dock = DV.createDockview($('dock'), {
@@ -1304,6 +1357,7 @@ window.WS = (function () {
     $('rail').addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.open) { var p = ensurePanel(b.dataset.open); if (p) p.api.setActive(); }
+      else if (b.dataset.copyref) { copyRef(); return; }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
       else if (b.dataset.ruby) { store.set('ws.ruby', !rubyOn()); syncChrome(); return; }
       else if (b.dataset.romaji) { store.set('ws.romaji', !store.get('ws.romaji', false)); syncChrome(); return; }
@@ -1311,7 +1365,9 @@ window.WS = (function () {
     });
     on(function (kind, o, from) { if ((kind === 'chapter' && (from || 'A') === 'A') || kind === 'lang') use('A', function () { load([]).then(legend).catch(fail); }); });
     on(function (kind, o, from) { if ((kind === 'verse' || kind === 'word') && (from || 'A') === active) syncChrome(); });
+    on(function (kind, o, from) { if ((kind === 'chapter' || kind === 'verse' || kind === 'word') && (from || 'A') === 'A') use('A', dropRef); });
     if (state.align) load([]).then(legend).catch(fail);
+    if (linksAsked()) linksInFront();
     firstWord();
     openFromAddress();
   }
@@ -1348,6 +1404,9 @@ window.WS = (function () {
     Promise.all([getJSON('manifest.json'), getJSON('lex.json'), getJSON('morph.json'), loadLang(state.lang)]).then(function (r) {
       manifest = r[0]; lex = r[1]; morph = r[2];
       api.manifest = manifest; api.lex = lex; api.morph = morph;
+      return refFromAddress();
+    }).then(function (r) {
+      linked0 = r;
       begin();
     }).catch(function (e) {
       say(pick(T.noData) + ' (' + (e.message || e) + ')');
