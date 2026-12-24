@@ -14,7 +14,7 @@ window.WS = (function () {
   var $ = function (id) { return document.getElementById(id); };
 
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    get: function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } },
     keys: function () { try { return Object.keys(localStorage); } catch (e) { return []; } },
     drop: function (k) { try { localStorage.removeItem(k); } catch (e) { /* private window */ } }
@@ -226,17 +226,24 @@ window.WS = (function () {
   /* The Japanese text a new layout opens with: the Freedom Bible when the build has it (Kentaro, 2026-11-25:
    * "フリーダム訳を最初に"), else J(). J() stays one tab behind it and keeps the draft alignment and search.
    * A layout the reader already has (saved in this browser) is kept as it is. */
-  function JD() { return own() || (manifest && manifest.texts && manifest.texts.jpnm ? 'jpnm' : J()); }
-  /* With the interface in Chinese, French or Spanish the first text is that language's own Bible, when the build has it
-   * (Kentaro, 2026-12-17: do not open on Japanese), and the modern one where there are two (2026-12-10); no Japanese tab goes with it. */
+  function JJ() { return manifest && manifest.texts && manifest.texts.jpnm ? 'jpnm' : J(); }
+  function JD() { return own() || JJ(); }
+  /* With the interface in English, Chinese, French or Spanish the first text is that language's own Bible, when the build has it
+   * (Kentaro, 2026-12-17: do not open on Japanese; English since 2026-12-24), and the modern one where there are two (2026-12-10); no
+   * Japanese tab goes with it. */
   function own() {
     var x = manifest && manifest.texts;
-    return ({ zh: ['ccb', 'cmn'], fr: ['fra'], es: ['pdt', 'spa'] }[state.lang] || []).filter(function (id) { return x && x[id]; })[0] || '';
+    return ({ en: ['bsb'], zh: ['ccb', 'cmn'], fr: ['fra'], es: ['pdt', 'spa'] }[state.lang] || []).filter(function (id) { return x && x[id]; })[0] || '';
   }
-  function addJa(position) {
-    add(JD(), position);
-    if (JD() !== J() && !own()) add(J(), { referencePanel: JD(), direction: 'within' });
-    dock.getPanel(JD()).api.setActive();
+  /* The texts a layout starts with, the one in front first. "Japanese and English" keeps its Japanese on an English page too. */
+  function firsts(name) {
+    var x = own();
+    return x && !(name === 'nichiei' && x === 'bsb') ? [x] : JJ() !== J() ? [JJ(), J()] : [J()];
+  }
+  function addJa(position, name) {
+    var f = firsts(name);
+    f.forEach(function (id, n) { if (!dock.getPanel(id)) add(id, n ? { referencePanel: f[0], direction: 'within' } : position); });
+    dock.getPanel(f[0]).api.setActive();
   }
   function textPath(id, key) { return 't/' + id + '/' + (key || here()) + '.json'; }
   /* Load the named texts for the chapter in view, and the draft alignment only while the flag is on. */
@@ -259,7 +266,7 @@ window.WS = (function () {
   /* ---------- word links: one path for every language ----------
    * A text of the manifest that has links says where its files are and which original they point at:
    * "links": { "path": "links/spa/", "to": ["grc", "hbo"] }. Every file has the same shape: { verses: { v: [{ g: word
-   * numbers, s: Strong's numbers, sp: [[start, end]] }] }, count }. */
+   * numbers, s: Strong's numbers, sp: [[start, end]], ov: the original's verse number where it is another one }] }, count }. */
   function original() { return covers('grc') ? 'grc' : 'hbo'; }
   function linked(id) { var i = manifest.texts[id]; return !!(i && i.links && i.links.to.indexOf(original()) >= 0); }
   function linkPath(id) { return manifest.texts[id].links.path + here() + '.json'; }
@@ -288,6 +295,15 @@ window.WS = (function () {
     var a = linksOf(id || LT());
     return (a && a.verses[v]) || [];
   }
+  /* The same from the other side: the links that open a word of verse v of the original, each with the text's own verse number.
+   * They differ where a text counts another way (l.ov): the French Psaume 51:3 is Hebrew verse 1. */
+  function linksTo(v, id) {
+    var a = linksOf(id || LT()), out = [];
+    Object.keys((a && a.verses) || {}).forEach(function (k) {
+      a.verses[k].forEach(function (l) { if ((l.ov || +k) === +v) out.push({ l: l, v: +k }); });
+    });
+    return out;
+  }
   function unlinked(v) {
     var a = linksOf(LT());
     return (a && a.u && a.u[v]) || {};
@@ -295,10 +311,11 @@ window.WS = (function () {
   /* What the links of LT() say about Greek or Hebrew word i of verse v: { ja, st, by } for a link shown, { u: 'a' | 'p' | 'w' }
    * for a word shown as unlinked on purpose, or null when the draft has nothing. */
   function linkFor(v, i) {
-    var ls = links(v), str = plainJa(v);
+    var ls = linksTo(v);
     for (var k = 0; k < ls.length; k++) {
+      var l = ls[k].l, str = plainJa(ls[k].v);
       /* a link whose Japanese stands in a neighbouring verse carries its text and says where it is */
-      if (ls[k].g.indexOf(i) >= 0) return { ja: ls[k]['in'] ? ls[k].t : ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…'), where: ls[k]['in'] || '', st: ls[k].st || 'm', by: ls[k].by || '' };
+      if (l.g.indexOf(i) >= 0) return { ja: l['in'] ? l.t : l.sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…'), where: l['in'] || (l.ov ? state.ch + ':' + ls[k].v : ''), st: l.st || 'm', by: l.by || '' };
     }
     var u = unlinked(v)[i];
     if (u) return { u: u };
@@ -309,8 +326,11 @@ window.WS = (function () {
   function stateText(l) { return l.u ? t('u_' + l.u) : t('st_' + l.st) + (l.by ? ' · ' + l.by : '') + (l.where ? ' · ' + t('inVerse') + ' ' + l.where : ''); }
   function plainJa(v) { var ja = verse(LT(), v) || []; return typeof ja === 'string' ? ja : ja.map(function (s) { return s[0]; }).join(''); }
   function jaFor(v, i, id) {
-    var ls = links(v, id), x = verse(id || LT(), v) || '', str = typeof x === 'string' ? x : x.map(function (s) { return s[0]; }).join('');
-    for (var k = 0; k < ls.length; k++) if (ls[k].g.indexOf(i) >= 0) return ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…');
+    var ls = linksTo(v, id);
+    for (var k = 0; k < ls.length; k++) if (ls[k].l.g.indexOf(i) >= 0) {
+      var x = verse(id || LT(), ls[k].v) || '', str = typeof x === 'string' ? x : x.map(function (q) { return q[0]; }).join('');
+      return ls[k].l.sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…');
+    }
     return '';
   }
   function refs(book) { return getJSON('refs/' + book + '.json'); }
@@ -327,10 +347,31 @@ window.WS = (function () {
   function say(msg) { $('status').textContent = msg || ''; }
   function fail(e) { say(t('loadFail') + ' ' + (e && e.message || e)); }
 
+  /* ---------- the way back: the browser's own history ----------
+   * Each chapter opened is one step, so Back (the button, the keys, a swipe on a phone) returns to the passage the reader came
+   * from, at the verse that was in view, instead of leaving the site; the browser's own list of pages names each passage. Only
+   * link set A is followed. STEP Bible keeps its passages in the browser's history in the same way. */
+  var stepping = false, pageTitle = document.title;
+  function spot() { return { ows: [state.book, state.ch, state.v] }; }
+  function keepSpot() { try { history.replaceState(spot(), ''); } catch (e) { /* file: page */ } }
+  function newStep(book, ch, v) {
+    if (stepping || view !== 'A') return;
+    keepSpot();
+    try { history.pushState({ ows: [book, ch, v] }, ''); } catch (e) { return; }
+    document.title = bookName(book) + ' ' + ch + ' | ' + pageTitle;
+  }
+  function stepBack(ev) {
+    var a = ev.state && ev.state.ows;
+    if (!a || !manifest.books[a[0]]) return;
+    stepping = true;
+    try { use('A', function () { goIn(a[0], a[1], a[2]); }); } finally { stepping = false; }
+    document.title = bookName(a[0]) + ' ' + a[1] + ' | ' + pageTitle;
+  }
   function go() { return route(goIn, arguments); }
   function goIn(book, ch, v, origin) {
     if (!manifest.books[book]) return say(t('notBuilt') + ' ' + book);
     var changed = book !== state.book || ch !== state.ch;
+    if (changed) newStep(book, ch, v || 1);
     state.book = book; state.ch = ch; state.v = v || 1;
     if (changed) { state.word = null; en = null; }
     if (view === 'A') store.set('ws.at', [state.book, state.ch, state.v]); else setAt();
@@ -350,6 +391,7 @@ window.WS = (function () {
   function goWordIn(book, ch, v, i, strong, origin) {
     if (!manifest.books[book]) return say(t('notBuilt') + ' ' + book);
     var changed = book !== state.book || ch !== state.ch;
+    if (changed) newStep(book, ch, v);
     state.book = book; state.ch = ch; state.v = v; state.word = v + ':' + i; state.strong = strong;
     if (view === 'A') store.set('ws.at', [book, ch, v]); else setAt();
     emit(changed ? 'chapter' : 'word', origin);
@@ -370,9 +412,10 @@ window.WS = (function () {
 
   /* The same for a word of the Hebrew: it opens in Hebrew Word Study. */
   function selectHebrew() { return route(selectHebrewIn, arguments); }
-  function selectHebrewIn(v, n, strong, origin, quiet) {
-    state.v = v; state.word = v + ':' + n; state.strong = null;
-    if (view === 'A') store.set('ws.at', [state.book, state.ch, v]); else setAt();
+  /* at: the number the tapped text gives the verse, where it is not the Hebrew's (Psaume 51:12 opens Hebrew 10): the reader stays there */
+  function selectHebrewIn(v, n, strong, origin, quiet, at) {
+    state.v = at || v; state.word = v + ':' + n; state.strong = null;
+    if (view === 'A') store.set('ws.at', [state.book, state.ch, state.v]); else setAt();
     WS.hsel = strong;
     if (!(quiet && phone())) { var p = ensurePanel('hword'); if (p) p.api.setActive(); }
     emit('verse', origin);
@@ -439,9 +482,9 @@ window.WS = (function () {
           var n = owner[at + start], raw = str.slice(start, c), piece = esc(raw), h;
           if (n === undefined) h = piece;
           else {
-            var l = ls[n], mw = mainWord(v, l);
-            h = '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[mw] + '" data-s="' + esc(l.s[mw]) + '"' + (plain ? ' data-to="' + original() + '" data-in="' + id + '"' : '') + ' data-g="' +
-              l.g.map(function (i) { return v + ':' + i; }).join(' ') + '">' + piece + '</span>';
+            var l = ls[n], mw = mainWord(v, l), ov = l.ov || v;   /* the verse of the original it opens */
+            h = '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + ov + '" data-i="' + l.g[mw] + (l.ov ? '" data-at="' + v : '') + '" data-s="' + esc(l.s[mw]) + '"' + (plain ? ' data-to="' + original() + '" data-in="' + id + '"' : '') + ' data-g="' +
+              l.g.map(function (i) { return ov + ':' + i; }).join(' ') + '">' + piece + '</span>';
           }
           inner += seg[1] || plain ? h : rmBox(rmText(raw), h);
           start = c;
@@ -523,16 +566,21 @@ window.WS = (function () {
       }
     });
   }
+  /* the verse of this tile that holds the selected word, when it is not the reader's own number */
+  function away(root) {
+    var h = state.word && +state.word.split(':')[0] !== state.v && root.querySelector('[data-verse] .hit');
+    return h ? h.closest('[data-verse]').dataset.verse : '';
+  }
   function paint(root) {
     root.querySelectorAll('.hit,.same').forEach(function (n) { n.classList.remove('hit', 'same'); });
     if (state.strong) root.querySelectorAll('.gw[data-s="' + state.strong + '"],.iw[data-s="' + state.strong + '"]').forEach(function (n) { n.classList.add('same'); });
     if (state.word) root.querySelectorAll('[data-g~="' + state.word + '"]').forEach(function (n) { n.classList.add('hit'); });
     root.querySelectorAll('.cur').forEach(function (n) { n.classList.remove('cur'); });
-    root.querySelectorAll('[data-verse="' + state.v + '"]').forEach(function (n) { n.classList.add('cur'); });
+    root.querySelectorAll('[data-verse="' + (away(root) || state.v) + '"]').forEach(function (n) { n.classList.add('cur'); });
     markEnglish(root);
   }
   function reveal(root) {
-    var n = root.querySelector('[data-verse="' + state.v + '"]') || root.querySelector('.cur');
+    var n = root.querySelector('[data-verse="' + (away(root) || state.v) + '"]') || root.querySelector('.cur');
     if (!n || !n.scrollIntoView) return;
     /* a verse already in view stays where it is; one out of view comes to the middle of its tile, not to its last line */
     var a = n.getBoundingClientRect(), r = root.getBoundingClientRect();
@@ -542,7 +590,7 @@ window.WS = (function () {
   function wireClicks(root, self) {
     root.addEventListener('click', function (ev) {
       var w = ev.target.closest('[data-i][data-v]');  /* a word carries its verse; other buttons with data-i (the guide's step numbers) are not words */
-      if (w && w.dataset.to === 'hbo') { selectHebrew(+w.dataset.v, +w.dataset.i, w.dataset.s, self, true); return; }
+      if (w && w.dataset.to === 'hbo') { selectHebrew(+w.dataset.v, +w.dataset.i, w.dataset.s, self, true, +w.dataset.at); return; }
       if (w) { selectWord(+w.dataset.v, +w.dataset.i, w.dataset.s, self, true); return; }
       var v = ev.target.closest('[data-verse]');
       if (v) selectVerse(+v.dataset.verse, self);
@@ -658,19 +706,33 @@ window.WS = (function () {
   }
   /* Put another text where this tile's text is: same tile, same place among its tabs, same link set. A text that is
    * already open elsewhere is brought to the front instead (a text has one tile), and the picker goes back. */
-  function swapText(fromId, toId) {
+  function swapText(fromId, toId, quiet) {
     var from = dock && dock.getPanel(fromId), there = dock && dock.getPanel(toId);
     if (!from || !ITEM[toId] || fromId === toId) return false;
     if (there) { there.api.setActive(); say(t('alreadyOpen').replace('{p}', itemName(toId))); return false; }
     var g = from.group, at = g.panels.indexOf(from), s = setOf(fromId), m = store.get('ws.psets', {});
     delete m[fromId]; if (s !== 'A') m[toId] = s; else delete m[toId];
     store.set('ws.psets', m);
-    wantFocus = toId;
+    if (!quiet) { wantFocus = toId; picked(); }
+    var front = g.activePanel, last = dock.activePanel;
     var p = add(toId, { referencePanel: fromId, direction: 'within' });
     if (at >= 0 && p.api.moveTo) p.api.moveTo({ group: g, index: at });
     from.api.close();
-    p.api.setActive();
+    if (quiet && front && front !== from) front.api.setActive();   /* the text was behind another tab: it stays there */
+    else p.api.setActive();
+    if (quiet && last && last !== from && dock.activePanel !== last) last.api.setActive();
     return true;
+  }
+  /* The Bible a layout began with goes with the language of the page until the reader picks a text. "ws.auto" keeps, for each
+   * layout, the text that was put there by itself; a text picked, opened or closed by the reader ends it, and a layout saved
+   * before this note existed has none, so it stays as it is. */
+  function picked() { var m = store.get('ws.auto', {}); delete m[layoutKey(currentLayout)]; store.set('ws.auto', m); }
+  function followLang() {
+    var m = store.get('ws.auto', {}), key = layoutKey(currentLayout), was = m[key], want = firsts(currentLayout)[0], old = was && dock && dock.getPanel(was);
+    if (!old || was === want) return;
+    if (!dock.getPanel(want)) swapText(was, want, true);
+    else if (old.api.isVisible) dock.getPanel(want).api.setActive();
+    m[key] = want; store.set('ws.auto', m);
   }
 
   /* Register a library item. def: { id, component, params, title (a T key or {en, ja}), build, group } */
@@ -778,7 +840,9 @@ window.WS = (function () {
   function ensurePanel(id) {
     var p = dock.getPanel(id);
     if (p) { if (!p.api.isActive && id !== 'word') p.api.setActive(); else if (id === 'word' && !p.api.isVisible) p.api.setActive(); return p; }
-    var g = dock.activeGroup;
+    if (ITEM[id] && ITEM[id].text) picked();
+    var g = dock.activeGroup, w = id === 'hword' && !narrow() && dock.getPanel('word');
+    if (w) g = w.group;  /* Hebrew Word Study goes to the tile where Word Study is: a tapped word does not cover the Bible it stands in */
     return add(id, id === 'word' && dock.panels.length ? { referencePanel: dock.panels[dock.panels.length - 1].id, direction: narrow() ? 'below' : 'right' } : (g ? { referenceGroup: g.id } : undefined));
   }
   /* The original language follows the book. In an Old Testament chapter the Hebrew stands in front where the Greek
@@ -810,7 +874,7 @@ window.WS = (function () {
       dock.getPanel(JD()).api.setActive();
     },
     nichiei: function () {
-      addJa(); add('greek', { referencePanel: JD(), direction: 'right' });
+      addJa(undefined, 'nichiei'); add('greek', { referencePanel: firsts('nichiei')[0], direction: 'right' });
       add('bsb', { referencePanel: 'greek', direction: 'right' }); add('word', { referencePanel: 'bsb', direction: 'below' });
     },
     /* Passage study: Bible, commentary, details */
@@ -850,8 +914,8 @@ window.WS = (function () {
   function phoneRows(name) {
     return PHONE_[name].map(function (ids) {
       var row = [];
-      ids.forEach(function (id) { if (id === '@jd') row.push(JD()); else if (id !== '@ja') row.push(id); else { row.push(JD()); if (JD() !== J() && !own()) row.push(J()); } });
-      return row;
+      ids.forEach(function (id) { if (id === '@jd') row.push(JD()); else if (id !== '@ja') row.push(id); else row = row.concat(firsts(name)); });
+      return row.filter(function (id, n) { return row.indexOf(id) === n; });
     });
   }
   function layoutKey(name) { return 'ws.layout.' + name + (phone() ? '.one' : narrow() ? '.phone' : ''); }
@@ -881,7 +945,10 @@ window.WS = (function () {
     dock.clear();
     var ok = false;
     if (saved) { try { dock.fromJSON(saved); ok = dock.panels.length > 0 && dock.panels.every(function (p) { return ITEM[p.id] && (!ITEM[p.id].text || manifest.texts[ITEM[p.id].text]); }); } catch (e) { ok = false; } }
-    if (!ok) { dock.clear(); (narrow() ? phoneLayout : DEFAULTS[name])(name); }
+    if (!ok) {
+      dock.clear(); (narrow() ? phoneLayout : DEFAULTS[name])(name);
+      var auto = store.get('ws.auto', {}); auto[layoutKey(name)] = firsts(name)[0]; store.set('ws.auto', auto);
+    } else followLang();
     originalFront();
     var mx = store.get(layoutKey(name) + '.max', null), mp = mx && dock.getPanel(mx);
     if (mp && dock.groups.length > 1) mp.group.api.maximize();
@@ -899,9 +966,9 @@ window.WS = (function () {
   /* The rail's four menus. A reader meets the study tools first (open), then the texts, the original languages and
    * the rest; a panel that is not placed here by name goes under "More tools", so a new panel is never lost. */
   var MENUS = ['study', 'texts', 'original', 'more'];
-  var MENU_OF = { word: 'study', lexicon: 'study', xrefs: 'study', parallel: 'study', search: 'study', notes: 'study', guide: 'study', vcard: 'study',
+  var MENU_OF = { word: 'study', lexicon: 'study', xrefs: 'study', parallel: 'study', search: 'study', notes: 'study', copyverses: 'study', guide: 'study', vcard: 'study',
     greek: 'original', hebrew: 'original', sblgnt: 'original', hover: 'original', wordtable: 'original' };
-  var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'guide', 'vcard', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
+  var MENU_ORDER = ['word', 'lexicon', 'xrefs', 'parallel', 'search', 'notes', 'copyverses', 'guide', 'vcard', 'greek', 'hebrew', 'sblgnt', 'hover', 'wordtable'];
   function menuOf(d) { return MENU_OF[d.id] || (d.component === 'bible' && d.text ? 'texts' : 'more'); }
   var railOpen = store.get('ws.rail', { study: true });
   /* ---------- the selection bar: every choice that decides what the reader sees, in one row ----------
@@ -929,7 +996,7 @@ window.WS = (function () {
         opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' + (extra || '') + '</span>';
     }
     var onoff = [['1', t('sel_on')], ['0', t('sel_off')]], parts = [], summary = [];
-    (overlaid() ? [state.lang] : []).concat(['ja', 'en']).forEach(function (l) {
+    (enLike() ? [state.lang] : []).concat(['ja', 'en']).filter(function (l, n, all) { return all.indexOf(l) === n; }).forEach(function (l) {
       var all = ITEMS.filter(function (i) { return i.component === 'bible' && i.text && manifest.texts[i.text] && manifest.texts[i.text].lang === l; });
       if (!all.length) return;
       var open = openTexts(l), cur = open[0] || '';
@@ -1086,7 +1153,7 @@ window.WS = (function () {
       state.lang = code; store.set('ws.lang', code);
       // the other site pages read this key, so the language carries over between them and the workspace
       try { localStorage.setItem('ows-lang', siteLang()); } catch (e) { /* private window */ }
-      syncChrome(); retitle(); redrawMax(); emit('lang');
+      followLang(); syncChrome(); retitle(); redrawMax(); emit('lang');
     });
   }
   function wireLangMenu() {
@@ -1162,7 +1229,13 @@ window.WS = (function () {
     var there = dock.getPanel(J()), ja = openTexts('ja').filter(function (id) { return setOf(id) === 'A'; });
     if (there) there.api.setActive();
     else if (ja.length) { swapText(ja[0], J()); wantFocus = null; }  /* focus stays on the switch */
-    else { var p = ensurePanel(J()); if (p) p.api.setActive(); }
+    else beside(J());
+  }
+  /* A Bible opened by the word links goes to the tile where a Bible is, not over Word Study, which a tapped word then brings up. */
+  function beside(id) {
+    var t = dock.getPanel(id) ? null : dock.panels.filter(function (p) { return ITEM[p.id] && ITEM[p.id].component === 'bible' && ITEM[p.id].text && setOf(p.id) === 'A'; })[0];
+    var p = t ? add(id, { referencePanel: t.id, direction: 'within' }) : ensurePanel(id);
+    if (p) p.api.setActive();
   }
 
   /* ---------- command box ---------- */
@@ -1223,8 +1296,10 @@ window.WS = (function () {
         (state.align && lexAlign && lexAlign[k] && lexAlign[k].r.some(function (x) { return x.ja === q; }));
     }).sort(function (a, b) { return lex[b].n - lex[a].n; });
     if (!hits.length) {
-      /* not a place, a number or a Greek word: look for it in the text, Japanese in the 口語訳, anything else in the BSB */
-      if (api.search) return api.search(q, /[\u3040-\u30ff\u3400-\u9fff]/.test(q) ? J() : 'bsb');
+      /* not a place, a number or a Greek word: look for it in the text. Japanese in the 口語訳 (kanji alone, on a Chinese page, in the
+       * Chinese Bible), anything else in the Bible of the page's language, or the BSB */
+      var kana = /[\u3040-\u30ff]/.test(q), han = /[\u3400-\u9fff]/.test(q), zh = state.lang === 'zh';
+      if (api.search) return api.search(q, kana || (han && !zh) ? J() : zh && !han ? 'bsb' : own() || 'bsb');
       return say(t('notFound') + ' ' + q);
     }
     selectWord(state.v, null, hits[0]);
@@ -1269,11 +1344,12 @@ window.WS = (function () {
   function linksAsked() { return /[?&]links=1(?:&|$)/.test(location.search) && hasLinks(); }
   function linksInFront() {
     if (openIds().some(function (id) { var o = dock.getPanel(id); return linked(id) && o && o.api.isVisible; })) return;
-    var id = [own(), J()].filter(function (x) { return x && manifest.texts[x] && linked(x); })[0], p = id && ensurePanel(id);
-    if (p) p.api.setActive();
+    var id = [own(), J()].filter(function (x) { return x && manifest.texts[x] && linked(x); })[0];
+    if (id) beside(id);
   }
+  function verseUrl(v) { return location.origin + location.pathname + '?ref=' + state.book + '.' + state.ch + '.' + v + '&lang=' + siteLang() + (state.align ? '&links=1' : ''); }
   function copyRef() {
-    var url = location.origin + location.pathname + '?ref=' + state.book + '.' + state.ch + '.' + state.v + '&lang=' + siteLang() + (state.align ? '&links=1' : '');
+    var url = verseUrl(state.v);
     var shown = function () { window.prompt(t('copyRef'), url); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say(t('copiedRef')); }, shown);
     else shown();
@@ -1393,6 +1469,8 @@ window.WS = (function () {
     on(function (kind, o, from) { if ((kind === 'chapter' || kind === 'verse' || kind === 'word') && (from || 'A') === 'A') use('A', dropRef); });
     if (state.align) load([]).then(legend).catch(fail);
     if (linksAsked()) linksInFront();
+    keepSpot();
+    window.addEventListener('popstate', stepBack);
     firstWord();
     openFromAddress();
   }
@@ -1443,7 +1521,7 @@ window.WS = (function () {
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     covers: covers, use: use, setOf: setOf, setPanelSet: setPanelSet, links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textShort: textShort, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
-    go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, selectHebrew: selectHebrew, LT: LT, phone: phone, setAlign: setAlign, command: command, readRef: readRef,
+    go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, selectHebrew: selectHebrew, LT: LT, phone: phone, setAlign: setAlign, command: command, readRef: readRef, verseUrl: verseUrl,
     panel: panel, ensurePanel: ensurePanel, noteHTML: noteHTML, itemName: itemName, versionPicker: versionPicker, swapText: swapText, layouts: LAYOUTS, say: say, start: start, gram: gram
   };
   window.workspace = api;  /* for tests and the console */

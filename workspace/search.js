@@ -17,7 +17,7 @@
     s_more: { en: 'Only the first 300 are listed.', ja: '最初の300節だけを表示しています。' }
   });
 
-  var S = { q: '', text: 'kougo', scope: 'book', hits: null, total: 0, busy: false, where: '' }, run = null, token = 0;
+  var S = { q: '', text: '', scope: 'book', hits: null, total: 0, busy: false, where: '' }, run = null, token = 0;
   var MAX = 300;
   function fold(x) { return x.normalize('NFKC').toLowerCase(); }
   function hira(x) { return x.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
@@ -54,7 +54,7 @@
     el.classList.add('srch');
     function draw() {
       var m = WS.manifest, list = '';
-      if (!m.texts[S.text]) S.text = WS.ja();
+      if (!m.texts[S.text]) S.text = WS.own() || WS.ja();
       if (S.hits) {
         list = '<p class="count" role="status">「' + esc(S.q) + '」 ' + esc(WS.textShort(S.text)) + ' · ' + esc(S.where) + ' · ' +
           (S.busy ? esc(t('s_busy')) + '… ' : '') + S.total + ' ' + esc(t('s_verses')) + '</p>' +

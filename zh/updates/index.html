@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Scripture Systems 的圆环标志：希腊文、希伯来文、亚兰文和日文的“话语”一词">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../updates/?lang=zh" + location.hash)</script>
+<script>location.replace("../../updates/?lang=zh" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../updates/?lang=zh">用中文打开</a></p></body>
 </html>

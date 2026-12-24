@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Open Word : une étude biblique de niveau séminaire, ouverte à toutes les langues">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../workshop/?lang=fr" + location.hash)</script>
+<script>location.replace("../../workshop/?lang=fr" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../workshop/?lang=fr">Ouvrir en français</a></p></body>
 </html>

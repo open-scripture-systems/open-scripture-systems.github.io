@@ -36,7 +36,7 @@
     close();
     var v = +el.dataset.v, i = +el.dataset.i, heb = el.dataset.to === 'hbo', w = find(v, i, el.dataset.to);
     if (!w || !w.s) return;
-    var lx = (WS.lex || {})[w.s] || {}, ref = WS.bookName() + ' ' + state.ch + ':' + v;
+    var lx = (WS.lex || {})[w.s] || {}, ref = WS.bookName() + ' ' + state.ch + ':' + (el.dataset.at || v);
     /* a link can stand for several Greek words: all are named, and the card describes the one it opens on */
     var linked = el.matches('.jl') ? el.dataset.g.split(' ').map(function (g) { return find(v, +g.split(':')[1], el.dataset.to); }).filter(Boolean) : [];
     card = document.createElement('div');
@@ -76,11 +76,11 @@
       WS.use(set, function () { act(k); });
     });
     function act(k) {
-      if (k === 'hstudy') { WS.selectHebrew(v, i, w.s); return close(); }
+      if (k === 'hstudy') { WS.selectHebrew(v, i, w.s, null, false, +el.dataset.at); return close(); }
       if (k === 'study') { WS.selectWord(v, i, w.s); var p = WS.ensurePanel('word'); if (p) p.api.setActive(); return close(); }
       if (k === 'lex') { WS.selectWord(v, i, w.s); var q = WS.ensurePanel('lexicon'); if (q) q.api.setActive(); return close(); }
       if (k === 'use') { WS.selectWord(v, i, w.s); var u = WS.ensurePanel('usage'); if (u) u.api.setActive(); return close(); }
-      if (k === 'note') { WS.selectVerse(v); var n = WS.ensurePanel('notes'); if (n) n.api.setActive(); return close(); }
+      if (k === 'note') { WS.selectVerse(+el.dataset.at || v); var n = WS.ensurePanel('notes'); if (n) n.api.setActive(); return close(); }
       if (k === 'copy') {
         var txt = w.t + ' (' + (lx.l || '') + ', ' + w.s + ', ' + (parse(w.m) || w.m) + ') ' + ref;
         var done = function () { card.querySelector('.wm-msg').textContent = L('copied'); };

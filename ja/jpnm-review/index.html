@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="みことば工房：聖書を、すべての言語にひらく">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../jpnm-review/?lang=ja" + location.hash)</script>
+<script>location.replace("../../jpnm-review/?lang=ja" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../jpnm-review/?lang=ja">日本語で開く</a></p></body>
 </html>

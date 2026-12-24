@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logotipo en forma de anillo de Open Scripture Systems: la palabra “palabra” en griego, hebreo, arameo y japonés">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../read/?lang=es" + location.hash)</script>
+<script>location.replace("../../read/?lang=es" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../read/?lang=es">Abrir en español</a></p></body>
 </html>

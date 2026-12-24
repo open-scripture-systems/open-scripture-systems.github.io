@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo en anneau d&#x27;Open Scripture Systems : le mot « parole » en grec, en hébreu, en araméen et en japonais">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../sources/?lang=fr" + location.hash)</script>
+<script>location.replace("../../sources/?lang=fr" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../sources/?lang=fr">Ouvrir en français</a></p></body>
 </html>

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gospelingo：用任何语言做天国的工作">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace("../../learn/?lang=zh" + location.hash)</script>
+<script>location.replace("../../learn/?lang=zh" + location.search.replace(/[?&]lang=[^&]*/g, "").replace(/^[?]/, "&") + location.hash)</script>
 </head>
 <body><p><a href="../../learn/?lang=zh">用中文打开</a></p></body>
 </html>
