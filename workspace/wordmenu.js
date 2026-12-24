@@ -1,19 +1,21 @@
 /* Word menu: clicking a Greek word still opens Word Study, and a small card now shows next to the word with its
  * form, lemma, Strong's number and the parsing spelled out, plus a few actions. Right-click (or a long press on a
- * phone) shows the card without moving Word Study. Escape, the close button or a click elsewhere closes it.
- * All data comes from the workspace's own files (SBLGNT with TAGNT); nothing new is fetched. */
+ * phone) shows the card without moving Word Study. A linked word of the Chinese or Spanish Bible opens the card of the Greek
+ * or Hebrew word behind it, over the text the reader is in. Escape, the close button or a click elsewhere closes it.
+ * All data comes from the workspace's own files (SBLGNT with TAGNT, TAHOT); nothing new is fetched. */
 (function () {
   var state = WS.state, esc = WS.esc, card = null;
   var M = {
+    hstudy: { en: 'Hebrew Word Study', ja: 'ヘブライ語の語句研究' },
     lemma: { en: 'Lemma', ja: '見出し語' }, parse: { en: 'Parsing', ja: '解析' }, gloss: { en: 'Gloss', ja: '語釈' },
     study: { en: 'Word Study', ja: '語句研究' }, lex: { en: 'Lexicon', ja: '辞書' }, note: { en: 'Note on this verse', ja: 'この節にメモ' }, use: { en: 'Word use', ja: '使われ方' },
     say: { en: 'Read aloud', ja: '読み' }, sayNote: { en: 'Erasmian, a guide only', ja: 'エラスムス式の目安' },
     copy: { en: 'Copy', ja: 'コピー' }, copied: { en: 'Copied.', ja: 'コピーしました。' }, close: { en: 'Close', ja: '閉じる' }
   };
   function L(k) { return WS.pick(M[k]); }
-  function find(v, i) {
-    var gv = WS.verse('grc', v);
-    return gv && gv.w ? gv.w.filter(function (w) { return w.i === i; })[0] : null;
+  function find(v, i, id) {
+    var gv = WS.verse(id || 'grc', v);
+    return gv && gv.w ? gv.w.filter(function (w) { return (w.i || w.n) === i; })[0] : null;
   }
   function parse(code) {
     var f = (WS.morph || {})[code] || {};
@@ -30,19 +32,24 @@
   function open(el) { var s = (el.closest('.pane[data-set]') || { dataset: {} }).dataset.set || 'A'; WS.use(s, function () { openIn(el, s); }); }
   function openIn(el, set) {
     close();
-    var v = +el.dataset.v, i = +el.dataset.i, w = find(v, i);
+    var v = +el.dataset.v, i = +el.dataset.i, heb = el.dataset.to === 'hbo', w = find(v, i, el.dataset.to);
     if (!w || !w.s) return;
     var lx = (WS.lex || {})[w.s] || {}, ref = WS.bookName() + ' ' + state.ch + ':' + v;
     card = document.createElement('div');
     card.className = 'wmenu'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', w.t);
-    card.innerHTML = '<div class="wm-h"><b lang="grc">' + esc(w.t) + '</b> <span class="small">' + esc(ref) + '</span>' +
+    /* a linked word: the reader's own word first, under the name of its language */
+    var from = el.dataset.in ? WS.textInfo(el.dataset.in).lang : '';
+    var mine = from ? '<dt>' + esc(WS.pick(WS.T['lang_' + from])) + '</dt><dd lang="' + from + '">' + esc(WS.jaFor(v, i, el.dataset.in)) + '</dd>' : '';
+    card.innerHTML = '<div class="wm-h"><b lang="' + (heb ? 'hbo' : 'grc') + '">' + esc(w.t) + '</b> <span class="small">' + esc(ref) + '</span>' +
       '<button class="wm-x" data-m="x" aria-label="' + esc(L('close')) + '">×</button></div>' +
-      '<dl><dt>' + esc(L('say')) + '</dt><dd>' + reading(w.t) + '</dd>' +
+      (heb ? '<dl>' + mine + '<dt>' + esc(L('say')) + '</dt><dd lang="en">' + esc(w.x) + '</dd><dt>' + esc(L('gloss')) + '</dt><dd lang="en">' + esc(w.g) + ' <span class="small">(' + esc(w.s) + ')</span></dd></dl>' +
+        '<div class="wm-a"><button class="btn" data-m="hstudy">' + esc(L('hstudy')) + '</button>' + (set === 'A' ? '<button class="btn" data-m="note">' + esc(L('note')) + '</button>' : '') + '</div>' :
+      '<dl>' + mine + '<dt>' + esc(L('say')) + '</dt><dd>' + reading(w.t) + '</dd>' +
       '<dt>' + esc(L('lemma')) + '</dt><dd><span lang="grc">' + esc(lx.l || '') + '</span> · ' + esc(w.s) + '</dd>' +
       '<dt>' + esc(L('parse')) + '</dt><dd>' + esc(parse(w.m) || w.m) + ' <span class="small">(' + esc(w.m) + ')</span></dd>' +
       '<dt>' + esc(L('gloss')) + '</dt><dd lang="en">' + esc(w.g || lx.g || '') + '</dd></dl>' +
       '<div class="wm-a"><button class="btn" data-m="study">' + esc(L('study')) + '</button><button class="btn" data-m="lex">' + esc(L('lex')) + '</button>' +
-      '<button class="btn" data-m="use">' + esc(L('use')) + '</button>' + (set === 'A' ? '<button class="btn" data-m="note">' + esc(L('note')) + '</button>' : '') + '<button class="btn" data-m="copy">' + esc(L('copy')) + '</button></div>' +
+      '<button class="btn" data-m="use">' + esc(L('use')) + '</button>' + (set === 'A' ? '<button class="btn" data-m="note">' + esc(L('note')) + '</button>' : '') + '<button class="btn" data-m="copy">' + esc(L('copy')) + '</button></div>') +
       '<p class="small wm-msg" role="status"></p>';
     document.body.appendChild(card);
     if (WS.phone()) {
@@ -65,6 +72,7 @@
       WS.use(set, function () { act(k); });
     });
     function act(k) {
+      if (k === 'hstudy') { WS.selectHebrew(v, i, w.s); return close(); }
       if (k === 'study') { WS.selectWord(v, i, w.s); var p = WS.ensurePanel('word'); if (p) p.api.setActive(); return close(); }
       if (k === 'lex') { WS.selectWord(v, i, w.s); var q = WS.ensurePanel('lexicon'); if (q) q.api.setActive(); return close(); }
       if (k === 'use') { WS.selectWord(v, i, w.s); var u = WS.ensurePanel('usage'); if (u) u.api.setActive(); return close(); }
@@ -76,7 +84,7 @@
       }
     }
   }
-  function word(t) { return t && t.closest && t.closest('.iw[data-s], .gw[data-s]'); }
+  function word(t) { return t && t.closest && t.closest('.iw[data-s], .gw[data-s], .jl[data-to]'); }
   // after the workspace's own click handler has selected the word
   document.addEventListener('click', function (ev) {
     if (card && !card.contains(ev.target)) close();

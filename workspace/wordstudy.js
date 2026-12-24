@@ -92,7 +92,7 @@
     }
     function ringNames() {
       var names = ['TAGNT'].concat(WS.manifest.rings.sa.slice().reverse()).concat(['BSB']).filter(function (v) { return data.rings[v]; });
-      if (state.align && WS.manifest.rings.draft) names.push(JA);
+      if (state.align && WS.manifest.rings.draft && WS.LT() === WS.ja()) names.push(JA);  /* the ring is the Kougo-yaku's: a reader of another language's links does not load it */
       return names;
     }
     function inScope() {
@@ -170,7 +170,7 @@
        the flag off it says the ring is hidden and offers the switch; a build without the draft has no Japanese one. */
     function diagramHTML(kind, cm, ix, names) {
       var ja = kind === 'ja', name = esc(t(ja ? 'ringJa' : 'ringEn'));
-      if (ja && !(WS.manifest.alignment.present && WS.manifest.rings.draft)) return '';
+      if (ja && !(WS.manifest.alignment.present && WS.manifest.rings.draft && WS.LT() === WS.ja())) return '';
       var head = '<h4>' + name + '</h4>';
       if (ja && names.indexOf(JA) < 0) {
         return '<div class="ringcol off" data-ring="ja" role="group" aria-label="' + name + '">' + head +
@@ -247,7 +247,7 @@
       if (cur) {
         var l = state.align && !cur.x ? WS.linkFor(+state.word.split(':')[0], cur.i) : null;
         html += '<section><h3>' + esc(t('thisForm')) + '</h3><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formText(cur.m)) +
-          (l ? '<div class="here">' + (l.u ? '' : '<span class="t-ja jl st-' + l.st + '" lang="ja">' + esc(l.ja) + '</span> ') + '<span class="state">' + esc(WS.stateText(l)) + '</span></div>' : '') + '</section>';
+          (l ? '<div class="here">' + (l.u ? '' : '<span class="' + WS.textClass(WS.LT()) + ' jl st-' + l.st + '" lang="' + WS.textInfo(WS.LT()).lang + '">' + esc(l.ja) + '</span> ') + '<span class="state">' + esc(WS.stateText(l)) + '</span></div>' : '') + '</section>';
       }
       var books = WS.manifest.order.filter(function (b) { return e.bk[b]; });
       html += '<section class="ringbox"><h3>' + esc(t('rings')) + '</h3><p class="small">' + esc(t('ringsHint')) + '</p>' +
@@ -263,7 +263,7 @@
           return o ? '<button data-strong="' + x[0] + '"><span lang="grc">' + esc(o.l) + '</span> ' + x[1] + '</button>' : '';
         }).join('') + '</div></section>';
       }
-      html += '<section id="kougo-draft" tabindex="-1"' + (WS.manifest.alignment.present ? '' : ' hidden') + '><h3>' + esc(t('rend')) + '</h3>';  /* #kougo-draft: the address other pages link to (app.js, openFromAddress) */
+      html += '<section id="kougo-draft" tabindex="-1"' + (WS.manifest.alignment.present && WS.LT() === WS.ja() ? '' : ' hidden') + '><h3>' + esc(t('rend')) + '</h3>';  /* #kougo-draft: the address other pages link to (app.js, openFromAddress) */
       var all = WS.lexAlign(), la = state.align && all && all[s];
       if (!state.align) html += '<p>' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button>';
       else if (!la || !la.r.length) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('noRend')) + (la && la.held ? ' ' + esc(t('heldN')) + ' ' + la.held : '') + '</div>';
@@ -288,7 +288,7 @@
         if (!e) { data = null; return Promise.resolve(); }
         var jobs = [WS.getJSON('ws/' + e.w + '.json')];
         jobs.push(WS.manifest.rings.sa.length ? WS.getJSON('ws-sa/' + e.w + '.json') : Promise.resolve(null));
-        jobs.push(state.align && WS.manifest.rings.draft ? WS.getJSON('ws-align/' + e.w + '.json').catch(function () { return null; }) : Promise.resolve(null));
+        jobs.push(state.align && WS.manifest.rings.draft && WS.LT() === WS.ja() ? WS.getJSON('ws-align/' + e.w + '.json').catch(function () { return null; }) : Promise.resolve(null));
         return Promise.all(jobs).then(function (r) {
           var fresh = !data || data.s !== s, rings = {};
           Object.keys(r[0][s].r).forEach(function (v) { rings[v] = r[0][s].r[v]; });

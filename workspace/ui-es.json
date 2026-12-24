@@ -18,6 +18,7 @@
   "Shown": "Visible",
   "Hidden": "Oculto",
   "Japanese word links": "Enlaces de palabras en japonés",
+  "Word links": "Enlaces de palabras",
   "Sources and licences": "Fuentes y licencias",
   "Furigana and romaji only in": "Furigana y romaji solo en",
   "also open": "también abierto",
@@ -523,7 +524,8 @@
   "Open in the Interlinear Reader": "Abrir en el Lector interlineal",
   "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "Referencias cruzadas: OpenBible.info (CC BY 4.0). Texto: Berean Standard Bible (dominio público), en inglés.",
   "Chinese": "Chino",
-  "French": "Francés"
+  "French": "Francés",
+  "Spanish": "Español"
  },
  "grammar": {
   "noun": "sustantivo",
@@ -869,8 +871,14 @@
   "Sources and licences": "Fuentes y licencias",
   "Updates": "Novedades",
   "Chinese Union Version (simplified)": "Versión Unión china (simplificada)",
+  "Reina-Valera 1909 (Spanish)": "Reina-Valera 1909 (español)",
   "Louis Segond 1910 (French)": "Louis Segond 1910 (francés)",
-  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "La Biblia Unión china (新标点和合本) en caracteres simplificados, de eBible.org (dominio público). No se muestran las notas ni los títulos. Sus palabras no tienen enlaces con el griego ni con el hebreo.",
-  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "La Biblia Louis Segond de 1910, de eBible.org (dominio público). No se muestran las notas ni los títulos. Sus palabras no tienen enlaces con el griego ni con el hebreo."
+  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "La Biblia Unión china (新标点和合本) en caracteres simplificados, de eBible.org (dominio público). No se muestran las notas ni los títulos. Muchas de sus palabras están enlazadas con el griego y el hebreo.",
+  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "La Biblia Louis Segond de 1910, de eBible.org (dominio público). No se muestran las notas ni los títulos. Sus palabras no tienen enlaces con el griego ni con el hebreo.",
+  "The Reina-Valera Bible of 1909, from eBible.org (public domain). Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "La Biblia Reina-Valera de 1909, de eBible.org (dominio público). No se muestran las notas ni los títulos. Muchas de sus palabras están enlazadas con el griego y el hebreo.",
+  "Open Chinese Contemporary Bible (simplified)": "Biblia contemporánea china abierta (simplificada)",
+  "Open Chinese Contemporary Bible (当代译本), copyright © 1979, 2005, 2007, 2011, 2022 by Biblica, Inc. CC BY-SA 4.0. Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "Open Chinese Contemporary Bible (当代译本), copyright © 1979, 2005, 2007, 2011, 2022 de Biblica, Inc. CC BY-SA 4.0. No se muestran las notas ni los títulos. Muchas de sus palabras están enlazadas con el griego y el hebreo.",
+  "Palabra de Dios para ti (Spanish)": "Palabra de Dios para ti (español)",
+  "Palabra de Dios para ti, copyright © 2020 Asociacion Biblica Latinoamericana. CC BY 4.0. Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "Palabra de Dios para ti, copyright © 2020 Asociacion Biblica Latinoamericana. CC BY 4.0. No se muestran las notas ni los títulos. Muchas de sus palabras están enlazadas con el griego y el hebreo."
  }
 }

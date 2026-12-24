@@ -342,6 +342,8 @@
       wrap.appendChild(a); wrap.appendChild(menu); links.appendChild(wrap);
       paint(); place();
       window.addEventListener('resize', place);
+      // The nav's words arrive in the reader's language after this item is drawn and can push it to a second row.
+      if (window.ResizeObserver) new ResizeObserver(place).observe(links);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     }
     if (read(SESSION)) {

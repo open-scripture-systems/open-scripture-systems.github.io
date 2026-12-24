@@ -11,16 +11,13 @@
       ja: 'ヘブライ語本文、語釈、タグ：STEPBible TAHOT（Tyndale House、CC BY 4.0）。語釈は短い英語のラベルで、訳ではありません。節番号は英語・日本語の聖書に合わせています。' }
   };
   function L(o) { return WS.pick(o); }
-  function panel(el) {
+  function panel(el, params, self) {
     el.classList.add('hb');
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-hs]'); if (!b) return;
       ev.stopPropagation();
-      WS.hsel = b.dataset.hs;
+      WS.selectHebrew(+b.dataset.hv || 1, +b.dataset.hn, b.dataset.hs, self);  // only Hebrew Word Study redraws; other panels keep their place
       el.querySelectorAll('.hw').forEach(function (x) { x.classList.toggle('same', x.dataset.hs === WS.hsel); });
-      WS.selectVerse(+b.dataset.hv || 1);
-      var p = WS.ensurePanel('hword'); if (p) p.api.setActive();
-      window.dispatchEvent(new Event('ows-hword'));  // only Hebrew Word Study listens; other panels keep their place
     });
     return {
       paint: function () { el.querySelectorAll('.hw').forEach(function (b) { b.classList.toggle('same', b.dataset.hs === WS.hsel); }); },
@@ -32,8 +29,10 @@
         el.innerHTML = head + (d ? d.verses.map(function (x) {
           return '<div class="hb-v" data-verse="' + (x.v || 1) + '"><span class="vn">' + (x.v === 0 ? esc(L(H.title0)) : x.v) + '</span>' +
             '<div class="hb-ws" dir="rtl">' + x.w.map(function (w) {
-              return '<button class="hw' + (WS.hsel === w.s ? ' same' : '') + '" data-hs="' + esc(w.s) + '" data-hv="' + x.v + '" data-hn="' + w.n + '" title="' + esc(w.s + ' ' + w.m) + '"><span class="h" lang="hbo">' + esc(w.t) + '</span>' +
+              var l = state.align ? WS.linkFor(x.v, w.n) : null;   /* the reader's own Bible's word for it, when that text has links */
+              return '<button class="hw' + (WS.hsel === w.s ? ' same' : '') + '" data-hs="' + esc(w.s) + '" data-hv="' + x.v + '" data-hn="' + w.n + '" data-g="' + x.v + ':' + w.n + '" title="' + esc(w.s + ' ' + w.m) + '"><span class="h" lang="hbo">' + esc(w.t) + '</span>' +
                 '<span class="x" lang="en" dir="ltr">' + esc(w.x) + '</span><span class="g" lang="en" dir="ltr">' + esc(w.g) + '</span>' +
+                (l ? '<span class="j st-m" dir="ltr" lang="' + WS.textInfo(WS.LT()).lang + '">' + esc(l.ja) + '</span>' : '') +
                 '<span class="m" dir="ltr">' + esc(w.s) + '</span></button>';
             }).join('') + '</div></div>';
         }).join('') : '') + '<p class="small">' + esc(L(H.note)) + '</p>';

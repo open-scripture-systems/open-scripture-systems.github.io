@@ -52,21 +52,24 @@
     if (!id) { id = 'plan-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); m[id] = p; setPlans(m); }
     WS.store.set('ws.plan.cur', id); return id;
   }
-  /* Lines like "2026-12-01 ヨハネ 2-3" into readings; returns { items, bad } */
+  /* Lines like "2026-12-01 ヨハネ 2-3" into readings; a promise of { items, bad } */
   function parseLines(text) {
-    var items = [], bad = [];
-    text.split(/\n/).forEach(function (raw) {
-      var line = raw.normalize('NFKC').trim(); if (!line) return;
+    var lines = text.split(/\n/).filter(function (raw) { return raw.trim(); });
+    return Promise.all(lines.map(function (raw) {
+      var line = raw.normalize('NFKC').trim();
       var dm = line.match(/^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2})\s+(.*)$/), d = dm ? dm[1] : '', rest = dm ? dm[2] : line;
-      var rm = rest.match(/^(.*?\D)\s*(\d+)\s*[-~〜–ー]\s*(\d+)\s*章?$/), first = rm ? rm[1] + rm[2] : rest;
-      if (!/^\D/.test(first)) { bad.push(raw); return; }
-      var r = WS.parseRef(first);
-      if (!r || !r.book) { bad.push(raw); return; }
-      var to = rm ? Math.min(+rm[3], WS.manifest.books[r.book].chapters) : r.ch;
-      if (to < r.ch) { bad.push(raw); return; }
-      for (var c = r.ch; c <= to; c++) items.push({ d: c === r.ch ? d : '', b: r.book, c: c });
+      var rm = rest.match(/^(.*?\D)\s*(\d+)\s*[-\u2013~〜ー]\s*(\d+)\s*章?$/);
+      if (rm && /\d\s*[:.章]\s*$/.test(rm[1])) rm = null;   /* John 3:16-18 is verses, not chapters */
+      if (/^[\d\s:.\-]*$/.test(rest)) return null;           /* a number with no book */
+      return WS.readRef(rm ? rm[1] + rm[2] : rest).then(function (r) {
+        if (!r || !r.book) return null;
+        var to = rm ? Math.min(+rm[3], WS.manifest.books[r.book].chapters) : r.ch, items = [];
+        for (var c = r.ch; c <= to; c++) items.push({ d: c === r.ch ? d : '', b: r.book, c: c });
+        return items.length ? items : null;
+      });
+    })).then(function (got) {
+      return { items: [].concat.apply([], got.filter(Boolean)), bad: lines.filter(function (raw, i) { return !got[i]; }) };
     });
-    return { items: items, bad: bad };
   }
   function toLines(p) { return p.items.map(function (x) { return (x.d ? x.d + ' ' : '') + WS.bookName(x.b, true) + ' ' + x.c; }).join('\n'); }
 
@@ -119,12 +122,15 @@
       if (k === 'edit') { mode = 'edit'; editId = id; drawEdit(p); return; }
       if (k === 'cancel') { mode = 'run'; draw(); return; }
       if (k === 'save') {
-        var title = el.querySelector('#rtitle').value.trim().slice(0, 120), parsed = parseLines(el.querySelector('#rlines').value);
-        if (parsed.bad.length) return say(L(S.bad) + ' ' + parsed.bad.slice(0, 3).join(' / '));
-        if (!title || !parsed.items.length) return say(L(S.empty));
-        var np = { title: title, items: parsed.items };
-        if (editId) { var m = plans(); m[editId] = np; setPlans(m); WS.store.set('ws.plan.cur', editId); } else add(np);
-        mode = 'run'; draw(); return;
+        var title = el.querySelector('#rtitle').value.trim().slice(0, 120);
+        parseLines(el.querySelector('#rlines').value).then(function (parsed) {
+          if (parsed.bad.length) return say(L(S.bad) + ' ' + parsed.bad.slice(0, 3).join(' / '));
+          if (!title || !parsed.items.length) return say(L(S.empty));
+          var np = { title: title, items: parsed.items };
+          if (editId) { var m = plans(); m[editId] = np; setPlans(m); WS.store.set('ws.plan.cur', editId); } else add(np);
+          mode = 'run'; draw();
+        }).catch(function (e) { say(WS.t('loadFail') + ' ' + (e && e.message || e)); });
+        return;
       }
       if (k === 'del') { if (!window.confirm(L(S.sure))) return; var m2 = plans(); delete m2[id]; setPlans(m2); WS.store.drop('ws.plan.done.' + id); WS.store.drop('ws.plan.cur'); draw(); return; }
       if (k === 'file') { download('reading-plan.json', JSON.stringify({ kind: 'ows-plan', v: 1, title: p.title, items: p.items }, null, 1)); return; }

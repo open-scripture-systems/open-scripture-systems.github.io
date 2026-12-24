@@ -181,6 +181,7 @@ rt { font-size: 9px; color: var(--mute); }
 .iw .g { font-size: var(--fs-sm); }
 .iw .m { font: var(--fs-sm) var(--sans); font-variant-numeric: tabular-nums; color: var(--mute); }
 .iw .j { font: var(--fs-sm) var(--serif); color: var(--warn); align-self: flex-start; }
+.hb .hw .j { font: var(--fs-sm) var(--serif); color: var(--warn); }
 .iw .j.un { font: var(--fs-sm) var(--sans); color: var(--mute); border: 1px dashed var(--line); border-radius: 3px; padding: 0 3px; }
 .ws .here { margin-top: 6px; } .ws .here .state { font-size: var(--fs-sm); color: var(--mute); }
 /* Parallel: a grid of versions while the tile is wide enough, one version under another when it is not */

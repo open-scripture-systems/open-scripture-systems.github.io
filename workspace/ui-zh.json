@@ -18,6 +18,7 @@
   "Shown": "显示",
   "Hidden": "隐藏",
   "Japanese word links": "日语词语对应",
+  "Word links": "词语对应",
   "Sources and licences": "来源与许可",
   "Furigana and romaji only in": "只有以下译本带振假名和罗马字",
   "also open": "同时打开",
@@ -523,7 +524,8 @@
   "Open in the Interlinear Reader": "在逐词对照阅读器中打开",
   "Cross references: OpenBible.info (CC BY 4.0). Text: Berean Standard Bible (public domain), in English.": "串珠经文：OpenBible.info（CC BY 4.0）。文本：Berean Standard Bible（公有领域），英文。",
   "Chinese": "中文",
-  "French": "法语"
+  "French": "法语",
+  "Spanish": "西班牙语"
  },
  "grammar": {
   "noun": "名词",
@@ -869,8 +871,14 @@
   "Sources and licences": "来源与许可",
   "Updates": "更新",
   "Chinese Union Version (simplified)": "新标点和合本（简体）",
+  "Reina-Valera 1909 (Spanish)": "Reina-Valera 1909（西班牙语）",
   "Louis Segond 1910 (French)": "Louis Segond 1910（法语）",
-  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "来自 eBible.org 的新标点和合本（简体字，公有领域）。不显示脚注和小标题。其中的词语没有与希腊文或希伯来文建立对应。",
-  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "来自 eBible.org 的 1910 年 Louis Segond 译本（公有领域）。不显示脚注和小标题。其中的词语没有与希腊文或希伯来文建立对应。"
+  "新标点和合本, the Chinese Union Version in simplified characters, from eBible.org (public domain). Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "来自 eBible.org 的新标点和合本（简体字，公有领域）。不显示脚注和小标题。其中许多词语与希腊文或希伯来文原词相对应。",
+  "The Louis Segond Bible of 1910, from eBible.org (public domain). Footnotes and headings are not shown. Its words have no links to the Greek or Hebrew.": "来自 eBible.org 的 1910 年 Louis Segond 译本（公有领域）。不显示脚注和小标题。其中的词语没有与希腊文或希伯来文建立对应。",
+  "The Reina-Valera Bible of 1909, from eBible.org (public domain). Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "来自 eBible.org 的 1909 年 Reina-Valera 译本（公有领域）。不显示脚注和小标题。其中许多词语与希腊文或希伯来文原词相对应。",
+  "Open Chinese Contemporary Bible (simplified)": "当代译本（简体）",
+  "Open Chinese Contemporary Bible (当代译本), copyright © 1979, 2005, 2007, 2011, 2022 by Biblica, Inc. CC BY-SA 4.0. Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "当代译本（Open Chinese Contemporary Bible），版权所有 © 1979, 2005, 2007, 2011, 2022 Biblica, Inc.。CC BY-SA 4.0。不显示脚注和小标题。其中许多词语与希腊文或希伯来文原词相对应。",
+  "Palabra de Dios para ti (Spanish)": "Palabra de Dios para ti（西班牙语）",
+  "Palabra de Dios para ti, copyright © 2020 Asociacion Biblica Latinoamericana. CC BY 4.0. Footnotes and headings are not shown. Many of its words are linked to the Greek and Hebrew.": "Palabra de Dios para ti，版权所有 © 2020 Asociacion Biblica Latinoamericana。CC BY 4.0。不显示脚注和小标题。其中许多词语与希腊文或希伯来文原词相对应。"
  }
 }

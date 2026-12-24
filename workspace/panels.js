@@ -125,7 +125,7 @@
               (parts && parts[v] && parts[v][w.i] ? '<span class="pt pt-' + parts[v][w.i] + '">' + esc(PL(PART[parts[v][w.i]])) + '</span>' : '') +
               (!state.align ? '' : !l ? '<span class="j">&nbsp;</span>' :
                 l.u ? '<span class="j un" title="' + esc(WS.stateText(l)) + '">' + esc(WS.pick(WS.T.unlinked)) + '</span>' :
-                  '<span class="j st-' + l.st + '" lang="ja" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + (l.where ? ' <small>→' + esc(l.where) + '</small>' : '') + '</span>') + '</button>';
+                  '<span class="j st-' + l.st + '" lang="' + WS.textInfo(WS.LT()).lang + '" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + (l.where ? ' <small>→' + esc(l.where) + '</small>' : '') + '</span>') + '</button>';
           }).join('') + '</div>';
         }).join('');
       }
@@ -136,7 +136,7 @@
    * Differences are marked inside one language only, against the first version of that language in view:
    * English word by word (case and punctuation ignored), Japanese character by character (punctuation ignored;
    * an old character form counts as a different character). Greek is never marked. */
-  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv', 'urd', 'cmn', 'fra'];
+  var ORDER = ['kougo', 'denmo', 'jpnm', 'bungo', 'grc', 'bsb', 'web', 'kjv', 'urd', 'ccb', 'cmn', 'fra', 'pdt', 'spa'];
   var PUNCT = /[\s、。，．・「」『』（）()\[\]―…！？!?,.;:'"“”‘’\-]/;
   /* which items of b are not part of the longest common subsequence with a */
   function differs(a, b) {
@@ -377,8 +377,11 @@
   WS.panel({ id: 'web', component: 'bible', params: { text: 'web' }, text: 'web', group: 'texts' });
   WS.panel({ id: 'kjv', component: 'bible', params: { text: 'kjv' }, text: 'kjv', group: 'texts' });
   WS.panel({ id: 'urd', component: 'bible', params: { text: 'urd' }, text: 'urd', group: 'texts' });  // CC BY-SA 4.0, right to left
+  WS.panel({ id: 'ccb', component: 'bible', params: { text: 'ccb' }, text: 'ccb', group: 'texts' });  // CC BY-SA 4.0
   WS.panel({ id: 'cmn', component: 'bible', params: { text: 'cmn' }, text: 'cmn', group: 'texts' });  // public domain
   WS.panel({ id: 'fra', component: 'bible', params: { text: 'fra' }, text: 'fra', group: 'texts' });  // public domain
+  WS.panel({ id: 'pdt', component: 'bible', params: { text: 'pdt' }, text: 'pdt', group: 'texts' });  // CC BY 4.0
+  WS.panel({ id: 'spa', component: 'bible', params: { text: 'spa' }, text: 'spa', group: 'texts' });  // public domain
   WS.panel({ id: 'sblgnt', component: 'bible', params: { text: 'grc' }, text: 'grc', group: 'original' });
   WS.panel({ id: 'greek', component: 'greek', title: 'greek', group: 'original', build: greek });
   WS.panel({ id: 'parallel', component: 'parallel', title: 'parallel', group: 'study', build: parallel });
