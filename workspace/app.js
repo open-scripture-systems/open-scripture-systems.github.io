@@ -413,6 +413,18 @@ window.WS = (function () {
     return out;
   }
   function rubyHTML(segs) { return rmGlue(segs.map(function (s) { return s[1] ? rmWrap(s, '<ruby>' + esc(s[0]) + '<rt>' + esc(s[1]) + '</rt></ruby>') : rmPlain(s[0]); }).join('')); }
+  /* Where a link opens when it holds several Greek words (滅びないで: μὴ ἀπόληται): its first noun, verb or adjective, so
+   * the reader lands on "perish" and not on "not"; the first word when it has none. The place in l.g. */
+  function mainWord(v, l) {
+    var gv = l.g.length > 1 && verse('grc', v), at = 0;
+    if (!gv || !gv.w) return 0;
+    l.g.some(function (i, k) {
+      var w = gv.w.filter(function (x) { return x.i === i; })[0], pos = w && (morph[w.m] || {}).pos;
+      if (pos === 'noun' || pos === 'verb' || pos === 'adjective') { at = k; return true; }
+      return false;
+    });
+    return at;
+  }
   /* A verse with its linked words marked. A text with readings comes as [[text, reading], ...], any other as a string. */
   function linkedHTML(v, id, x) {
     var ls = links(v, id), plain = typeof x === 'string', segs = plain ? [[x, '']] : x;
@@ -427,8 +439,8 @@ window.WS = (function () {
           var n = owner[at + start], raw = str.slice(start, c), piece = esc(raw), h;
           if (n === undefined) h = piece;
           else {
-            var l = ls[n];
-            h = '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[0] + '" data-s="' + esc(l.s[0]) + '"' + (plain ? ' data-to="' + original() + '" data-in="' + id + '"' : '') + ' data-g="' +
+            var l = ls[n], mw = mainWord(v, l);
+            h = '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[mw] + '" data-s="' + esc(l.s[mw]) + '"' + (plain ? ' data-to="' + original() + '" data-in="' + id + '"' : '') + ' data-g="' +
               l.g.map(function (i) { return v + ':' + i; }).join(' ') + '">' + piece + '</span>';
           }
           inner += seg[1] || plain ? h : rmBox(rmText(raw), h);
@@ -608,7 +620,7 @@ window.WS = (function () {
             use(s, function () {
               if (kind === 'chapter' || kind === 'align' || (api.onWord && kind === 'word')) refresh(origin);
               else if (kind === 'lang') refresh(origin, true);
-              else { paint(el); if (api.paint) api.paint(); if (origin !== self) reveal(el); }
+              else { paint(el); if (api.paint) api.paint(); if (origin !== self && kind !== 'en') reveal(el); }  /* 'en' only marks the English word a moment after the pick: it must not move the text */
             });
           });
         },
@@ -952,7 +964,7 @@ window.WS = (function () {
       selBar();
     } else if (n.id === 'sb-ruby') { store.set('ws.ruby', v === '1'); syncChrome(); }
     else if (n.id === 'sb-romaji') { store.set('ws.romaji', v === '1'); syncChrome(); }
-    else if (n.id === 'sb-align') setAlign(v === '1');
+    else if (n.id === 'sb-align') { if (v === '1') showLinked(); setAlign(v === '1'); }
   }
   /* Furigana is on unless the reader chose otherwise, or a text of this build asks to start without it (ruby_default
      false in the manifest: readings nobody has checked against the printed edition yet, build_workspace.py). */
@@ -1142,6 +1154,15 @@ window.WS = (function () {
     if (!onNow) dropParam('links');
     syncChrome(); emit('align');
     load([]).then(legend).catch(fail);
+  }
+  /* Only one Japanese text has word links (J(), the Kougo-yaku). Switching the links on brings it to the front in place of
+   * the Japanese text in view, so the reader sees the links the switch names. In the Old Testament nothing moves. */
+  function showLinked() {
+    if (!dock || !covers('grc') || !covers(J())) return;
+    var there = dock.getPanel(J()), ja = openTexts('ja').filter(function (id) { return setOf(id) === 'A'; });
+    if (there) there.api.setActive();
+    else if (ja.length) { swapText(ja[0], J()); wantFocus = null; }  /* focus stays on the switch */
+    else { var p = ensurePanel(J()); if (p) p.api.setActive(); }
   }
 
   /* ---------- command box ---------- */
@@ -1347,7 +1368,11 @@ window.WS = (function () {
     $('rail').addEventListener('change', function (ev) {
       if (ev.target.id === 'bookPick') go(ev.target.value, 1, 1);
       else if (ev.target.id === 'chPick') go(state.book, +ev.target.value, 1);
-      else if (ev.target.id === 'alignFlag') setAlign(ev.target.checked);
+      else if (ev.target.id === 'alignFlag') {
+        if (ev.target.checked) showLinked();
+        setAlign(ev.target.checked);
+        if (narrow() && ev.target.checked) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); $('railToggle').focus(); }  /* the menu lies over the text on a phone and a tablet */
+      }
     });
     /* a menu of the rail stays as the reader left it (open or closed), on this device */
     $('rail').addEventListener('toggle', function (ev) {
