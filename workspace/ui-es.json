@@ -2,7 +2,8 @@
  "_readme": "Study Workspace interface in Español (es): a draft for review by its speakers. \"ui\" maps each English string of frontends/workspace/*.js (scripts/workspace_strings.py lists them) to its translation; \"grammar\" the grammar terms of the data; \"books\" each book as [name, abbreviation]; \"short\" the short names of the texts whose short name in the data is Japanese; \"data\" the English names that come with the data (texts, their notes, the site's tools). A string that is missing here is shown in English. Bible texts, glosses and lexicon entries are not translated.",
  "lang": "es",
  "ui": {
-  "John 3:16, ロマ 8:28, G3056, or a word to search": "Juan 3:16, Ro 8:28, G3056 o una palabra para buscar",
+  "Show word links, then tap a word": "Mostrar los enlaces de palabras y luego tocar una palabra",
+  "John 3:16, Rom 8:28, G3056, or a word to search": "Juan 3:16, Ro 8:28, G3056 o una palabra para buscar",
   "Menu": "Menú",
   "Go to a reference, a Strong's number, or search a word": "Ir a una referencia, a un número de Strong, o buscar una palabra",
   "Previous chapter": "Capítulo anterior",

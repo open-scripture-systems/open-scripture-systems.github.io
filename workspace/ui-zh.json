@@ -2,7 +2,8 @@
  "_readme": "Study Workspace interface in 中文 (zh): a draft for review by its speakers. \"ui\" maps each English string of frontends/workspace/*.js (scripts/workspace_strings.py lists them) to its translation; \"grammar\" the grammar terms of the data; \"books\" each book as [name, abbreviation]; \"short\" the short names of the texts whose short name in the data is Japanese; \"data\" the English names that come with the data (texts, their notes, the site's tools). A string that is missing here is shown in English. Bible texts, glosses and lexicon entries are not translated.",
  "lang": "zh",
  "ui": {
-  "John 3:16, ロマ 8:28, G3056, or a word to search": "约翰福音 3:16、罗 8:28、G3056，或输入要搜索的词",
+  "Show word links, then tap a word": "显示词语链接，然后点一个词",
+  "John 3:16, Rom 8:28, G3056, or a word to search": "约翰福音 3:16、罗 8:28、G3056，或输入要搜索的词",
   "Menu": "菜单",
   "Go to a reference, a Strong's number, or search a word": "前往经文、斯特朗编号，或搜索一个词",
   "Previous chapter": "上一章",

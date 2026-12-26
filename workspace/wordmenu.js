@@ -51,7 +51,7 @@
       '<dl>' + mine + '<dt>' + esc(L('say')) + '</dt><dd>' + reading(w.t) + '</dd>' +
       '<dt>' + esc(L('lemma')) + '</dt><dd><span lang="grc">' + esc(lx.l || '') + '</span> · ' + esc(w.s) + '</dd>' +
       '<dt>' + esc(L('parse')) + '</dt><dd>' + esc(parse(w.m) || w.m) + ' <span class="small">(' + esc(w.m) + ')</span></dd>' +
-      '<dt>' + esc(L('gloss')) + '</dt><dd lang="en">' + esc(w.g || lx.g || '') + '</dd></dl>' +
+      '<dt>' + esc(L('gloss')) + '</dt><dd lang="en">' + esc((w.g || lx.g || '').replace(/[,.;:·]+$/, '')) + '</dd></dl>' +
       '<div class="wm-a"><button class="btn" data-m="study">' + esc(L('study')) + '</button><button class="btn" data-m="lex">' + esc(L('lex')) + '</button>' +
       '<button class="btn" data-m="use">' + esc(L('use')) + '</button>' + (set === 'A' ? '<button class="btn" data-m="note">' + esc(L('note')) + '</button>' : '') + '<button class="btn" data-m="copy">' + esc(L('copy')) + '</button></div>') +
       '<p class="small wm-msg" role="status"></p>';

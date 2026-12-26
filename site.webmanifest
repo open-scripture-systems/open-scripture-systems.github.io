@@ -1,6 +1,6 @@
 {
-  "name": "Open Word (みんなのみことば)",
-  "short_name": "みことば工房",
+  "name": "Open Word",
+  "short_name": "Open Word",
   "description": "Free Bible study tools from open data, by Open Scripture Systems",
   "start_url": "/",
   "display": "browser",

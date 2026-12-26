@@ -144,6 +144,8 @@ html.owsbig .uidraft { zoom: var(--ows-big-zoom, 1.25); }
 .popt .setpick { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
 .popt .small { flex: 1 1 100%; margin: 0; font-size: var(--fs-sm); color: var(--mute); }
 .vs { padding: 3px 6px; border-radius: 5px; margin: 0; cursor: pointer; }
+.linkhint { margin: 2px 6px 6px; }
+.linkhint .btn { min-height: 44px; }
 .vs.cur { background: var(--verse); }
 .vn { font: 600 var(--fs-sm) var(--sans); color: var(--accent); margin-right: 6px; vertical-align: super; }
 .t-ja { font-family: var(--serif); font-size: var(--fs-body); line-height: 1.9; }
